@@ -1,0 +1,358 @@
+# phase-kit contract
+
+**Contract version:** 1
+**CLAUDE.md budget:** 12 KB
+
+This is the one place that defines how a phase-kit project is organised: its documents and their sections, the IDs, the statuses, the review gates, the git rules, the pending-wiring register and where lessons go. The kit's skills and templates follow it, and `scripts/check_docs.py` checks a project against it.
+
+A project records the contract version it follows in two places: CLAUDE.md's "Process" section (`phase-kit, contract 1`) and the plan's header row **Kit**. When a project's version differs from this one, the skills stop and say so: the documents would no longer match what the skills expect.
+
+The skills read only the sections they need. Where a skill says "CONTRACT.md §5", that is this file.
+
+## 1. Documents
+
+| File | What it holds | Written by | Changed by |
+|---|---|---|---|
+| `docs/SPECIFICATION.md` | What the project does, for every release. | `project-init` (v0.1) | `doc-review` |
+| `docs/IMPLEMENTATION_PLAN.md` | How it is built: stack, decisions, architecture, phases. | `plan-draft` (v0.1) | `doc-review`; status changes by the phase skills |
+| `docs/phases/PN-<name>/SPEC.md` | One phase, self-contained. | `phase-docs` | `phase-docs` |
+| `docs/phases/PN-<name>/HANDOVER.md` | One phase's progress, decisions and next steps. | `phase-docs` | `phase-start`, `handover`, `phase-close` |
+| `docs/phases/PN-<name>/ACCEPTANCE.md` | A release's acceptance record, written in its last phase. | that phase | that phase |
+| `CLAUDE.md` | What every session needs. | `project-init` | every phase; `phase-close` keeps it within budget |
+| `.claude/skills/<name>/` | The project's own skills. | `phase-close` (skills review) | `phase-close` |
+
+The templates live in the kit (`templates/`). A project doesn't copy them.
+
+**Self-contained phases.** A phase SPEC.md quotes the requirement text, the plan decisions and the lessons from earlier phases that it needs. A session working on a phase reads CLAUDE.md, the phase's HANDOVER.md and its SPEC.md, and nothing else. When it has to open another document, that is a gap, noted in the handover.
+
+**Precedence.** The specification, then the plan, then a phase SPEC. A problem found in a higher document is fixed there first, with a new version, and then flows down.
+
+**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria and register updates don't need a new version.
+
+## 2. Required structure
+
+Numbered headings are fixed: never renumber or rename them, because the skills cite them. A project adds subsections at the end of a section (§2.5 after §2.4), level-4 headings inside one, or appendices after the last section, lettered A, B, …. Tables keep their header row even when they are empty.
+
+`check_docs.py` reads the blocks below: the headings each document must have, in this order; the rows of its header table; and the columns of its tables. A heading pattern ending in `*` applies to every table under any heading starting with it.
+
+```headings docs/SPECIFICATION.md
+## Contents
+## 1. Purpose
+## 2. Scope
+### Out of scope
+## 3. Target platform
+## 4. Concepts
+### 4.1 Glossary
+### 4.2 Structure
+### 4.3 Rules
+### 4.4 Example
+## 5. Functional requirements
+## 6. User interface
+## 7. Non-functional requirements
+## 8. Open questions
+## 9. Decisions
+### 9.1 Answered questions
+### 9.2 Discarded proposals
+## 10. Future ideas
+## 11. Change log
+```
+
+```header docs/SPECIFICATION.md
+Status
+Last updated
+Releases
+```
+
+```columns docs/SPECIFICATION.md
+5.* | ID | Requirement | Source
+7. Non-functional requirements | ID | Requirement | Source
+8. Open questions | # | Question | Draft assumption
+9.1 Answered questions | # | Question | Decision
+9.2 Discarded proposals | ID | Proposal | Reason
+11. Change log | Version | Date | Changes
+```
+
+```headings docs/IMPLEMENTATION_PLAN.md
+## Contents
+## 1. Tech stack
+### 1.1 Technical decisions
+## 2. Architecture
+### 2.1 Modules and packages
+### 2.2 Components
+## 3. Security and privacy
+## 4. Testing strategy
+## 5. Phases
+### 5.1 Overview
+### 5.2 Phase details
+### 5.3 Requirement coverage
+### 5.4 Pending wiring
+## 6. Working method
+### 6.1 Project rules
+## 7. Skills and context
+## 8. Open questions
+### 8.1 Answered questions
+## 9. Change log
+```
+
+```header docs/IMPLEMENTATION_PLAN.md
+Status
+Last updated
+Based on
+Kit
+```
+
+```columns docs/IMPLEMENTATION_PLAN.md
+1.1 Technical decisions | ID | Decision | Reason
+5.1 Overview | Phase | Name | Folder | Release | Depends on | Status
+5.3 Requirement coverage | Requirements | Phases
+5.4 Pending wiring | ID | From | For | What | Status
+7. Skills and context | ID | Skill | What it does | Status
+8. Open questions | # | Question | Draft assumption
+8.1 Answered questions | # | Question | Decision
+9. Change log | Version | Date | Changes
+```
+
+```headings docs/phases/*/SPEC.md
+## 1. Goal
+## 2. Requirements covered
+### 2.1 Quoted from the specification and the plan
+### 2.2 From earlier phases
+## 3. Scope
+### In scope
+### Out of scope
+## 4. Design
+### 4.1 Packages and files owned
+### 4.2 Interfaces and data
+### 4.3 Behaviour
+### 4.4 Dependencies
+### 4.5 Decisions made in this phase
+## 5. Security and privacy
+## 6. Testing
+### 6.1 Automated tests
+### 6.2 Manual checks
+## 7. Tasks
+## 8. Done criteria
+## 9. Open questions
+### 9.1 Answered questions
+## 10. Change log
+```
+
+```header docs/phases/*/SPEC.md
+Status
+Phase
+Depends on
+Branch
+Handover
+```
+
+```columns docs/phases/*/SPEC.md
+2. Requirements covered | ID | Requirement (quoted) | What this phase does for it
+4.5 Decisions made in this phase | ID | Decision | Reason
+6.1 Automated tests | Test | Type | Covers
+7. Tasks | ID | Task
+9. Open questions | # | Question | Draft assumption
+9.1 Answered questions | # | Question | Decision
+10. Change log | Version | Date | Changes
+```
+
+```headings docs/phases/*/HANDOVER.md
+## Prompt to start or continue
+## Current state
+## Next steps
+## Tasks
+## Decisions and deviations
+## Known issues
+## Pending wiring
+## How to verify
+## Session log
+```
+
+```header docs/phases/*/HANDOVER.md
+Status
+Spec
+Branch
+Last session
+```
+
+```columns docs/phases/*/HANDOVER.md
+Tasks | Task | Status | Notes
+Decisions and deviations | ID | Date | Decision | Reason | Review
+Pending wiring | ID | What | For
+```
+
+```headings docs/phases/*/ACCEPTANCE.md
+## 1. Environment
+## 2. The build
+## 3. Automated tests
+## 4. Requirements
+## 5. Checks
+```
+
+```header docs/phases/*/ACCEPTANCE.md
+Status
+Version
+Commit
+Specification
+```
+
+```columns docs/phases/*/ACCEPTANCE.md
+4. Requirements | ID | How it was checked | Result
+```
+
+```headings CLAUDE.md
+## Process
+## Skills
+## Commands
+## Checks
+## Phase rules
+## Code structure
+## Conventions
+## Release
+## Environment
+## Git
+```
+
+## 3. IDs
+
+| ID | What | Defined in |
+|---|---|---|
+| `XX-n` | A requirement. Each functional area has its own prefix of two or three capital letters (`TR-3`), listed in specification §5's introduction; non-functional ones are `NF-n`. | Specification §5, §7 |
+| `Qn` | A question about the specification. | Specification §8, then §9.1 |
+| `D-n` | A technical decision. | Plan §1.1 |
+| `PN` | A phase: `P1`, `P2`, …, numbered across every release. | Plan §5.1 |
+| `W-n` | A pending connection between phases. | Plan §5.4 |
+| `SK-n` | One of the project's own skills. | Plan §7 |
+| `PQ-n` | A question about the plan. | Plan §8, then §8.1 |
+| `PN-Dn` | A decision made in a phase (`P3-D2`). | Phase SPEC §4.5, or the handover's "Decisions and deviations" when taken during implementation |
+| `PN Qn` | A question about a phase SPEC (`P5 Q3`). | Phase SPEC §9, then §9.1 |
+| `PN Tn` | A task of a phase (`P2 T4`). | Phase SPEC §7 |
+| `An` | A check of a release's acceptance (`A7`). | ACCEPTANCE.md §5 |
+
+- **IDs are never reused or renumbered.** A discarded requirement keeps its ID in specification §9.2. A new question takes the number after the highest ever used, answered ones included. A new task takes the next free number; only tasks not yet started may be renumbered.
+- **Phase numbers go on across releases.** The second release's first phase is the one after the first release's last. Code, commits and documents cite IDs such as `P3-D2`, so each must stay unique.
+- **A phase decision taken during implementation** gets the next free `PN-Dn` in the handover's "Decisions and deviations" table. When the SPEC gets a new version, the decisions that change what it describes move into its §4.5.
+- **The Source column** of a requirement says where it comes from:
+  - `Requested`: asked for by the user, in the brief or in a review.
+  - `Agreed`: a proposal the user accepted.
+  - `Proposed`: a suggestion waiting for review.
+  - `Assumed`: a proposal accepted without review, because the `spec` gate is off (§5).
+
+## 4. Statuses
+
+| Of | Statuses |
+|---|---|
+| A phase, in plan §5.1 | `Planned` → `Spec draft` → `Ready` → `In progress` → `Done` |
+| A phase SPEC, in its header | `Draft vX.Y` → `Ready vX.Y` |
+| A handover, in its header | `Not started`, `In progress`, `Blocked`, `Done`, each with a short explanation |
+| The specification or the plan, in its header | `vX.Y, draft for review`, `vX.Y, agreed`, or `vX.Y, agreed with assumptions` when a gate was off |
+
+Phase status changes in plan §5.1 are committed straight to `main`, never on a phase branch: parallel phases would conflict.
+
+## 5. Review gates
+
+A gate is a point where Claude stops until the user has reviewed. CLAUDE.md's "Process" section lists the gates that are on, in one line:
+
+```text
+- **Review gates:** spec, plan, phase-spec, deviation, pr, skills
+```
+
+`all` means every gate, and `none` means none. A session's prompt can change them for that session only ("gates for this session: pr"). New projects start with every gate on.
+
+```gates
+spec
+plan
+phase-spec
+deviation
+pr
+skills
+```
+
+| Gate | With the gate on, Claude stops… | With the gate off, Claude… |
+|---|---|---|
+| `spec` | after each specification version that has open questions or proposals, until the user answers. | takes each draft assumption as the answer and accepts each proposal as written, marked `Assumed`, and goes on to the plan. |
+| `plan` | after each plan version that has open questions or proposals, until the user answers. | does the same for the plan, and goes on to the first phase's documents. |
+| `phase-spec` | after writing or changing a phase SPEC, until the user agrees it is `Ready`. | sets it `Ready` with its draft assumptions marked `Assumed`, and goes on. |
+| `deviation` | when something found during implementation contradicts a phase SPEC, the specification or the plan. | makes the smallest change that keeps every requirement, through the usual flow (higher document first, new version), records it as a decision to review, and goes on. |
+| `pr` | once a phase's pull request is open: the user merges it. | merges it itself, once CI passes on its last commit and every done criterion passes, then closes the phase. |
+| `skills` | after the skills review at a phase's close, until the user picks which changes to make. | makes the changes to the project's own skills and CLAUDE.md that clearly save time later, and lists them for review. |
+
+**Moving on.** With a gate on, Claude also waits for the user before starting the step that gate reviews, unless the user has already asked it to go on: once the specification is agreed, the plan is written when the user asks. With the gate off, it goes straight on.
+
+**Always a stop, whatever the gates.** Tagging or publishing a release. Anything that can't be undone: force-pushing, rewriting `main`'s history, deleting branches, tags, repositories or the user's data on a device. Dropping or weakening a requirement. A change to security and privacy (plan §3): a new permission, network access, a secret, or a dependency outside the plan's list. Spending money or creating accounts. Filing kit feedback (§9).
+
+**Assumed answers are findable.** An answer taken with a gate off starts with `Assumed:` in its answered table; a requirement accepted that way has Source `Assumed`; a decision taken that way has `To review` in the handover's Review column, and the pull request lists it. The user can review them all later: the `doc-review` skill lists every `Assumed` item and applies the answers like any review.
+
+**Running end to end.** With the gates off, a session carries on from one step to the next: specification, plan, then each phase's documents, implementation and close. A long plan still works best with one session per phase: each handover starts with a prompt for that.
+
+## 6. Git
+
+- `main` always builds and passes CI.
+- Each phase is built on its own branch, `phase/pN-<name>`, where `<name>` is the phase folder's name without its `PN-` prefix. The branch is created from `main` with `--no-track` and pushed with `-u`, so a plain `git push` never pushes to `main`. Phases running in parallel use separate git worktrees.
+- **Straight to `main`:** every version of the specification, the plan and a phase SPEC (one made during implementation too, then merged into the phase branch); phase status changes; the pending-wiring register; the closing edits after a phase is merged.
+- **On the phase branch:** the code, the tests and every HANDOVER.md update until the merge.
+- A phase is merged through a pull request with green CI, as a merge commit (`gh pr merge --merge`). The `pr` gate decides who merges.
+- CI runs on pull requests and on pushes to `main`. A push to a phase branch that has no pull request yet starts no run.
+- **Small fixes** need no phase: a bug, or a small change that needs no design decision and fits in one session, is tracked as a GitHub issue, built on `fix/<name>` from `main` and merged through a pull request. If it changes what the specification describes, the specification changes first. Anything bigger is a phase.
+- A public repository never gets personal data or secrets: examples and test data use the specification's example (§4.4).
+
+## 7. Lifecycle
+
+1. **Start:** `project-init` writes specification v0.1 from the brief. `doc-review` applies each review round until it is agreed.
+2. **Plan:** `plan-draft` writes plan v0.1 from the agreed specification. `doc-review` applies its reviews.
+3. **Each phase:**
+   1. `phase-docs` writes its SPEC.md and HANDOVER.md, and applies their review: the phase becomes `Ready`.
+   2. `phase-start` begins each session: branch or worktree, status, next steps.
+   3. Work follows SPEC.md, task by task, committing after each.
+   4. `handover` ends each session: the checks, the handover, commit and push; when the done criteria pass, the pull request.
+   5. After the merge, `phase-close` marks the phase `Done`, updates the pending-wiring register, and reviews the skills and CLAUDE.md.
+4. **Release:** the release's last phase checks every requirement it adds or changes, in ACCEPTANCE.md, and ends with the `release` skill.
+
+**Measure first.** When a design depends on platform or device behaviour that nobody has measured (timing, what the system does in the background, a permission dialog, a library's limit), the phase's first tasks measure it with a throwaway probe, and its SPEC says what it assumes until then.
+
+**Tests that can fail.** A new test that passes on its first run is shown able to fail: one deliberate bug at a time in the code under test (the `deliberate-bugs` skill). The handover records each bug and the tests that caught it.
+
+## 8. Pending wiring
+
+When a phase uses a fake or a placeholder because the phase that provides the real thing isn't merged, the connection left to make is **pending wiring**. Plan §5.4 is its one register:
+
+| ID | From | For | What | Status |
+|---|---|---|---|---|
+| W-3 | P6 | P8 | The editors use the in-memory repository; switch to the store. | Open |
+
+- **During a phase**, a new item goes into the handover's "Pending wiring" table, with `—` as its ID and the phase it is for, or `—` when no phase is chosen yet.
+- **At the phase's close**, `phase-close` gives each item the next `W-n` in plan §5.4 (`Open`), writes the ID back into the handover, and sets `Done (PN)` on the items this phase completed: those its SPEC §2.2 lists and its handover doesn't list as still open. An item no longer needed becomes `Dropped`, with the reason.
+- **When a phase's documents are written**, `phase-docs` takes the `Open` items whose For is this phase, or `—` and inside its scope, into SPEC §2.2. It doesn't scan other handovers for them.
+- **A release's last phase** ends with no `Open` item for that release.
+- The plan can list items from the start, when the design already leaves a connection for later.
+
+## 9. Lessons and context
+
+Each phase runs in fresh sessions, so a lesson not written down is lost. Where it goes depends on who needs it:
+
+| Who needs it | Where it goes |
+|---|---|
+| Every session of this project, whatever the phase | CLAUDE.md, within its budget |
+| One layer, one kind of task or a few phases of this project | A project skill, `.claude/skills/<topic>/SKILL.md`, which loads only when its description matches the task |
+| The next phase's documents | `Phase rules` in CLAUDE.md, which `phase-docs` applies |
+| One phase only | That phase's SPEC.md or HANDOVER.md |
+| Any project on the same stack | A project skill for now, marked `Stack candidate` in plan §7, to move into a stack plugin later |
+| Any project: the process itself | Kit feedback: proposed to the user, and with their go-ahead filed as an issue on the kit's repository |
+
+**CLAUDE.md budget.** CLAUDE.md is loaded in every session, so it holds only what every session needs: the project, its process line, commands, checks, phase rules, code structure, conventions, release, environment and git. Its budget is at the top of this file. `check_docs.py` warns above it, and `phase-close` then proposes moving sections into project skills. A lesson that only one layer needs, such as the pitfalls of the UI tests, is a skill from the start.
+
+**Project skills** are of two kinds: a procedure later phases repeat (a device helper, a release), or knowledge for one kind of task (a test framework's pitfalls). Each has a `description` that says when to use it, and keeps any shell script in a file next to it: a skill's text has its `$1`, `$2`, … replaced with the words it was invoked with.
+
+## 10. Releases
+
+- **Living documents.** One specification and one plan cover every release. Specification §2 says what each release holds, and §10 is the backlog.
+- **Planning a release:** pick ideas from the backlog and turn them into requirements with new IDs (`doc-review`), listed under the release in specification §2. Then `plan-draft` adds the release's phases to the plan, numbered on from the last phase.
+- **Version numbers:** a release with new features raises the minor version (1.1.0); one with only fixes raises the patch (1.0.1).
+- **A release's last phase** records how each requirement the release adds or changes was checked, in its ACCEPTANCE.md, and ends with the `release` skill. Only the user's go-ahead tags and publishes it.
+
+## 11. Writing documents
+
+- **One behaviour per requirement:** testable, in the present tense ("The app shows …"), with numbers rather than "soon" or "a few".
+- **Every open point is a question** with the assumption the document uses meanwhile, so the user can just confirm it. Never settle an open point silently.
+- **UI text** quoted in the specification is fixed wording. Elsewhere it is a suggestion: the project's resource files hold the final wording, and changing it needs no new SPEC version.
+- **Keep the structure:** the headings and tables of §2, and rows in their order rather than sorted by ID.
+- **Plain, short sentences.** Name things by their ID the first time they come up in a paragraph.

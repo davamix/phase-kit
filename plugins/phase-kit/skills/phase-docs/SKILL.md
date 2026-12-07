@@ -1,0 +1,67 @@
+---
+name: phase-docs
+description: Write the SPEC.md and HANDOVER.md of a phase-kit project's phase from the implementation plan and the kit's templates, apply the review of a phase's SPEC.md, and change a SPEC.md during implementation. Use when asked to write, create or prepare a phase's documents or specification, when the user answers a phase SPEC's questions, and when something found while building a phase contradicts its SPEC.md.
+---
+
+# Write a phase's documents
+
+Input: a phase ID, e.g. `P3`. The phases, their folders (`docs/phases/PN-<name>/`) and their dependencies are in plan §5.1. If the plan doesn't exist yet, stop: `plan-draft` writes it once the specification is agreed.
+
+Check CLAUDE.md's Process line first: if the project follows another contract version than [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md), stop and say so. The review gates are in the same section.
+
+## Steps
+
+1. **Read the plan's parts for this phase** (`docs/IMPLEMENTATION_PLAN.md`): its row in §5.1 and its summary in §5.2; its rows in §5.3; the decisions `D-n` it applies; §2 architecture, §3 security, §4 testing and §6.1's project rules.
+2. **Quote the requirements.** For every requirement ID the phase covers, copy its exact text from `docs/SPECIFICATION.md`, and note the specification's version. Quote the terms, rules and example the phase applies too.
+3. **Read the code it builds on:** only the merged code this phase uses, the interfaces from its dependencies, and the shared files it will touch.
+4. **Take over what earlier phases left.** A session implementing this phase reads only this phase's documents, so whatever it needs from elsewhere goes into SPEC §2.2, naming its source:
+   - **Pending wiring:** from plan §5.4, every `Open` row whose For is this phase, and every row with For `—` that falls inside this phase's scope. Say which this phase completes and which it leaves. Don't scan other handovers for wiring: §5.4 is the register.
+   - **Lessons:** for each phase this one depends on, and their dependencies in turn, read three sections of its HANDOVER.md: "Decisions and deviations", "Known issues" and "Pending wiring". Do the same for every `Done` phase in the same layer, even when it isn't a dependency: a UI phase reads the other UI phases, whose test helpers, code patterns and pitfalls apply here too.
+   - Carry over only what applies: the wiring to complete or leave, pitfalls that will affect this phase's code or tests, decisions that change how the interfaces it uses behave. Quote or summarise each, with its source (`P3-D2`, `P5 handover`).
+   - A lesson that applies to every phase belongs in CLAUDE.md, or in a project skill (CONTRACT.md §9). If you find one that isn't there, propose it.
+5. **Write SPEC.md** from [the template](${CLAUDE_PLUGIN_ROOT}/templates/phase/SPEC.md) into the phase folder, filling every section:
+   - **It stands alone:** a session implementing the phase must not need the specification or the plan.
+   - **Ownership:** list the packages and files the phase owns, and name every shared file it changes.
+   - **Tasks:** in order, each one session or less, `T1`, `T2`, ….
+   - **Measure first:** if the design depends on platform or device behaviour nobody has measured, the first tasks measure it with a throwaway probe, and §9 says what the design assumes until then.
+   - **CLAUDE.md's Phase rules:** apply each one, such as which device a check counts on or how a screen's layout is checked.
+   - **UI text is a suggestion:** list a screen's main texts so the review can see them, and say they are suggestions. The project's resource files hold the final wording; changing it needs no new SPEC version. Only text quoted from the specification is fixed.
+   - **Coverage:** every covered requirement has a test or a manual check in §6.
+   - **Open points** go into §9 as questions, each with the assumption the draft uses.
+   - **Status:** `Draft v0.1`.
+6. **Write HANDOVER.md** from [the template](${CLAUDE_PLUGIN_ROOT}/templates/phase/HANDOVER.md):
+   - Status `Not started`, every task `To do`, next step `T1`.
+   - **The prompt:** fill in the phase's ID, name, folder, branch and the project's name. Point 4 holds the phase's own notes: a device that must be connected, fakes to use while a dependency isn't merged.
+   - **Pending wiring:** the items from step 4 that this phase will leave for later, if already known.
+7. **Update the plan:** the phase's status in §5.1 becomes `Spec draft`. Status changes need no new plan version.
+8. **Check, commit, push:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"` with Python's command from CLAUDE.md's Environment, and fix every error. Commit to `main` with `PN spec v0.1: <phase name>` and push. If this working copy is on another phase's branch, commit from a worktree on `origin/main` instead.
+9. **Next, by the `phase-spec` gate:**
+   - **On:** summarise the SPEC and list its open questions, each with its draft assumption, for review. Stop here.
+   - **Off:** take every draft assumption (§9's answered table, each decision starting `Assumed:`), set the SPEC to `Ready v0.2` and the plan's status to `Ready`, commit and push, then go on with `phase-start`.
+
+## After the review
+
+- **Apply it:** make the changes, raise SPEC.md's version, add a change-log row, and move answered questions from §9 to §9.1.
+- **Higher documents first.** If an answer changes or settles a requirement, update the specification first, with `doc-review`, including a point the specification left open. Its change-log row says where the change came from: "From the P3 spec review (P3 Q1 and Q2): …". The same for the plan. Then quote the new version in SPEC.md.
+- **Commit and push** every changed document to `main`.
+- **Once the user agrees,** set SPEC.md's status to `Ready vX.Y`, and plan §5.1's to `Ready`.
+- **If the user asked to start the phase,** carry on with `phase-start` in the same session.
+
+## SPEC change during implementation
+
+When something found while building a phase contradicts its SPEC.md (a measurement, a platform limit, a design flaw):
+
+1. **By the `deviation` gate:**
+   - **On:** stop and ask the user. Explain what was found, with numbers if there are any, and propose a change. Don't change course until they agree.
+   - **Off:** choose the smallest change that keeps every requirement, and go on below. Record it in the handover's "Decisions and deviations" with Review `To review`. A change that would drop or weaken a requirement, or touch plan §3, stops for the user whatever the gate.
+2. **Commit pending work on the phase branch,** so `git status` is clean before switching.
+3. **Higher documents first,** as in "After the review".
+4. **Edit SPEC.md on `main`:** `git switch main && git pull --ff-only`, or a worktree if this working copy is busy.
+   - Raise the version in the header.
+   - Apply the change everywhere it shows: scope (§3), files (§4.1), interfaces (§4.2), behaviour (§4.3), decisions (§4.5, moving there the handover decisions it now describes), security (§5), tests (§6), tasks (§7), done criteria (§8).
+   - Record it in §9.1 as the next question number: the problem, and what was decided.
+   - Add a change-log row.
+   - New work gets the next free task ID; renumber only tasks that haven't started.
+5. **Check, commit and push to `main`:** `PN spec vX.Y: <what changed>`.
+6. **Merge it into the phase branch:** `git switch phase/pN-<name> && git merge --no-edit main && git push`.
+7. **Update HANDOVER.md** on the branch: the SPEC version in its header, the tasks table, and "Known issues" if the change resolves one. Commit it with the next task, or on its own.

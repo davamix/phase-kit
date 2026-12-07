@@ -1,0 +1,38 @@
+---
+name: phase-start
+description: Start or resume implementing a phase of a phase-kit project. It loads only that phase's SPEC.md and HANDOVER.md, checks its dependencies, and sets up the phase branch or worktree. Use at the start of a session that works on a phase, e.g. "start P3" or "continue P2", or when the user pastes a handover's prompt.
+---
+
+# Start or resume a phase
+
+Input: a phase ID, e.g. `P3`. The phases and their folders are in plan §5.1 (`docs/IMPLEMENTATION_PLAN.md`).
+
+**No phase ID given?** Don't guess. Read plan §5.1 and list the phases that can start: not `Done`, with every dependency `Done`. For each, say whether its SPEC.md and HANDOVER.md exist, and what depends on it. Ask which to start, recommending the one that unblocks the most work, or the riskiest.
+
+## Steps
+
+1. **Load the phase.** Read `docs/phases/PN-*/HANDOVER.md` first, then its `SPEC.md`.
+   - If the phase has no SPEC.md yet, write it with `phase-docs`, then follow its `phase-spec` gate. Once the SPEC is `Ready`, carry on here from step 2 in the same session. Never implement a draft.
+   - Don't read the specification or the whole plan: the phase documents are meant to be enough. Open them only when the phase documents point to something they don't contain, and note that gap in the handover.
+2. **Check that the phase can start.**
+   - In plan §5.1, every dependency must be `Done`. If one isn't, stop and say so: work can still go ahead with the fakes SPEC.md names, if the user agrees, or if the gates are all off and SPEC.md names the fakes.
+   - SPEC.md's status must be `Ready`. If it is a draft, follow the `phase-spec` gate as `phase-docs` says.
+   - Check CLAUDE.md's Process line: if the project follows another contract version than [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md), stop and say so.
+3. **Set up the branch,** `phase/pN-<name>`, where `<name>` is the folder's name without its `PN-` prefix. Run `git fetch origin` first.
+   - **If the branch exists,** switch to it, or to its worktree, and go to step 5.
+   - **Otherwise, this is the first session.** Mark the phase in progress on `main` first, so the branch starts from that commit:
+     1. Get an up-to-date `main`: `git switch main && git pull --ff-only`. If this working copy is busy with another phase, don't switch it: use a new worktree, and work there from now on: `git worktree add --detach ../<repo>-pN origin/main`.
+     2. In plan §5.1, set the phase's status to `In progress`. Commit, then push with `git push origin HEAD:main`.
+     3. Create the branch from there: `git switch --no-track -c phase/pN-<name>`. Without `--no-track`, a branch made from `origin/main` would track `main`, and a plain `git push` would push to `main`.
+     4. Push it, setting the upstream: `git push -u origin phase/pN-<name>`.
+4. **Mark it in progress in the handover** (first session only): its status becomes `In progress`. Commit it on the phase branch.
+5. **Check what the phase needs.** If the handover's prompt or SPEC.md names a device, an emulator or a service, check it is there, with the project skill that drives it if there is one. If it isn't, say so before starting work that needs it.
+6. **Tell the user** the current state, the next steps from the handover, the review gates that are on, and what you are going to do now.
+
+## While working
+
+- Follow SPEC.md, task by task. Commit each task on the phase branch once the checks in CLAUDE.md pass.
+- Record each decision SPEC.md doesn't cover under "Decisions and deviations" in HANDOVER.md as you make it, with the next free `PN-Dn`.
+- When something contradicts SPEC.md, the specification or the plan, follow `phase-docs`, "SPEC change during implementation", and its `deviation` gate.
+- A new test that passes on its first run is shown able to fail with `deliberate-bugs`, and the handover records the bugs and the tests that caught them.
+- A connection left for another phase goes into the handover's "Pending wiring" table, with ID `—`.

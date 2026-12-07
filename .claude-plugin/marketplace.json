@@ -1,0 +1,15 @@
+{
+  "name": "phase-kit",
+  "description": "davamix's Claude Code plugins: phase-kit, a phased, spec-driven way to build projects with Claude.",
+  "owner": {
+    "name": "davamix",
+    "url": "https://github.com/davamix"
+  },
+  "plugins": [
+    {
+      "name": "phase-kit",
+      "source": "./plugins/phase-kit",
+      "description": "Build a project with Claude in reviewed phases: specification, plan, per-phase SPEC and HANDOVER, review gates, and the skills that run them."
+    }
+  ]
+}

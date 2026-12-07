@@ -1,0 +1,111 @@
+# phase-kit
+
+A Claude Code plugin for building a project with Claude in reviewed phases. You write a brief. Claude turns it into a specification, then an implementation plan cut into phases. Each phase gets its own self-contained SPEC and a HANDOVER that any new session can pick up from. Review gates decide where Claude stops for you: at every step, or only where you choose. The kit's skills run the whole cycle, from the first brief to the release.
+
+It comes from two apps built this way, [workout-timer](https://github.com/davamix/workout-timer) and [pills-reminder](https://github.com/davamix/pills-reminder). Their documents, skills and lessons are generalised here, so that every new project starts where the last one ended.
+
+## How it works
+
+```mermaid
+flowchart LR
+    B[Brief] -->|project-init| S[Specification]
+    S -->|doc-review| S
+    S -->|plan-draft| P[Plan]
+    P -->|doc-review| P
+    P -->|phase-docs| PS[Phase SPEC + HANDOVER]
+    PS -->|phase-start| W[Work, task by task]
+    W -->|handover| PR[Pull request]
+    PR -->|phase-close| P
+    P -->|last phase| R[release]
+```
+
+- **The specification** (`docs/SPECIFICATION.md`) says *what* the project does, with an ID per requirement. **The plan** (`docs/IMPLEMENTATION_PLAN.md`) says *how*: the stack, the decisions, the architecture and the phases, with which can run in parallel. Both are living documents for every release.
+- **Each phase** has a folder, `docs/phases/PN-<name>/`. Its `SPEC.md` quotes everything the phase needs, so a session reads only that phase's two documents and CLAUDE.md. Its `HANDOVER.md` tracks progress and starts with a prompt you paste into a new session to start or continue the phase.
+- **One phase, one branch, one pull request.** Document versions and status changes go straight to `main`, so parallel phases never conflict over them.
+- **After each phase,** `phase-close` reviews what the phase taught and turns it into project skills, CLAUDE.md lines or feedback for this kit.
+
+[CONTRACT.md](plugins/phase-kit/CONTRACT.md) defines all of it in one place: the documents and their sections, the IDs, the statuses, the review gates, the git rules, the pending-wiring register and where lessons go.
+
+## Install
+
+The repository is a plugin marketplace. In Claude Code, in VS Code or the terminal:
+
+```text
+/plugin marketplace add davamix/phase-kit
+/plugin install phase-kit@phase-kit
+```
+
+In VS Code you can also type `/plugins`, add `davamix/phase-kit` on the **Marketplaces** tab, then install **phase-kit** from the **Plugins** tab. Choose a scope:
+
+- **Install for you**: in every project on this machine. Projects that have their own copies of these skills (workout-timer, pills-reminder) should turn it off for themselves: `claude plugin disable phase-kit@phase-kit --scope local` in each.
+- **Install for this project**: recorded in the project's `.claude/settings.json`, so the repository says it uses the kit.
+
+To stay on one version, add the marketplace with a tag: `/plugin marketplace add davamix/phase-kit#v0.1.0`.
+
+The kit's scripts need Python 3.9 or later and, for pull requests and CI, the GitHub CLI (`gh`) signed in.
+
+## Start a project
+
+1. Create an empty folder or repository, and open it in Claude Code.
+2. Write a brief: paste it in the chat, or save it as `BRIEF.md` from [the brief template](plugins/phase-kit/templates/BRIEF.md). A few paragraphs are enough: what it is, who uses it and where, what the first release must have, and any constraints.
+3. Ask: *"Start a new project with phase-kit from BRIEF.md"*, or run `/phase-kit:project-init`.
+
+Claude asks a few questions, including which review gates you want, then writes specification v0.1 and CLAUDE.md and lists the open questions. Answer them in one message, for example *"Q1: yes. Q3: 10 minutes. XX-7: discard."*. From there:
+
+| When | Say, or run | Skill |
+|---|---|---|
+| You answer questions or change the specification or the plan | "Q2: yes, …" | `doc-review` |
+| The specification is agreed | "Write the plan" | `plan-draft` |
+| The plan is agreed, or a phase can start | "Write P1's documents" | `phase-docs` |
+| A session begins on a phase | paste the handover's prompt, or "Start P1" | `phase-start` |
+| A session ends | "Hand over" | `handover` |
+| A phase's pull request is merged | "PR is merged, close P1" | `phase-close` |
+| New tests passed on their first run | "Show the tests can fail" | `deliberate-bugs` |
+| A release is ready | "Release 1.0.0" | `release` |
+| You want to see what was assumed with gates off | "What did you assume?" | `doc-review` |
+
+## Review gates
+
+CLAUDE.md's Process section holds one line, `- **Review gates:** …`. It is `all` by default. Turn gates off to let Claude go further on its own:
+
+| Gate | Claude stops for you… |
+|---|---|
+| `spec` | after each specification version with open questions |
+| `plan` | after each plan version with open questions |
+| `phase-spec` | after each phase SPEC, before implementing it |
+| `deviation` | when the work contradicts a SPEC, the plan or the specification |
+| `pr` | at each pull request: you merge it |
+| `skills` | at each skills review after a phase |
+
+With a gate off, Claude takes its draft assumption or the smallest change, marks it `Assumed` or `To review`, and carries on. `doc-review` lists everything assumed so you can review it later. Some things always stop, whatever the gates: releases, anything that can't be undone, dropping a requirement, and security or privacy changes. Examples:
+
+- `- **Review gates:** all`: review every step, phase by phase.
+- `- **Review gates:** spec, plan, pr`: agree the specification and the plan, then review only each phase's pull request.
+- `- **Review gates:** none`: end to end. One session per phase still works best for a long plan.
+
+A session's prompt can change the gates for that session only: *"gates for this session: pr"*.
+
+## Check the documents
+
+```bash
+python3 -I <kit>/scripts/check_docs.py                 # from a project's root
+python3 -I <kit>/scripts/check_docs.py --list-assumed  # what was taken without review
+python3 -I <kit>/scripts/check_docs.py --templates     # the kit's own templates
+```
+
+The skills run it after every document change. It checks the required headings, header rows and table columns from CONTRACT.md, the IDs, the phase folders and statuses, requirement coverage, the pending-wiring register, the contract version, and CLAUDE.md's budget. On Windows, use `python` rather than `python3`.
+
+## Versions
+
+- **The plugin** follows semantic versioning, tagged `vX.Y.Z`.
+- **The contract** has its own version, which changes only when the documents' structure changes in a way existing projects would need to follow. A project records it in CLAUDE.md and the plan's header, and the skills stop when it differs from the kit's.
+
+## Developing the kit
+
+Load it from a checkout for one session, without installing it:
+
+```bash
+claude --plugin-dir ./plugins/phase-kit
+```
+
+Keep CONTRACT.md, the templates, the skills and `check_docs.py` in step: `check_docs.py --templates` must pass, and `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit` too. Feedback from projects arrives as issues, filed by `phase-close` with your go-ahead.
