@@ -25,7 +25,7 @@ Start or continue phase P1 (Test harness) of phase-kit.
 
 ## Current state
 
-SPEC.md v0.4 is Ready, with no open question. T1 to T7 are done: `tests/sample_project.py` builds Plant Water from the kit's templates, and it passes `check_docs.py` with no error and no warning, with LF and with CRLF; `--list-assumed` lists its four items. `tests/test_check_docs.py` has 21 tests, all of SPEC.md §4.3.2, and they pass on Windows from Git Bash in about 3 seconds. `tests/test_deliberate_bugs.py` has 9 tests, all of SPEC.md §4.3.3. On Windows, from Git Bash and from PowerShell, 28 tests pass and the 2 that need the test command to run fail as expected (`W-1`). With a scratch copy of `deliberate_bugs.py` that starts `C:/Program Files/Git/bin/bash.exe`, all 9 pass on Windows, those 2 included. Every new test passed on its first run: T8 shows each can fail.
+SPEC.md v0.4 is Ready, with no open question. All tasks, T1 to T8, are done: `tests/sample_project.py` builds Plant Water from the kit's templates, and it passes `check_docs.py` with no error and no warning, with LF and with CRLF; `--list-assumed` lists its four items. `tests/test_check_docs.py` has 21 tests, all of SPEC.md §4.3.2, and they pass on Windows from Git Bash in about 3 seconds. `tests/test_deliberate_bugs.py` has 9 tests, all of SPEC.md §4.3.3. On Windows, from Git Bash and from PowerShell, 28 tests pass and the 2 that need the test command to run fail as expected (`W-1`). With a scratch copy of `deliberate_bugs.py` that starts `C:/Program Files/Git/bin/bash.exe`, all 9 pass on Windows, those 2 included. Every new test passed on its first run, and T8 showed each can fail (below).
 
 CI (`.github/workflows/ci.yml`) runs on the draft pull request [#1](https://github.com/davamix/phase-kit/pull/1). Its first run, 48635632113 on commit `2cc90e6`, passed in all six jobs: on Ubuntu 24.04 with Python 3.9.25 and on Ubuntu 26.04 with 3.15.2, 30 tests pass; on Windows, in Git Bash (`C:\Program Files\Git\bin\bash.EXE`) and in PowerShell 7, with 3.9.13 and 3.15.2, 28 pass and 2 fail as expected (`W-1`). The search for positional parameters ran in the four Bash jobs. After T6, the line-endings test passes in all six, so the Windows checkouts keep LF despite `core.autocrlf` (`NF-8`).
 
@@ -48,9 +48,8 @@ T1(b), with Daniel in VS Code (extension 2.1.341) on 2026-12-10, answered Q2: SP
 
 ## Next steps
 
-1. T8: deliberate bugs on `check_docs.py` and `deliberate_bugs.py`, with the kit's runner, to show that each new test can fail (SPEC.md §6.2, `TE-1`). Record the bugs and the tests that caught them here.
-2. Then the `handover` skill: the done criteria, the pull request's description, and #1 out of draft.
-3. At `phase-close`: plan §7's `SK-1` becomes done.
+1. The `handover` skill: the done criteria, the pull request's description, and #1 out of draft.
+2. Once Daniel has merged it, `phase-close`; there, plan §7's `SK-1` becomes done.
 
 ## Tasks
 
@@ -65,7 +64,7 @@ The task IDs come from SPEC.md §7.
 | T5 | Done | Six jobs pass on [#1](https://github.com/davamix/phase-kit/pull/1), a draft until the phase is done. |
 | T6 | Done | `* text=auto eol=lf`. The renormalisation changed nothing: all 38 tracked files were already LF in git; only working copies made with `core.autocrlf` had CRLF. The new test failed on Daniel's CRLF working copy, listing the 29 files, and passes once it was refreshed with `git rm -r --cached .` and `git reset --hard`, on a clean tree. |
 | T7 | Done | Tried as its steps say, on 2026-12-10: see the session log. |
-| T8 | To do | |
+| T8 | Done | 29 bugs, all caught; each of the 31 new tests failed on at least one, or on a CRLF working copy (P1-D8). See How to verify. |
 
 ## Decisions and deviations
 
@@ -76,6 +75,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P1-D5 | 2026-12-10 | `W-1`'s marks are needed: the `deliberate_bugs.py` tests whose result depends on the test command running are marked as expected to fail on Windows. | T1(a): from Python, a bare `bash` is WSL's launcher on the Windows runners, from both shells, and on Daniel's PC. | — |
 | P1-D6 | 2026-12-10 | The Linux 3.9 job runs on `ubuntu-24.04`, and CI uses `checkout@v7` and `setup-python@v7`: SPEC v0.3, Q3. | T1(a): Ubuntu 26.04 has no Python 3.9; v4 and v5 target the deprecated Node 20. | Agreed |
 | P1-D7 | 2026-12-10 | The kit being built is loaded through a second marketplace, `phase-kit-dev`, whose plugin is a junction to the checkout, and is switched on per project with the CLI's `--scope local` (SPEC v0.4, Q2). | One user can't register two marketplaces with the same name, so the checkout's own `phase-kit` marketplace would replace the installed one for every project. The extension has no per-folder plugin setting, and its `/plugins` dialog changes the user scope only. | — |
+| P1-D8 | 2026-12-10 | T8's deliberate bugs ran on Windows with a scratch copy of the kit's runner whose only change starts `C:/Program Files/Git/bin/bash.exe` by its full path. The test command was a scratch wrapper that runs `unittest` and prints `FAILED <test id>` per failure, a console line the runner reads. The bugs on `deliberate_bugs.py` ran in a scratch mirror of the repository whose target also starts Git Bash and whose tests carry no `W-1` mark. | The kit's runner can't start a test command on Windows (`FB-1`), and `unittest` writes neither a JUnit report nor a console line the runner knows. Behind the `W-1` mark, a bug can't make the two marked tests fail on Windows. Re-running the bugs on Linux in CI would need another probe branch. | To review |
 
 ## Known issues
 
@@ -93,6 +93,38 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 
 - The sample project: `python3 -I tests/sample_project.py <folder>`, then `python3 -I plugins/phase-kit/scripts/check_docs.py --root <folder>` (`python` on Windows): no error, no warning.
 - The tests: `python3 -I -m unittest discover -s tests -v` from the repository's root.
+- T8's deliberate bugs, as P1-D8 says, one at a time, each file restored byte for byte. On `check_docs.py`, 19 bugs, all caught, with the tests of `test_check_docs.py` named after them:
+  - B1, no "missing heading" error: `test_a_renamed_heading`.
+  - B2, no "used twice" error: `test_a_repeated_requirement_id`, `test_a_repeated_task_id`.
+  - B3, the Source check never runs: `test_a_source_that_is_not_one_of_the_four`.
+  - B4, the discarded check inverted: `test_a_discarded_id_still_listed_as_a_requirement`, both "sample project passes" tests, and the three warning tests, through their exit code.
+  - B5, no coverage warning: `test_a_requirement_no_phase_covers`.
+  - B6, only `Done` phases need their folder: `test_a_phase_in_progress_without_its_folder`.
+  - B7, the "Depends on" column misnamed: `test_a_dependency_on_a_phase_that_is_not_listed`.
+  - B8, the wiring "For" column not checked: `test_a_wiring_item_for_a_phase_that_is_not_listed`.
+  - B9, the wiring status never checked: `test_a_wiring_status_that_is_not_valid`.
+  - B10, only older contract versions refused: `test_a_kit_row_on_another_contract_version`.
+  - B11, the unlisted-folder check inverted: `test_a_phase_folder_the_plan_does_not_list`, both "sample project passes" tests.
+  - B12, handover wiring IDs never checked: `test_a_handover_wiring_id_not_in_the_plan`.
+  - B13, the "Review" column misnamed: `test_a_handover_review_value_that_is_not_valid`.
+  - B14, columns compared in any order: `test_a_table_with_its_columns_swapped`.
+  - B15, gates never checked: `test_a_review_gate_that_does_not_exist`.
+  - B16, the budget in MB: `test_claude_md_over_its_budget`.
+  - B17, CRLF read as two line breaks: `test_sample_project_passes_with_windows_line_endings`.
+  - B18, the templates folder misnamed: `test_templates_pass`.
+  - B19, "To Review" for "To review": `test_list_assumed_lists_what_was_taken_without_review`.
+- On `deliberate_bugs.py`, 10 bugs, all caught, with the tests of `test_deliberate_bugs.py`:
+  - D1, the class name dropped: `test_a_bug_a_check_catches`.
+  - D2, "not caught" in lower case: `test_a_bug_no_check_catches`.
+  - D3, old text accepted when found more than once: `test_a_bug_whose_old_text_is_not_there_once`.
+  - D4, a missing file not noticed: `test_a_bug_for_a_file_that_does_not_exist`, `test_a_run_of_several_bugs_leaves_every_file_as_it_was`.
+  - D5, a bug's text not matched to CRLF: `test_a_file_with_windows_line_endings_is_restored_byte_for_byte`. For this, T8 gave that test a two-line bug; with one line, the conversion was never used.
+  - D6, the restore drops CR: the CRLF test, the several-bugs test, and both marked tests.
+  - D7, `.original` files left behind: the same four.
+  - D8, `list` without its tab: `test_list_gives_each_bug_and_its_file`.
+  - D9, repeated IDs accepted: `test_a_repeated_bug_id_is_refused`.
+  - D10, a `--- new` block first crashes instead of being refused: `test_a_new_block_without_its_old_block_is_refused`.
+- `test_line_endings.py` failed on Daniel's CRLF working copy before T6 refreshed it, listing 29 files.
 
 ## Session log
 

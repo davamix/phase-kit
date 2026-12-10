@@ -76,6 +76,15 @@ file: src/plants.py
 --- new
     return days_since > interval
 """
+TWO_LINES = """=== two-lines
+file: src/plants.py
+--- old
+def needs_water(days_since, interval):
+    return days_since >= interval
+--- new
+def needs_water(days_since, interval):
+    return days_since > interval
+"""
 NOT_CAUGHT = """=== not-caught
 file: src/plants.py
 --- old
@@ -172,11 +181,12 @@ class Restoring(DeliberateBugsTest):
     def test_a_file_with_windows_line_endings_is_restored_byte_for_byte(self):
         original = (self.repo / "src" / "plants.py").read_bytes()
         self.assertIn(b"\r\n", original)
-        result = self.run_bugs(CAUGHT)
-        line = self.line(result, "caught")
+        # The bug's text spans two lines, written with LF: the runner must match it to the file's CRLF.
+        result = self.run_bugs(TWO_LINES)
+        line = self.line(result, "two-lines")
         self.assertNotIn("not applied", line)
         self.assertTrue(line.endswith("; restored"), line)
-        self.assertTrue((self.out / "caught.log").is_file(), "the bug wasn't applied: it has no log")
+        self.assertTrue((self.out / "two-lines.log").is_file(), "the bug wasn't applied: it has no log")
         self.assertEqual((self.repo / "src" / "plants.py").read_bytes(), original)
         self.assert_left_as_before()
 
