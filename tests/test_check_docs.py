@@ -1,0 +1,181 @@
+"""Tests for check_docs.py, as 0.1.0 has it (SPEC §4.3.2): the templates and the sample project pass, each kind of
+error and warning is found, and --list-assumed lists what was taken without review."""
+import pathlib
+import re
+import tempfile
+import unittest
+
+import sample_project
+from support import KIT, edit, run_script
+
+SPEC = "docs/SPECIFICATION.md"
+PLAN = "docs/IMPLEMENTATION_PLAN.md"
+P1_SPEC = "docs/phases/P1-foundation/SPEC.md"
+P1_HANDOVER = "docs/phases/P1-foundation/HANDOVER.md"
+P2_SPEC = "docs/phases/P2-watering/SPEC.md"
+P2_HANDOVER = "docs/phases/P2-watering/HANDOVER.md"
+CLEAN = "0 error(s), 0 warning(s)"
+
+
+class CheckDocsTest(unittest.TestCase):
+    def project(self, crlf=False):
+        """A new sample project in a temporary folder, removed when the test ends."""
+        folder = tempfile.TemporaryDirectory(prefix="phase-kit-test-")
+        self.addCleanup(folder.cleanup)
+        return sample_project.build(pathlib.Path(folder.name) / "plant-water", crlf=crlf)
+
+    def check(self, root, *args):
+        return run_script("check_docs.py", "--root", str(root), *args, cwd=root)
+
+    def assert_finds(self, result, kind, *phrases, code):
+        """The run exited with code, and printed a line of kind ERROR or WARN containing every phrase."""
+        lines = [line for line in result.stdout.splitlines() if line.startswith(kind)]
+        found = [line for line in lines if all(phrase in line for phrase in phrases)]
+        self.assertTrue(found, f"no {kind} line with {phrases} in:\n{result.stdout}{result.stderr}")
+        self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+
+    def error(self, root, *phrases):
+        self.assert_finds(self.check(root), "ERROR", *phrases, code=1)
+
+    def warning(self, root, *phrases):
+        """Warnings alone leave the exit code at 0."""
+        result = self.check(root)
+        self.assert_finds(result, "WARN", *phrases, code=0)
+        self.assertNotIn("ERROR", result.stdout)
+
+
+class Passes(CheckDocsTest):
+    def test_templates_pass(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = run_script("check_docs.py", "--templates", cwd=folder)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(CLEAN, result.stdout)
+
+    def test_sample_project_passes(self):
+        result = self.check(self.project())
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(CLEAN, result.stdout)
+
+    def test_sample_project_passes_with_windows_line_endings(self):
+        root = self.project(crlf=True)
+        self.assertIn(b"\r\n", (root / SPEC).read_bytes())
+        result = self.check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(CLEAN, result.stdout)
+
+    def test_list_assumed_lists_what_was_taken_without_review(self):
+        result = self.check(self.project(), "--list-assumed")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        lines = result.stdout.splitlines()
+        expected = [(SPEC, "PL-3 |"), (SPEC, "Q1 |"), (P1_HANDOVER, "P1-D2 |"), (P2_HANDOVER, "P2-D2 |")]
+        for document, item in expected:
+            self.assertTrue([line for line in lines if line.startswith(document + ":") and item in line],
+                            f"{item} of {document} not listed in:\n{result.stdout}")
+        self.assertIn("4 item(s) taken without review", result.stdout)
+
+
+class FindsInTheSpecification(CheckDocsTest):
+    def test_a_renamed_heading(self):
+        root = self.project()
+        edit(root / SPEC, "\n## 4. Concepts\n", "\n## 4. Ideas\n")
+        self.error(root, SPEC, "missing heading '## 4. Concepts'")
+
+    def test_a_repeated_requirement_id(self):
+        root = self.project()
+        edit(root / SPEC, "| WT-2 |", "| WT-1 |")
+        self.error(root, SPEC, "requirement ID 'WT-1' is used twice")
+
+    def test_a_source_that_is_not_one_of_the_four(self):
+        root = self.project()
+        edit(root / SPEC, "next watering. | Agreed |", "next watering. | Approved |")
+        self.error(root, SPEC, "Source 'Approved' should be one of")
+
+    def test_a_discarded_id_still_listed_as_a_requirement(self):
+        root = self.project()
+        edit(root / SPEC, "| PL-3 | An archived plant gets no reminders. | Assumed |",
+             "| PL-3 | An archived plant gets no reminders. | Assumed |\n| PL-4 | A photo of each plant. | Requested |")
+        self.error(root, SPEC, "PL-4 is discarded in §9.2 and still listed as a requirement")
+
+    def test_a_requirement_no_phase_covers(self):
+        root = self.project()
+        edit(root / SPEC, "in millilitres. | Proposed |",
+             "in millilitres. | Proposed |\n| WT-3 | A plant's history lists its waterings. | Requested |")
+        self.warning(root, PLAN, "WT-3 isn't covered by any phase in §5.3")
+
+
+class FindsInThePlan(CheckDocsTest):
+    def test_a_phase_in_progress_without_its_folder(self):
+        root = self.project()
+        edit(root / PLAN, "| P2 | Planned |", "| P2 | In progress |")
+        self.error(root, PLAN, "P3 is 'In progress' but docs/phases/P3-reminders/SPEC.md doesn't exist")
+
+    def test_a_dependency_on_a_phase_that_is_not_listed(self):
+        root = self.project()
+        edit(root / PLAN, "| P2 | Planned |", "| P9 | Planned |")
+        self.error(root, PLAN, "P3 depends on P9, which isn't in §5.1")
+
+    def test_a_wiring_item_for_a_phase_that_is_not_listed(self):
+        root = self.project()
+        edit(root / PLAN, "| W-2 | P2 | P3 |", "| W-2 | P2 | P9 |")
+        self.error(root, PLAN, "wiring For 'P9' isn't a phase in §5.1")
+
+    def test_a_wiring_status_that_is_not_valid(self):
+        root = self.project()
+        edit(root / PLAN, "next watering date. | Open |", "next watering date. | Pending |")
+        self.error(root, PLAN, "wiring status 'Pending' should be Open, Done (PN) or Dropped")
+
+    def test_a_kit_row_on_another_contract_version(self):
+        root = self.project()
+        row = next(line for line in (root / PLAN).read_text(encoding="utf-8").splitlines()
+                   if line.startswith("| **Kit** |"))
+        version = int(re.search(r"contract (\d+)", row).group(1))
+        edit(root / PLAN, row, row.replace(f"contract {version}", f"contract {version + 1}"))
+        self.error(root, PLAN, f"Kit row follows contract {version + 1}, but this kit is contract {version}")
+
+    def test_a_phase_folder_the_plan_does_not_list(self):
+        root = self.project()
+        (root / "docs" / "phases" / "P9-extra").mkdir()
+        self.warning(root, "docs/phases/P9-extra", "folder isn't a phase in plan §5.1")
+
+
+class FindsInThePhases(CheckDocsTest):
+    def test_a_handover_wiring_id_not_in_the_plan(self):
+        root = self.project()
+        edit(root / P2_HANDOVER, "| W-2 |", "| W-9 |")
+        self.error(root, P2_HANDOVER, "W-9 isn't in plan §5.4")
+
+    def test_a_handover_review_value_that_is_not_valid(self):
+        root = self.project()
+        edit(root / P1_HANDOVER, "in a session. | To review |", "in a session. | Maybe |")
+        self.error(root, P1_HANDOVER, "Review 'Maybe' should be —, To review or Agreed")
+
+    def test_a_repeated_task_id(self):
+        root = self.project()
+        edit(root / P2_SPEC, "| T3 |", "| T2 |")
+        self.error(root, P2_SPEC, "task 'T2' is used twice")
+
+    def test_a_table_with_its_columns_swapped(self):
+        root = self.project()
+        edit(root / P1_SPEC, "| ID | Task |", "| Task | ID |")
+        self.error(root, P1_SPEC, "table under '7. Tasks' has columns ['Task', 'ID'], expected ['ID', 'Task']")
+
+
+class FindsInClaudeMd(CheckDocsTest):
+    def test_a_review_gate_that_does_not_exist(self):
+        root = self.project()
+        edit(root / "CLAUDE.md", "- **Review gates:** spec, plan, pr", "- **Review gates:** spec, plan, nope")
+        self.error(root, "CLAUDE.md", "unknown review gate 'nope'")
+
+    def test_claude_md_over_its_budget(self):
+        root = self.project()
+        contract = (KIT / "CONTRACT.md").read_text(encoding="utf-8")
+        budget = int(re.search(r"\*\*CLAUDE\.md budget:\*\*\s*(\d+)\s*KB", contract).group(1))
+        claude = root / "CLAUDE.md"
+        padding = budget * 1024 - claude.stat().st_size + 100
+        with open(claude, "ab") as file:
+            file.write(("\n- A note that every session needs.\n" * (padding // 30 + 1)).encode("utf-8"))
+        self.warning(root, "CLAUDE.md", f"over the {budget} KB budget")
+
+
+if __name__ == "__main__":
+    unittest.main()

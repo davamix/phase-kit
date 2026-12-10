@@ -25,7 +25,7 @@ Start or continue phase P1 (Test harness) of phase-kit.
 
 ## Current state
 
-SPEC.md v0.4 is Ready, with no open question. T1 and T2 are done: `tests/sample_project.py` builds Plant Water from the kit's templates, and it passes `check_docs.py` with no error and no warning, with LF and with CRLF; `--list-assumed` lists its four items. No tests yet.
+SPEC.md v0.4 is Ready, with no open question. T1 to T3 are done: `tests/sample_project.py` builds Plant Water from the kit's templates, and it passes `check_docs.py` with no error and no warning, with LF and with CRLF; `--list-assumed` lists its four items. `tests/test_check_docs.py` has 21 tests, all of SPEC.md §4.3.2, and they pass on Windows from Git Bash in about 3 seconds. They passed on their first run: T8 shows each can fail.
 
 T1(a)'s measurements come from a probe workflow on the runners, run 48626831290 on 2026-12-10, whose branch is deleted, and from the same probe on Daniel's PC:
 
@@ -44,7 +44,7 @@ T1(b), with Daniel in VS Code (extension 2.1.341) on 2026-12-10, answered Q2: SP
 
 ## Next steps
 
-1. T3: `tests/test_check_docs.py`, SPEC.md §4.3.2.
+1. T4: `tests/test_deliberate_bugs.py`, SPEC.md §4.3.3, with `W-1`'s marks (P1-D5).
 
 ## Tasks
 
@@ -54,7 +54,7 @@ The task IDs come from SPEC.md §7.
 |---|---|---|
 | T1 | Done | (a) on the runners, (b) with Daniel: see Current state. |
 | T2 | Done | The builder fills each template's header rows and the tables under given headings, and stops with `TemplateChanged` when a template no longer has them. |
-| T3 | To do | |
+| T3 | Done | 21 tests: the templates and the sample project pass, with LF and CRLF; `--list-assumed`; each of the 17 errors and warnings, with its exit code. |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
@@ -86,7 +86,7 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 ## How to verify
 
 - The sample project: `python3 -I tests/sample_project.py <folder>`, then `python3 -I plugins/phase-kit/scripts/check_docs.py --root <folder>` (`python` on Windows): no error, no warning.
-- Once T3 is done, the tests: `python3 -I -m unittest discover -s tests -v` from the repository's root.
+- The tests: `python3 -I -m unittest discover -s tests -v` from the repository's root.
 
 ## Session log
 
