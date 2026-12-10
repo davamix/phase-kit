@@ -20,7 +20,7 @@ The installed kit's skills drive the work here, as `phase-kit:<name>`: `project-
 
 This project's own skills, in `.claude/skills/` (plan §7):
 
-- None yet.
+- `try-kit` (`SK-1`): tries the kit being built on a scratch project made from the templates. Every phase that changes a script or a skill uses it.
 
 ## Commands
 
@@ -32,7 +32,10 @@ On Windows, `python` instead of `python3`.
 | Check this repository's documents | `python3 -I plugins/phase-kit/scripts/check_docs.py` |
 | Validate the marketplace and the plugin | `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit` |
 | Look for positional parameters in skills | `grep -n '\$[0-9]' plugins/phase-kit/skills/*/SKILL.md`, which must print nothing |
+| Run the tests | `python3 -I -m unittest discover -s tests -v` |
+| Build the sample project, Plant Water | `python3 -I tests/sample_project.py <folder>`, with `<folder>` outside the repository |
 | Load the kit being built, for one session | `claude --plugin-dir ./plugins/phase-kit` |
+| Load the kit being built in VS Code, in one folder | From that folder: `claude plugin enable phase-kit@phase-kit-dev --scope local` and `claude plugin disable phase-kit@phase-kit --scope local` (P1 SPEC Q2). `disable phase-kit@phase-kit-dev --scope local` and `enable phase-kit@phase-kit --scope local` undo it. |
 
 ## Checks
 
@@ -41,7 +44,7 @@ What the `handover` skill runs at the end of a session, in this order.
 1. Both checks with `check_docs.py`: the templates, then this repository's documents.
 2. Both plugin validations.
 3. The search for positional parameters in skills.
-4. When a script changed: its tests, once `NF-4` adds them. Until then, the change is tried by hand on Linux, and on Windows from Git Bash and from PowerShell (`NF-1`), and the handover says where each ran.
+4. The tests. On Windows, the 2 marked for `W-1` fail as expected until P2. CI runs them on Linux, and on Windows from Git Bash and from PowerShell (`NF-1`). When a script changed, also run them locally in both Windows shells, and say in the handover where each ran.
 
 ## Phase rules
 
@@ -60,6 +63,10 @@ Rules `phase-docs` applies when it writes a phase's SPEC.md, on top of the kit's
 - `plugins/phase-kit/templates/`: a project's documents. `PROJECT_CLAUDE.md` is the template of a project's CLAUDE.md; it isn't named CLAUDE.md, so Claude Code doesn't load it as instructions here.
 - `plugins/phase-kit/skills/<name>/SKILL.md`: the kit's skills, invoked in projects as `phase-kit:<name>`.
 - `plugins/phase-kit/scripts/`: `check_docs.py`, `deliberate_bugs.py` and `wait_ci.sh`.
+- `tests/`: the scripts' tests (`test_*.py`, standard `unittest`), run as users run the scripts: as subprocesses. `sample_project.py` builds Plant Water from the templates; `support.py` holds the helpers. Outside the plugin, so installs don't carry them (D-8).
+- `.github/workflows/ci.yml`: CI on pull requests and pushes to `main`. Six jobs: Ubuntu, and Windows in Git Bash and in PowerShell, each with Python 3.9 and the latest. The 3.9 job on Linux runs on Ubuntu 24.04, the last with 3.9.
+- `.gitattributes`: LF line endings in every checkout (`NF-8`), whatever `core.autocrlf` says.
+- `.claude/skills/`: this project's skills (Skills above).
 - `docs/`: this repository's own documents (Process above).
 
 ## Conventions
@@ -85,6 +92,7 @@ How a release of the kit is made, for the `release` skill.
 ## Environment
 
 - **Daniel's PC:** Windows 11, VS Code with Claude Code, PowerShell 7 and Git Bash. Python is `python`; `python3` can be a Store shortcut there.
+- **The kit being built, in VS Code on the PC:** the `phase-kit-dev` marketplace, `F:\Development\phase-kit-dev`, whose `plugins\phase-kit` is a junction to this checkout's (P1 SPEC Q2). It loads only in folders switched to it (Commands). Remove the junction with `cmd /c rmdir`, never with a recursive delete.
 - **Cloud sessions:** Linux, with Python as `python3` and the `claude` CLI. They can push branches to this repository, but not tags.
 - **GitHub CLI:** `gh`, signed in as davamix on the PC.
 

@@ -1,0 +1,3 @@
+# The kit's scripts and text files keep LF line endings in every checkout, Windows included (NF-8), whatever
+# core.autocrlf says. tests/test_line_endings.py checks it.
+* text=auto eol=lf
