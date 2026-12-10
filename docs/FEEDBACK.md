@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Round R1 triaged, draft for review |
+| **Status** | Round R1 triaged and agreed |
 | **Last updated** | 2026-12-10 |
 | **Rounds** | R1 |
 
