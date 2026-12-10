@@ -25,9 +25,11 @@ Start or continue phase P1 (Test harness) of phase-kit.
 
 ## Current state
 
-SPEC.md v0.4 is Ready, with no open question. T1 to T6 are done: `tests/sample_project.py` builds Plant Water from the kit's templates, and it passes `check_docs.py` with no error and no warning, with LF and with CRLF; `--list-assumed` lists its four items. `tests/test_check_docs.py` has 21 tests, all of SPEC.md §4.3.2, and they pass on Windows from Git Bash in about 3 seconds. `tests/test_deliberate_bugs.py` has 9 tests, all of SPEC.md §4.3.3. On Windows, from Git Bash and from PowerShell, 28 tests pass and the 2 that need the test command to run fail as expected (`W-1`). With a scratch copy of `deliberate_bugs.py` that starts `C:/Program Files/Git/bin/bash.exe`, all 9 pass on Windows, those 2 included. Every new test passed on its first run: T8 shows each can fail.
+SPEC.md v0.4 is Ready, with no open question. T1 to T7 are done: `tests/sample_project.py` builds Plant Water from the kit's templates, and it passes `check_docs.py` with no error and no warning, with LF and with CRLF; `--list-assumed` lists its four items. `tests/test_check_docs.py` has 21 tests, all of SPEC.md §4.3.2, and they pass on Windows from Git Bash in about 3 seconds. `tests/test_deliberate_bugs.py` has 9 tests, all of SPEC.md §4.3.3. On Windows, from Git Bash and from PowerShell, 28 tests pass and the 2 that need the test command to run fail as expected (`W-1`). With a scratch copy of `deliberate_bugs.py` that starts `C:/Program Files/Git/bin/bash.exe`, all 9 pass on Windows, those 2 included. Every new test passed on its first run: T8 shows each can fail.
 
-CI (`.github/workflows/ci.yml`) runs on the draft pull request [#1](https://github.com/davamix/phase-kit/pull/1). Its first run, 48635632113 on commit `2cc90e6`, passed in all six jobs: on Ubuntu 24.04 with Python 3.9.25 and on Ubuntu 26.04 with 3.15.2, 30 tests pass; on Windows, in Git Bash (`C:\Program Files\Git\bin\bash.EXE`) and in PowerShell 7, with 3.9.13 and 3.15.2, 28 pass and 2 fail as expected (`W-1`). The search for positional parameters ran in the four Bash jobs.
+CI (`.github/workflows/ci.yml`) runs on the draft pull request [#1](https://github.com/davamix/phase-kit/pull/1). Its first run, 48635632113 on commit `2cc90e6`, passed in all six jobs: on Ubuntu 24.04 with Python 3.9.25 and on Ubuntu 26.04 with 3.15.2, 30 tests pass; on Windows, in Git Bash (`C:\Program Files\Git\bin\bash.EXE`) and in PowerShell 7, with 3.9.13 and 3.15.2, 28 pass and 2 fail as expected (`W-1`). The search for positional parameters ran in the four Bash jobs. After T6, the line-endings test passes in all six, so the Windows checkouts keep LF despite `core.autocrlf` (`NF-8`).
+
+`try-kit` (`SK-1`) is in `.claude/skills/`, and CLAUDE.md has its Skills, Commands, Checks, Code structure and Environment lines; it is 9.3 KB of its 12 KB.
 
 T1(a)'s measurements come from a probe workflow on the runners, run 48626831290 on 2026-12-10, whose branch is deleted, and from the same probe on Daniel's PC:
 
@@ -46,7 +48,9 @@ T1(b), with Daniel in VS Code (extension 2.1.341) on 2026-12-10, answered Q2: SP
 
 ## Next steps
 
-1. T7: the `try-kit` project skill (`SK-1`), SPEC.md §4.3.5, and CLAUDE.md's Skills, Commands, Checks and Code structure.
+1. T8: deliberate bugs on `check_docs.py` and `deliberate_bugs.py`, with the kit's runner, to show that each new test can fail (SPEC.md §6.2, `TE-1`). Record the bugs and the tests that caught them here.
+2. Then the `handover` skill: the done criteria, the pull request's description, and #1 out of draft.
+3. At `phase-close`: plan §7's `SK-1` becomes done.
 
 ## Tasks
 
@@ -60,7 +64,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | 9 tests. The mark `needs_the_test_command` is on the 2 whose result needs the command to run: caught, and not caught. The others don't start it, or check only the restore, which works either way. |
 | T5 | Done | Six jobs pass on [#1](https://github.com/davamix/phase-kit/pull/1), a draft until the phase is done. |
 | T6 | Done | `* text=auto eol=lf`. The renormalisation changed nothing: all 38 tracked files were already LF in git; only working copies made with `core.autocrlf` had CRLF. The new test failed on Daniel's CRLF working copy, listing the 29 files, and passes once it was refreshed with `git rm -r --cached .` and `git reset --hard`, on a clean tree. |
-| T7 | To do | |
+| T7 | Done | Tried as its steps say, on 2026-12-10: see the session log. |
 | T8 | To do | |
 
 ## Decisions and deviations
@@ -93,6 +97,12 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 ## Session log
 
 Newest first.
+
+### 2026-12-10, implementation
+
+- Done: the SPEC's review (v0.2, `FB-25` registered and accepted as `TE-11`), T1 to T7. SPEC v0.3 (Q3) and v0.4 (Q2) came from T1.
+- Tried, `try-kit` (`SK-1`), following its steps in this session: the sample project built in the session's scratchpad; `check_docs.py` from the checkout on it, with no error and no warning; `claude --plugin-dir <checkout>/plugins/phase-kit` in it, with a temporary marker in `phase-docs`'s description, reverted afterwards: the session got the checkout's description, and without the option the installed 0.1.0's; the scratch folder deleted. The VS Code way was tried in T1(b). `claude -p` in this repository gets `try-kit`'s description, so its frontmatter parses.
+- Tests run: on Windows from Git Bash and from PowerShell, and in CI on Ubuntu and on Windows in both shells.
 
 ### 2026-12-10
 
