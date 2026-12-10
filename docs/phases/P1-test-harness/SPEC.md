@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.3 |
+| **Status** | Ready v0.4 |
 | **Phase** | P1, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | — |
 | **Branch** | `phase/p1-test-harness` |
@@ -266,21 +266,20 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q2 | How does the VS Code extension load the kit from a checkout? | T1 finds a way. If there is none, from P3 on Daniel runs sessions on this repository in VS Code's terminal, with `claude --plugin-dir ./plugins/phase-kit`. |
-
-Q2 is settled by T1's measurement, with Daniel.
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
 | Q1 | Do GitHub's runners still offer Python 3.9? | Not pre-installed: since 2026-01-12 the runner images have no Python 3.9, and 3.12 is Windows' default ([runner-images #13468](https://github.com/actions/runner-images/issues/13468)). CI keeps 3.9 and the latest 3.x, as PQ-2 decided: `setup-python` downloads 3.9, and T1 checks that it installs on both runners. If it doesn't, those jobs use the oldest Python offered, the handover says so, and PQ-2 is reopened in the plan. |
+| Q2 | How does the VS Code extension load the kit from a checkout? | Measured with Daniel on 2026-12-10, extension 2.1.341. The extension has no setting for a folder's plugins, and its process wrapper setting is for the whole machine. What works: **once per PC,** a marketplace named `phase-kit-dev`, outside the repository (`F:\Development\phase-kit-dev`), whose `.claude-plugin/marketplace.json` lists `phase-kit` at `./plugins/phase-kit`, a junction to the checkout's `plugins/phase-kit`. It is added in `/plugins`, on the Marketplaces tab. **In each project that loads the kit being built,** from its folder: `claude plugin enable phase-kit@phase-kit-dev --scope local` (`install` the first time on a PC) and `claude plugin disable phase-kit@phase-kit --scope local`. They write the folder's gitignored `.claude/settings.local.json`, and every other project keeps the installed kit. The `/plugins` dialog can't make this per-project choice: it installs and disables for every project, without asking. Sessions in VS Code and in the terminal read the kit live through the junction, from a new session or after `/reload-plugins`; VS Code's suggestion menu can still show an older description. A session in another worktree loads the kit of the working copy the junction points to. The junction is deleted with `rmdir`, never recursively. |
 | Q3 | T1's probe (2026-12-10): `setup-python` installs 3.9.13 on `windows-latest`, but not on `ubuntu-latest`, now Ubuntu 26.04, whose oldest Python is 3.10. Ubuntu 24.04 still has 3.9.25. The probe's logs also warn that `checkout@v4` and `setup-python@v5` target the deprecated Node 20; the current releases are v7.0.1 and v7.1.0. | Agreed with Daniel, instead of Q1's fallback: the Linux 3.9 job runs on `ubuntu-24.04`, the latest-3.x job stays on `ubuntu-latest`, and PQ-2 needs no change; to revisit when GitHub retires that image. CI uses `actions/checkout@v7` and `actions/setup-python@v7`. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.4 | 2026-12-10 | Q2 answered by T1(b), with Daniel: a `phase-kit-dev` marketplace whose plugin is a junction to the checkout, enabled per project with the CLI's `--scope local`. No open question left. |
 | 0.3 | 2026-12-10 | From T1's probe (Q3): the Linux 3.9 job runs on `ubuntu-24.04`, since Ubuntu 26.04 has no Python 3.9; CI uses `checkout@v7` and `setup-python@v7`. |
 | 0.2 | 2026-12-10 | Review: agreed, Ready. Q1 answered: CI keeps Python 3.9, which `setup-python` downloads. Requirements quoted from specification v0.6. The toy repository's test command runs with `-B` (`FB-25`, found in this review), its report folder is left out of the byte-for-byte check, and the output folder is outside it. T5's pull request is a draft. Q2 stays open for T1. |
 | 0.1 | 2026-12-10 | First draft |
