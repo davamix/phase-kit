@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#1](https://github.com/davamix/phase-kit/pull/1) is open |
+| **Status** | Done. Merged in pull request [#1](https://github.com/davamix/phase-kit/pull/1) on 2026-12-10. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.4 |
 | **Branch** | `phase/p1-test-harness` |
 | **Last session** | 2026-12-10 |
@@ -11,21 +11,11 @@ This document tracks the phase as it's built. Update it at the end of every sess
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P1 (Test harness) of phase-kit.
-
-1. Use the phase-kit:phase-start skill for P1. Read only docs/phases/P1-test-harness/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p1-test-harness. Commit after each task, once the checks pass.
-3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: if the deviation gate is on, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. All tasks are done, and pull request #1 is waiting for my review: check it with `gh pr view 1`. If I left review comments, deal with them on the branch and wait for CI. If I merged it, use the phase-kit:phase-close skill for P1 instead. Until P3, the installed phase-kit 0.1.0 drives the work.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; if the pr gate is on, wait for me to merge it.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-All tasks are done, and pull request [#1](https://github.com/davamix/phase-kit/pull/1) is open for Daniel's review. SPEC.md v0.4 is Ready, with no open question.
+Merged into `main` in pull request [#1](https://github.com/davamix/phase-kit/pull/1) on 2026-12-10, as `97670e7`. SPEC.md v0.4; all done criteria pass.
 
 - **Tests:** `tests/` has 31: 21 for `check_docs.py`, 9 for `deliberate_bugs.py` and 1 for line endings. They run as users run the scripts: as subprocesses, on a sample project, Plant Water, that `tests/sample_project.py` builds from the kit's templates. On Windows, the 2 tests that need `deliberate_bugs.py` to run its test command fail as expected (`W-1`).
 - **CI:** `.github/workflows/ci.yml`, six jobs. On the branch's last code commit, `f754a1c`, run 48638216519 passed in all six:
@@ -41,9 +31,9 @@ All tasks are done, and pull request [#1](https://github.com/davamix/phase-kit/p
 
 ## Next steps
 
-1. Daniel reviews and merges [#1](https://github.com/davamix/phase-kit/pull/1); deal with any review comment on the branch, and wait for CI.
-2. Daniel reviews P1-D8, and triages `FB-26` in `docs/FEEDBACK.md`.
-3. Once #1 is merged, `phase-close` for P1. There, plan §7's `SK-1` becomes done.
+None for P1.
+
+The phases that can start now, with every dependency `Done` in plan §5.1: P2 (Scripts on Windows, and the bug runner) and P3 (Contract 2). Plan PQ-3 runs them in parallel, each in its own worktree. Neither has its SPEC.md and HANDOVER.md yet: `phase-docs` writes them.
 
 ## Tasks
 
@@ -58,7 +48,7 @@ The task IDs come from SPEC.md §7.
 | T5 | Done | Six jobs pass on [#1](https://github.com/davamix/phase-kit/pull/1), a draft until the phase is done. |
 | T6 | Done | `* text=auto eol=lf`. The renormalisation changed nothing: all 38 tracked files were already LF in git; only working copies made with `core.autocrlf` had CRLF. The new test failed on Daniel's CRLF working copy, listing the 29 files, and passes once it was refreshed with `git rm -r --cached .` and `git reset --hard`, on a clean tree. |
 | T7 | Done | Tried as its steps say, on 2026-12-10: see the session log. |
-| T8 | In review | 29 bugs, all caught; each of the 31 new tests failed on at least one, or on a CRLF working copy (P1-D8). See the session log. |
+| T8 | Done | 29 bugs, all caught; each of the 31 new tests failed on at least one, or on a CRLF working copy (P1-D8). See the session log. |
 
 ## Decisions and deviations
 
@@ -97,6 +87,10 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 ## Session log
 
 Newest first.
+
+### 2026-12-10 (close)
+
+- Pull request #1 merged on 2026-12-10, as `97670e7`; the phase closed with `phase-close`: done in plan §5.1, `SK-1` done in plan §7, SPEC §8 ticked. `W-1` stays open, for P2.
 
 ### 2026-12-10, implementation
 

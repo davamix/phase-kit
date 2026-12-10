@@ -135,7 +135,7 @@ The seams the skills read, with what 0.2.0 adds:
 
 | Phase | Name | Folder | Release | Depends on | Status |
 |---|---|---|---|---|---|
-| P1 | Test harness | `docs/phases/P1-test-harness/` | 0.2.0 | — | In progress |
+| P1 | Test harness | `docs/phases/P1-test-harness/` | 0.2.0 | — | Done |
 | P2 | Scripts on Windows, and the bug runner | `docs/phases/P2-scripts/` | 0.2.0 | P1 | Planned |
 | P3 | Contract 2 | `docs/phases/P3-contract-2/` | 0.2.0 | P1 | Planned |
 | P4 | Phases and releases | `docs/phases/P4-phases-and-releases/` | 0.2.0 | P3 | Planned |
@@ -263,7 +263,7 @@ Connections between phases left for later. `phase-close` adds each phase's items
 
 | ID | From | For | What | Status |
 |---|---|---|---|---|
-| W-1 | P1 | P2 | If P1 measures that a bare `bash` isn't Git Bash on GitHub's Windows runners, the `deliberate_bugs.py` tests that start a shell are marked as expected to fail on Windows. P2 finds Git Bash (D-3) and removes the marks. | Open |
+| W-1 | P1 | P2 | P1 measured that a bare `bash` isn't Git Bash on GitHub's Windows runners, so the 2 `deliberate_bugs.py` tests that need the test command to run are marked as expected to fail on Windows (`needs_the_test_command` in `tests/test_deliberate_bugs.py`). P2 finds Git Bash (D-3) and removes the marks. | Open |
 
 ## 6. Working method
 
@@ -281,7 +281,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | ID | Skill | What it does | Status |
 |---|---|---|---|
-| SK-1 | `try-kit` | Builds a scratch project from the kit's templates in a temporary folder, and runs the kit being built on it: the checker, a skill's steps, a deliberate-bugs run. Every phase that changes a skill or a script uses it. | Planned (P1) |
+| SK-1 | `try-kit` | Builds a scratch project from the kit's templates in a temporary folder, and runs the kit being built on it: the checker, a skill's steps, a deliberate-bugs run. Every phase that changes a skill or a script uses it. | Done (P1) |
 
 ## 8. Open questions
 

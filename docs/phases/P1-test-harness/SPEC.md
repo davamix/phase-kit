@@ -255,12 +255,12 @@ In order. Each task takes one working session or less. T1 measures what the desi
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
-- [ ] The manual checks of §6.2 pass, the user's one included
-- [ ] Each new test is shown able to fail, and the handover lists the bugs and the tests that caught them
-- [ ] CLAUDE.md is within its budget
-- [ ] HANDOVER.md is up to date, with every decision and the pending wiring left for later
+- [x] All tasks done
+- [x] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
+- [x] The manual checks of §6.2 pass, the user's one included
+- [x] Each new test is shown able to fail, and the handover lists the bugs and the tests that caught them
+- [x] CLAUDE.md is within its budget
+- [x] HANDOVER.md is up to date, with every decision and the pending wiring left for later
 
 ## 9. Open questions
 
