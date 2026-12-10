@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | In progress |
-| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.4 |
 | **Branch** | `phase/p1-test-harness` |
 | **Last session** | 2026-12-10 |
 
@@ -25,7 +25,7 @@ Start or continue phase P1 (Test harness) of phase-kit.
 
 ## Current state
 
-SPEC.md v0.3 is Ready. T1(a) is done; T1(b) is in progress with Daniel. Nothing else is built yet.
+SPEC.md v0.4 is Ready, with no open question. T1 is done; nothing else is built yet.
 
 T1(a)'s measurements come from a probe workflow on the runners, run 48626831290 on 2026-12-10, whose branch is deleted, and from the same probe on Daniel's PC:
 
@@ -34,10 +34,17 @@ T1(a)'s measurements come from a probe workflow on the runners, run 48626831290 
 - **For P2 (D-3):** `git --exec-path` is `C:/Program Files/Git/ucrt64/libexec/git-core` on the runners and `C:/Program Files/Git/mingw64/libexec/git-core` on Daniel's PC. On both, Git Bash is `C:/Program Files/Git/bin/bash.exe`, three folders above it.
 - **For T6:** `core.autocrlf` is `true` in Git's system config on the Windows runners and on Daniel's PC, so their checkouts have CRLF line endings today. After T6, Daniel's working copy needs renormalising once.
 
+T1(b), with Daniel in VS Code (extension 2.1.341) on 2026-12-10, answered Q2: SPEC.md §9.1 has the method, and P1-D7 the reason. What it left on Daniel's PC:
+
+- `F:\Development\phase-kit-dev`: the `phase-kit-dev` marketplace, whose `plugins\phase-kit` is a junction to `F:\Development\phase-kit\plugins\phase-kit`. Remove the junction with `cmd /c rmdir` before deleting the folder.
+- In the user settings: `phase-kit@phase-kit` enabled, as before, and `phase-kit@phase-kit-dev` installed but disabled.
+- `F:\Development\phase-kit-try`: an empty git repository whose `.claude/settings.local.json` loads the kit being built and turns 0.1.0 off. T7's `try-kit` can build its sample project elsewhere and switch it the same way.
+- Seen there: `/phase-kit` lists the nine skills, `/plugins` shows `phase-kit-dev` enabled and `phase-kit` disabled, and a change to a skill's description in the checkout reached a new session and `/reload-plugins`. VS Code's suggestion menu kept the old description: only the session reads the folder live. This is the user's manual check of SPEC §6.2.
+- For P3: a session in another worktree loads the kit of the working copy the junction points to.
+
 ## Next steps
 
-1. T1(b), with Daniel: how the VS Code extension loads the kit from a checkout (Q2).
-2. T2: `tests/support.py` and `tests/sample_project.py`.
+1. T2: `tests/support.py` and `tests/sample_project.py`.
 
 ## Tasks
 
@@ -45,7 +52,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | In progress | (a) done: see Current state. (b) with Daniel. |
+| T1 | Done | (a) on the runners, (b) with Daniel: see Current state. |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |
@@ -62,6 +69,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 |---|---|---|---|---|
 | P1-D5 | 2026-12-10 | `W-1`'s marks are needed: the `deliberate_bugs.py` tests whose result depends on the test command running are marked as expected to fail on Windows. | T1(a): from Python, a bare `bash` is WSL's launcher on the Windows runners, from both shells, and on Daniel's PC. | — |
 | P1-D6 | 2026-12-10 | The Linux 3.9 job runs on `ubuntu-24.04`, and CI uses `checkout@v7` and `setup-python@v7`: SPEC v0.3, Q3. | T1(a): Ubuntu 26.04 has no Python 3.9; v4 and v5 target the deprecated Node 20. | Agreed |
+| P1-D7 | 2026-12-10 | The kit being built is loaded through a second marketplace, `phase-kit-dev`, whose plugin is a junction to the checkout, and is switched on per project with the CLI's `--scope local` (SPEC v0.4, Q2). | One user can't register two marketplaces with the same name, so the checkout's own `phase-kit` marketplace would replace the installed one for every project. The extension has no per-folder plugin setting, and its `/plugins` dialog changes the user scope only. | — |
 
 ## Known issues
 
