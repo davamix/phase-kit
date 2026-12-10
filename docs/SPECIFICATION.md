@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.3, draft for review |
+| **Status** | v0.4, draft for review |
 | **Last updated** | 2026-12-10 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
 
@@ -62,10 +62,10 @@ The kit is the process, not the technology: it knows nothing about a language, a
 
 ### Planned for 0.2.0
 
-- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`: the deliberate-bugs runner (`TE-3` to `TE-10`), the workflow's gaps (`WF-9` to `WF-16`), the checker (`CT-8`), the templates (`DO-7` to `DO-10`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
+- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`: the deliberate-bugs runner (`TE-3` to `TE-10`), the workflow's gaps (`WF-9` to `WF-16`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-10`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
 - **An optional kit feedback file** in each project, on by default (`LS-5`, `LS-6`), and notes for the user level (`EX-8`).
 - **The kit's repository on its own contract** (`KD-1` to `KD-3`), with tests for its scripts on Windows and Linux (`NF-4`) and LF line endings (`NF-8`).
-- **The contract stays at version 1:** no section, column or ID that existing projects would have to add.
+- **Contract version 2,** for one new required section, "For later phases", in each handover (Q7, `WF-16`). A project on contract 1 moves to it as `CT-9` says.
 
 ### Out of scope
 
@@ -239,6 +239,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | CT-6 | `check_docs.py --templates` checks the kit's own templates against the contract, and `--list-assumed` lists what was taken without review. | Agreed | 0.1.0 |
 | CT-7 | Every skill that changes a document runs `check_docs.py` and fixes every error before committing. | Agreed | 0.1.0 |
 | CT-8 | `check_docs.py` warns about a question still open in the SPEC of a `Done` phase. | Proposed | — |
+| CT-9 | When a project follows an older contract than the installed kit's, the skills stop and offer to move it to the current one, and do so only with the user's go-ahead. CONTRACT.md lists what each contract version changed and how a project moves to it. For contract 2, each HANDOVER.md gets its "For later phases" section, filled for `Done` phases from what their documents leave for later. | Proposed | — |
 
 ### 5.2 Documents and templates
 
@@ -268,13 +269,13 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | WF-7 | `phase-close` closes a merged phase on `main`, updates the pending-wiring register, and reviews what the phase taught. | Requested | 0.1.0, partly |
 | WF-8 | Phases can run in parallel: package ownership, fakes, pending wiring and worktrees keep them apart, and status changes go straight to `main`. | Agreed | 0.1.0, untried |
 | WF-9 | Links in a pull request's description are full addresses on the code host, never relative paths. | Proposed | — |
-| WF-10 | Each manual check in a phase SPEC says who makes it, Claude or the user, and when: before the pull request, or during its review. `handover` asks for the user's checks that come before the pull request, and waits for them (Q6). | Proposed | — |
+| WF-10 | Each manual check in a phase SPEC says who makes it, Claude or the user, and when: before the pull request, or during its review. `handover` asks for the user's checks that come before the pull request, and waits for them (Q6). | Agreed | — |
 | WF-11 | `phase-close` moves every answered question of the phase's SPEC to its answered table, without a new version. | Proposed | — |
 | WF-12 | A phase SPEC agreed without changes keeps its version; only its status changes to `Ready`. | Proposed | — |
 | WF-13 | The brief template shows what its "Repository" section means with an example. `project-init` asks once whether the repository is public, and never takes the kit's own repository as the project's. | Proposed | — |
-| WF-14 | When the user agrees a phase SPEC and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit. | Proposed | — |
-| WF-15 | CI runs once for a phase's pull request: `handover` commits before opening it, and `phase-close` records the pull request's link on `main`. | Proposed | — |
-| WF-16 | When `phase-docs` collects what earlier phases left for a new one, it also reads their SPEC's "Out of scope" and §4.5, and searches both of their documents for the new phase's ID (Q7). | Proposed | — |
+| WF-14 | When the user agrees a phase SPEC and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit. | Agreed | — |
+| WF-15 | CI runs once for a phase's pull request: `handover` commits before opening it, and `phase-close` records the pull request's link on `main`. | Agreed | — |
+| WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). | Requested | — |
 
 ### 5.4 Review gates
 
@@ -317,7 +318,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | ID | Requirement | Source | In |
 |---|---|---|---|
 | LS-1 | CLAUDE.md holds only what every session needs, within a 12 KB budget, and `check_docs.py` warns above it. | Requested | 0.1.0 |
-| LS-2 | After each phase, `phase-close` sorts each lesson by who needs it: CLAUDE.md, a project skill, the phase rules, one phase, a stack candidate, or the kit. | Requested | 0.1.0 |
+| LS-2 | After each phase, `phase-close` sorts each lesson by who needs it: CLAUDE.md, a project skill, the phase rules, one phase, a later phase (its handover's "For later phases"), a stack candidate, or the kit. | Requested | 0.1.0 |
 | LS-3 | Plan §5.4 is the one register of pending wiring: `phase-close` keeps it, and `phase-docs` reads it instead of every handover. | Requested | 0.1.0 |
 | LS-4 | Kit feedback is filed as an issue on the kit's repository only with the user's go-ahead. | Agreed | 0.1.0, partly |
 | LS-5 | A project can keep a kit feedback file, `docs/PHASE_KIT_FEEDBACK.md`. Any skill adds an item to it as soon as it finds the kit wrong, unclear or missing something, with the next `KF-n`: what happened, the cause and a suggested change. `phase-close` reviews the file, and offers to file its new items as issues. | Requested | — |
@@ -397,9 +398,6 @@ Each question lists the assumption this version uses until it is answered.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q6 | How does a manual check say who makes it and when (`WF-10`)? | As text at the start of each check in SPEC §6.2, such as "(User, before the pull request)". No new required column, so the contract stays at version 1. |
-| Q7 | How does `phase-docs` find what earlier phases left for a new one (`WF-16`)? | It reads more of what exists: their SPEC's "Out of scope" and §4.5, and a search of both documents for the new phase's ID. The alternative, a "For later phases" section in the handover that `phase-close` fills, is clearer, but a new required section means contract 2. |
-| Q8 | Does 0.2.0 add a lighter path for small projects? | No. It takes the two cheap savings, `WF-14` and `WF-15`. A lighter path waits until a second small project shows what to cut (§10). |
 
 ## 9. Decisions
 
@@ -412,6 +410,9 @@ Each question lists the assumption this version uses until it is answered.
 | Q3 | Which stack kit comes first | `android-compose-kit`, when the next Android project starts; a web kit when a second web project starts; `dotnet-winui-kit` after its first project (§4.5, `EX-7`). |
 | Q4 | How the core finds a stack kit | Through each stack kit's `foundation` skill; CLAUDE.md records the stack kits a project uses (`EX-6`). |
 | Q5 | A project whose CLAUDE.md doesn't say whether it keeps a kit feedback file | The first skill that would add an item asks, and records the answer; until then, nothing is written (`LS-6`). |
+| Q6 | How a manual check says who makes it and when | As text at the start of each check in SPEC §6.2, such as "(User, before the pull request)" (`WF-10`). |
+| Q7 | How `phase-docs` finds what earlier phases left for a new one | A "For later phases" section in each handover, which `handover` adds to and `phase-close` completes; `phase-docs` reads it from every `Done` phase. It is a new required section, so the contract goes to version 2 (`WF-16`, `CT-9`). |
+| Q8 | Whether 0.2.0 adds a lighter path for small projects | No. 0.2.0 takes `WF-14` and `WF-15`; a lighter path waits until a second small project shows what to cut (§10). |
 
 ### 9.2 Discarded proposals
 
@@ -431,6 +432,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.4 | 2026-12-10 | Second review: Q6 and Q8 answered as drafted, so `WF-10`, `WF-14` and `WF-15` are agreed. Q7 answered with the alternative: a "For later phases" section in each handover (`WF-16` rewritten, `LS-2` changed to match), so 0.2.0 raises the contract to version 2. Added `CT-9`, proposed: how a project on contract 1 moves to contract 2. |
 | 0.3 | 2026-12-10 | Q5 answered as drafted, in `LS-6`. For 0.2.0, from the first feedback round, triaged in the new feedback register (`FB-1` to `FB-24`): added `TE-3` to `TE-10`, `WF-9` to `WF-16`, `CT-8`, `DO-7` to `DO-10`, `GT-5`, `RL-4` to `RL-6` and `DS-3`, all proposed. §2 lists what 0.2.0 holds. New questions Q6 to Q8. |
 | 0.2 | 2026-12-10 | First review: Q1–Q4 answered as drafted. EX-3 to EX-8, NF-4 and NF-8 agreed, with EX-3, EX-6 and DS-2 changed to match Q2 and Q4. Added KD-1 to KD-3, from Q1, and LS-5 and LS-6: an optional kit feedback file, on by default, asked about by `project-init`. Changed WF-1 and LS-4 to match. New question Q5. |
 | 0.1 | 2026-12-10 | First draft: the kit as of release 0.1.0 (commit `deb130c`), its parts and their purpose, the four layers and the rules that decide where a piece belongs, candidates for stack kits, the known shortfalls from the first feedback round, and four open questions. |

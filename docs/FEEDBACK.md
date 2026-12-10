@@ -34,7 +34,7 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-3 | R1 KF-3 | A report from the previous run can be credited to the next bug. A fast runner showed it. | Core fault | Accept | `TE-4` | 0.2.0 |
 | FB-4 | R1 KF-4 | The runner exits 0 whatever the result. | Core fault | Accept | `TE-5` | 0.2.0 |
 | FB-5 | R1 KF-5 | The pull request's relative links lead to the wrong page on GitHub. | Core fault | Accept | `WF-9` | 0.2.0 |
-| FB-6 | R1 KF-6 | Unclear whether the user's manual checks come before or after the pull request. | Process gap | Accept, as Q6 decides | `WF-10` | 0.2.0 |
+| FB-6 | R1 KF-6 | Unclear whether the user's manual checks come before or after the pull request. | Process gap | Accept: each manual check says who makes it and when, as text (Q6). | `WF-10` | 0.2.0 |
 | FB-7 | R1 KF-7 | No step for a SPEC question that a measurement answers, and the checker misses a question left open in a `Done` phase. | Process gap | Accept | `WF-11`, `CT-8` | 0.2.0 |
 | FB-8 | R1 KF-8 | The README's status goes out of date. | Process gap | Accept, changed: the README has no status of its own and links to plan §5.1, so no skill has to keep it current. | `DO-7` | 0.2.0 |
 | FB-9 | R1 KF-9 | Kit feedback is collected only at a phase's close, and only as issues. | Process gap | Accept, changed: an optional kit feedback file, on by default, that any skill adds to. | `LS-5`, `LS-6` | 0.2.0 |
@@ -46,8 +46,8 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-15 | R1 KF-15 | The brief's "Repository" section is easy to misread, and `project-init` asks about it twice. | Wording | Accept | `WF-13` | 0.2.0 |
 | FB-16 | R1 KF-16 | "Stop before each phase" doesn't map clearly to a gate. | Process gap | Accept, changed: no new gate. The README and the contract describe every stop of `phase-spec`, the one before the next phase's documents included. | `GT-5` | 0.2.0 |
 | FB-17 | R1 KF-17 | Adding the marketplace looks like installing the plugin. | Wording | Accept | `DS-3` | 0.2.0 |
-| FB-18 | R1 KF-18 | A lot of process for a small project. | Idea | Accept in part, as Q8 decides: one commit for "ready and start", and one CI run per pull request. A lighter path for small projects is deferred to specification §10. | `WF-14`, `WF-15` | 0.2.0 |
-| FB-19 | R1 KF-19 | `phase-docs` misses what earlier phases left for later in their SPEC and session log. | Process gap | Accept, as Q7 decides | `WF-16` | 0.2.0 |
+| FB-18 | R1 KF-18 | A lot of process for a small project. | Idea | Accept in part (Q8): one commit for "ready and start", and one CI run per pull request. A lighter path for small projects is deferred to specification §10. | `WF-14`, `WF-15` | 0.2.0 |
+| FB-19 | R1 KF-19 | `phase-docs` misses what earlier phases left for later in their SPEC and session log. | Process gap | Accept, changed: a "For later phases" section in each handover, which `handover` adds to and `phase-close` completes, and which `phase-docs` reads (Q7). A new required section, so contract 2. | `WF-16`, `CT-9` | 0.2.0 |
 | FB-20 | R1 KF-20 | A test file that doesn't load counts as a caught bug. | Stack | Accept, changed to a generic rule: a failed case whose name is its class name, or a file path, isn't a test. The skill says to build a test's state inside the test. | `TE-7`, `TE-10` | 0.2.0 |
 | FB-21 | R1 KF-21 | The handover's prompt talks about the `deviation` and `pr` gates as if they were on. | Core fault | Accept | `DO-9` | 0.2.0 |
 | FB-22 | R1 KF-22 | A test that fails for another reason, such as a timeout, counts as catching the bug. Slow browser tests showed it. | Core fault | Accept | `TE-6`, `TE-10` | 0.2.0 |
