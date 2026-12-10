@@ -25,7 +25,7 @@ Start or continue phase P1 (Test harness) of phase-kit.
 
 ## Current state
 
-SPEC.md v0.4 is Ready, with no open question. T1 is done; nothing else is built yet.
+SPEC.md v0.4 is Ready, with no open question. T1 and T2 are done: `tests/sample_project.py` builds Plant Water from the kit's templates, and it passes `check_docs.py` with no error and no warning, with LF and with CRLF; `--list-assumed` lists its four items. No tests yet.
 
 T1(a)'s measurements come from a probe workflow on the runners, run 48626831290 on 2026-12-10, whose branch is deleted, and from the same probe on Daniel's PC:
 
@@ -44,7 +44,7 @@ T1(b), with Daniel in VS Code (extension 2.1.341) on 2026-12-10, answered Q2: SP
 
 ## Next steps
 
-1. T2: `tests/support.py` and `tests/sample_project.py`.
+1. T3: `tests/test_check_docs.py`, SPEC.md §4.3.2.
 
 ## Tasks
 
@@ -53,7 +53,7 @@ The task IDs come from SPEC.md §7.
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | (a) on the runners, (b) with Daniel: see Current state. |
-| T2 | To do | |
+| T2 | Done | The builder fills each template's header rows and the tables under given headings, and stops with `TemplateChanged` when a template no longer has them. |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -85,7 +85,8 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 
 ## How to verify
 
-Nothing to verify yet. Once T2 is done: `python3 -I -m unittest discover -s tests -v` from the repository's root (`python` on Windows).
+- The sample project: `python3 -I tests/sample_project.py <folder>`, then `python3 -I plugins/phase-kit/scripts/check_docs.py --root <folder>` (`python` on Windows): no error, no warning.
+- Once T3 is done, the tests: `python3 -I -m unittest discover -s tests -v` from the repository's root.
 
 ## Session log
 
