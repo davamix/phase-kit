@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Status** | In progress |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p1-test-harness` |
 | **Last session** | 2026-12-10 |
 
@@ -25,7 +25,7 @@ Start or continue phase P1 (Test harness) of phase-kit.
 
 ## Current state
 
-Nothing built yet. SPEC.md v0.1 is waiting for review.
+Nothing built yet. SPEC.md v0.2 is agreed and Ready; the phase started on 2026-12-10.
 
 ## Next steps
 
