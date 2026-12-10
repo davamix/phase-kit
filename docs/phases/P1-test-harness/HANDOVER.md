@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress |
+| **Status** | In progress: all tasks done; pull request [#1](https://github.com/davamix/phase-kit/pull/1) is open |
 | **Spec** | [SPEC.md](SPEC.md), version v0.4 |
 | **Branch** | `phase/p1-test-harness` |
 | **Last session** | 2026-12-10 |
@@ -19,37 +19,31 @@ Start or continue phase P1 (Test harness) of phase-kit.
 1. Use the phase-kit:phase-start skill for P1. Read only docs/phases/P1-test-harness/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p1-test-harness. Commit after each task, once the checks pass.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: if the deviation gate is on, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. T1(a) needs a throwaway workflow on a probe branch: delete the branch once its runs are read. T1(b) needs me on my Windows PC, in VS Code: give me the steps to try, one at a time. Until P3, the installed phase-kit 0.1.0 drives the work.
+4. All tasks are done, and pull request #1 is waiting for my review: check it with `gh pr view 1`. If I left review comments, deal with them on the branch and wait for CI. If I merged it, use the phase-kit:phase-close skill for P1 instead. Until P3, the installed phase-kit 0.1.0 drives the work.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; if the pr gate is on, wait for me to merge it.
 ```
 
 ## Current state
 
-SPEC.md v0.4 is Ready, with no open question. All tasks, T1 to T8, are done: `tests/sample_project.py` builds Plant Water from the kit's templates, and it passes `check_docs.py` with no error and no warning, with LF and with CRLF; `--list-assumed` lists its four items. `tests/test_check_docs.py` has 21 tests, all of SPEC.md §4.3.2, and they pass on Windows from Git Bash in about 3 seconds. `tests/test_deliberate_bugs.py` has 9 tests, all of SPEC.md §4.3.3. On Windows, from Git Bash and from PowerShell, 28 tests pass and the 2 that need the test command to run fail as expected (`W-1`). With a scratch copy of `deliberate_bugs.py` that starts `C:/Program Files/Git/bin/bash.exe`, all 9 pass on Windows, those 2 included. Every new test passed on its first run, and T8 showed each can fail (below).
+All tasks are done, and pull request [#1](https://github.com/davamix/phase-kit/pull/1) is open for Daniel's review. SPEC.md v0.4 is Ready, with no open question.
 
-CI (`.github/workflows/ci.yml`) runs on the draft pull request [#1](https://github.com/davamix/phase-kit/pull/1). Its first run, 48635632113 on commit `2cc90e6`, passed in all six jobs: on Ubuntu 24.04 with Python 3.9.25 and on Ubuntu 26.04 with 3.15.2, 30 tests pass; on Windows, in Git Bash (`C:\Program Files\Git\bin\bash.EXE`) and in PowerShell 7, with 3.9.13 and 3.15.2, 28 pass and 2 fail as expected (`W-1`). The search for positional parameters ran in the four Bash jobs. After T6, the line-endings test passes in all six, so the Windows checkouts keep LF despite `core.autocrlf` (`NF-8`).
-
-`try-kit` (`SK-1`) is in `.claude/skills/`, and CLAUDE.md has its Skills, Commands, Checks, Code structure and Environment lines; it is 9.3 KB of its 12 KB.
-
-T1(a)'s measurements come from a probe workflow on the runners, run 48626831290 on 2026-12-10, whose branch is deleted, and from the same probe on Daniel's PC:
-
-- **A bare `bash` on Windows:** `windows-latest`, Windows Server 2025 (image `win25-vs2026`), has WSL's launcher at `C:\Windows\System32\bash.exe`, with no Linux distribution installed. From Python, a bare `bash` starts that launcher under Git Bash and under PowerShell alike, since Windows looks in System32 before PATH. It prints "Windows Subsystem for Linux has no installed distributions." and exits 1. On Daniel's PC, from Git Bash, the same: WSL's launcher, exit 1, even though `shutil.which("bash")` names Git's. So `W-1`'s marks are needed (P1-D5).
-- **Python:** `setup-python` downloads 3.9.13 on Windows. `ubuntu-latest` is now Ubuntu 26.04 (image `ubuntu26`): it has no 3.9, and its oldest is 3.10, while Ubuntu 24.04 still has 3.9.25. The latest 3.x is 3.15.2. Hence SPEC v0.3 (Q3, P1-D6).
-- **For P2 (D-3):** `git --exec-path` is `C:/Program Files/Git/ucrt64/libexec/git-core` on the runners and `C:/Program Files/Git/mingw64/libexec/git-core` on Daniel's PC. On both, Git Bash is `C:/Program Files/Git/bin/bash.exe`, three folders above it.
-- **For T6:** `core.autocrlf` is `true` in Git's system config on the Windows runners and on Daniel's PC, so their checkouts had CRLF line endings. T6's `.gitattributes` overrides it.
-
-T1(b), with Daniel in VS Code (extension 2.1.341) on 2026-12-10, answered Q2: SPEC.md §9.1 has the method, and P1-D7 the reason. What it left on Daniel's PC:
-
-- `F:\Development\phase-kit-dev`: the `phase-kit-dev` marketplace, whose `plugins\phase-kit` is a junction to `F:\Development\phase-kit\plugins\phase-kit`. Remove the junction with `cmd /c rmdir` before deleting the folder.
-- In the user settings: `phase-kit@phase-kit` enabled, as before, and `phase-kit@phase-kit-dev` installed but disabled.
-- `F:\Development\phase-kit-try`: an empty git repository whose `.claude/settings.local.json` loads the kit being built and turns 0.1.0 off. T7's `try-kit` can build its sample project elsewhere and switch it the same way.
-- Seen there: `/phase-kit` lists the nine skills, `/plugins` shows `phase-kit-dev` enabled and `phase-kit` disabled, and a change to a skill's description in the checkout reached a new session and `/reload-plugins`. VS Code's suggestion menu kept the old description: only the session reads the folder live. This is the user's manual check of SPEC §6.2.
-- For P3: a session in another worktree loads the kit of the working copy the junction points to.
+- **Tests:** `tests/` has 31: 21 for `check_docs.py`, 9 for `deliberate_bugs.py` and 1 for line endings. They run as users run the scripts: as subprocesses, on a sample project, Plant Water, that `tests/sample_project.py` builds from the kit's templates. On Windows, the 2 tests that need `deliberate_bugs.py` to run its test command fail as expected (`W-1`).
+- **CI:** `.github/workflows/ci.yml`, six jobs. On the branch's last code commit, `f754a1c`, run 48638216519 passed in all six:
+  - Ubuntu 24.04 with Python 3.9.25, and Ubuntu 26.04 with 3.15.2: all 31 tests pass.
+  - Windows, in Git Bash (`C:\Program Files\Git\bin\bash.EXE`) and in PowerShell 7, with 3.9.13 and 3.15.2: 29 pass, 2 fail as expected.
+  - The search for positional parameters runs in the four Bash jobs. The line-endings test passes on Windows, where `core.autocrlf` is on (`NF-8`).
+- **Deliberate bugs:** 29, all caught, and every new test failed on at least one (session log).
+- **Elsewhere:**
+  - `.gitattributes` keeps LF everywhere.
+  - `try-kit` (`SK-1`) is in `.claude/skills/`.
+  - CLAUDE.md lists the tests, CI and the skill, at 9.3 KB of its 12 KB.
+  - Loading the kit being built in VS Code is in SPEC.md §9.1, Q2.
 
 ## Next steps
 
-1. The `handover` skill: the done criteria, the pull request's description, and #1 out of draft.
-2. Once Daniel has merged it, `phase-close`; there, plan §7's `SK-1` becomes done.
+1. Daniel reviews and merges [#1](https://github.com/davamix/phase-kit/pull/1); deal with any review comment on the branch, and wait for CI.
+2. Daniel reviews P1-D8, and triages `FB-26` in `docs/FEEDBACK.md`.
+3. Once #1 is merged, `phase-close` for P1. There, plan §7's `SK-1` becomes done.
 
 ## Tasks
 
@@ -64,7 +58,7 @@ The task IDs come from SPEC.md §7.
 | T5 | Done | Six jobs pass on [#1](https://github.com/davamix/phase-kit/pull/1), a draft until the phase is done. |
 | T6 | Done | `* text=auto eol=lf`. The renormalisation changed nothing: all 38 tracked files were already LF in git; only working copies made with `core.autocrlf` had CRLF. The new test failed on Daniel's CRLF working copy, listing the 29 files, and passes once it was refreshed with `git rm -r --cached .` and `git reset --hard`, on a clean tree. |
 | T7 | Done | Tried as its steps say, on 2026-12-10: see the session log. |
-| T8 | Done | 29 bugs, all caught; each of the 31 new tests failed on at least one, or on a CRLF working copy (P1-D8). See How to verify. |
+| T8 | In review | 29 bugs, all caught; each of the 31 new tests failed on at least one, or on a CRLF working copy (P1-D8). See the session log. |
 
 ## Decisions and deviations
 
@@ -79,7 +73,11 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 ## Known issues
 
-- `deliberate_bugs.py` starts a bare `bash`, which on Daniel's PC and on GitHub's Windows runners is WSL's launcher (`FB-1`, measured in T1). P2 fixes it; until then its tests carry `W-1`'s marks on Windows (P1-D5).
+- `deliberate_bugs.py` starts a bare `bash`, which on Daniel's PC and on GitHub's Windows runners is WSL's launcher (`FB-1`), so on Windows it can't run a test command. P2 fixes it; until then its tests carry `W-1`'s marks on Windows (P1-D5). T1 measured these facts for P2's fix (D-3):
+  - On `windows-latest`, Windows Server 2025 (image `win25-vs2026`), `C:\Windows\System32\bash.exe` is WSL's launcher, with no Linux distribution installed. Windows looks in System32 before PATH, so a bare `bash` from Python starts it under Git Bash and under PowerShell alike; it exits 1.
+  - `git --exec-path` is `C:/Program Files/Git/ucrt64/libexec/git-core` on the runners and `C:/Program Files/Git/mingw64/libexec/git-core` on Daniel's PC. On both, Git Bash is `C:/Program Files/Git/bin/bash.exe`, three folders above it.
+- `deliberate_bugs.py` misreads Python's `unittest`: its summary line `FAILED (failures=1)` is taken for a test's name (`FB-26`, to triage). Deliberate bugs on this repository's tests need a test command that prints `FAILED <test id>` per failure, as T8 used (P1-D8).
+- `ubuntu-latest` is Ubuntu 26.04, which has no Python 3.9, so CI's Linux 3.9 job runs on `ubuntu-24.04` (SPEC Q3). It must move when GitHub retires that image.
 
 ## Pending wiring
 
@@ -91,9 +89,25 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 
 ## How to verify
 
-- The sample project: `python3 -I tests/sample_project.py <folder>`, then `python3 -I plugins/phase-kit/scripts/check_docs.py --root <folder>` (`python` on Windows): no error, no warning.
-- The tests: `python3 -I -m unittest discover -s tests -v` from the repository's root.
-- T8's deliberate bugs, as P1-D8 says, one at a time, each file restored byte for byte. On `check_docs.py`, 19 bugs, all caught, with the tests of `test_check_docs.py` named after them:
+- The tests: `python3 -I -m unittest discover -s tests -v` from the repository's root (`python` on Windows): 31 run; on Windows, 2 fail as expected.
+- The sample project: `python3 -I tests/sample_project.py <folder>`, with `<folder>` outside the repository, then `python3 -I plugins/phase-kit/scripts/check_docs.py --root <folder>`: no error, no warning.
+- CI: the six jobs of the pull request's last run, with `gh pr checks 1`.
+- The kit being built in VS Code: in a folder switched to it as CLAUDE.md's Commands say, a new session lists the nine skills when `/phase-kit` is typed.
+
+## Session log
+
+Newest first.
+
+### 2026-12-10, implementation
+
+- Done: the SPEC's review (v0.2: `FB-25` registered, accepted as `TE-11` for P2, specification v0.6, plan v0.3), then T1 to T8. T1 gave SPEC v0.3 (Q3) and v0.4 (Q2). Pull request #1 opened as a draft at T5, then made ready with its full description. `FB-26` registered.
+- T1(a): a probe workflow on the branch `probe/p1-t1`, run 48626831290; the branch was deleted once its runs were read. T1(b): with Daniel, in VS Code, extension 2.1.341.
+- Tried, `try-kit` (`SK-1`), following its steps in this session:
+  - The sample project was built in the session's scratchpad, and `check_docs.py` from the checkout found no error and no warning on it.
+  - `claude --plugin-dir <checkout>/plugins/phase-kit` was started in it, with a temporary marker in `phase-docs`'s description, reverted afterwards. The session got the checkout's description; without the option, it got the installed 0.1.0's.
+  - The scratch folder was deleted. The VS Code way was tried in T1(b). `claude -p` in this repository gets `try-kit`'s description, so its frontmatter parses.
+- Tests: on Windows from Git Bash and from PowerShell, 29 pass and 2 fail as expected. In CI, on Ubuntu, all 31 pass, and on Windows in both shells, 29 pass and 2 fail as expected.
+- Deliberate bugs, as P1-D8 says, one at a time, each file restored byte for byte. On `check_docs.py`, 19 bugs, all caught; the tests of `test_check_docs.py` that caught each:
   - B1, no "missing heading" error: `test_a_renamed_heading`.
   - B2, no "used twice" error: `test_a_repeated_requirement_id`, `test_a_repeated_task_id`.
   - B3, the Source check never runs: `test_a_source_that_is_not_one_of_the_four`.
@@ -113,7 +127,7 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
   - B17, CRLF read as two line breaks: `test_sample_project_passes_with_windows_line_endings`.
   - B18, the templates folder misnamed: `test_templates_pass`.
   - B19, "To Review" for "To review": `test_list_assumed_lists_what_was_taken_without_review`.
-- On `deliberate_bugs.py`, 10 bugs, all caught, with the tests of `test_deliberate_bugs.py`:
+- On `deliberate_bugs.py`, 10 bugs, all caught; the tests of `test_deliberate_bugs.py` that caught each:
   - D1, the class name dropped: `test_a_bug_a_check_catches`.
   - D2, "not caught" in lower case: `test_a_bug_no_check_catches`.
   - D3, old text accepted when found more than once: `test_a_bug_whose_old_text_is_not_there_once`.
@@ -125,16 +139,12 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
   - D9, repeated IDs accepted: `test_a_repeated_bug_id_is_refused`.
   - D10, a `--- new` block first crashes instead of being refused: `test_a_new_block_without_its_old_block_is_refused`.
 - `test_line_endings.py` failed on Daniel's CRLF working copy before T6 refreshed it, listing 29 files.
-
-## Session log
-
-Newest first.
-
-### 2026-12-10, implementation
-
-- Done: the SPEC's review (v0.2, `FB-25` registered and accepted as `TE-11`), T1 to T7. SPEC v0.3 (Q3) and v0.4 (Q2) came from T1.
-- Tried, `try-kit` (`SK-1`), following its steps in this session: the sample project built in the session's scratchpad; `check_docs.py` from the checkout on it, with no error and no warning; `claude --plugin-dir <checkout>/plugins/phase-kit` in it, with a temporary marker in `phase-docs`'s description, reverted afterwards: the session got the checkout's description, and without the option the installed 0.1.0's; the scratch folder deleted. The VS Code way was tried in T1(b). `claude -p` in this repository gets `try-kit`'s description, so its frontmatter parses.
-- Tests run: on Windows from Git Bash and from PowerShell, and in CI on Ubuntu and on Windows in both shells.
+- What the session left on Daniel's PC:
+  - `F:\Development\phase-kit-dev`, the `phase-kit-dev` marketplace, kept on purpose. Its `plugins\phase-kit` is a junction to this checkout's; remove the junction with `cmd /c rmdir` before deleting the folder.
+  - In the user settings, `phase-kit@phase-kit` is enabled, as before; it was off for a few minutes in T1(b), and was put back. `phase-kit@phase-kit-dev` is installed but disabled.
+  - `F:\Development\phase-kit-try`, an empty git repository switched to the kit being built: kept for later tries, or delete it.
+  - This working copy was refreshed with LF line endings in T6.
+  - Scratch files are in the session's scratchpad only.
 
 ### 2026-12-10
 
