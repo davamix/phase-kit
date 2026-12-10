@@ -25,7 +25,9 @@ Start or continue phase P1 (Test harness) of phase-kit.
 
 ## Current state
 
-SPEC.md v0.4 is Ready, with no open question. T1 to T4 are done: `tests/sample_project.py` builds Plant Water from the kit's templates, and it passes `check_docs.py` with no error and no warning, with LF and with CRLF; `--list-assumed` lists its four items. `tests/test_check_docs.py` has 21 tests, all of SPEC.md §4.3.2, and they pass on Windows from Git Bash in about 3 seconds. `tests/test_deliberate_bugs.py` has 9 tests, all of SPEC.md §4.3.3. On Windows, from Git Bash and from PowerShell, 28 tests pass and the 2 that need the test command to run fail as expected (`W-1`). With a scratch copy of `deliberate_bugs.py` that starts `C:/Program Files/Git/bin/bash.exe`, all 9 pass on Windows, those 2 included. Every new test passed on its first run: T8 shows each can fail.
+SPEC.md v0.4 is Ready, with no open question. T1 to T5 are done: `tests/sample_project.py` builds Plant Water from the kit's templates, and it passes `check_docs.py` with no error and no warning, with LF and with CRLF; `--list-assumed` lists its four items. `tests/test_check_docs.py` has 21 tests, all of SPEC.md §4.3.2, and they pass on Windows from Git Bash in about 3 seconds. `tests/test_deliberate_bugs.py` has 9 tests, all of SPEC.md §4.3.3. On Windows, from Git Bash and from PowerShell, 28 tests pass and the 2 that need the test command to run fail as expected (`W-1`). With a scratch copy of `deliberate_bugs.py` that starts `C:/Program Files/Git/bin/bash.exe`, all 9 pass on Windows, those 2 included. Every new test passed on its first run: T8 shows each can fail.
+
+CI (`.github/workflows/ci.yml`) runs on the draft pull request [#1](https://github.com/davamix/phase-kit/pull/1). Its first run, 48635632113 on commit `2cc90e6`, passed in all six jobs: on Ubuntu 24.04 with Python 3.9.25 and on Ubuntu 26.04 with 3.15.2, 30 tests pass; on Windows, in Git Bash (`C:\Program Files\Git\bin\bash.EXE`) and in PowerShell 7, with 3.9.13 and 3.15.2, 28 pass and 2 fail as expected (`W-1`). The search for positional parameters ran in the four Bash jobs.
 
 T1(a)'s measurements come from a probe workflow on the runners, run 48626831290 on 2026-12-10, whose branch is deleted, and from the same probe on Daniel's PC:
 
@@ -44,7 +46,7 @@ T1(b), with Daniel in VS Code (extension 2.1.341) on 2026-12-10, answered Q2: SP
 
 ## Next steps
 
-1. T5: `.github/workflows/ci.yml`, SPEC.md §4.2 (v0.3's matrix), and a draft pull request so it runs.
+1. T6: `.gitattributes`, the renormalisation, and `tests/test_line_endings.py`. Then refresh Daniel's working copy, whose files still have CRLF.
 
 ## Tasks
 
@@ -56,7 +58,7 @@ The task IDs come from SPEC.md §7.
 | T2 | Done | The builder fills each template's header rows and the tables under given headings, and stops with `TemplateChanged` when a template no longer has them. |
 | T3 | Done | 21 tests: the templates and the sample project pass, with LF and CRLF; `--list-assumed`; each of the 17 errors and warnings, with its exit code. |
 | T4 | Done | 9 tests. The mark `needs_the_test_command` is on the 2 whose result needs the command to run: caught, and not caught. The others don't start it, or check only the restore, which works either way. |
-| T5 | To do | |
+| T5 | Done | Six jobs pass on [#1](https://github.com/davamix/phase-kit/pull/1), a draft until the phase is done. |
 | T6 | To do | |
 | T7 | To do | |
 | T8 | To do | |
