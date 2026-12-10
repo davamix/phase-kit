@@ -102,6 +102,8 @@ The skills run it after every document change. It checks the required headings, 
 
 ## Developing the kit
 
+The kit is built with itself. Its [specification](docs/SPECIFICATION.md) says what it does and where each piece belongs: the core kit, a stack kit, a project or one machine. Every problem a project finds in the kit goes into the [feedback register](docs/FEEDBACK.md), and each feedback round becomes a release.
+
 Load it from a checkout for one session, without installing it:
 
 ```bash
