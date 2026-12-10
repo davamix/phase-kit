@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.2 |
+| **Status** | Ready v0.3 |
 | **Phase** | P1, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | — |
 | **Branch** | `phase/p1-test-harness` |
@@ -114,11 +114,12 @@ def edit(path: pathlib.Path, old: str, new: str) -> None
 
 | `os` | `shell` | Python |
 |---|---|---|
-| `ubuntu-latest` | `bash` | 3.9, latest 3.x |
+| `ubuntu-24.04` | `bash` | 3.9 |
+| `ubuntu-latest` | `bash` | latest 3.x |
 | `windows-latest` | `bash` (Git Bash) | 3.9, latest 3.x |
 | `windows-latest` | `pwsh` | 3.9, latest 3.x |
 
-The runners no longer have Python 3.9 pre-installed: `setup-python` downloads it at the start of those jobs (Q1).
+The runners no longer have Python 3.9 pre-installed: `setup-python` downloads it at the start of those jobs (Q1). On Linux, only Ubuntu 24.04 still has it: `ubuntu-latest` is Ubuntu 26.04, whose oldest Python is 3.10 (Q3).
 
 Steps, each with the matrix's shell: `actions/checkout`, `actions/setup-python`, then:
 
@@ -198,7 +199,7 @@ A project skill, `.claude/skills/try-kit/SKILL.md`, with the description: "Try t
 ### 4.4 Dependencies
 
 - Python's standard library only, in the tests too: `unittest`, `subprocess`, `tempfile`, `xml.etree.ElementTree`.
-- CI: `actions/checkout@v4` and `actions/setup-python@v5`, GitHub's own actions.
+- CI: `actions/checkout@v7` and `actions/setup-python@v7`, GitHub's own actions, in their current major versions (Q3).
 - git, on every runner, for `git init` and `git ls-files`.
 
 ### 4.5 Decisions made in this phase
@@ -274,10 +275,12 @@ Q2 is settled by T1's measurement, with Daniel.
 | # | Question | Decision |
 |---|---|---|
 | Q1 | Do GitHub's runners still offer Python 3.9? | Not pre-installed: since 2026-01-12 the runner images have no Python 3.9, and 3.12 is Windows' default ([runner-images #13468](https://github.com/actions/runner-images/issues/13468)). CI keeps 3.9 and the latest 3.x, as PQ-2 decided: `setup-python` downloads 3.9, and T1 checks that it installs on both runners. If it doesn't, those jobs use the oldest Python offered, the handover says so, and PQ-2 is reopened in the plan. |
+| Q3 | T1's probe (2026-12-10): `setup-python` installs 3.9.13 on `windows-latest`, but not on `ubuntu-latest`, now Ubuntu 26.04, whose oldest Python is 3.10. Ubuntu 24.04 still has 3.9.25. The probe's logs also warn that `checkout@v4` and `setup-python@v5` target the deprecated Node 20; the current releases are v7.0.1 and v7.1.0. | Agreed with Daniel, instead of Q1's fallback: the Linux 3.9 job runs on `ubuntu-24.04`, the latest-3.x job stays on `ubuntu-latest`, and PQ-2 needs no change; to revisit when GitHub retires that image. CI uses `actions/checkout@v7` and `actions/setup-python@v7`. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.3 | 2026-12-10 | From T1's probe (Q3): the Linux 3.9 job runs on `ubuntu-24.04`, since Ubuntu 26.04 has no Python 3.9; CI uses `checkout@v7` and `setup-python@v7`. |
 | 0.2 | 2026-12-10 | Review: agreed, Ready. Q1 answered: CI keeps Python 3.9, which `setup-python` downloads. Requirements quoted from specification v0.6. The toy repository's test command runs with `-B` (`FB-25`, found in this review), its report folder is left out of the byte-for-byte check, and the output folder is outside it. T5's pull request is a draft. Q2 stays open for T1. |
 | 0.1 | 2026-12-10 | First draft |
