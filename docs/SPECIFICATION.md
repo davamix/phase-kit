@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.5, agreed |
+| **Status** | v0.6, agreed |
 | **Last updated** | 2026-12-10 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
 
@@ -62,7 +62,7 @@ The kit is the process, not the technology: it knows nothing about a language, a
 
 ### Planned for 0.2.0
 
-- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`: the deliberate-bugs runner (`TE-3` to `TE-10`), the workflow's gaps (`WF-9` to `WF-16`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-10`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
+- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, and `FB-25` from P1's review: the deliberate-bugs runner (`TE-3` to `TE-11`), the workflow's gaps (`WF-9` to `WF-16`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-10`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
 - **An optional kit feedback file** in each project, on by default (`LS-5`, `LS-6`), and notes for the user level (`EX-8`).
 - **The kit's repository on its own contract** (`KD-1` to `KD-3`), with tests for its scripts on Windows and Linux (`NF-4`) and LF line endings (`NF-8`).
 - **Contract version 2,** for one new required section, "For later phases", in each handover (Q7, `WF-16`). A project on contract 1 moves to it as `CT-9` says.
@@ -210,6 +210,8 @@ From exam-practice-simulator's [feedback round](https://github.com/davamix/exam-
 | Onboarding and wording | KF-15, KF-17 | `WF-1`, `DS-1` |
 | Process weight, an idea | KF-18 | — |
 
+One more was found while P1's SPEC was reviewed, `FB-25`, an assumption that Python exposed: after a bug, Python's bytecode cache can go on serving the bug's code once the file is restored, since it checks only the file's size and its modification time in whole seconds (`TE-1`).
+
 ## 5. Functional requirements
 
 Requirements are grouped by area. Each area has its own ID prefix:
@@ -301,6 +303,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | TE-8 | When a report's class name is a file path, the test's name keeps the file's name. | Agreed | — |
 | TE-9 | A mode for commands that check without tests, such as a type check, where a failing command alone counts as a caught bug. It needs the first run of `TE-3`. | Agreed | — |
 | TE-10 | The `deliberate-bugs` skill says to check that each catching test fits its bug, to build a test's state inside the test, and to record in CLAUDE.md's Commands the test command that writes a report. | Agreed | — |
+| TE-11 | Each write of a bug's file, the bug and the restore, lands in a later whole second than the file's previous write, the runner waiting if needed. So a cache that checks a file's modification time, such as Python's `__pycache__`, never serves the bug's code once the file is restored. The file's original modification time isn't put back: tools that rebuild only what is newer than its output, such as `make`, would then keep the bug's build. | Agreed | — |
 
 ### 5.6 Releases
 
@@ -432,6 +435,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.6 | 2026-12-10 | From the P1 spec review: `FB-25` accepted, as `TE-11`, agreed, for 0.2.0: each write of a bug's file lands in a later whole second than the one before, so no cache serves the bug's code after the restore. |
 | 0.5 | 2026-12-10 | Third review: the remaining 23 proposals agreed, with the feedback register's decisions. `LS-2` marked as partly met by 0.1.0, since v0.4 added a destination to it. The specification is agreed: the base for the plan of 0.2.0. |
 | 0.4 | 2026-12-10 | Second review: Q6 and Q8 answered as drafted, so `WF-10`, `WF-14` and `WF-15` are agreed. Q7 answered with the alternative: a "For later phases" section in each handover (`WF-16` rewritten, `LS-2` changed to match), so 0.2.0 raises the contract to version 2. Added `CT-9`, proposed: how a project on contract 1 moves to contract 2. |
 | 0.3 | 2026-12-10 | Q5 answered as drafted, in `LS-6`. For 0.2.0, from the first feedback round, triaged in the new feedback register (`FB-1` to `FB-24`): added `TE-3` to `TE-10`, `WF-9` to `WF-16`, `CT-8`, `DO-7` to `DO-10`, `GT-5`, `RL-4` to `RL-6` and `DS-3`, all proposed. §2 lists what 0.2.0 holds. New questions Q6 to Q8. |
