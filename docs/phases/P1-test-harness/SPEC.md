@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P1, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | — |
 | **Branch** | `phase/p1-test-harness` |
@@ -16,7 +16,7 @@ The kit's scripts and documents are checked automatically on every pull request 
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.5). This phase also settles the kit's part of the feedback item `FB-10`; its project part, `DO-10`, is P5's.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.6). This phase also settles the kit's part of the feedback item `FB-10`; its project part, `DO-10`, is P5's.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
@@ -51,7 +51,7 @@ These checks were never saved. P1 makes them permanent, without pytest.
 
 ### In scope
 
-- Measuring, on GitHub's runners, which program a bare `bash` starts from Python on Windows, and whether Python 3.9 is still offered.
+- Measuring, on GitHub's runners, which program a bare `bash` starts from Python on Windows, and whether `setup-python` still installs Python 3.9, which the runners no longer have pre-installed (Q1).
 - Measuring, with Daniel on his PC, how the VS Code extension can load the kit from a checkout of this repository.
 - `tests/`: a sample project builder, test helpers, and tests for `check_docs.py`, `deliberate_bugs.py` and line endings.
 - `.github/workflows/ci.yml`.
@@ -118,6 +118,8 @@ def edit(path: pathlib.Path, old: str, new: str) -> None
 | `windows-latest` | `bash` (Git Bash) | 3.9, latest 3.x |
 | `windows-latest` | `pwsh` | 3.9, latest 3.x |
 
+The runners no longer have Python 3.9 pre-installed: `setup-python` downloads it at the start of those jobs (Q1).
+
 Steps, each with the matrix's shell: `actions/checkout`, `actions/setup-python`, then:
 
 1. `python -I plugins/phase-kit/scripts/check_docs.py --templates`
@@ -166,7 +168,7 @@ Plus: the templates pass `--templates`; the sample project passes, also with Win
 
 #### 4.3.3 What `deliberate_bugs.py` does today
 
-A toy repository, made in a temporary folder by the test: `src/plants.py`, written with Windows line endings, and a stand-in test runner, `run_tests.py`, using only the standard library. The runner imports `plants`, runs a few named checks, writes a JUnit XML report to `reports/junit.xml` with a `<failure>` for each check that fails, and exits 1 if any did. The test command is `python -I run_tests.py`, with Python's path quoted, since `run` starts it with `bash -c`. The tests cover only behaviour that P2 keeps:
+A toy repository, made in a temporary folder by the test: `src/plants.py`, written with Windows line endings, and a stand-in test runner, `run_tests.py`, using only the standard library. The runner imports `plants`, runs a few named checks, writes a JUnit XML report to `reports/junit.xml` with a `<failure>` for each check that fails, and exits 1 if any did. The test command is `python -I -B run_tests.py`, with Python's path quoted, since `run` starts it with `bash -c`. `-B` keeps Python from writing bytecode: otherwise a bug that keeps the file's size could run stale code (`FB-25`, which P2 fixes as `TE-11`). The output folder given to `run` is outside the toy repository. The tests cover only behaviour that P2 keeps:
 
 | Case | Expected line |
 |---|---|
@@ -177,7 +179,7 @@ A toy repository, made in a temporary folder by the test: `src/plants.py`, writt
 | A file with Windows line endings | Bug applied, file restored byte for byte, still CRLF |
 | `list` | one line per bug: its ID, a tab, its file |
 | A bugs file with a repeated ID, or a `--- new` without its `--- old` | Refused, with a message |
-| Any run | Every file in the toy repository byte for byte as before; no `.original` file left in the output folder |
+| Any run | Every file in the toy repository byte for byte as before, apart from the stand-in runner's own report in `reports/`; no `.original` file left in the output folder |
 
 #### 4.3.4 Line endings
 
@@ -239,11 +241,11 @@ In order. Each task takes one working session or less. T1 measures what the desi
 
 | ID | Task |
 |---|---|
-| T1 | Measure. (a) With a throwaway workflow on a probe branch, deleted afterwards: on `windows-latest`, which program a bare `bash` starts from Python, under Git Bash and under PowerShell; and whether `setup-python` offers 3.9 on both runners. (b) With Daniel, on his PC: how the VS Code extension loads a plugin from a local checkout, without clashing with the installed 0.1.0. Record both in the handover; settle Q1 and Q2, and whether `W-1`'s marks are needed. |
+| T1 | Measure. (a) With a throwaway workflow on a probe branch, deleted afterwards: on `windows-latest`, which program a bare `bash` starts from Python, under Git Bash and under PowerShell; and whether `setup-python` installs 3.9 on both runners (Q1). (b) With Daniel, on his PC: how the VS Code extension loads a plugin from a local checkout, without clashing with the installed 0.1.0. Record both in the handover; settle Q1 and Q2, and whether `W-1`'s marks are needed. |
 | T2 | `tests/support.py` and `tests/sample_project.py`, with the sample project passing `check_docs.py`. |
 | T3 | `tests/test_check_docs.py`: §4.3.2. |
 | T4 | `tests/test_deliberate_bugs.py`: §4.3.3, with `W-1`'s marks if T1 found them needed. |
-| T5 | `.github/workflows/ci.yml`, and a pull request so it runs. |
+| T5 | `.github/workflows/ci.yml`, and a draft pull request so it runs. The `pr` gate still applies: Daniel merges it once the phase is done. |
 | T6 | `.gitattributes`, the renormalisation, and `tests/test_line_endings.py`. |
 | T7 | `try-kit` (`SK-1`), and CLAUDE.md's Skills, Commands, Checks and Code structure. |
 | T8 | Deliberate bugs on the new tests' targets (§6.2), recorded in the handover. |
@@ -263,16 +265,19 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | Do GitHub's runners still offer Python 3.9? | Yes, on both. If one doesn't, its jobs use the oldest Python it offers, and the handover says so; PQ-2 is then reopened in the plan. |
 | Q2 | How does the VS Code extension load the kit from a checkout? | T1 finds a way. If there is none, from P3 on Daniel runs sessions on this repository in VS Code's terminal, with `claude --plugin-dir ./plugins/phase-kit`. |
+
+Q2 is settled by T1's measurement, with Daniel.
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | Do GitHub's runners still offer Python 3.9? | Not pre-installed: since 2026-01-12 the runner images have no Python 3.9, and 3.12 is Windows' default ([runner-images #13468](https://github.com/actions/runner-images/issues/13468)). CI keeps 3.9 and the latest 3.x, as PQ-2 decided: `setup-python` downloads 3.9, and T1 checks that it installs on both runners. If it doesn't, those jobs use the oldest Python offered, the handover says so, and PQ-2 is reopened in the plan. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-10 | Review: agreed, Ready. Q1 answered: CI keeps Python 3.9, which `setup-python` downloads. Requirements quoted from specification v0.6. The toy repository's test command runs with `-B` (`FB-25`, found in this review), its report folder is left out of the byte-for-byte check, and the output folder is outside it. T5's pull request is a draft. Q2 stays open for T1. |
 | 0.1 | 2026-12-10 | First draft |
