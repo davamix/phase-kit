@@ -21,6 +21,7 @@ The installed kit's skills drive the work here, as `phase-kit:<name>`: `project-
 This project's own skills, in `.claude/skills/` (plan §7):
 
 - `try-kit` (`SK-1`): tries the kit being built on a scratch project made from the templates. Every phase that changes a script or a skill uses it.
+- `kit-bugs` (`SK-2`): runs deliberate bugs on this repository's own tests, with the `unittest` wrapper the runner needs. Every phase that adds tests uses it.
 
 ## Commands
 
@@ -74,6 +75,7 @@ Rules `phase-docs` applies when it writes a phase's SPEC.md, on top of the kit's
 - **Keep the contract, templates, skills and checker in step:** see the "Contract first" phase rule.
 - **Versions:** the contract's version, at the top of CONTRACT.md, changes only when existing projects' documents would have to change to keep working with the skills. The plugin's version follows semantic versioning (Release below).
 - **Skills cite their files with `${CLAUDE_PLUGIN_ROOT}`,** which Claude Code substitutes when it loads a skill. CONTRACT.md and the templates are read as plain files, so they don't use it.
+- **Quote a SKILL.md's description** when it contains a colon followed by a space, or starts with `[`: YAML misreads both.
 - **No dollar sign followed by a digit in a SKILL.md:** a skill's text has its positional parameters replaced with the words it was invoked with. Shell code that needs them goes in `scripts/`.
 - **Scripts** need Python 3.9 or later and its standard library only. They run as `python -I` on Windows and `python3 -I` elsewhere; paths from `${CLAUDE_PLUGIN_ROOT}` use forward slashes on Windows.
 - **Windows first:** Daniel works on Windows with Git Bash and PowerShell. A script that starts another program finds it explicitly, never by a bare name Windows may resolve to something else.

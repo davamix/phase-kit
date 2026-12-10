@@ -282,6 +282,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 | ID | Skill | What it does | Status |
 |---|---|---|---|
 | SK-1 | `try-kit` | Builds a scratch project from the kit's templates in a temporary folder, and runs the kit being built on it: the checker, a skill's steps, a deliberate-bugs run. Every phase that changes a skill or a script uses it. | Done (P1) |
+| SK-2 | `kit-bugs` | Runs deliberate bugs on this repository's own tests, with a `unittest` wrapper that prints `FAILED <test id>`; on Windows, until P2, with a runner that starts Git Bash. | Done (P1) |
 
 ## 8. Open questions
 

@@ -91,6 +91,7 @@ Newest first.
 ### 2026-12-10 (close)
 
 - Pull request #1 merged on 2026-12-10, as `97670e7`; the phase closed with `phase-close`: done in plan §5.1, `SK-1` done in plan §7, SPEC §8 ticked. `W-1` stays open, for P2.
+- Skills review, all agreed with Daniel: a new project skill, `kit-bugs` (`SK-2`), for deliberate bugs on this repository's tests, with T8's `unittest` wrapper beside it; a step in `try-kit` to see which copy of the kit a session loaded; a line in CLAUDE.md's Conventions on quoting a SKILL.md's description. Kit feedback: `FB-27`, registered for triage.
 
 ### 2026-12-10, implementation
 
