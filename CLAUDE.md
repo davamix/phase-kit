@@ -2,7 +2,7 @@
 
 This repository is a Claude Code plugin marketplace. It holds the core plugin, `plugins/phase-kit/`: a phased, spec-driven way to build projects with Claude, for any stack. Stack kits will live beside it, in `plugins/<stack>-kit/`. README.md says how the kit is installed and used.
 
-**Status:** 0.1.0 released on 2026-12-07. 0.2.0, from the first feedback round, is being specified. The phases' status will be in plan §5.1.
+**Status:** 0.1.0 released on 2026-12-07. 0.2.0, from the first feedback round, is planned in six phases (plan v0.1, for review). The phases' status is in plan §5.1.
 
 ## Process
 
