@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Status** | v0.1, draft for review |
+| **Status** | v0.2, draft for review |
 | **Last updated** | 2026-12-10 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
 
-This document describes *what* phase-kit is and does: its current state, its parts and their purpose, and the line between what belongs in the kit and what belongs in a stack kit, a project or one machine. Once it is agreed, it is the base for how the kit changes from one release to the next ([§8](#8-open-questions), Q1).
+This document describes *what* phase-kit is and does: its current state, its parts and their purpose, and the line between what belongs in the kit and what belongs in a stack kit, a project or one machine. Once it is agreed, it is the base for how the kit changes from one release to the next ([§4.6](#46-lifecycle-of-a-kit-change)).
 
 It is a living document, like the specifications the kit produces: one specification for every release. [§2](#2-scope) says what each release holds, and [§10](#10-future-ideas) holds the ideas no release has taken yet.
 
@@ -62,8 +62,11 @@ The kit is the process, not the technology: it knows nothing about a language, a
 
 ### Planned for the next release
 
-- The first feedback round: the 24 items exam-practice-simulator recorded against 0.1.0 ([§4.7](#47-known-shortfalls-of-010)), triaged as Q1 decides.
+- The first feedback round: the 24 items exam-practice-simulator recorded against 0.1.0 ([§4.7](#47-known-shortfalls-of-010)), triaged in the feedback register (`KD-2`).
+- An optional kit feedback file in each project, on by default (`LS-5`, `LS-6`).
+- The kit's repository following its own contract, with a plan and phases (`KD-1`).
 - Automated tests for the kit's scripts, run on Windows and Linux (`NF-4`).
+- LF line endings for the kit's files in every checkout (`NF-8`).
 
 ### Out of scope
 
@@ -101,7 +104,9 @@ Until a release plans it here:
 | **Stack kit** | A separate plugin with what projects on one stack need: `android-compose-kit`, `dotnet-winui-kit`. None exists yet. |
 | **Project skill** | A skill in one project's `.claude/skills/`. |
 | **User level** | What Claude Code loads for every project on one machine: the user's `~/.claude/CLAUDE.md`. |
-| **Feedback round** | The problems one project found in the kit, recorded while it was built. The first is exam-practice-simulator's `PHASE_KIT_FEEDBACK.md`, with items `KF-1` to `KF-24`. |
+| **Kit feedback file** | A project's `docs/PHASE_KIT_FEEDBACK.md`, where its sessions record what is wrong with the kit, if the project keeps one (`LS-6`). |
+| **Feedback round** | The problems one project found in the kit, recorded while it was built. The first is exam-practice-simulator's kit feedback file, with items `KF-1` to `KF-24`. |
+| **Feedback register** | The kit's `docs/FEEDBACK.md`, where every item of every feedback round is triaged (`KD-2`). |
 
 ### 4.2 Structure
 
@@ -185,12 +190,12 @@ At the user level, from the same projects: the Bash tool and backslashes, VS Cod
 
 ### 4.6 Lifecycle of a kit change
 
-How a problem found in a project becomes a release of the kit, as this version assumes it (Q1):
+How a problem found in a project becomes a release of the kit (Q1, `KD-1` to `KD-3`):
 
-1. A project records the problem when it is found, in its feedback file, with the next `KF-n`: what happened, the cause, a suggested change.
-2. The kit triages each feedback round in one register: each item's group (core fault, process gap, environment, stack, wording), the decision (accept, reject, defer, not the kit), and the requirements it becomes.
+1. A project that keeps a kit feedback file records the problem when it is found, with the next `KF-n`: what happened, the cause, a suggested change (`LS-5`). A project that doesn't keep one records nothing (`LS-6`).
+2. The kit triages each feedback round in its feedback register, `docs/FEEDBACK.md`: each item's group (core fault, process gap, environment, stack, wording), the decision (accept, reject, defer, not the kit), and the requirements it becomes.
 3. Accepted items become requirements in this specification, through `doc-review`.
-4. The next release's phases are planned from them, and built like any project's.
+4. `plan-draft` adds the next release's phases to the kit's plan, and they are built like any project's.
 5. The release raises the plugin's version, and the contract's when existing projects' documents would have to change.
 
 ### 4.7 Known shortfalls of 0.1.0
@@ -200,7 +205,7 @@ From exam-practice-simulator's [feedback round](https://github.com/davamix/exam-
 | Group | Items | Requirements affected |
 |---|---|---|
 | Core faults: wrong on any stack and machine | KF-2, KF-3, KF-4, KF-5, KF-14, KF-21, KF-22 | `TE-2`, `WF-6`, `DO-4`, `GT-1` |
-| Process gaps: no step defined | KF-6, KF-7, KF-8, KF-9, KF-13, KF-16, KF-19, KF-23, KF-24 | `DO-2`, `WF-1`, `WF-4`, `WF-6`, `WF-7`, `RL-2`, `LS-4`, `GT-1` |
+| Process gaps: no step defined | KF-6, KF-7, KF-8, KF-9, KF-13, KF-16, KF-19, KF-23, KF-24 | `DO-2`, `WF-1`, `WF-4`, `WF-6`, `WF-7`, `RL-2`, `LS-4`, `LS-5`, `LS-6`, `GT-1` |
 | Core assumptions a Windows machine exposed | KF-1, KF-10 | `TE-2`, `NF-1` |
 | Core assumptions a stack exposed | KF-11, KF-12, KF-20 | `TE-2` |
 | Onboarding and wording | KF-15, KF-17 | `WF-1`, `DS-1` |
@@ -221,6 +226,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | `LS` | §5.7 Lessons and context |
 | `EX` | §5.8 Layers and stack kits |
 | `DS` | §5.9 Distribution and versions |
+| `KD` | §5.10 Developing the kit |
 
 ### 5.1 Contract and checks
 
@@ -249,7 +255,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
-| WF-1 | `project-init` turns a brief into specification v0.1, CLAUDE.md and a README. It asks at most four questions, and lists the open ones with draft assumptions. | Agreed | 0.1.0, partly |
+| WF-1 | `project-init` turns a brief into specification v0.1, CLAUDE.md and a README. It asks, in one round, only what the brief leaves open, and whether to keep a kit feedback file (`LS-6`). It lists the remaining open points as questions with draft assumptions. | Agreed | 0.1.0, partly |
 | WF-2 | `doc-review` applies a review round to the specification or the plan: answers, accepted, changed and discarded proposals, new requirements, a new version and change-log row, committed to `main`. | Requested | 0.1.0 |
 | WF-3 | `plan-draft` writes the plan from the agreed specification, and adds a later release's phases to it. | Agreed | 0.1.0 |
 | WF-4 | `phase-docs` writes a phase's SPEC.md and HANDOVER.md, applies their review, and changes a SPEC during implementation. | Requested | 0.1.0, partly |
@@ -289,7 +295,9 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | LS-1 | CLAUDE.md holds only what every session needs, within a 12 KB budget, and `check_docs.py` warns above it. | Requested | 0.1.0 |
 | LS-2 | After each phase, `phase-close` sorts each lesson by who needs it: CLAUDE.md, a project skill, the phase rules, one phase, a stack candidate, or the kit. | Requested | 0.1.0 |
 | LS-3 | Plan §5.4 is the one register of pending wiring: `phase-close` keeps it, and `phase-docs` reads it instead of every handover. | Requested | 0.1.0 |
-| LS-4 | Feedback for the kit is shown to the user and, with their go-ahead, filed as an issue on the kit's repository. | Agreed | 0.1.0, partly |
+| LS-4 | Kit feedback is filed as an issue on the kit's repository only with the user's go-ahead. | Agreed | 0.1.0, partly |
+| LS-5 | A project can keep a kit feedback file, `docs/PHASE_KIT_FEEDBACK.md`. Any skill adds an item to it as soon as it finds the kit wrong, unclear or missing something, with the next `KF-n`: what happened, the cause and a suggested change. `phase-close` reviews the file, and offers to file its new items as issues. | Requested | — |
+| LS-6 | The kit feedback file is optional, and on by default. `project-init` asks whether to keep it, and CLAUDE.md's Process section records the answer, `Kit feedback: on` or `off`. The user can change it at any time. With it off, no skill writes the file or proposes kit feedback. | Requested | — |
 
 ### 5.8 Layers and stack kits
 
@@ -297,19 +305,27 @@ Requirements are grouped by area. Each area has its own ID prefix:
 |---|---|---|---|
 | EX-1 | The core kit names no language, framework, build tool, test runner or device. Anything that does belongs to a stack kit, a project or the user level, as [§4.3](#43-rules) decides. | Requested | 0.1.0 |
 | EX-2 | The core reaches stack- and project-specific work only through CLAUDE.md's Commands, Checks, Phase rules, Release and Environment sections, and through skills it doesn't name. | Agreed | 0.1.0 |
-| EX-3 | A stack kit is a separate plugin in this marketplace, named `<stack>-kit`. It depends on `phase-kit` with a version range, and says which contract version it supports. | Proposed | — |
-| EX-4 | A stack kit only adds: skills, and the content of the seams in `EX-2`. It never changes the contract, replaces a core skill or adds a required section. | Proposed | — |
-| EX-5 | A stack kit can offer a `foundation` skill for P1 (the skeleton, CI, ignore and line-ending rules, and CLAUDE.md's Commands, Checks and Conventions), knowledge skills (a test framework's pitfalls, the report options for deliberate bugs), procedure skills (a device or environment driver, screen capture, the release build and signing), and default phase rules. | Proposed | — |
-| EX-6 | `plan-draft` and `phase-docs` use an installed stack kit whose stack matches the project's, and work as they do now without one. The project's CLAUDE.md records the stack kits it uses. | Proposed | — |
-| EX-7 | A stack kit is written from a real project's skills, when the next project on that stack starts. It is never written ahead of one. | Proposed | — |
-| EX-8 | Notes about one machine go to the user level, `~/.claude/CLAUDE.md`. `project-init` and `phase-close` say so when they meet one. | Proposed | — |
+| EX-3 | A stack kit is a separate plugin in this marketplace, in `plugins/<stack>-kit/`, named `<stack>-kit`. It depends on `phase-kit` with a version range, and says which contract version it supports. | Agreed | — |
+| EX-4 | A stack kit only adds: skills, and the content of the seams in `EX-2`. It never changes the contract, replaces a core skill or adds a required section. | Agreed | — |
+| EX-5 | A stack kit can offer a `foundation` skill for P1 (the skeleton, CI, ignore and line-ending rules, and CLAUDE.md's Commands, Checks and Conventions), knowledge skills (a test framework's pitfalls, the report options for deliberate bugs), procedure skills (a device or environment driver, screen capture, the release build and signing), and default phase rules. | Agreed | — |
+| EX-6 | Each stack kit has a `foundation` skill. `plan-draft` uses the one whose description matches the project's stack, `phase-docs` uses the stack kit's other skills where they apply, and both work as they do now without one. CLAUDE.md's Process section records the stack kits, with their versions, that the project uses. | Agreed | — |
+| EX-7 | A stack kit is written from a real project's skills, when the next project on that stack starts. It is never written ahead of one. | Agreed | — |
+| EX-8 | Notes about one machine go to the user level, `~/.claude/CLAUDE.md`. `project-init` and `phase-close` say so when they meet one. | Agreed | — |
 
 ### 5.9 Distribution and versions
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
 | DS-1 | This repository is a Claude Code plugin marketplace. `phase-kit` installs from it in the VS Code extension or the CLI, for one user or for one project. | Agreed | 0.1.0, partly |
-| DS-2 | The plugin follows semantic versioning. Each release is recorded in CHANGELOG.md and tagged `vX.Y.Z`. | Agreed | 0.1.0 |
+| DS-2 | Each plugin follows semantic versioning, with its own CHANGELOG. `phase-kit`'s releases are tagged `vX.Y.Z`, and a stack kit's `<stack>-kit-vX.Y.Z`. | Agreed | 0.1.0, partly |
+
+### 5.10 Developing the kit
+
+| ID | Requirement | Source | In |
+|---|---|---|---|
+| KD-1 | The kit's repository follows its own contract: this specification, a plan, phase folders in `docs/phases/`, and a CLAUDE.md in the template's form, all checked by `check_docs.py`. | Agreed | — |
+| KD-2 | One feedback register, `docs/FEEDBACK.md`, takes every item of every feedback round, with its source project and ID, its group as in [§4.7](#47-known-shortfalls-of-010), the decision (accept, reject, defer, not the kit) and the requirements it becomes. | Agreed | — |
+| KD-3 | Each feedback round becomes a release of the kit. Its accepted items become requirements in this specification, through `doc-review`, and `plan-draft` adds the release's phases to the plan. | Agreed | — |
 
 ## 6. User interface
 
@@ -335,7 +351,7 @@ The kit has no screens. The user works with it through skills, invoked by asking
 | `python -I <kit>/scripts/deliberate_bugs.py run <bugs> <out> '<command>'` | Run deliberate bugs. |
 | `bash <kit>/scripts/wait_ci.sh [<commit>]` | Wait for a commit's CI. |
 
-The files the user writes: the brief, the review answers ("Q1: yes. XX-7: discard."), and CLAUDE.md's `Review gates` line.
+The files the user writes: the brief, the review answers ("Q1: yes. XX-7: discard."), and CLAUDE.md's `Review gates` and `Kit feedback` lines.
 
 ## 7. Non-functional requirements
 
@@ -344,11 +360,11 @@ The files the user writes: the brief, the review answers ("Q1: yes. XX-7: discar
 | NF-1 | Windows first: every script and skill works on Windows 11 from Git Bash and from PowerShell, as well as on macOS and Linux. A script that runs a project's command finds its shell explicitly, never by a bare name the system may resolve to another program. | Requested | 0.1.0, partly |
 | NF-2 | The scripts need only Python 3.9 or later with its standard library, git, and the GitHub CLI for pull requests, CI and releases. | Agreed | 0.1.0 |
 | NF-3 | GitHub is the code host: pull requests, GitHub Actions, releases and issues, through `gh`. | Agreed | 0.1.0 |
-| NF-4 | The kit's scripts have automated tests, run in CI on Windows and on Linux before each release. | Proposed | — |
+| NF-4 | The kit's scripts have automated tests, run in CI on Windows and on Linux before each release. | Agreed | — |
 | NF-5 | A public project gets no personal data or secrets. Examples and test data use its specification's example. | Agreed | 0.1.0 |
 | NF-6 | The kit's documents, and the documents it produces, use plain, short sentences in British English. | Agreed | 0.1.0 |
 | NF-7 | Skills cite the kit's files through `${CLAUDE_PLUGIN_ROOT}`, keep shell code in scripts, and contain no positional parameter such as a dollar sign followed by a digit. | Agreed | 0.1.0 |
-| NF-8 | The kit's own scripts and text files keep LF line endings in every checkout, Windows included. | Proposed | — |
+| NF-8 | The kit's own scripts and text files keep LF line endings in every checkout, Windows included. | Agreed | — |
 
 ## 8. Open questions
 
@@ -356,10 +372,7 @@ Each question lists the assumption this version uses until it is answered.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | How are the kit's own changes organised, now that it changes from feedback rather than from a plan made up front? | The kit's repository follows its own contract. This specification is its living specification, a plan follows, and each feedback round becomes a release whose phases `plan-draft` adds ("Adding a release"), in `docs/phases/PN-<name>/`. Feedback is triaged first in one register, `docs/FEEDBACK.md`: each item's source project and ID, its group, the decision and the requirements it becomes. The alternative, a `docs/revisions/RN-<name>/` folder per round with its own SPEC and HANDOVER, is simpler, but the kit's skills and `check_docs.py` could neither run nor check it. Following the contract also tries the two paths no project has used yet: a second release, and parallel phases. |
-| Q2 | Where do stack kits live? | In this repository and marketplace, as `plugins/<stack>-kit/`, each with its own version, tagged `<stack>-kit-vX.Y.Z`. `phase-kit` keeps the `vX.Y.Z` tags. |
-| Q3 | Which stack kit comes first? | `android-compose-kit`, when the next Android project starts, from pills-reminder's and workout-timer's skills. A web kit only when a second web project starts. `dotnet-winui-kit` after its first project. |
-| Q4 | How does the core find a stack kit? | Each stack kit has a `foundation` skill. `plan-draft` uses the one whose description matches the project's stack, and CLAUDE.md's Process section records the stack kits and versions the project uses. |
+| Q5 | What happens in a project whose CLAUDE.md doesn't say whether it keeps a kit feedback file, such as one started with 0.1.0? | The first skill that would add an item asks, and records the answer in CLAUDE.md. Until then, nothing is written. |
 
 ## 9. Decisions
 
@@ -367,6 +380,10 @@ Each question lists the assumption this version uses until it is answered.
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | How the kit's own changes are organised | The kit's repository follows its own contract, with a feedback register, and each feedback round becomes a release with its phases (`KD-1` to `KD-3`). |
+| Q2 | Where stack kits live | In this repository and marketplace, as `plugins/<stack>-kit/`, tagged `<stack>-kit-vX.Y.Z` (`EX-3`, `DS-2`). |
+| Q3 | Which stack kit comes first | `android-compose-kit`, when the next Android project starts; a web kit when a second web project starts; `dotnet-winui-kit` after its first project (§4.5, `EX-7`). |
+| Q4 | How the core finds a stack kit | Through each stack kit's `foundation` skill; CLAUDE.md records the stack kits a project uses (`EX-6`). |
 
 ### 9.2 Discarded proposals
 
@@ -386,4 +403,5 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-10 | First review: Q1–Q4 answered as drafted. EX-3 to EX-8, NF-4 and NF-8 agreed, with EX-3, EX-6 and DS-2 changed to match Q2 and Q4. Added KD-1 to KD-3, from Q1, and LS-5 and LS-6: an optional kit feedback file, on by default, asked about by `project-init`. Changed WF-1 and LS-4 to match. New question Q5. |
 | 0.1 | 2026-12-10 | First draft: the kit as of release 0.1.0 (commit `deb130c`), its parts and their purpose, the four layers and the rules that decide where a piece belongs, candidates for stack kits, the known shortfalls from the first feedback round, and four open questions. |
