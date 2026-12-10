@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.1, draft for review |
+| **Status** | v0.2, agreed |
 | **Last updated** | 2026-12-10 |
 | **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.5 |
 | **Kit** | phase-kit, contract 1 |
@@ -287,17 +287,18 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | # | Question | Draft assumption |
 |---|---|---|
-| PQ-1 | Does P6 move exam-practice-simulator to contract 2, as the first real use of `CT-9`? | Yes, with Daniel's go-ahead, on a branch of that repository, merged through a pull request there. |
-| PQ-2 | Python 3.9 reached its end of life in October 2025. Does 0.2.0 still support it? | Yes: `NF-2` stays, and CI tests 3.9 and the latest. Raising the minimum waits for a release that needs a newer Python. |
-| PQ-3 | Do P2 and P3 run in parallel, as the kit's first try of `WF-8`? | Yes: two sessions, each in its own worktree. P2 merges `main` into its branch once P3 is merged. |
 
 ### 8.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| PQ-1 | Whether P6 moves exam-practice-simulator to contract 2 | Yes, with Daniel's go-ahead, on a branch of that repository, merged through a pull request there: the first real use of `CT-9`. |
+| PQ-2 | Whether 0.2.0 still supports Python 3.9, past its end of life | Yes: `NF-2` stays, and CI tests 3.9 and the latest. |
+| PQ-3 | Whether P2 and P3 run in parallel | Yes, as the kit's first try of `WF-8`: two sessions, each in its own worktree; P2 merges `main` into its branch once P3 is merged. |
 
 ## 9. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-10 | First review: PQ-1 to PQ-3 answered as drafted. The plan is agreed. |
 | 0.1 | 2026-12-10 | First draft, based on specification v0.5: the stack and decisions D-1 to D-9, the architecture with contract 2, six phases for 0.2.0 (P2 beside P3 to P5), the coverage of every requirement, one wiring item, one project skill and three open questions. |
