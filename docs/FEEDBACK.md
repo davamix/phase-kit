@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Round R1 and FB-25 triaged and agreed; FB-26 to triage |
+| **Status** | Round R1 and FB-25 triaged and agreed; FB-26 and FB-27 to triage |
 | **Last updated** | 2026-12-10 |
 | **Rounds** | R1 |
 
@@ -55,6 +55,7 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-24 | R1 KF-24 | No step for a change the user asks for when they see the release notes. | Process gap | Accept | `RL-6` | 0.2.0 |
 | FB-25 | phase-kit, P1 spec review | `deliberate_bugs.py` restores a Python file byte for byte, yet Python can go on running the bug's code. Its bytecode cache in `__pycache__` checks only the source's size and its modification time in whole seconds. When a bug keeps the file's size and the test run takes under a second, the bug's bytecode is still used after the restore: by the next bug on that file, and by the project's own later test runs. A probe showed both on Windows with Python 3.12. | Stack | Accept: each write of the file, the bug and the restore, lands in a later whole second than the one before. Putting back the original modification time instead would leave `make`-style builds with the bug's code. | `TE-11` | 0.2.0 |
 | FB-26 | phase-kit, P1 T8 | `deliberate_bugs.py` misreads Python's `unittest`. A failed `unittest` run ends with `FAILED (failures=1)`, which matches the runner's pattern for pytest's `FAILED <test>` line, so every bug is "caught by (failures=1)". `unittest` writes no JUnit report, so the runner can't name its tests at all. Shown in P1's T8, which used a wrapper printing `FAILED <test id>` instead (P1-D8). | Stack | To triage | — | — |
+| FB-27 | phase-kit, P1 close | The `handover` skill always creates the pull request, but a phase may open it earlier as a draft, so that CI runs while it works: CI runs only on pull requests and on `main` (`WF-6`), as P1's T5 did. The skill should then find that pull request, update its description, and mark it ready for review. | Process gap | To triage | — | — |
 
 ## 3. Outside the kit
 
