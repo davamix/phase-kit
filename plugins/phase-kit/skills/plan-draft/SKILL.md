@@ -22,7 +22,7 @@ The plan says *how* the project is built. Every phase's SPEC.md expands its summ
 4. **Security and privacy** (§3): what data the project handles, and where it is stored, logged, shown or sent; the permissions it may declare and the network access it may use, as a list CI can check where the platform allows; the kinds of dependencies it accepts. Anything outside this list needs a plan change later.
 5. **Testing strategy** (§4): what each kind of test covers and where it runs; which device or environment counts for which check; CI. Name the rule that new tests are shown able to fail (`deliberate-bugs`).
 6. **Cut the phases** (§5.1, §5.2). From experience:
-   - **P1, Foundation:** a skeleton that builds, tests and runs on the target, with CI on pull requests and on pushes to `main` (CONTRACT.md §6). It creates the shared files with a place for each later phase (build files, the dependency container, navigation, the manifest), fills in CLAUDE.md's Commands, Checks, Code structure and Conventions, and makes the project skill that drives the target (a device or environment helper) if the project needs one.
+   - **P1, Foundation:** a skeleton that builds, tests and runs on the target, with CI on pull requests and on pushes to `main` (CONTRACT.md §6). It creates the shared files with a place for each later phase (build files, the dependency container, navigation, the manifest), fills in CLAUDE.md's Commands, Checks, Code structure and Conventions, adds the stack's entries to `.gitignore` and its line-ending rules to `.gitattributes`, and makes the project skill that drives the target (a device or environment helper) if the project needs one.
    - **The core rules early,** pure and tested: they carry the risk, and later phases build on their interfaces.
    - **Platform risk early,** with its measurements first: a design that depends on unmeasured platform behaviour starts with a task that measures it (CONTRACT.md §7).
    - **Size:** a phase holds at most about ten tasks, each one session or less. Split anything bigger, by layer or by feature.
@@ -36,8 +36,12 @@ The plan says *how* the project is built. Every phase's SPEC.md expands its summ
 10. **Skills** (§7): the project skills the plan already expects, as `SK-n` rows with Status `Planned (PN)`: for example a device helper that P1 creates.
 11. **Questions** (§8): every open choice, as `PQ-n` with its draft assumption.
 12. **Header:** `v0.1, draft for review`, today's date, the specification version it is based on, and `phase-kit, contract N` from CONTRACT.md.
-13. **CLAUDE.md:** set the status to `plan draft`, and add the tech stack to the overview in one line.
-14. **Check, commit, push:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"` with Python's command from CLAUDE.md's Environment, fix every error, then commit `Plan v0.1: first draft` and push to `main`.
+13. **CLAUDE.md and the links to the plan:**
+    - CLAUDE.md: set the status to `plan draft`, and add the tech stack to the overview in one line.
+    - The specification's introduction names the plan as plain text until now: "the implementation plan, `IMPLEMENTATION_PLAN.md`" becomes "the [implementation plan](IMPLEMENTATION_PLAN.md)".
+    - The README does too: "the implementation plan's §5.1, once it is written" becomes "[the implementation plan's §5.1](docs/IMPLEMENTATION_PLAN.md#51-overview)", where each phase's status is. A README worded otherwise gets the same link where it names the plan, and a README status, if it has one, gives way to it.
+    - The specification keeps its version: a link to the plan needs none (CONTRACT.md §1).
+14. **Check, commit, push:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"` with Python's command from CLAUDE.md's Environment, fix every error, then commit the plan, CLAUDE.md, the specification and the README with `Plan v0.1: first draft`, and push to `main`.
 15. **Next, by the `plan` gate:**
     - **On:** report the stack, the phases with the critical path and what runs in parallel, the open questions with their draft assumptions, and any proposal. The answers go through `doc-review`. Stop here.
     - **Off:** apply `doc-review` with the assumptions, then go on with `phase-docs` for P1.

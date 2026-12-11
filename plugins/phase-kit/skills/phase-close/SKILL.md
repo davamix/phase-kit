@@ -42,16 +42,26 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
      - how the next phases' documents are written: CLAUDE.md's "Phase rules";
      - what a named later phase needs to know, or `Any` phase: a row in the handover's "For later phases", which `phase-docs` reads when it writes that phase's documents;
      - any project on the same stack: a project skill for now, marked `Stack candidate` in plan §7;
+     - every project on this machine, whatever the stack (its shell, its paths, how a tool behaves there): the user level, `~/.claude/CLAUDE.md` (CONTRACT.md §9). Propose the line, unless that file says it already, and add it only with the user's go-ahead, whatever the `skills` gate: the file is outside the project, and loads in every project on the machine;
      - any project, because it is about the process itself: kit feedback, below.
    - **Check CLAUDE.md's size.** If `check_docs.py` warned that it is over budget, propose which sections move into project skills, starting with those only one layer or a few phases need.
    - **Propose** each change with the time or the mistake it saves. A new skill: its name, what it does, and its description. Say plainly when nothing is worth adding; never propose a skill for a one-off.
    - **By the `skills` gate:**
      - **On:** ask the user which to make, and make those.
-     - **Off:** make the project changes that clearly save time later, and list them in the report as to review.
+     - **Off:** make the project changes that clearly save time later, and list them in the report as to review. A note for the user level is listed too, not added.
    - A new project skill gets the next `SK-n` in plan §7, with its row; that needs no new plan version. Keep any shell script in a file next to its SKILL.md: a skill's text has its positional parameters replaced when it loads. Commit with `Skills after PN: <summary>`, and push.
    - Add a line to the closing session-log entry naming what changed, or "Skills review: nothing to change". Commit it with the skills, or on its own.
-7. **Kit feedback.** A lesson about the process itself (the contract, a template, a kit skill) belongs in the kit, so every later project gets it. Describe the change: which kit file, what to change, and why, with the evidence from this phase. Show it to the user, and only with their go-ahead file it as an issue on the kit's repository, named in [plugin.json](${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json): `gh issue create -R <owner>/<repo> --title "<summary>" --body-file <file>`. Whatever the gates, it is never filed without asking, and nothing about the project's private data goes in it.
-8. **Report to the user:** what was closed, the register changes, what the skills review changed or proposes, any kit feedback, and the phases that can start now. For each, say whether its SPEC.md and HANDOVER.md exist; if they don't, `phase-docs` writes them. Then, by the `phase-spec` gate (CONTRACT.md §5):
+7. **Kit feedback.** A lesson about the process itself (the contract, a template, a kit skill, a script) belongs in the kit, so every later project gets it. What happens depends on CLAUDE.md's `Kit feedback` line (CONTRACT.md §9):
+   - **`on`:**
+     1. **Add** each lesson of step 6 about the process to `docs/PHASE_KIT_FEEDBACK.md`, as the next `KF-n`, unless an item says it already: which kit file, what happened, the cause, and the suggested change, with the evidence from this phase. If the file is missing, create it first from [the template](${CLAUDE_PLUGIN_ROOT}/templates/PHASE_KIT_FEEDBACK.md).
+     2. **Offer** every item whose Issue is `none yet`, the earlier sessions' included: show the user each one's summary, where, and the suggested change, and ask which to file.
+     3. **File** each item the user picks as an issue on the kit's repository, named in [plugin.json](${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json): `gh issue create -R <owner>/<repo> --title "<summary>" --body-file <file>`, the body being the item's text. Write the issue's link into the item's Issue. An item the user says never to file gets `not to be filed`, with their reason. The others stay `none yet`, and are offered again at the next close.
+     4. **Commit** the file to `main` with `Kit feedback after PN: <summary>`, and push.
+   - **`off`:** skip this step: no item, and no proposal.
+   - **No line,** as in a project started with kit 0.1.0: if step 6 found a lesson about the process, or the project has a kit feedback file, ask whether to keep the file. Write the answer into CLAUDE.md's Process section as the line, after the Review gates line, commit it to `main`, then go on as `on` or `off`. Otherwise, write nothing.
+
+   Whatever the gates, nothing is filed without the user's go-ahead, and nothing about the project's private data goes into an item or an issue.
+8. **Report to the user:** what was closed, the register changes, what the skills review changed or proposes, the kit feedback items added and filed, any note proposed for the user level, and the phases that can start now. For each, say whether its SPEC.md and HANDOVER.md exist; if they don't, `phase-docs` writes them. Then, by the `phase-spec` gate (CONTRACT.md §5):
    - **On:** stop. The next phase's documents are written when the user asks for them.
    - **Off:** carry on with the first phase in plan §5.1 that can start: `phase-docs` writes its documents, or `phase-start` starts it if its SPEC is already `Ready`.
 

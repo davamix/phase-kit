@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T5 |
+| **Status** | In progress: T6 |
 | **Spec** | [SPEC.md](SPEC.md), version v0.1 |
 | **Branch** | `phase/p5-project-start` |
 | **Last session** | 2026-12-11 |
@@ -46,7 +46,7 @@ The task IDs come from SPEC.md §7.
 | T2 | Done | The CLAUDE.md template's `Kit feedback` and Git lines; the brief's Repository example and Kit feedback section; the specification template names the plan as plain text; the new `templates/PHASE_KIT_FEEDBACK.md`; `sample_project.py` writes the file. |
 | T3 | Done | `check_kit_feedback` in `check_docs.py`, two new tests; 9 deliberate bugs, all caught (session log). |
 | T4 | Done | `project-init`: the round's order (Q3), the kit's repository never the project's, the `Kit feedback` line, the user level, the README with no status, `.gitattributes`, the kit feedback file, the repository asked once. |
-| T5 | To do | |
+| T5 | Done | `plan-draft`: the links to the plan in the specification and the README, the stack's rules in P1. `phase-close`: the user level in step 6, kit feedback by the line in step 7, the report. |
 | T6 | To do | |
 | T7 | To do | |
 | T8 | To do | |
