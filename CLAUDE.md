@@ -21,7 +21,7 @@ The kit being built drives the work here (plan §6.1), as `phase-kit:<name>`: `p
 This project's own skills, in `.claude/skills/` (plan §7):
 
 - `try-kit` (`SK-1`): tries the kit being built on a scratch project made from the templates. Every phase that changes a script or a skill uses it.
-- `kit-bugs` (`SK-2`): runs deliberate bugs on this repository's own tests, with the `unittest` wrapper the runner needs. Every phase that adds tests uses it.
+- `kit-bugs` (`SK-2`): runs deliberate bugs on this repository's own tests, with this checkout's runner and plain `unittest`. Every phase that adds tests uses it.
 
 ## Commands
 
@@ -34,6 +34,7 @@ On Windows, `python` instead of `python3`.
 | Validate the marketplace and the plugin | `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit` |
 | Look for positional parameters in skills | `grep -n '\$[0-9]' plugins/phase-kit/skills/*/SKILL.md`, which must print nothing |
 | Run the tests | `python3 -I -m unittest discover -s tests -v` |
+| Run one test file, for deliberate bugs | `python3 -I -m unittest discover -s tests -p 'test_<name>.py'`, whose `FAIL:` and `ERROR:` lines name the tests (`TE-12`) |
 | Build the sample project, Plant Water | `python3 -I tests/sample_project.py <folder>`, with `<folder>` outside the repository |
 | Load the kit being built, for one session | `claude --plugin-dir ./plugins/phase-kit` |
 | Load the kit being built in VS Code, in one folder | From that folder: `claude plugin enable phase-kit@phase-kit-dev --scope local` and `claude plugin disable phase-kit@phase-kit --scope local` (P1 SPEC Q2). `disable phase-kit@phase-kit-dev --scope local` and `enable phase-kit@phase-kit --scope local` undo it. |
@@ -45,7 +46,7 @@ What the `handover` skill runs at the end of a session, in this order.
 1. Both checks with `check_docs.py`: the templates, then this repository's documents.
 2. Both plugin validations.
 3. The search for positional parameters in skills.
-4. The tests. On Windows, the 2 marked for `W-1` fail as expected until P2. CI runs them on Linux, and on Windows from Git Bash and from PowerShell (`NF-1`). When a script changed, also run them locally in both Windows shells, and say in the handover where each ran.
+4. The tests. CI runs them on Linux, and on Windows from Git Bash and from PowerShell (`NF-1`). When a script changed, also run them locally in both Windows shells, and say in the handover where each ran.
 
 ## Phase rules
 
@@ -63,7 +64,7 @@ Rules `phase-docs` applies when it writes a phase's SPEC.md, on top of the kit's
 - `plugins/phase-kit/CONTRACT.md`: the single source of a project's document structure, IDs, statuses, review gates, git rules and where lessons go. Its fenced `headings`, `header`, `columns` and `gates` blocks are read by `check_docs.py`.
 - `plugins/phase-kit/templates/`: a project's documents. `PROJECT_CLAUDE.md` is the template of a project's CLAUDE.md; it isn't named CLAUDE.md, so Claude Code doesn't load it as instructions here.
 - `plugins/phase-kit/skills/<name>/SKILL.md`: the kit's skills, invoked in projects as `phase-kit:<name>`.
-- `plugins/phase-kit/scripts/`: `check_docs.py`, `deliberate_bugs.py` and `wait_ci.sh`.
+- `plugins/phase-kit/scripts/`: `check_docs.py`, `deliberate_bugs.py` and `wait_ci.py`.
 - `tests/`: the scripts' tests (`test_*.py`, standard `unittest`), run as users run the scripts: as subprocesses. `sample_project.py` builds Plant Water from the templates; `support.py` holds the helpers. Outside the plugin, so installs don't carry them (D-8).
 - `.github/workflows/ci.yml`: CI on pull requests and pushes to `main`. Six jobs: Ubuntu, and Windows in Git Bash and in PowerShell, each with Python 3.9 and the latest. The 3.9 job on Linux runs on Ubuntu 24.04, the last with 3.9.
 - `.gitattributes`: LF line endings in every checkout (`NF-8`), whatever `core.autocrlf` says.

@@ -27,6 +27,7 @@ Filled in by P1.
 
 | Task | Command |
 |---|---|
+| Run the tests with a report, for deliberate bugs | <the test command, filtered to one module or class, that writes JUnit XML or TRX>, with `--results '<where the reports go>'` |
 
 ## Checks
 

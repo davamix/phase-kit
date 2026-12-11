@@ -1,6 +1,6 @@
-"""Tests for deliberate_bugs.py, as 0.1.0 has it, in the behaviour P2 keeps (SPEC §4.3.3). Each test makes a toy
-repository in a temporary folder: src/plants.py, with Windows line endings, and a stand-in test runner that writes
-a JUnit XML report. The bugs file and the output folder are outside the toy repository."""
+"""Tests for deliberate_bugs.py. Each test makes a toy repository in a temporary folder: src/plants.py, with Windows
+line endings, and a stand-in test runner that writes a JUnit XML report. The bugs file and the output folder are
+outside the toy repository."""
 import os
 import pathlib
 import shlex
@@ -8,14 +8,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
-from support import run_script
-
-# W-1 (P1-D5): on Windows, deliberate_bugs.py's bare `bash` is WSL's launcher, not Git Bash, so the test command
-# never runs. The tests whose result depends on it are expected to fail there until P2 finds Git Bash and removes
-# this mark.
-needs_the_test_command = unittest.expectedFailure if os.name == "nt" else (lambda test: test)
+from support import edit, run_script, script
 
 PLANTS = '''"""Plant Water's watering rules: invented, for the deliberate-bugs tests."""
 
@@ -32,42 +28,123 @@ def label(name, place):
     return f"{name} ({place})"
 '''
 
-RUNNER = '''"""A stand-in test runner: runs named checks on src/plants.py and writes reports/junit.xml."""
+RUNNER = '''"""A stand-in test runner: runs named checks on src/plants.py and writes reports/junit.xml.
+
+--trx writes reports/results.trx instead. --classname sets the JUnit cases' class name. If src/plants.py doesn't
+load, the runner crashes, or with --unloaded writes a report whose one failed case is the file, as some runners do:
+named like its class (--unloaded class), or by its path (--unloaded path).
+"""
+import argparse
 import pathlib
 import sys
 import xml.etree.ElementTree as ET
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--trx", action="store_true")
+parser.add_argument("--classname", default="toy.PlantChecks")
+parser.add_argument("--unloaded", choices=["class", "path"])
+args = parser.parse_args()
+pathlib.Path("reports").mkdir(exist_ok=True)
+
+
+def write_junit(cases):
+    """cases: [(class name, name, message or None)]."""
+    suite = ET.Element("testsuite", name="PlantChecks", tests=str(len(cases)))
+    for classname, name, message in cases:
+        case = ET.SubElement(suite, "testcase", classname=classname, name=name)
+        if message:
+            ET.SubElement(case, "failure" if message.startswith("AssertionError") else "error", message=message)
+    ET.ElementTree(suite).write("reports/junit.xml", encoding="utf-8", xml_declaration=True)
+
+
+def write_trx(cases):
+    ns = "{http://microsoft.com/schemas/VisualStudio/TeamTest/2010}"
+    run = ET.Element(ns + "TestRun")
+    results = ET.SubElement(run, ns + "Results")
+    for classname, name, message in cases:
+        result = ET.SubElement(results, ns + "UnitTestResult", testName=f"{classname}.{name}",
+                               outcome="Failed" if message else "Passed")
+        if message:
+            info = ET.SubElement(ET.SubElement(result, ns + "Output"), ns + "ErrorInfo")
+            ET.SubElement(info, ns + "Message").text = message
+    ET.ElementTree(run).write("reports/results.trx", encoding="utf-8", xml_declaration=True)
+
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "src"))
-import plants
+try:
+    import plants
+except Exception as error:
+    if not args.unloaded:
+        raise
+    message = f"{type(error).__name__}: {error}"
+    if args.unloaded == "class":
+        write_junit([(args.classname, args.classname.split(".")[-1], message)])
+    else:
+        write_junit([("", "checks/plant_checks.py", message)])
+    sys.exit(1)
 
 
 def check_needs_water():
-    assert plants.needs_water(days_since=7, interval=7)
+    assert plants.needs_water(days_since=7, interval=7), "7 days since, interval 7"
 
 
 def check_does_not_need_water():
-    assert not plants.needs_water(days_since=2, interval=7)
+    assert not plants.needs_water(days_since=2, interval=7), "2 days since, interval 7"
 
 
 def check_days_until_watering():
-    assert plants.days_until_watering(days_since=2, interval=7) == 5
+    days = plants.days_until_watering(days_since=2, interval=7)
+    assert days == 5, f"{days} days until watering, expected 5"
 
 
-CHECKS = [check_needs_water, check_does_not_need_water, check_days_until_watering]
-suite = ET.Element("testsuite", name="PlantChecks", tests=str(len(CHECKS)))
-failed = 0
-for check in CHECKS:
-    case = ET.SubElement(suite, "testcase", classname="toy.PlantChecks", name=check.__name__)
+cases = []
+for check in [check_needs_water, check_does_not_need_water, check_days_until_watering]:
     try:
         check()
-    except AssertionError as error:
-        failed += 1
-        ET.SubElement(case, "failure", message=repr(error))
+        cases.append((args.classname, check.__name__, None))
+    except Exception as error:
+        cases.append((args.classname, check.__name__, f"{type(error).__name__}: {error}"))
         print("check failed:", check.__name__)
-pathlib.Path("reports").mkdir(exist_ok=True)
-ET.ElementTree(suite).write("reports/junit.xml", encoding="utf-8", xml_declaration=True)
-sys.exit(1 if failed else 0)
+(write_trx if args.trx else write_junit)(cases)
+sys.exit(1 if any(message for _, _, message in cases) else 0)
 '''
+# A real unittest module (P2-D4), run with `python -m unittest`, so that the runner reads unittest's own lines, in the
+# form of the Python running the tests: 3.9's and 3.11's differ (TE-12).
+UNIT_TESTS = '''"""Plant Water's watering rules, as unittest tests: invented, for the deliberate-bugs tests."""
+import pathlib
+import sys
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "src"))
+import plants
+
+
+class PlantTest(unittest.TestCase):
+    def test_needs_water_on_the_day(self):
+        self.assertTrue(plants.needs_water(days_since=7, interval=7), "7 days since, interval 7")
+
+    def test_does_not_need_water_before_the_day(self):
+        for days in (0, 6):
+            with self.subTest(days=days):
+                self.assertFalse(plants.needs_water(days_since=days, interval=7))
+
+    def test_days_until_watering(self):
+        self.assertEqual(plants.days_until_watering(days_since=2, interval=7), 5)
+'''
+TIMEOUT = """=== timeout
+file: src/plants.py
+--- old
+    return days_since >= interval
+--- new
+    raise TimeoutError("Test timed out in 5000ms.")
+"""
+NONE_MAX = """=== none-max
+file: src/plants.py
+--- old
+    return max(interval - days_since, 0)
+--- new
+    return max(interval - days_since, None)
+"""
 
 CAUGHT = """=== caught
 file: src/plants.py
@@ -106,6 +183,67 @@ file: src/missing.py
 --- new
     return days_since > interval
 """
+SYNTAX = """=== syntax
+file: src/plants.py
+--- old
+    return days_since >= interval
+--- new
+    return days_since >=
+"""
+NO_IMPORT = """=== no-import
+file: src/plants.py
+--- old
+def needs_water(days_since, interval):
+--- new
+def needs_water(days_since, interval)
+"""
+# Two bugs that keep the file's size, for Python's bytecode cache (TE-11).
+SAME_SIZE = """=== flipped
+file: src/plants.py
+--- old
+    return days_since >= interval
+--- new
+    return days_since <= interval
+=== plus
+file: src/plants.py
+--- old
+    return max(interval - days_since, 0)
+--- new
+    return max(interval + days_since, 0)
+"""
+OLD_REPORT = """<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="OldChecks" tests="1"><testcase classname="toy.OldChecks" name="check_from_an_old_run">
+<failure message="AssertionError()"/></testcase></testsuite>
+"""
+# TE-13: blank lines around bugs and between blocks aren't part of a bug's text; blank lines inside a block are.
+# `partial` changes part of a line: a blank line kept after its new text would split the line. `inside` holds blank
+# lines within its blocks, and the file ends with a blank line after its new text.
+BLANKS = """# Blank lines here, and around each bug and block, are ignored.
+
+=== partial
+file: src/plants.py
+
+--- old
+    return days_since >=
+
+--- new
+    return days_since >
+
+
+=== inside
+file: src/plants.py
+--- old
+    return max(interval - days_since, 0)
+
+
+def label
+--- new
+    return max(interval - days_since, 0) + 1
+
+
+def label
+
+"""
 
 
 class DeliberateBugsTest(unittest.TestCase):
@@ -116,7 +254,13 @@ class DeliberateBugsTest(unittest.TestCase):
         self.repo, self.out, self.bugs = base / "toy", base / "out", base / "bugs.txt"
         (self.repo / "src").mkdir(parents=True)
         (self.repo / "src" / "plants.py").write_bytes(PLANTS.replace("\n", "\r\n").encode("utf-8"))
+        # Written a minute ago, as a project's files usually are: a bug's write then never waits for the clock's
+        # next second (TE-11), and only the restore after a quick command does.
+        a_minute_ago = time.time() - 60
+        os.utime(self.repo / "src" / "plants.py", (a_minute_ago, a_minute_ago))
         (self.repo / "run_tests.py").write_bytes(RUNNER.encode("utf-8"))
+        (self.repo / "unit_tests").mkdir()
+        (self.repo / "unit_tests" / "test_plants.py").write_bytes(UNIT_TESTS.encode("utf-8"))
         subprocess.run([shutil.which("git"), "init", "-q", str(self.repo)], check=True, stdin=subprocess.DEVNULL)
         self.before = self.snapshot()
         # run starts the command with `bash -c`: Python's path is quoted, with forward slashes for Git Bash. -B keeps
@@ -136,6 +280,21 @@ class DeliberateBugsTest(unittest.TestCase):
         self.bugs.write_bytes("".join(bugs).encode("utf-8"))
         return run_script("deliberate_bugs.py", "run", str(self.bugs), str(self.out), self.command, cwd=self.repo)
 
+    def run_bugs_with(self, environment, *bugs, command=None):
+        """As run_bugs, with these environment variables changed: a value of None removes the variable."""
+        self.bugs.write_bytes("".join(bugs).encode("utf-8"))
+        env = dict(os.environ)
+        for name, value in environment.items():
+            env.pop(name, None)
+            if value is not None:
+                env[name] = value
+        return subprocess.run(
+            [sys.executable, "-I", str(script("deliberate_bugs.py")), "run", str(self.bugs), str(self.out),
+             command or self.command],
+            cwd=str(self.repo), env=env, stdin=subprocess.DEVNULL, capture_output=True,
+            text=True, encoding="utf-8", errors="replace", timeout=120,
+        )
+
     def line(self, result, bug):
         lines = [line for line in result.stdout.splitlines() if line.startswith(bug + ": ")]
         self.assertEqual(len(lines), 1, f"no single line for {bug} in:\n{result.stdout}{result.stderr}")
@@ -148,14 +307,12 @@ class DeliberateBugsTest(unittest.TestCase):
 
 
 class Results(DeliberateBugsTest):
-    @needs_the_test_command
     def test_a_bug_a_check_catches(self):
         result = self.run_bugs(CAUGHT)
         self.assertEqual(self.line(result, "caught"), "caught: caught by PlantChecks > check_needs_water; restored")
         self.assertIn("caught 1 of 1", result.stdout)
         self.assert_left_as_before()
 
-    @needs_the_test_command
     def test_a_bug_no_check_catches(self):
         result = self.run_bugs(NOT_CAUGHT)
         self.assertEqual(self.line(result, "not-caught"), "not-caught: NOT CAUGHT; restored")
@@ -175,6 +332,268 @@ class Results(DeliberateBugsTest):
         result = self.run_bugs(NO_FILE)
         self.assertEqual(self.line(result, "no-file"), "no-file: not applied (no file src/missing.py); restored")
         self.assert_left_as_before()
+
+
+class FindingBash(DeliberateBugsTest):
+    """SPEC §4.3.1: PHASE_KIT_BASH, else on Windows the Git Bash next to git, else bash from PATH (NF-1, D-3)."""
+
+    def assert_nothing_ran(self, result):
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "", "no bug should be applied")
+        self.assertFalse(self.out.exists(), "nothing should run before Bash is found")
+        self.assert_left_as_before()
+
+    def test_phase_kit_bash_naming_a_missing_file_is_refused(self):
+        missing = str(self.repo.parent / "no-bash-here" / "bash.exe")
+        result = self.run_bugs_with({"PHASE_KIT_BASH": missing}, CAUGHT)
+        self.assertIn("PHASE_KIT_BASH", result.stderr)
+        self.assertIn(missing, result.stderr)
+        self.assert_nothing_ran(result)
+
+    def test_phase_kit_bash_names_the_program_that_runs_the_command(self):
+        # Python stands in for Bash: it runs the command as `python -c <command>`, so a command written in Python
+        # runs only if the variable was used. It keeps Python from writing bytecode, as -B does (FB-25).
+        command = ("import runpy, sys; sys.dont_write_bytecode = True; "
+                   "runpy.run_path('run_tests.py', run_name='__main__')")
+        result = self.run_bugs_with({"PHASE_KIT_BASH": sys.executable}, CAUGHT, NOT_CAUGHT, command=command)
+        self.assertEqual(self.line(result, "caught"), "caught: caught by PlantChecks > check_needs_water; restored")
+        self.assertEqual(self.line(result, "not-caught"), "not-caught: NOT CAUGHT; restored")
+        self.assert_left_as_before()
+
+    def test_with_no_bash_to_find_no_bug_is_applied(self):
+        # An empty PATH: on Windows git can't be found, so neither can its Git Bash; elsewhere bash can't be found.
+        result = self.run_bugs_with({"PATH": "", "PHASE_KIT_BASH": None}, CAUGHT)
+        if os.name == "nt":
+            self.assertIn("Git Bash not found: install Git for Windows, or set PHASE_KIT_BASH to bash.exe's full path",
+                          result.stderr)
+        else:
+            self.assertIn("bash not found", result.stderr)
+            self.assertIn("PHASE_KIT_BASH", result.stderr)
+        self.assert_nothing_ran(result)
+
+
+class FirstRun(DeliberateBugsTest):
+    """SPEC §4.3.2: a run before any bug (TE-3), and --by-exit-code (TE-9)."""
+
+    def test_a_passing_first_run_comes_first(self):
+        result = self.run_bugs(CAUGHT)
+        self.assertRegex(result.stdout.splitlines()[0], r"^first run: passed \(exit 0, \d+ s\)$")
+        self.assertTrue((self.out / "first-run.log").is_file())
+
+    def test_a_command_that_fails_before_any_bug_applies_no_bug(self):
+        edit(self.repo / "src" / "plants.py", "days_since >= interval", "days_since > interval")
+        self.before = self.snapshot()
+        result = self.run_bugs(NOT_CAUGHT, NOT_ONCE)
+        log = self.out / "first-run.log"
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.splitlines(),
+                         [f"first run: FAILED (exit 1): the tests must pass before any bug; see {log}"])
+        self.assertIn("check failed: check_needs_water", log.read_text(encoding="utf-8"))
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["first-run.log"])
+        self.assert_left_as_before()
+
+    def test_by_exit_code_a_failing_command_without_tests_catches_a_bug(self):
+        # A check without tests, as a type check would be: Python compiles the file, and writes no report.
+        check = 'compile(open("src/plants.py", encoding="utf-8").read(), "plants.py", "exec")'
+        command = f"{shlex.quote(sys.executable.replace(os.sep, '/'))} -I -B -c {shlex.quote(check)}"
+        self.bugs.write_bytes((SYNTAX + NOT_CAUGHT).encode("utf-8"))
+        result = run_script("deliberate_bugs.py", "run", str(self.bugs), str(self.out), command, "--by-exit-code",
+                            cwd=self.repo)
+        self.assertEqual(self.line(result, "syntax"), "syntax: caught by the exit code (exit 1); restored")
+        self.assertEqual(self.line(result, "not-caught"), "not-caught: NOT CAUGHT; restored")
+        self.assertIn("caught 1 of 2", result.stdout)
+        self.assertEqual(result.returncode, 1)
+        self.assert_left_as_before()
+
+    def test_without_by_exit_code_a_failure_with_no_test_is_not_a_catch(self):
+        result = self.run_bugs(SYNTAX)
+        self.assertTrue(self.line(result, "syntax").startswith("syntax: failed with no failing test found (exit 1"))
+        self.assertEqual(result.returncode, 1)
+        self.assert_left_as_before()
+
+
+class ExitCode(DeliberateBugsTest):
+    """SPEC §4.2 and §4.3.6: 0 only when every bug was applied and caught (TE-5)."""
+
+    def test_every_bug_caught_exits_0(self):
+        result = self.run_bugs(CAUGHT)
+        self.assertIn("caught 1 of 1", result.stdout)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_a_bug_not_caught_exits_1(self):
+        result = self.run_bugs(CAUGHT, NOT_CAUGHT)
+        self.assertIn("caught 1 of 2", result.stdout)
+        self.assertEqual(result.returncode, 1)
+
+    def test_a_bug_not_applied_exits_1(self):
+        result = self.run_bugs(CAUGHT, NOT_ONCE)
+        self.assertIn("caught 1 of 2", result.stdout)
+        self.assertEqual(result.returncode, 1)
+
+
+class OwnReports(DeliberateBugsTest):
+    """SPEC §4.3.4: a bug is credited only with the reports its own run wrote or changed (TE-4)."""
+
+    def test_a_bug_with_no_report_is_not_credited_with_the_previous_bugs_report(self):
+        result = self.run_bugs(CAUGHT, NO_IMPORT)
+        self.assertEqual(self.line(result, "caught"), "caught: caught by PlantChecks > check_needs_water; restored")
+        self.assertTrue(self.line(result, "no-import").startswith("no-import: failed with no failing test found"))
+        self.assertIn("SyntaxError", (self.out / "no-import.log").read_text(encoding="utf-8"))
+        self.assert_left_as_before()
+
+    def test_a_failing_report_left_from_an_old_run_is_not_credited(self):
+        old = self.repo / "reports" / "old-run.xml"
+        old.parent.mkdir()
+        old.write_bytes(OLD_REPORT.encode("utf-8"))
+        # Its time is in the future, so that only what the run changed, not timing, keeps it out.
+        future = time.time() + 30
+        os.utime(old, (future, future))
+        result = self.run_bugs(NO_IMPORT)
+        self.assertTrue(self.line(result, "no-import").startswith("no-import: failed with no failing test found"))
+        self.assertNotIn("check_from_an_old_run", result.stdout)
+        self.assert_left_as_before()
+
+
+class Timestamps(DeliberateBugsTest):
+    """SPEC §4.3.3: each write of a bug's file lands in a later whole second than the one before it (TE-11)."""
+
+    def test_python_never_runs_a_bugs_bytecode_after_its_file_is_restored(self):
+        plants = self.repo / "src" / "plants.py"
+        # Written just now, so that the bug's write, not only the restore, can fall in the same second as the last.
+        os.utime(plants, None)
+        second_before = plants.stat().st_mtime_ns // 10**9
+        # Without -B, Python writes bytecode for src/plants.py, which it trusts while the file's size and its
+        # modification time in whole seconds are unchanged (FB-25). The command takes well under a second.
+        python = shlex.quote(sys.executable.replace(os.sep, "/"))
+        self.command = f"{python} -I run_tests.py"
+        result = self.run_bugs(SAME_SIZE)
+        after = subprocess.run([sys.executable, "-I", "run_tests.py"], cwd=str(self.repo), stdin=subprocess.DEVNULL,
+                               capture_output=True, text=True)
+        self.assertEqual(self.line(result, "flipped"),
+                         "flipped: caught by PlantChecks > check_does_not_need_water; restored")
+        self.assertEqual(self.line(result, "plus"), "plus: caught by PlantChecks > check_days_until_watering; restored")
+        self.assertEqual(after.returncode, 0, "a run after the restore used a bug's bytecode:\n" + after.stdout)
+        self.assertGreater(plants.stat().st_mtime_ns // 10**9, second_before)
+        self.assertTrue(any((self.repo / "src" / "__pycache__").glob("plants.*.pyc")), "Python wrote no bytecode")
+        files = {name: data for name, data in self.snapshot().items() if "__pycache__" not in name}
+        self.assertEqual(files, self.before)
+
+
+class ReadingFailures(DeliberateBugsTest):
+    """SPEC §4.3.5: each catching test's first line (TE-6), files that didn't load (TE-7), class names that are file
+    paths (TE-8), and unittest's lines, never its summary line (TE-12)."""
+
+    def under(self, result, bug):
+        """The indented lines under a bug's line."""
+        lines = result.stdout.splitlines()
+        start = lines.index(self.line(result, bug)) + 1
+        found = []
+        for line in lines[start:]:
+            if not line.startswith("  "):
+                break
+            found.append(line)
+        return found
+
+    def test_each_catching_tests_first_line_from_junit(self):
+        result = self.run_bugs(CAUGHT, NONE_MAX)
+        self.assertEqual(self.under(result, "caught"),
+                         ["  PlantChecks > check_needs_water: AssertionError: 7 days since, interval 7"])
+        self.assertEqual(self.under(result, "none-max"), [
+            "  PlantChecks > check_days_until_watering: TypeError: '>' not supported between instances of"
+            " 'NoneType' and 'int'"])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assert_left_as_before()
+
+    def test_each_catching_tests_first_line_from_trx(self):
+        self.command += " --trx"
+        result = self.run_bugs(CAUGHT)
+        self.assertEqual(self.line(result, "caught"), "caught: caught by toy.PlantChecks.check_needs_water; restored")
+        self.assertEqual(self.under(result, "caught"),
+                         ["  toy.PlantChecks.check_needs_water: AssertionError: 7 days since, interval 7"])
+        self.assert_left_as_before()
+
+    def test_a_timeout_is_shown_as_it_is(self):
+        result = self.run_bugs(TIMEOUT)
+        self.assertEqual(self.line(result, "timeout"),
+                         "timeout: caught by PlantChecks > check_needs_water; PlantChecks > check_does_not_need_water;"
+                         " restored")
+        self.assertEqual(self.under(result, "timeout"), [
+            "  PlantChecks > check_needs_water: TimeoutError: Test timed out in 5000ms.",
+            "  PlantChecks > check_does_not_need_water: TimeoutError: Test timed out in 5000ms.",
+        ])
+        self.assert_left_as_before()
+
+    def test_by_exit_code_still_shows_the_failing_tests(self):
+        self.bugs.write_bytes(CAUGHT.encode("utf-8"))
+        result = run_script("deliberate_bugs.py", "run", str(self.bugs), str(self.out), self.command,
+                            "--by-exit-code", cwd=self.repo)
+        self.assertEqual(self.line(result, "caught"), "caught: caught by the exit code (exit 1); restored")
+        self.assertEqual(self.under(result, "caught"),
+                         ["  PlantChecks > check_needs_water: AssertionError: 7 days since, interval 7"])
+
+    def test_a_case_named_like_its_class_is_a_file_that_did_not_load(self):
+        self.command += " --unloaded class"
+        result = self.run_bugs(NO_IMPORT)
+        self.assertEqual(self.line(result, "no-import"),
+                         "no-import: failed with no failing test found (exit 1; a file didn't load: toy.PlantChecks;"
+                         f" see {self.out / 'no-import.log'}); restored")
+        self.assertEqual(self.under(result, "no-import"), [])
+        self.assertEqual(result.returncode, 1)
+        self.assert_left_as_before()
+
+    def test_a_case_named_by_a_file_path_is_a_file_that_did_not_load(self):
+        self.command += " --unloaded path"
+        result = self.run_bugs(NO_IMPORT)
+        self.assertEqual(self.line(result, "no-import"),
+                         "no-import: failed with no failing test found (exit 1; a file didn't load:"
+                         f" checks/plant_checks.py; see {self.out / 'no-import.log'}); restored")
+        self.assert_left_as_before()
+
+    def test_a_class_name_that_is_a_file_path_keeps_its_files_name(self):
+        command = self.command
+        for number, classname in enumerate(("checks/plant_checks.test.py", "checks\\plant_checks.test.py")):
+            with self.subTest(classname=classname):
+                self.out = self.out.with_name(f"out-{number}")
+                self.command = f"{command} --classname {shlex.quote(classname)}"
+                result = self.run_bugs(CAUGHT)
+                self.assertEqual(self.line(result, "caught"),
+                                 "caught: caught by plant_checks.test.py > check_needs_water; restored")
+                self.assert_left_as_before()
+
+    def test_unittest_for_real(self):
+        # Python's own unittest, as this Python writes its lines: FAIL: and ERROR: name each failing test, a
+        # subtest's parameters follow the brackets, and FAILED (failures=1) names none.
+        python = shlex.quote(sys.executable.replace(os.sep, "/"))
+        self.command = f"{python} -I -B -m unittest discover -s unit_tests"
+        flipped = SAME_SIZE.split("=== plus")[0]
+        result = self.run_bugs(CAUGHT, flipped, NONE_MAX, NO_IMPORT)
+        self.assertEqual(self.line(result, "caught"), "caught: caught by PlantTest > test_needs_water_on_the_day; restored")
+        self.assertEqual(self.under(result, "caught"), [
+            "  PlantTest > test_needs_water_on_the_day: AssertionError: False is not true : 7 days since, interval 7"])
+        self.assertEqual(self.line(result, "flipped"),
+                         "flipped: caught by PlantTest > test_does_not_need_water_before_the_day; restored")
+        self.assertEqual(self.under(result, "flipped"),
+                         ["  PlantTest > test_does_not_need_water_before_the_day: AssertionError: True is not false"])
+        self.assertEqual(self.line(result, "none-max"), "none-max: caught by PlantTest > test_days_until_watering; restored")
+        self.assertEqual(self.under(result, "none-max"), [
+            "  PlantTest > test_days_until_watering: TypeError: '>' not supported between instances of 'NoneType'"
+            " and 'int'"])
+        self.assertEqual(self.line(result, "no-import"),
+                         "no-import: failed with no failing test found (exit 1; a file didn't load: test_plants;"
+                         f" see {self.out / 'no-import.log'}); restored")
+        self.assertNotIn("(failures=", result.stdout)
+        self.assertNotIn("(errors=", result.stdout)
+        self.assertEqual(result.returncode, 1)
+        self.assert_left_as_before()
+
+    def test_a_long_first_line_is_cut_at_160_characters(self):
+        long_message = "x" * 200
+        bug = CAUGHT.replace("    return days_since > interval",
+                             f"    raise AssertionError({long_message!r})")
+        result = self.run_bugs(bug)
+        cut = ("AssertionError: " + long_message)[:160]
+        self.assertEqual(self.under(result, "caught"),
+                         [f"  PlantChecks > check_needs_water: {cut}", f"  PlantChecks > check_does_not_need_water: {cut}"])
 
 
 class Restoring(DeliberateBugsTest):
@@ -211,6 +630,27 @@ class BugsFiles(DeliberateBugsTest):
         self.assertEqual(result.returncode, 1)
         self.assertIn("a bug ID is empty, repeated", result.stderr)
         self.assertIn("'caught'", result.stderr)
+        self.assertFalse(self.out.exists(), "nothing should run before the bugs file is read")
+        self.assert_left_as_before()
+
+    def test_blank_lines_that_end_a_block_are_not_part_of_the_bug(self):
+        # The command prints the file first, so each bug's log shows the file as the bug left it.
+        self.command = "cat src/plants.py && " + self.command
+        result = self.run_bugs(BLANKS)
+        self.assertEqual(self.line(result, "partial"), "partial: caught by PlantChecks > check_needs_water; restored")
+        self.assertEqual(self.line(result, "inside"),
+                         "inside: caught by PlantChecks > check_days_until_watering; restored")
+        self.assertIn(b"    return days_since > interval\r\n\r\n\r\ndef days_until_watering",
+                      (self.out / "partial.log").read_bytes())
+        self.assertIn(b"    return max(interval - days_since, 0) + 1\r\n\r\n\r\ndef label(name, place):",
+                      (self.out / "inside.log").read_bytes())
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assert_left_as_before()
+
+    def test_a_bugs_file_with_no_bug_is_refused(self):
+        result = self.run_bugs("# Bugs to come.\n\n")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("no bugs in", result.stderr)
         self.assertFalse(self.out.exists(), "nothing should run before the bugs file is read")
         self.assert_left_as_before()
 
