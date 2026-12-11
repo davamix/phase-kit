@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.8, agreed |
+| **Status** | v0.9, agreed |
 | **Last updated** | 2026-12-11 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
 
@@ -281,7 +281,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | WF-9 | Links in a pull request's description are full addresses on the code host, never relative paths. | Agreed | — |
 | WF-10 | Each manual check in a phase SPEC says who makes it, Claude or the user, and when: before the pull request, or during its review. `handover` asks for the user's checks that come before the pull request, and waits for them (Q6). | Agreed | — |
 | WF-11 | `phase-close` moves every answered question of the phase's SPEC to its answered table, without a new version. | Agreed | — |
-| WF-12 | A phase SPEC agreed without changes keeps its version; only its status changes to `Ready`. | Agreed | — |
+| WF-12 | A phase SPEC agreed without changes keeps its version: its status changes to `Ready`, and its questions answered as their draft assumptions move to its answered table. Any other change raises the version. | Agreed | — |
 | WF-13 | The brief template shows what its "Repository" section means with an example. `project-init` asks once whether the repository is public, and never takes the kit's own repository as the project's. | Agreed | — |
 | WF-14 | When the user agrees a phase SPEC and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit. | Agreed | — |
 | WF-15 | CI runs once for a phase's pull request: `handover` commits before opening it, and `phase-close` records the pull request's link on `main`. | Agreed | — |
@@ -446,6 +446,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.9 | 2026-12-11 | From the P4 spec review (P4 Q1): `WF-12` says what "agreed without changes" means. Questions answered as their draft assumptions move to the SPEC's answered table, and the version stays; any other change raises it. |
 | 0.8 | 2026-12-11 | From the work on P3, agreed, for 0.2.0: `FB-28` accepted, as `TE-13`: a blank line that ends a bugs file's block isn't part of the bug's text. |
 | 0.7 | 2026-12-11 | From the work on P1, both agreed, for 0.2.0: `FB-26` accepted, as `TE-12`: the runner never takes a summary line for a failing test, and it reads `unittest`'s failure lines. `FB-27` accepted, as `WF-17`: `handover` uses a pull request that the phase opened early as a draft. §4.3's rule 1 names the runner's console formats among what the core may know. |
 | 0.6 | 2026-12-10 | From the P1 spec review: `FB-25` accepted, as `TE-11`, agreed, for 0.2.0: each write of a bug's file lands in a later whole second than the one before, so no cache serves the bug's code after the restore. |
