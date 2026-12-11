@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Not started |
+| **Status** | In progress: T1, measuring how this branch's kit loads in VS Code |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p3-contract-2` |
 | **Last session** | 2026-12-11 |
@@ -30,7 +30,7 @@ Start or continue phase P3 (Contract 2) of phase-kit.
 
 ## Current state
 
-Not started. SPEC.md v0.2 is `Ready`: its review answered Q1 to Q3 as drafted. This repository follows contract 1, and the installed phase-kit 0.1.0 drives the work.
+Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1). SPEC.md v0.2 is `Ready`. This repository follows contract 1, and the installed phase-kit 0.1.0 drives the work until T3.
 
 ## Next steps
 
