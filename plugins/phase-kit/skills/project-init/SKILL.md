@@ -17,7 +17,7 @@ Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §1–§5 first: the docum
 
 1. **Check the folder.** It must be the new project's root.
    - If `docs/SPECIFICATION.md` or `CLAUDE.md` exists already, stop and say so. Never overwrite them.
-   - If its git remote (`git remote -v`) is the kit's own repository, stop and say so: the project needs a repository of its own.
+   - If its git remote (`git remote -v`) is the kit's own repository, stop and say so: the project needs a repository of its own. Say how to go on: remove that remote, or point it at the project's repository, then run this skill again.
    - Anything else already there (a README, a licence, a `.gitignore`, a `.gitattributes`, the brief) stays.
    - If it isn't a git repository yet, run `git init -b main`.
 2. **Read the brief, then ask what it leaves open,** in one round of at most four questions (AskUserQuestion), and only what changes the scope or can't be assumed. Ask in this order, skipping each one the brief already answers:
@@ -27,7 +27,7 @@ Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §1–§5 first: the docum
    4. **Who uses it,** and the platform and devices it runs on.
    5. **The one open point that changes the scope most,** if there is one.
 
-   When more than four are open, the last ones become questions in specification §8, with their draft assumptions, like every other open point. The first three have no place in the specification, so they always fit in the round. Don't ask about the tech stack: `plan-draft` settles it once the specification is agreed. A stack the brief asks for becomes a constraint in §7, with Source `Requested`.
+   The user's answers count as part of the brief: a requirement one of them asks for has Source `Requested`. A requirement that comes only from a draft assumption, taken without the user's answer, stays `Proposed`. When more than four are open, the last ones become questions in specification §8, with their draft assumptions, like every other open point. The first three have no place in the specification, so they always fit in the round. Don't ask about the tech stack: `plan-draft` settles it once the specification is agreed. A stack the brief asks for becomes a constraint in §7, with Source `Requested`.
 3. **Read the target, where it can be read.** If the brief names a device or an environment that is connected or installed (a phone over adb, an SDK, a runtime), read its facts for §3: model, OS version, screen. Say how and when they were read. What can't be read now becomes a question, not a guess.
 4. **Write `docs/SPECIFICATION.md`** from [the template](${CLAUDE_PLUGIN_ROOT}/templates/SPECIFICATION.md): version v0.1, status `v0.1, draft for review`, today's date. Fill every section from the brief:
    - **Requirements** (CONTRACT.md §11): one behaviour each, testable, with numbers. Group them by area, each area with its own ID prefix of two or three capital letters, listed in §5's table; non-functional ones are `NF-n` in §7.

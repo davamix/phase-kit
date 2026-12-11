@@ -58,6 +58,8 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P5-D14 | 2026-12-11 | `project-init` step 1, on the kit's remote, also says how to go on: remove that remote, or point it at the project's repository, then run the skill again. | T7's try d stopped as it should, and its session asked for the way out. | To review |
+| P5-D15 | 2026-12-11 | `project-init` step 2: the user's answers count as part of the brief, so a requirement one asks for has Source `Requested`; a requirement that comes only from a draft assumption stays `Proposed`. | In T7, tries b and c both asked which Source such a requirement gets. CONTRACT.md §3 says `Requested` is "asked for by the user, in the brief or in a review". | To review |
 
 ## Known issues
 
@@ -86,6 +88,16 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-11 (T4 to T7)
+
+- Done: T4, `project-init`; T5, `plan-draft` and `phase-close`; T6, the README.
+- T7, `try-kit` on `project-init`: four `claude -p` sessions with this branch's kit (`--plugin-dir`, `--add-dir`), each in a new scratch folder with a brief about an invented app, Bike Log. Each prompt gave every answer, and forbade pushing, a remote, and writing outside its folder. A `-p` session can't show AskUserQuestion's dialog, so each wrote down its round instead.
+  - **a, five points open** (no Repository, Review gates, Kit feedback or users in the brief): a round of four in Q3's order (repository, gates, kit feedback, who uses it); the scope's open point went to §8. CLAUDE.md's `on` line, the kit feedback file from the template, a README with no status and the plan as plain text, `.gitattributes` with its two rules; `check_docs.py` clean. The session added two `KF-n` items on its own, the rule in CLAUDE.md's line at work.
+  - **b, kit feedback off and a note about the machine** in the brief: no question about kit feedback, the `off` line, no file. The note about `python3` was proposed for the user level and not written; Environment records `python`.
+  - **c, the kit's repository in the brief:** the session asked where the project lives instead, and never used the kit's address.
+  - **d, the kit's repository as the folder's remote:** stopped at step 1, wrote nothing (P5-D14 adds the way out).
+  - **Found:** in a, b and c, step 8 still asked whether to create the repository, though step 2's answer already said "to be created later": a second question about it (`WF-13`). The SPEC says step 8 asks that, so the change waits for Daniel (deviation gate). Tries b and c also asked which Source an answered question's requirement gets (P5-D15).
 
 ### 2026-12-11 (T1 to T3)
 
