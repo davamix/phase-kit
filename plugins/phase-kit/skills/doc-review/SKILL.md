@@ -7,7 +7,7 @@ description: Apply a review round to a phase-kit project's specification (docs/S
 
 Input: the user's answers, usually in the conversation ("Q1: yes. Q4: move them. TR-5: discard it. Add …"). Answers about `Qn` or requirement IDs are for the specification; answers about `PQ-n`, `D-n`, `W-n`, phases or skills are for the plan. A phase's SPEC.md is reviewed with the `phase-docs` skill instead.
 
-The IDs, their sources and the gates are in [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §3 and §5. Check CLAUDE.md's Process line first: if the project follows another contract version than CONTRACT.md's, stop and say so.
+The IDs, their sources and the gates are in [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §3 and §5. Check CLAUDE.md's Process line first. If the project follows an older contract than CONTRACT.md's, stop: offer to move it as CONTRACT.md §12 says, and move it only with the user's go-ahead. If it follows a newer one, stop and say the kit needs updating.
 
 ## Steps
 

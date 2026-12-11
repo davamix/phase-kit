@@ -7,6 +7,8 @@ description: Close a phase of a phase-kit project once its pull request is merge
 
 Input: a phase ID, e.g. `P3`. If none is given, take it from the merged pull request or the current branch. The phases and their folders are in plan §5.1.
 
+Check CLAUDE.md's Process line first. If the project follows an older contract than [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md), stop: offer to move it as CONTRACT.md §12 says, and move it only with the user's go-ahead. If it follows a newer one, stop and say the kit needs updating.
+
 **Scripts:** `<python>` is Python's command from CLAUDE.md's Environment.
 
 ## Steps

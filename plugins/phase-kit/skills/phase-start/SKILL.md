@@ -17,7 +17,7 @@ Input: a phase ID, e.g. `P3`. The phases and their folders are in plan §5.1 (`d
 2. **Check that the phase can start.**
    - In plan §5.1, every dependency must be `Done`. If one isn't, stop and say so: work can still go ahead with the fakes SPEC.md names, if the user agrees, or if the gates are all off and SPEC.md names the fakes.
    - SPEC.md's status must be `Ready`. If it is a draft, follow the `phase-spec` gate as `phase-docs` says.
-   - Check CLAUDE.md's Process line: if the project follows another contract version than [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md), stop and say so.
+   - Check CLAUDE.md's Process line. If the project follows an older contract than [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md), stop: offer to move it as CONTRACT.md §12 says, and move it only with the user's go-ahead. If it follows a newer one, stop and say the kit needs updating.
 3. **Set up the branch,** `phase/pN-<name>`, where `<name>` is the folder's name without its `PN-` prefix. Run `git fetch origin` first.
    - **If the branch exists,** switch to it, or to its worktree, and go to step 5.
    - **Otherwise, this is the first session.** Mark the phase in progress on `main` first, so the branch starts from that commit:

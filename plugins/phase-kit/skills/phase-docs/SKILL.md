@@ -7,7 +7,7 @@ description: Write the SPEC.md and HANDOVER.md of a phase-kit project's phase fr
 
 Input: a phase ID, e.g. `P3`. The phases, their folders (`docs/phases/PN-<name>/`) and their dependencies are in plan §5.1. If the plan doesn't exist yet, stop: `plan-draft` writes it once the specification is agreed.
 
-Check CLAUDE.md's Process line first: if the project follows another contract version than [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md), stop and say so. The review gates are in the same section.
+Check CLAUDE.md's Process line first. If the project follows an older contract than [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md), stop: offer to move it as CONTRACT.md §12 says, and move it only with the user's go-ahead. If it follows a newer one, stop and say the kit needs updating. The review gates are in the same section.
 
 ## Steps
 

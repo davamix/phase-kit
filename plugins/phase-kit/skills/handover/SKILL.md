@@ -10,6 +10,7 @@ description: End-of-session routine for a phase of a phase-kit project. It runs 
 ## Steps
 
 1. **Run the checks** in CLAUDE.md's "Checks" section, in its order and under its conditions (for example: device tests only when UI code changed since their last full run). If the section is still empty, say so, and run what the phase's SPEC §8 names.
+   - **The contract first:** check CLAUDE.md's Process line. If the project follows an older contract than [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md), stop: offer to move it as CONTRACT.md §12 says, and move it only with the user's go-ahead. If it follows a newer one, stop and say the kit needs updating.
    - **Keep each command's exit code.** Don't pipe a build into `grep` or `tail` and chain the next step with `&&`: the pipe returns the last command's code, so the next step runs after a failed build. Write the output to a file and read the file instead.
    - Note the results exactly: counts, failures, and the device or environment for each. Never call something passing unless it ran and passed. If only documents changed since a full run passed, don't run it again: say which commit it ran on.
 2. **Push decisions up.**
