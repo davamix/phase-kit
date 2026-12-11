@@ -48,7 +48,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | `phase-close`: the release's check, the pull request's link, the `phase-spec` gate; `release`: no build, a change on seeing the notes |
 | T5 | Done | `phase-docs`, `phase-start` and the README's gates section |
 | T6 | Done | Try repository `davamix/phase-kit-try`; Plant Water's P2 from start to close, P3's documents, review and start, in five sessions; P4-D9 to P4-D13 from them |
-| T7 | To do | |
+| T7 | Done | Plant Water's P3, release 1.0's last phase, from its tasks to its close, in three sessions: `v1.0.0` published; P4-D14 and P4-D15 from them |
 | T8 | To do | |
 
 ## Decisions and deviations
@@ -62,6 +62,8 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P4-D11 | 2026-12-11 | `handover`'s next steps for a complete phase say who merges as a condition of the `pr` gate, as the prompt does. | T6's second session: P2's handover assumed the gate was on, and that session's prompt turned it off. `DO-9`'s reason holds for the next steps too. | To review |
 | P4-D12 | 2026-12-11 | In a release's last phase, `phase-docs` replaces the end of the prompt's point 5, instead of adding to it: "…if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close." | T6's third session: added to the template's "…merges it once CI passes, and closes the phase", it contradicted itself. SPEC §4.2's wording is a suggestion; this one says what `RL-4` needs. | To review |
 | P4-D13 | 2026-12-11 | `phase-start` gives a kit template's path in the conversation only, and never writes it into the project's files. | T6's fourth session wrote the template's absolute path into P3's handover. With an installed kit, that path is in the user's folder and can hold their name (`NF-5`), which Q2 meant to keep out of the repository. | To review |
+| P4-D14 | 2026-12-11 | `release`'s "Before" allows the `Open` wiring items the release's last phase completes: its `phase-close`, after the release, marks them `Done`. | T7: under `RL-4`'s order, "no `Open` item for this release" can't hold before `phase-close` runs, so the two skills blocked each other (`W-2` in Plant Water). | To review |
+| P4-D15 | 2026-12-11 | A release's record goes straight to `main` with no new version (CONTRACT.md §1, §6), and `release` gives the Releases row's form, `X.Y.Z (<date>, tag vX.Y.Z, commit <short sha>)`. | T7: once the record comes after the merge (`RL-4`), the contract said neither where it goes nor whether it raises the specification's version. | To review |
 
 ## Known issues
 

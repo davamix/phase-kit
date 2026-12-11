@@ -27,7 +27,7 @@ The templates live in the kit (`templates/`). A project doesn't copy them.
 
 **Precedence.** The specification, then the plan, then a phase SPEC. A problem found in a higher document is fixed there first, with a new version, and then flows down.
 
-**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria and register updates don't need a new version. Nor does a phase SPEC agreed without changes, its questions all answered as their draft assumptions: its status changes to `Ready`, and the questions move to its answered table. Any other change raises the version.
+**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria, register updates and a release's record don't need a new version. Nor does a phase SPEC agreed without changes, its questions all answered as their draft assumptions: its status changes to `Ready`, and the questions move to its answered table. Any other change raises the version.
 
 ## 2. Required structure
 
@@ -290,7 +290,7 @@ A stop before a step ends when the user asks for that step, which they can do in
 
 - `main` always builds and passes CI.
 - Each phase is built on its own branch, `phase/pN-<name>`, where `<name>` is the phase folder's name without its `PN-` prefix. The branch is created from `main` with `--no-track` and pushed with `-u`, so a plain `git push` never pushes to `main`. Phases running in parallel use separate git worktrees.
-- **Straight to `main`:** every version of the specification, the plan and a phase SPEC (one made during implementation too, then merged into the phase branch); phase status changes; the pending-wiring register; the closing edits after a phase is merged.
+- **Straight to `main`:** every version of the specification, the plan and a phase SPEC (one made during implementation too, then merged into the phase branch); phase status changes; the pending-wiring register; a release's record, once it is published; the closing edits after a phase is merged.
 - **On the phase branch:** the code, the tests and every HANDOVER.md update until the merge.
 - A phase is merged through a pull request with green CI, as a merge commit (`gh pr merge --merge`). The `pr` gate decides who merges.
 - CI runs on pull requests and on pushes to `main`. A push to a phase branch that has no pull request yet starts no run.

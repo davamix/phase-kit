@@ -15,7 +15,7 @@ CLAUDE.md's "Release" section says how this project's release is built and check
 
 - The release's changes are merged into `main`, the last phase's pull request included, and CI passed there. That phase stays open: `phase-close` closes it after this skill, once the release is published (CONTRACT.md §7).
 - The release's acceptance record (`docs/phases/PN-<name>/ACCEPTANCE.md`) says every requirement passes, or the user has said which may wait.
-- Plan §5.4 has no `Open` wiring item for this release.
+- Plan §5.4 has no `Open` wiring item for this release, apart from those the last phase completes (its SPEC §2.2 and its merged handover say which): its `phase-close`, after this skill, marks them `Done`.
 - The version is set where CLAUDE.md says, to `X.Y.Z`, with anything else the platform requires raised (a build number, a version code). If not, that change goes through a pull request first.
 - Whatever signing needs is in place, as CLAUDE.md says. **Never print a secret,** or put it in a command line, a file in the repository or a commit.
 
@@ -38,7 +38,7 @@ Work in a scratch folder outside the repository for everything that isn't in it:
 
 6. **Check what was published:** download the assets into `<scratch>/release/download` (`gh release download vX.Y.Z -D <folder> --clobber`) and compare their SHA-256 with the notes. `gh release view vX.Y.Z --json isDraft,isPrerelease,assets` must show the release published, not a pre-release unless asked, with every asset.
 7. **Try it over the previous release,** as CLAUDE.md's install or upgrade check says: install or deploy the downloaded artifact where the previous version runs, and check the version, that the user's data is kept, and anything the release notes promise.
-8. **Record it:** CLAUDE.md's status line, the specification's header row **Releases** with the date, and whatever phase or document asked for the release. Then `phase-close` closes the release's last phase: it checks the release is published, and ticks its done criteria after the merge.
+8. **Record it,** straight on `main`, with no new version of any document (CONTRACT.md §1, §6): CLAUDE.md's status line, the specification's header row **Releases**, where the new release goes after those before it as `X.Y.Z (<date>, tag vX.Y.Z, commit <short sha>)`, and whatever document asked for the release. Commit with `Record release X.Y.Z`, and push. Then `phase-close` closes the release's last phase: it checks the release is published, and ticks its done criteria after the merge.
 
 ## Release notes template
 
