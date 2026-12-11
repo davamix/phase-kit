@@ -1,5 +1,6 @@
-"""Tests for check_docs.py, as 0.1.0 has it (SPEC §4.3.2): the templates and the sample project pass, each kind of
-error and warning is found, and --list-assumed lists what was taken without review."""
+"""Tests for check_docs.py: the templates and the sample project pass, each kind of error and warning is found, and
+--list-assumed lists what was taken without review. P1 SPEC §4.3.2 lists 0.1.0's checks; P3 SPEC §6.1 adds
+contract 2's."""
 import pathlib
 import re
 import tempfile
@@ -15,6 +16,8 @@ P1_HANDOVER = "docs/phases/P1-foundation/HANDOVER.md"
 P2_SPEC = "docs/phases/P2-watering/SPEC.md"
 P2_HANDOVER = "docs/phases/P2-watering/HANDOVER.md"
 CLEAN = "0 error(s), 0 warning(s)"
+OPEN_QUESTIONS = "| # | Question | Draft assumption |\n|---|---|---|\n"
+OPEN_QUESTION = "| Q2 | Does a plant moved indoors keep its interval? | Yes, until the user changes it. |\n"
 
 
 class CheckDocsTest(unittest.TestCase):
@@ -158,6 +161,20 @@ class FindsInThePhases(CheckDocsTest):
         root = self.project()
         edit(root / P1_SPEC, "| ID | Task |", "| Task | ID |")
         self.error(root, P1_SPEC, "table under '7. Tasks' has columns ['Task', 'ID'], expected ['ID', 'Task']")
+
+    def test_an_open_question_in_a_done_phase(self):
+        # CT-8: P1 is Done in the sample plan.
+        root = self.project()
+        edit(root / P1_SPEC, OPEN_QUESTIONS, OPEN_QUESTIONS + OPEN_QUESTION)
+        self.warning(root, P1_SPEC, "Q2 is still open, but P1 is Done: answer it, and move it to §9.1")
+
+    def test_an_open_question_in_a_phase_in_progress(self):
+        # CT-8 warns only for Done phases: P2 is In progress in the sample plan.
+        root = self.project()
+        edit(root / P2_SPEC, OPEN_QUESTIONS, OPEN_QUESTIONS + OPEN_QUESTION)
+        result = self.check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(CLEAN, result.stdout)
 
 
 class FindsInClaudeMd(CheckDocsTest):

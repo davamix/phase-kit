@@ -32,12 +32,13 @@ Start or continue phase P3 (Contract 2) of phase-kit.
 
 Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1). SPEC.md v0.2 is `Ready`.
 
+- **T2 is done:** `check_docs.py` warns about a question still open in the SPEC of a `Done` phase (`CT-8`). The tests: 33, all passing, apart from the 2 marked for `W-1`, which fail as expected on Windows.
 - **T1 is done:** the main checkout's folder is switched to `phase-kit-dev`, and sessions there, in VS Code and in the CLI, load this branch's working copy of the kit. Its skills are still 0.1.0's, and the repository follows contract 1, until T3.
 - **Draft pull request:** [#2](https://github.com/davamix/phase-kit/pull/2) is open, so CI runs on every push (P3-D6). Its six jobs passed on `a99cc10`.
 
 ## Next steps
 
-1. T2: in `check_docs.py`, a warning for each question still open in the SPEC of a phase that plan §5.1 marks `Done` (`CT-8`, SPEC §4.3.3), with tests in `tests/test_check_docs.py`.
+1. T3, contract 2 (SPEC §4.3.1 to §4.3.3 and §4.3.6): CONTRACT.md, the templates, `check_docs.py`'s version messages and For check, the sample project, and tests. Commit it, but push it only with T4 (P3-D5).
 
 ## Tasks
 
@@ -46,7 +47,7 @@ The task IDs come from SPEC.md §7.
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | VS Code and the CLI, in the main checkout switched to `phase-kit-dev`, load this branch's kit (session log). Draft pull request [#2](https://github.com/davamix/phase-kit/pull/2). |
-| T2 | To do | |
+| T2 | Done | `check_docs.py` warns for each question still open in a `Done` phase's SPEC (`CT-8`); 2 new tests. Their deliberate bugs come in T7. |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -79,6 +80,12 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 ## Session log
 
 Newest first.
+
+### 2026-12-11, T2
+
+- `check_docs.py`: `check_phase_spec` takes the plan's phases, and warns for each row of "9. Open questions" in the SPEC of a phase whose status is `Done`: "Q2 is still open, but P1 is Done: answer it, and move it to §9.1" (`CT-8`).
+- Tests, in `test_check_docs.py`: an open question in P1, `Done` in the sample plan, gives the warning, with exit 0; the same in P2, `In progress`, gives nothing. Run before the change, the first failed and the second passed.
+- The tests: 33 run on Windows, from Git Bash and from PowerShell, Python 3.12.8. All pass, apart from the 2 marked for `W-1`, which fail as expected.
 
 ### 2026-12-11, T1
 

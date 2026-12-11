@@ -8,8 +8,8 @@
     python3 -I check_docs.py --templates            check the kit's own templates against the contract
 
 It reads the required headings, header rows and table columns from the fenced blocks in CONTRACT.md, then checks
-IDs, statuses, phase folders, requirement coverage, the pending-wiring register, the contract version and the
-CLAUDE.md budget. It prints one ERROR or WARN line per finding, then a summary, and exits 1 if there is an error.
+IDs, statuses, phase folders, requirement coverage, the pending-wiring register, questions left open in Done
+phases, the contract version and the CLAUDE.md budget. It prints one ERROR or WARN line per finding, then a summary, and exits 1 if there is an error.
 Standard library only; Python 3.9 or later.
 """
 import argparse
@@ -433,7 +433,9 @@ def phase_of(doc):
     return match.group(1) if match else None
 
 
-def check_phase_spec(doc, report):
+def check_phase_spec(doc, report, phases=None):
+    """A phase SPEC's status and IDs. phases is the plan's {phase: (folder, status, line)}, to find open questions
+    in Done phases (CT-8)."""
     phase = phase_of(doc)
     status = doc.header_value("Status") or ""
     if not re.fullmatch(r"(Draft|Ready),? v\d+\.\d+.*", status):
@@ -450,6 +452,10 @@ def check_phase_spec(doc, report):
         if table:
             questions += first_cells(doc, table, "#")
     unique(doc, questions, "question", report, r"Q\d+")
+    still_open = table_at(doc, "9. Open questions")
+    if still_open and phase and (phases or {}).get(phase, (None, None, None))[1] == "Done":
+        for line, question in first_cells(doc, still_open, "#"):
+            report.warn(doc.where(line), f"{question} is still open, but {phase} is Done: answer it, and move it to §9.1")
 
 
 def check_handover(doc, w_ids, report):
@@ -531,14 +537,14 @@ def check_project(root, contract, report):
     if "CLAUDE.md" in docs:
         check_claude(docs["CLAUDE.md"], contract, report)
     active = check_spec(docs["docs/SPECIFICATION.md"], report) if "docs/SPECIFICATION.md" in docs else set()
-    w_ids = None
+    phases, w_ids = {}, None
     if "docs/IMPLEMENTATION_PLAN.md" in docs:
-        _, w_ids = check_plan(docs["docs/IMPLEMENTATION_PLAN.md"], root, contract, report)
+        phases, w_ids = check_plan(docs["docs/IMPLEMENTATION_PLAN.md"], root, contract, report)
         if "docs/SPECIFICATION.md" in docs:
             check_coverage(docs["docs/SPECIFICATION.md"], active, docs["docs/IMPLEMENTATION_PLAN.md"], report)
     for rel, doc in sorted(docs.items()):
         if fnmatch.fnmatch(rel, "docs/phases/*/SPEC.md"):
-            check_phase_spec(doc, report)
+            check_phase_spec(doc, report, phases)
             if not (doc.path.parent / "HANDOVER.md").is_file():
                 report.error(rel, "has no HANDOVER.md beside it")
         elif fnmatch.fnmatch(rel, "docs/phases/*/HANDOVER.md"):
