@@ -16,7 +16,7 @@ This repository is a Claude Code plugin marketplace. It holds the core plugin, `
 
 ## Skills
 
-The installed kit's skills drive the work here, as `phase-kit:<name>`: `project-init`, `doc-review`, `plan-draft`, `phase-docs`, `phase-start`, `handover`, `phase-close`, `deliberate-bugs`, `release`. To run the version in this repository instead, start Claude Code with `claude --plugin-dir ./plugins/phase-kit`: do so to try a skill a phase has changed.
+The kit being built drives the work here (plan §6.1), as `phase-kit:<name>`: `project-init`, `doc-review`, `plan-draft`, `phase-docs`, `phase-start`, `handover`, `phase-close`, `deliberate-bugs`, `release`. This repository follows its contract, which can be newer than the installed kit's, and then the installed kit stops here. In VS Code, a folder switched to the `phase-kit-dev` marketplace loads it (Commands, Environment); in the terminal, start Claude Code with `claude --plugin-dir ./plugins/phase-kit`. A session in another worktree loads the working copy the junction points to: to try a branch's changed skill there, use `--plugin-dir` with that worktree's `plugins/phase-kit`.
 
 This project's own skills, in `.claude/skills/` (plan §7):
 
@@ -94,7 +94,7 @@ How a release of the kit is made, for the `release` skill.
 ## Environment
 
 - **Daniel's PC:** Windows 11, VS Code with Claude Code, PowerShell 7 and Git Bash. Python is `python`; `python3` can be a Store shortcut there.
-- **The kit being built, in VS Code on the PC:** the `phase-kit-dev` marketplace, `F:\Development\phase-kit-dev`, whose `plugins\phase-kit` is a junction to this checkout's (P1 SPEC Q2). It loads only in folders switched to it (Commands). Remove the junction with `cmd /c rmdir`, never with a recursive delete.
+- **The kit being built, in VS Code on the PC:** the `phase-kit-dev` marketplace, `F:\Development\phase-kit-dev`, whose `plugins\phase-kit` is a junction to this checkout's (P1 SPEC Q2). It loads only in folders switched to it (Commands). The main checkout, `F:\Development\phase-kit`, is switched to it from P3 on (P3 SPEC Q1), so it loads whatever branch that checkout is on. Remove the junction with `cmd /c rmdir`, never with a recursive delete.
 - **Cloud sessions:** Linux, with Python as `python3` and the `claude` CLI. They can push branches to this repository, but not tags.
 - **GitHub CLI:** `gh`, signed in as davamix on the PC.
 

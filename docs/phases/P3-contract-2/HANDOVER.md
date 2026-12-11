@@ -33,14 +33,15 @@ Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1).
 
 - **This repository follows contract 2** (T4), on this branch: CLAUDE.md, the plan's Kit row and §6, and the "For later phases" section in the three handovers, P1's filled with Daniel's agreement. `check_docs.py` passes on it, and on the templates.
 - **The contract and the checker** (T3): CONTRACT.md is contract 2, with "For later phases" and §12, "Contract versions"; the templates follow it. `check_docs.py` names an older project's version and §12, asks for a kit update on a newer one, checks the new section's For column, and warns about questions left open in `Done` phases (T2).
-- **The skills** (T4): six of them check the contract first, and offer the move on an older one. Still to do in T5: what `handover`, `phase-close` and `phase-docs` do with the new section.
+- **The skills** (T4, T5): six of them check the contract first, and offer the move on an older one. `handover` adds rows to "For later phases", `phase-close` completes it and moves answered questions to §9.1, and `phase-docs` takes earlier phases' lessons from it. Not yet tried on a scratch project: T6.
+- **CLAUDE.md and the README** (T5): the kit being built drives the work here, and the main checkout loads it; an older project is offered the move. CLAUDE.md is at 10.0 KB of its 12 KB.
 - **Loading the kit** (T1): the main checkout's folder is switched to `phase-kit-dev`, and sessions there, in VS Code and in the CLI, load this branch's working copy of the kit.
 - **Tests:** 38, all passing, apart from the 2 marked for `W-1`, which fail as expected on Windows.
 - **Draft pull request:** [#2](https://github.com/davamix/phase-kit/pull/2), so CI runs on every push (P3-D6).
 
 ## Next steps
 
-1. T5 (SPEC §4.3.4): in `handover`, a step-4 bullet that adds to "For later phases"; in `phase-close`, moving answered questions to §9.1 (`WF-11`), completing the section, and the lesson destination "a later phase" (`LS-2`); in `phase-docs`, step 4 takes earlier phases' lessons from that section of every `Done` phase (`WF-16`, `DO-2`), and step 6 starts it empty. Then CLAUDE.md's Skills paragraph and Environment line, and the README's sentence on contract versions (SPEC §4.1).
+1. T6, `try-kit` (SPEC §6.2): build a contract-1 scratch project with `main`'s `tests/sample_project.py` (from a detached worktree on `origin/main`, while `main` is still on contract 1). Let a skill of this branch's kit meet it: it stops and offers the move. Move it, and check it with this branch's `check_docs.py`. Then, on the moved project, try `phase-docs` (writing P3's documents from P1's "For later phases"), `handover` (adding a row) and `phase-close` (completing the section and moving an answered question).
 
 ## Tasks
 
@@ -52,7 +53,7 @@ The task IDs come from SPEC.md §7.
 | T2 | Done | `check_docs.py` warns for each question still open in a `Done` phase's SPEC (`CT-8`); 2 new tests. Their deliberate bugs come in T7. |
 | T3 | Done | Contract 2: CONTRACT.md, the templates, `check_docs.py`'s version messages and For check, the sample project; 6 new or changed tests. Committed, not pushed: this repository's own check fails until T4 (P3-D5). |
 | T4 | Done | The six skills' contract check; a new `claude -p` session on this branch's kit stopped at `phase-start` and offered the move. This repository moved to contract 2 with Daniel's go-ahead (P3-D7). T3 and T4 pushed together. |
-| T5 | To do | |
+| T5 | Done | `handover` adds to "For later phases"; `phase-close` moves answered questions, completes the section and routes lessons to a later phase; `phase-docs` takes lessons from the section. CLAUDE.md's Skills and Environment, and the README. Tried in T6. |
 | T6 | To do | |
 | T7 | To do | |
 
@@ -93,6 +94,14 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-11, T5
+
+- `handover`, step 4: a "For later phases" bullet, after "Known issues and Pending wiring": what the session found that a later phase needs, one row each, and a connection left to make goes to pending wiring instead.
+- `phase-close`, step 3: answered questions move to SPEC §9.1, without a new version (`WF-11`); the handover's "For later phases" is completed from the SPEC's "Out of scope" and §4.5 and the handover's decisions, known issues and session log (`WF-16`). Step 6: a lesson for a named later phase, or `Any`, becomes a row there (`LS-2`), worded apart from the project-skill destination just above it.
+- `phase-docs`, step 4: lessons come from the "For later phases" of every `Done` phase, the rows for this phase or `Any`, instead of three sections of each dependency's handover (`WF-16`, `DO-2`). Step 6: the new handover's section starts empty, or with what the phase already knows.
+- CLAUDE.md: the Skills paragraph says the kit being built drives the work, how it loads, and the worktree caveat; the Environment line says the main checkout is switched from P3 on. README: an older project is offered the move, with a link to §12.
+- Checks: both `check_docs.py` runs, both validations and the search for positional parameters pass. Only skills and documents changed since the tests last ran, on `e5de595`.
 
 ### 2026-12-11, T4
 

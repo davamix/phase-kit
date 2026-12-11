@@ -29,6 +29,7 @@ description: End-of-session routine for a phase of a phase-kit project. It runs 
    - **Tasks:** each one's status. With a pull request open, the last task is `In review`.
    - **Decisions and deviations:** a row for each new decision, with the next free `PN-Dn`. Review: `—` when it settles a point SPEC.md left open, `To review` when it was taken with a review gate off or the user should see it.
    - **Known issues** and **Pending wiring:** keep them current. A new wiring item gets ID `—` and the phase it is for, or `—`.
+   - **For later phases:** add what this session found that a later phase needs: a decision, a limit, something left out of scope, a pitfall. One row each: For (a phase ID, several, or `Any`), What (the knowledge itself, in a sentence or two), Where (the exact place that says more: a file and section, or an ID). A connection left to make is pending wiring instead (CONTRACT.md §9).
    - **How to verify:** the commands and manual steps that check the current state.
    - **Session log:** a new entry at the top: what was done, the deliberate bugs and the tests that caught them, anything worth knowing.
    - **What the session left behind:** if it changed a device, an emulator or a service (a permission, a setting, test data), say whether it was put back.

@@ -16,7 +16,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
 3. **Read the code it builds on:** only the merged code this phase uses, the interfaces from its dependencies, and the shared files it will touch.
 4. **Take over what earlier phases left.** A session implementing this phase reads only this phase's documents, so whatever it needs from elsewhere goes into SPEC §2.2, naming its source:
    - **Pending wiring:** from plan §5.4, every `Open` row whose For is this phase, and every row with For `—` that falls inside this phase's scope. Say which this phase completes and which it leaves. Don't scan other handovers for wiring: §5.4 is the register.
-   - **Lessons:** for each phase this one depends on, and their dependencies in turn, read three sections of its HANDOVER.md: "Decisions and deviations", "Known issues" and "Pending wiring". Do the same for every `Done` phase in the same layer, even when it isn't a dependency: a UI phase reads the other UI phases, whose test helpers, code patterns and pitfalls apply here too.
+   - **Lessons:** read the "For later phases" section of every `Done` phase's HANDOVER.md, and take the rows whose For names this phase or `Any` (CONTRACT.md §9). Follow a row's Where only for what the row itself doesn't say. Don't search the other sections of earlier handovers: `phase-close` puts in this section everything a later phase needs.
    - Carry over only what applies: the wiring to complete or leave, pitfalls that will affect this phase's code or tests, decisions that change how the interfaces it uses behave. Quote or summarise each, with its source (`P3-D2`, `P5 handover`).
    - A lesson that applies to every phase belongs in CLAUDE.md, or in a project skill (CONTRACT.md §9). If you find one that isn't there, propose it.
 5. **Write SPEC.md** from [the template](${CLAUDE_PLUGIN_ROOT}/templates/phase/SPEC.md) into the phase folder, filling every section:
@@ -33,6 +33,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
    - Status `Not started`, every task `To do`, next step `T1`.
    - **The prompt:** fill in the phase's ID, name, folder, branch and the project's name. Point 4 holds the phase's own notes: a device that must be connected, fakes to use while a dependency isn't merged.
    - **Pending wiring:** the items from step 4 that this phase will leave for later, if already known.
+   - **For later phases:** the template's empty table, or rows for what the phase already knows it leaves for a later one, such as its SPEC's "Out of scope".
 7. **Update the plan:** the phase's status in §5.1 becomes `Spec draft`. Status changes need no new plan version.
 8. **Check, commit, push:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"` with Python's command from CLAUDE.md's Environment, and fix every error. Commit to `main` with `PN spec v0.1: <phase name>` and push. If this working copy is on another phase's branch, commit from a worktree on `origin/main` instead.
 9. **Next, by the `phase-spec` gate:**

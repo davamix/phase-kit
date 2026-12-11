@@ -98,7 +98,7 @@ The skills run it after every document change. It checks the required headings, 
 ## Versions
 
 - **The plugin** follows semantic versioning, tagged `vX.Y.Z`.
-- **The contract** has its own version, which changes only when the documents' structure changes in a way existing projects would need to follow. A project records it in CLAUDE.md and the plan's header, and the skills stop when it differs from the kit's.
+- **The contract** has its own version, which changes only when the documents' structure changes in a way existing projects would need to follow. A project records it in CLAUDE.md and the plan's header, and the skills stop when it differs from the kit's. When a project is older, they offer to move it, as [CONTRACT.md](plugins/phase-kit/CONTRACT.md) §12 says, and move it only with your go-ahead.
 
 ## Developing the kit
 
