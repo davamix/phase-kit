@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.2 |
+| **Status** | Ready v0.3 |
 | **Phase** | P2, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P1 |
 | **Branch** | `phase/p2-scripts` |
@@ -49,11 +49,11 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
   - "`wait_ci.py`: with a stand-in for `gh`."
   - "Deliberate bugs on the kit's own scripts: new tests that pass at once are shown able to fail with the kit's runner (`TE-1`)."
   - "Skills can't be unit-tested. Each phase that changes a skill tries it in a session that loads the kit being built, on a scratch project made with `SK-1`, and its handover says what was tried."
-- **Plan §5.1, parallel work** (PQ-3: P2 runs beside P3, each in its own worktree):
+- **Plan §5.1, parallel work** (plan v0.7: "P2 starts once P3 is merged, and P4 waits for P2 to be done"):
   - "P2 owns `deliberate_bugs.py`, `wait_ci.py` and the `deliberate-bugs` skill; P3 owns `check_docs.py` and CONTRACT.md during its phase. A change to a file another phase owns is listed line by line in both SPECs: P2 changes only the lines of `handover` that start the CI wait, and one Commands row of the CLAUDE.md template."
   - "Each script has its own test file, so P2 and P3 don't edit the same tests."
-  - "P2 merges `main` into its branch after P3 is merged, which also brings its handover to contract 2."
-- **Plan §6.1:** "From P3 on, sessions load the kit being built. Once this repository follows contract 2, the installed 0.1.0 stops on it (`CT-3`). Until then, the installed kit drives the work."
+  - "P2's branch starts from `main` after P3 is merged, so its handover follows contract 2 from the start."
+- **Plan §6.1:** "From P3 on, sessions load the kit being built. Once this repository follows contract 2, the installed 0.1.0 stops on it (`CT-3`). […] In VS Code, the `phase-kit-dev` junction serves the main checkout's kit, so P3 is built in the main checkout, on its branch (P3 Q1). P2 follows it there, since P4 waits for P2: with one phase at a time, the junction serves the branch being built."
 - **Plan §7:**
   - `SK-1`, `try-kit`: "Builds a scratch project from the kit's templates in a temporary folder, and runs the kit being built on it: the checker, a skill's steps, a deliberate-bugs run."
   - `SK-2`, `kit-bugs`: "Runs deliberate bugs on this repository's own tests. Until P2, it needs a `unittest` wrapper that prints `FAILED <test id>` (`FB-26`) and, on Windows, a runner that starts Git Bash; P2 removes both."
@@ -84,8 +84,15 @@ From P1 (Test harness), all in its [HANDOVER.md](../P1-test-harness/HANDOVER.md)
   - In P1's T8, a one-line bug in the CRLF test never used the runner's conversion of LF to CRLF, so that test's bug spans two lines. Keep it that way.
   - Bugs files hold backslashes: write them with the Write tool, not a heredoc, whose backslashes Claude's Bash tool changes (`kit-bugs`, step 1).
   - The tests run the scripts as subprocesses with `python -I` (P1-D1), each in its own temporary folder, with the output folder outside the toy repository.
-- **Trying a changed skill** (P1 SPEC Q2, and `try-kit`): in VS Code, the `phase-kit-dev` marketplace loads the kit through a junction to the main checkout, `F:\Development\phase-kit`. A session in P2's worktree therefore loads the main checkout's kit, not this branch's. To try this branch's skills, start `claude --plugin-dir <worktree>/plugins/phase-kit` in the scratch project, or follow the SKILL.md from the worktree in the session itself. To try `deliberate_bugs.py`, make a toy repository like the tests' (`try-kit`, step 2).
-- **A draft pull request** (P1 T5): CI runs only on pull requests and on `main`, so P1 opened its pull request as a draft early. The installed `handover` then tries to create a second one (`FB-27`). P4 fixes that (`WF-17`). Until then, update the draft by hand at the end (§4.5, P2-D6).
+- **Trying a changed skill** (P1 SPEC Q2, and `try-kit`): in VS Code, the `phase-kit-dev` marketplace loads the kit through a junction to the main checkout, `F:\Development\phase-kit`. P2 is built there, on its branch, so a new session there loads this branch's kit, P2's changed skills included (plan v0.7 §6.1). To try them on a scratch project, use `try-kit`'s new-session way, or follow the SKILL.md in the session itself. To try `deliberate_bugs.py`, make a toy repository like the tests' (`try-kit`, step 2).
+- **A draft pull request** (P1 T5): CI runs only on pull requests and on `main`, so P1 opened its pull request as a draft early. The installed `handover` then tries to create a second one (`FB-27`). P4 fixes that (`WF-17`). Until then, update the draft by hand at the end (§4.5, P2-D6). P3 did the same: marking its pull request ready started no CI run.
+
+From P3 (Contract 2), its [HANDOVER.md](../P3-contract-2/HANDOVER.md)'s "For later phases", the rows for P2 and `Any`:
+
+- **The kit being built:** `main` follows contract 2, where the installed 0.1.0 stops; P2's sessions load the kit being built, in the main checkout. If a session there lists no `phase-kit` skills, check the `phase-kit-dev` junction first: it disappeared once between sessions. A session whose skills came from the installed kit stops here: start a new one in the main checkout.
+- **`FB-28`, for the runner P2 owns:** `deliberate_bugs.py` keeps a blank line after a `--- new` block as part of the new text, so a bug that changes part of a line splits it, and the syntax error counts as a catch. It waits for triage, before T1. Until it is fixed, bugs files have no blank lines (`kit-bugs`, step 1).
+- **New sessions on a scratch project:** a `claude -p` session can't read the kit's files outside its folder: start it with `--plugin-dir` and `--add-dir`, both `<checkout>/plugins/phase-kit` (`try-kit`).
+- **Shared lines:** P3 added the contract check as the first bullet of `handover`'s step 1, and a "For later phases" bullet in its step 4. P2's two lines, the "Scripts" line and step 3's "Wait for CI", are as P1 left them.
 
 ## 3. Scope
 
@@ -308,10 +315,10 @@ The steps stay. They change where the runner changed, and gain what `TE-10` asks
 
 - **Software:** Python's standard library only, in the scripts and the tests. git everywhere, and on Windows Git for Windows, for its Bash. `gh` for `wait_ci.py`, never started by the tests, which use a stand-in.
 - **From P1:** `tests/support.py` (`run_script`, `script`, `edit`), unchanged; CI's six jobs; `try-kit` and `kit-bugs`.
-- **P3, in parallel:**
-  - The shared files of §4.1 are changed only on the lines listed.
-  - Once P3 is merged, P2 merges `main` into its branch and gives its HANDOVER.md the "For later phases" section that contract 2 requires.
-  - From then on, P2's sessions load the kit being built: the installed 0.1.0 stops on a contract-2 repository.
+- **P3, merged on 2026-12-11:**
+  - This repository follows contract 2. P2's branch starts from it, with this phase's HANDOVER.md already holding its "For later phases" section.
+  - The installed 0.1.0 stops on a contract-2 repository, so P2's sessions load the kit being built, in the main checkout.
+  - The shared files of §4.1 still change only on the lines listed: P4 changes `handover` and the CLAUDE.md template later.
 
 ### 4.5 Decisions made in this phase
 
@@ -412,5 +419,6 @@ The checks that must all pass before the phase is merged.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.3 | 2026-12-11 | After P3's merge, Daniel's decision (plan v0.7): P2 is built in the main checkout, not a worktree, and P4 waits for it. §2.1 quotes plan v0.7; §2.2 takes P3's "For later phases" rows for P2 and `Any`, `FB-28` to triage before T1 among them; §4.4 says P3 is merged. |
 | 0.2 | 2026-12-11 | Review: agreed, Ready. Q1 to Q4 answered as drafted; D-3 quoted from plan v0.5, where `PHASE_KIT_BASH` works on every system (Q1). T1 still measures Q2. |
 | 0.1 | 2026-12-11 | First draft |

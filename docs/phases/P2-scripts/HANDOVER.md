@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p2-scripts` |
 | **Last session** | 2026-12-11 |
 
@@ -16,13 +16,13 @@ Paste this prompt into a new Claude Code session to start or continue the phase.
 ```text
 Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit.
 
-1. Use the phase-kit:phase-start skill for P2. Read only docs/phases/P2-scripts/HANDOVER.md and SPEC.md; they contain everything needed.
+1. Use the phase-kit:phase-start skill for P2. Read only docs/phases/P2-scripts/HANDOVER.md and SPEC.md; they contain everything needed. If "Next steps" starts with the triage of FB-28, do it with me first, before the phase starts.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p2-scripts. Commit after each task, once the checks pass.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
 4. Notes for this phase:
-   - P2 works in its own git worktree (plan PQ-3, §6.1), such as F:\Development\phase-kit-p2, beside the phases that follow P3. P3 was merged on 2026-12-11, so P2's branch starts from a main on contract 2, with this handover's "For later phases" section already there.
-   - The installed phase-kit 0.1.0 stops on contract 2, so P2's sessions load the kit being built: switch the worktree's folder to the phase-kit-dev marketplace, which serves the main checkout's kit, or start Claude Code with `claude --plugin-dir <worktree>/plugins/phase-kit` (P3 handover, "For later phases").
-   - To try this branch's skills, use `claude --plugin-dir <worktree>/plugins/phase-kit`, or follow the SKILL.md in this session: in VS Code, the phase-kit-dev marketplace loads the main checkout's kit, not this worktree's (SPEC §2.2).
+   - P2 is built in the main checkout, F:\Development\phase-kit, on its branch, as P3 was: P4 waits for P2 (plan v0.7 §6.1). That folder is switched to the phase-kit-dev marketplace, so sessions there load this branch's kit, P2's changed skills included. Documents for main go through a temporary worktree on origin/main.
+   - The installed phase-kit 0.1.0 stops on this repository's contract 2. If a session in the main checkout lists no phase-kit skills, check the phase-kit-dev junction first (SPEC §2.2).
+   - To try a changed skill on a scratch project, use try-kit's new-session way (SPEC §2.2).
    - Deliberate bugs: the kit-bugs skill, with its old steps until T2 and T5 are committed, then the branch's own runner (SPEC §4.3.9).
    - The pull request is a draft from T1. The installed handover skill would create a second one (FB-27): at its pull request step, update the draft with `gh pr edit --body-file` and `gh pr ready` instead (P2-D6).
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; with the pr gate on, wait for me to merge it.
@@ -30,11 +30,12 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
 
 ## Current state
 
-Not started. SPEC.md v0.2 is `Ready`: its review answered Q1 to Q4 as drafted. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
+Not started. SPEC.md v0.3 is `Ready`. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
 
 ## Next steps
 
-1. Start the phase with `phase-start`, in its own worktree, then run T1: the measurements of Git Bash started from Python, on Daniel's PC from both shells. Then push the branch and open the draft pull request.
+1. **Triage `FB-28` with Daniel, before the phase starts.** It is in docs/FEEDBACK.md, and is about `deliberate_bugs.py`, which P2 owns (SPEC §2.2). Show it with a suggested decision and the requirement it would become. Apply his answer with `doc-review`: the specification, then the plan's coverage, then the register, all on `main`. If it is accepted for P2, bring this SPEC in line with `phase-docs`: a new version, with the fix and its test in a task's scope.
+2. Start the phase with `phase-start` in the main checkout, which creates the branch there (plan v0.7 §6.1). Then T1: the measurements of Git Bash started from Python, on Daniel's PC from both shells. Then push the branch and open the draft pull request.
 
 ## Tasks
 
@@ -86,6 +87,10 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-11, after P3's close
+
+- Daniel's decision: P2 starts now, built in the main checkout, and P4 waits for it (plan v0.7). SPEC v0.3 says so, and takes P3's "For later phases" rows for P2 and `Any`. `FB-28` is triaged first, in P2's first session.
 
 ### 2026-12-11
 
