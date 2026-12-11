@@ -30,11 +30,11 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
 
 ## Current state
 
-In progress, from T1. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
+In progress: T1 done, T2 next. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
 
 ## Next steps
 
-1. T1: the measurements of Git Bash started from Python, on Daniel's PC from both shells. Then open the draft pull request (P2-D6).
+1. T2: finding Bash (SPEC §4.3.1) and `PHASE_KIT_BASH`, `W-1`'s marks removed, with tests. CI's Windows jobs must pass on the draft pull request.
 
 ## Tasks
 
@@ -42,7 +42,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | Q2 measured: yes, from both shells (session log). Draft pull request opened. |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |
@@ -91,6 +91,11 @@ Newest first.
 ### 2026-12-11, P2's first session
 
 - `FB-28` triaged with Daniel before the phase started: accepted as `TE-13`, for T3 (specification v0.8, plan v0.8, SPEC v0.4, all on `main`). P2 marked in progress on `main`; branch created in the main checkout.
+- T1, the measurements for Q2, on Daniel's PC with Python 3.12.8 and Git 2.47.1.windows.1. A throwaway probe in the session's scratchpad found Bash as SPEC §4.3.1 says, then ran 14 commands the way the runner runs them: `[<bash>, "-c", <command>]`, no stdin, output to a log read as UTF-8. Run from Git Bash and from PowerShell, with the same result:
+  - `git --exec-path` is `C:/Program Files/Git/mingw64/libexec/git-core`; three folders up, `bin/bash.exe` exists.
+  - All 14 commands passed from both shells: single and double quotes; `$` expanded in double quotes and kept in single quotes; a pipe into `grep`; backslashes inside quotes; a quoted Windows path with spaces, with backslashes in double or single quotes, and with forward slashes; `grep` and `tee` on PATH; a glob; a double quote inside the command; exit code 3 passed through; UTF-8 output; `python` resolves to the caller's own Python; `git` resolves.
+  - `shutil.which("bash")` differs by shell: from PowerShell it is `C:\windows\system32\bash.EXE`, WSL's launcher; from Git Bash, Git's `usr\bin\bash.EXE`. Neither is what a bare `bash` starts (P1 measured System32's in both), so the runner never looks Bash up by name on Windows, as D-3 says.
+  - Q2 settled: yes. Git's `bin/bash.exe -c`, started from Python, runs a command unchanged from both shells, with Git's tools on its PATH. The design stands; `phase-close` records Q2 as measured.
 
 ### 2026-12-11, after P3's close
 
