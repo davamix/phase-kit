@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P2, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P1 |
 | **Branch** | `phase/p2-scripts` |
@@ -31,7 +31,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
 | TE-10 | The `deliberate-bugs` skill says to check that each catching test fits its bug, to build a test's state inside the test, and to record in CLAUDE.md's Commands the test command that writes a report. | The skill's steps, and one row in the CLAUDE.md template's Commands. This repository's CLAUDE.md gets its own row. |
 | TE-11 | Each write of a bug's file, the bug and the restore, lands in a later whole second than the file's previous write, the runner waiting if needed. So a cache that checks a file's modification time, such as Python's `__pycache__`, never serves the bug's code once the file is restored. The file's original modification time isn't put back: tools that rebuild only what is newer than its output, such as `make`, would then keep the bug's build. | The runner checks each write's modification time, and waits and writes again if needed (§4.3.3). |
 | TE-12 | The runner reads a console line as a failing test only when the line names one: a summary line such as `FAILED (failures=1)` never does. Its common console formats (`TE-2`) include Python's `unittest`, whose `FAIL:` and `ERROR:` lines name each failing test. A test module that didn't load counts as a file, as `TE-7` says. | A console name never starts with `(`. The runner reads `unittest`'s lines in their Python 3.9 form and their 3.11+ form. |
-| NF-1 | Windows first: every script and skill works on Windows 11 from Git Bash and from PowerShell, as well as on macOS and Linux. A script that runs a project's command finds its shell explicitly, never by a bare name the system may resolve to another program. | Git Bash is found from `git --exec-path` (D-3), and `PHASE_KIT_BASH` overrides it (Q1). `wait_ci.py` finds `git` and `gh` by their full paths. The tests run in CI from both Windows shells. |
+| NF-1 | Windows first: every script and skill works on Windows 11 from Git Bash and from PowerShell, as well as on macOS and Linux. A script that runs a project's command finds its shell explicitly, never by a bare name the system may resolve to another program. | Git Bash is found from `git --exec-path` (D-3), and `PHASE_KIT_BASH` overrides it on every system (Q1). `wait_ci.py` finds `git` and `gh` by their full paths. The tests run in CI from both Windows shells. |
 | WF-6, the CI wait | `handover` ends a session: the checks from CLAUDE.md, the handover, commit and push. When the done criteria pass, it opens the pull request and waits for CI on its commit. | `wait_ci.py` replaces `wait_ci.sh` (D-2), and `handover`'s two lines that start it use Python. The rest of `WF-6` belongs to P4. |
 
 ### 2.1 Quoted from the specification and the plan
@@ -42,7 +42,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
 - **Dependencies** (`NF-2`): "The scripts need only Python 3.9 or later with its standard library, git, and the GitHub CLI for pull requests, CI and releases."
 - **Test data** (`NF-5`): "A public project gets no personal data or secrets. Examples and test data use its specification's example." The toy repository uses Plant Water, the tests' invented app.
 - **D-2:** "Every script is Python with its standard library only. `wait_ci.sh` becomes `wait_ci.py`." Reason: "Python is already required (`NF-2`). A shell script isn't started the same way from Git Bash and from PowerShell (`FB-1`, `NF-1`)."
-- **D-3:** "On Windows, `deliberate_bugs.py` runs the project's command with the Git Bash next to git: `git --exec-path`, three folders up, then `bin/bash.exe`. A variable, `PHASE_KIT_BASH`, overrides the path. Elsewhere it runs `bash` from PATH." Reason: "A bare `bash` is WSL's launcher on Windows, and `shutil.which` finds that one from PowerShell (`FB-1`). A project's commands are written for Bash, as CLAUDE.md's Commands list them."
+- **D-3** (plan v0.5): "On Windows, `deliberate_bugs.py` runs the project's command with the Git Bash next to git: `git --exec-path`, three folders up, then `bin/bash.exe`. Elsewhere it runs `bash` from PATH. On every system, a variable, `PHASE_KIT_BASH`, overrides the path (P2 Q1)." Reason: "A bare `bash` is WSL's launcher on Windows, and `shutil.which` finds that one from PowerShell (`FB-1`). A project's commands are written for Bash, as CLAUDE.md's Commands list them."
 - **D-8:** "The tests live in `tests/` at the repository's root, outside the plugin, so installs don't carry them. They build every project they need in temporary folders, from the kit's templates, with invented data."
 - **Plan §4, testing:**
   - "`deliberate_bugs.py`: a toy repository with a stand-in test command that writes JUnit XML or TRX reports, covering `FB-1` to `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25` and `FB-26`, and files with Windows line endings."
@@ -398,18 +398,19 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | Does `PHASE_KIT_BASH` work on every system, or only on Windows? D-3 says "On Windows, … A variable, `PHASE_KIT_BASH`, overrides the path. Elsewhere it runs `bash` from PATH", which leaves it open. | On every system. The skill then says one thing everywhere, and the Linux CI jobs test the variable too. D-3 gets a clarifying edit in the plan first (`doc-review`). |
-| Q2 | Does Git's `bin/bash.exe -c`, started from Python, run a command unchanged, with Git's tools on its PATH, under Git Bash and under PowerShell? T1 measures it. | Yes. P1's T8 ran its test command this way from both shells, with Python's path quoted. If T1 finds a difference, it is recorded, and the design changes through the `deviation` gate. |
-| Q3 | Who makes the check that plan §5.2 gives P2: "on Daniel's PC, a deliberate-bugs run works from Git Bash and from PowerShell (User, before the pull request)"? Claude can run both shells on the PC with its own tools. | Both. Claude runs it from its Git Bash and PowerShell tools in T8, then Daniel repeats it in VS Code's terminals, with the commands the handover gives, as the plan says. |
-| Q4 | Where does each catching test's first line go (`TE-6`)? | On its own line under the bug's line, indented by two spaces: `<test>: <first line>`, cut at 160 characters. The bug's line stays as it is today. The other way would keep one line per bug, `caught by A > t (AssertionError: …); B > u (…)`, but long lines are hard to read. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | Does `PHASE_KIT_BASH` work on every system, or only on Windows? D-3, as plan v0.4 had it, left it open. | On every system: the skill says one thing everywhere, and the Linux CI jobs test the variable too. Plan v0.5's D-3 says so. |
+| Q2 | Does Git's `bin/bash.exe -c`, started from Python, run a command unchanged, with Git's tools on its PATH, under Git Bash and under PowerShell? | Yes until T1 measures it, as P1's T8 ran its test command this way from both shells; if it finds a difference, it is recorded, and the design changes through the `deviation` gate. |
+| Q3 | Who makes the check that plan §5.2 gives P2: "on Daniel's PC, a deliberate-bugs run works from Git Bash and from PowerShell (User, before the pull request)"? | Both. Claude runs it from its Git Bash and PowerShell tools in T8, then Daniel repeats it in VS Code's terminals, with the commands the handover gives. |
+| Q4 | Where does each catching test's first line go (`TE-6`)? | On its own line under the bug's line, indented by two spaces: `<test>: <first line>`, cut at 160 characters. The bug's line stays as it is today. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-11 | Review: agreed, Ready. Q1 to Q4 answered as drafted; D-3 quoted from plan v0.5, where `PHASE_KIT_BASH` works on every system (Q1). T1 still measures Q2. |
 | 0.1 | 2026-12-11 | First draft |

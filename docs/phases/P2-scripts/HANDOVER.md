@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p2-scripts` |
 | **Last session** | 2026-12-11 |
 
@@ -30,11 +30,11 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
 
 ## Current state
 
-Not started. SPEC.md v0.1 waits for its review (the `phase-spec` gate is on). Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
+Not started. SPEC.md v0.2 is `Ready`: its review answered Q1 to Q4 as drafted. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
 
 ## Next steps
 
-1. Once SPEC.md is `Ready`, run T1: the measurements of Git Bash started from Python, on Daniel's PC from both shells. Then push the branch and open the draft pull request.
+1. Start the phase with `phase-start`, in its own worktree, then run T1: the measurements of Git Bash started from Python, on Daniel's PC from both shells. Then push the branch and open the draft pull request.
 
 ## Tasks
 
@@ -82,5 +82,5 @@ Newest first.
 
 ### 2026-12-11
 
-- Done: SPEC.md v0.1 and this handover written, with `phase-docs`, after the triage of `FB-26` and `FB-27` (specification v0.7, plan v0.4).
-- Notes: the phase waits for the SPEC's review (the `phase-spec` gate is on).
+- Done: SPEC.md v0.1 and this handover written, with `phase-docs`, after the triage of `FB-26` and `FB-27` (specification v0.7, plan v0.4). Then the SPEC's review: Q1 to Q4 answered as drafted, D-3 clarified in plan v0.5 (Q1), SPEC v0.2 `Ready`.
+- Notes: Daniel asked to review P3's SPEC too before either phase starts.
