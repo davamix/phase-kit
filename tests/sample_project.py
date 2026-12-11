@@ -107,6 +107,14 @@ def claude_md():
     return t.text
 
 
+def kit_feedback():
+    """The kit feedback file, as project-init writes it: the sample's CLAUDE.md keeps the template's
+    `Kit feedback: on` (P5-D13)."""
+    t = Template("PHASE_KIT_FEEDBACK.md")
+    t.placeholders({"<Project>": NAME})
+    return t.text
+
+
 REQUIREMENTS = {
     "PL-1": "A plant has a name, a place and a watering interval in days.",
     "PL-2": "The plant list shows each plant with the days until its next watering.",
@@ -248,6 +256,7 @@ def files():
         "CLAUDE.md": claude_md(),
         "docs/SPECIFICATION.md": specification(),
         "docs/IMPLEMENTATION_PLAN.md": plan(),
+        "docs/PHASE_KIT_FEEDBACK.md": kit_feedback(),
     }
     for phase, slug, title, _, deps in PHASES:
         if phase in PHASE_DOCS:

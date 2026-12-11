@@ -43,7 +43,7 @@ The task IDs come from SPEC.md §7.
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | CONTRACT.md §1, §3, §5, §6 and §9. Draft pull request [#5](https://github.com/davamix/phase-kit/pull/5) opened by `phase-start`. |
-| T2 | To do | |
+| T2 | Done | The CLAUDE.md template's `Kit feedback` and Git lines; the brief's Repository example and Kit feedback section; the specification template names the plan as plain text; the new `templates/PHASE_KIT_FEEDBACK.md`; `sample_project.py` writes the file. |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -77,7 +77,7 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | For | What | Where |
 |---|---|---|
 | P6 | exam-practice-simulator's CLAUDE.md has no `Kit feedback` line, and its kit feedback file has its own form. Moving it to contract 2 doesn't add the line: the first skill that would add an item asks (`LS-6`), and `check_docs.py` doesn't check the file. | P5-D1, P5-D2; [SPEC.md §4.3.1](SPEC.md#431-the-contract) |
-| P6 | The README's version examples, such as `#v0.1.0`, and the specification's §4.2, which doesn't list the kit feedback template, are left for the release. | [SPEC.md, Out of scope](SPEC.md#out-of-scope) |
+| P6 | The README's version examples, such as `#v0.1.0`, the specification's §4.2 and the plan's §2.1, which don't list the kit feedback template, are left for the release. | [SPEC.md, Out of scope](SPEC.md#out-of-scope) |
 
 ## How to verify
 

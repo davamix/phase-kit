@@ -8,6 +8,7 @@
 
 - **Kit:** phase-kit, contract 2. Its CONTRACT.md defines the documents, IDs, statuses, git rules and review gates.
 - **Review gates:** all
+- **Kit feedback:** on. When phase-kit itself (a skill, a template, its contract or a script) is wrong, unclear or missing something, add an item to `docs/PHASE_KIT_FEEDBACK.md` at once, as that file says. `phase-close` reviews it.
 - **This file's budget:** 12 KB. It is loaded in every session, so it holds only what every session needs; a lesson for one layer or a few phases goes into a project skill in `.claude/skills/`.
 - **Documents:** `docs/SPECIFICATION.md` (what; requirements `XX-n`, questions `Qn`), `docs/IMPLEMENTATION_PLAN.md` (how; decisions `D-n`, phases `PN` and their status in §5.1, pending wiring `W-n`), and one folder per phase, `docs/phases/PN-<name>/`, with its `SPEC.md` and `HANDOVER.md`.
 - **Working on a phase:** read only its HANDOVER.md and SPEC.md (skill `phase-kit:phase-start`). Each HANDOVER.md starts with a prompt that starts or continues the phase.
@@ -69,5 +70,5 @@ How a release is built and checked, for the `release` skill. Filled in by the fi
 
 - The repository is <public / private>.
 - `main` always builds. Each phase is built on `phase/pN-<name>` and merged through a pull request with green CI.
-- Specification, plan and phase SPEC versions, phase status changes and the pending-wiring register go straight to `main`. HANDOVER.md updates go on the phase branch.
+- Specification, plan and phase SPEC versions, phase status changes, the pending-wiring register and the kit feedback file go straight to `main`. HANDOVER.md updates go on the phase branch.
 - Tag and release only with the user's go-ahead.
