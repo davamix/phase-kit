@@ -12,6 +12,9 @@ The runner is this checkout's `plugins/phase-kit/scripts/deliberate_bugs.py`, us
 1. **Write the bugs** in `<scratch>`, one file per target script, in the runner's format. Each bug is one small edit that a new test should catch, named after what it breaks: `B3-source`. Write the file with the Write tool, not a heredoc: bugs often hold backslashes. Check that each bug's old text occurs exactly once in the target; `list` shows the bugs.
 2. **The test command** is plain `unittest`, filtered to the new tests' file, as CLAUDE.md's Commands give it: `'<python>' -I -m unittest discover -s tests -p 'test_<name>.py'`. Its `FAIL:` and `ERROR:` lines name the failing tests, with the first line of each failure.
 3. **The runner,** from the repository's root, on every system: `<python> -I plugins/phase-kit/scripts/deliberate_bugs.py run <bugs> <scratch>/out '<command>'`.
+   - **Group the bugs** by the test classes that can catch them, one bugs file and one output folder per group, and filter each group's command with `-k <Class>` (several `-k` add up). A run of `test_deliberate_bugs.py` takes about a minute, so 47 bugs on the whole file would take most of an hour; in groups, P2's took about 15 minutes. Run the groups one after another, in the background.
+   - **Nothing else runs meanwhile:** not the tests, and not a second runner. While a bug is applied, a script started then loads the bug's code.
+   - **Not `python -I -m unittest test_<name>`** from `tests/`: with `-I`, the folder isn't on the import path. Use `discover -s tests`, with `-p` and `-k`.
    - **Bugs on `deliberate_bugs.py` itself** run the same way. The running runner has already loaded its code, and the tests start the changed file as a new process.
 4. **Check the run:**
    - The exit code is 0, and `git status` shows the target as it was.

@@ -106,6 +106,8 @@ Newest first.
 ### 2026-12-11 (close)
 
 - Pull request [#3](https://github.com/davamix/phase-kit/pull/3) merged by Daniel; P2 closed on `main` with `phase-close`: `Done` in plan §5.1, SPEC §8 ticked, Q2's decision says T1 measured it. Register: `W-1` `Done (P2)`; the P6 item registered as `W-2`. "For later phases" completed.
+- P2-D16 agreed: SPEC v0.5 follows the code (Q5).
+- Skills review, with Daniel: `kit-bugs` groups bugs and filters each group with `-k`, runs nothing else meanwhile, and uses `discover` for one file; `try-kit` ignores `__pycache__` in the sample project before running code there, and has a `-p` session report output only, its exit code checked by rerunning. Nothing for CLAUDE.md or the phase rules. Kit feedback: nothing new; `FB-27` stays with P4.
 
 ### 2026-12-11, P2's first session
 
