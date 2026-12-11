@@ -316,7 +316,7 @@ A stop before a step ends when the user asks for that step, which they can do in
 
 **Tests that can fail.** A new test that passes on its first run is shown able to fail: one deliberate bug at a time in the code under test (the `deliberate-bugs` skill). The handover records each bug and the tests that caught it.
 
-**Manual checks.** Each manual check in a SPEC's §6.2 starts with who makes it and when: `(User, before the pull request)`. `handover` asks for the user's checks that come before the pull request, and waits for them whatever the gates; those for the review go into the pull request's list for the reviewer.
+**Manual checks.** Each manual check in a SPEC's §6.2 starts with who makes it and when: `(User, before the pull request)`. `handover` asks for the user's checks that come before the pull request, and waits for them whatever the gates; those for the review go into the pull request's list for the reviewer. With the `pr` gate off there is no reviewer, so `handover` asks for those too, and waits, before it merges.
 
 ## 8. Pending wiring
 
