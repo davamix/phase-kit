@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P4, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P3 |
 | **Branch** | `phase/p4-phases-and-releases` |
@@ -16,13 +16,13 @@ The steps around a phase's pull request and a release are defined where 0.1.0 le
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.8). This phase settles the feedback items `FB-5` (with `WF-9`), `FB-6` (`WF-10`), `FB-13` (`WF-12`), `FB-16` (`GT-5`), `FB-18` (`WF-14`, `WF-15`), `FB-21` (`DO-9`), `FB-23` (`RL-4`, `RL-5`), `FB-24` (`RL-6`) and `FB-27` (`WF-17`).
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.9). This phase settles the feedback items `FB-5` (with `WF-9`), `FB-6` (`WF-10`), `FB-13` (`WF-12`), `FB-16` (`GT-5`), `FB-18` (`WF-14`, `WF-15`), `FB-21` (`DO-9`), `FB-23` (`RL-4`, `RL-5`), `FB-24` (`RL-6`) and `FB-27` (`WF-17`).
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
 | WF-9 | Links in a pull request's description are full addresses on the code host, never relative paths. | `handover`'s pull request template uses full addresses (P4-D1). CONTRACT.md §6 says so. |
 | WF-10 | Each manual check in a phase SPEC says who makes it, Claude or the user, and when: before the pull request, or during its review. `handover` asks for the user's checks that come before the pull request, and waits for them (Q6). | The SPEC template's §6.2 shows the form (P4-D2), and `phase-docs` writes it. `handover` asks for the user's checks before the pull request and waits, and lists those for the review in the pull request. CONTRACT.md §7. |
-| WF-12 | A phase SPEC agreed without changes keeps its version; only its status changes to `Ready`. | `phase-docs`, after a review and with the `phase-spec` gate off (Q1). CONTRACT.md §1. |
+| WF-12 | A phase SPEC agreed without changes keeps its version: its status changes to `Ready`, and its questions answered as their draft assumptions move to its answered table. Any other change raises the version. | `phase-docs`, after a review and with the `phase-spec` gate off (Q1). CONTRACT.md §1. |
 | WF-14 | When the user agrees a phase SPEC and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit. | `phase-docs` leaves the `Ready` commit to `phase-start`, whose first commit on `main` carries both. CONTRACT.md §7. |
 | WF-15 | CI runs once for a phase's pull request: `handover` commits before opening it, and `phase-close` records the pull request's link on `main`. | `handover` commits and pushes the handover before it opens the pull request or marks it ready. `phase-close` records the link and CI's result. CONTRACT.md §6 and §7. |
 | WF-17 | `handover` uses the phase's pull request when one is already open, such as a draft opened early so that CI runs while the phase is built. It updates the pull request's title and description and marks it ready for review, instead of opening another. The contract says a phase may open its pull request that way. | `handover` finds the open pull request, updates it and marks it ready. `phase-start` opens one as a draft when the SPEC says so. CONTRACT.md §6. |
@@ -363,7 +363,7 @@ Each step's result, the commits and the CI runs counted with `gh run list --comm
 ## 5. Security and privacy
 
 - No new script, dependency or permission, and no new kind of network access (plan §3): `gh` and git, as now.
-- **The try repository** (Q3) is new, on Daniel's account, and made only with his go-ahead. It is private and holds only Plant Water's invented data. The tries push, open pull requests, merge, tag and publish only there. Nothing there is deleted without his go-ahead, whatever the gates (`GT-3`). Its CI job takes seconds of GitHub's free minutes.
+- **The try repository** (Q3) is new, on Daniel's account. Claude makes it, with the go-ahead Daniel gave in this SPEC's review. It is private and holds only Plant Water's invented data. The tries push, open pull requests, merge, tag and publish only there. Nothing there is deleted without his go-ahead, whatever the gates (`GT-3`). Its CI job takes seconds of GitHub's free minutes.
 - Full links in a pull request carry the repository's address, which its page shows anyway.
 - `release` still never prints a secret or puts one in a command line, a file or a commit.
 
@@ -381,7 +381,6 @@ No new tests (P4-D6). The changed templates are checked by the existing ones.
 
 ### 6.2 Manual checks
 
-- **(User, T6)** Daniel makes the try repository, or agrees that Claude makes it, and agrees to the test merges, tags and releases there (Q3).
 - **(Claude, before the pull request)** T6's tries (§4.3.9) show:
   - `phase-start` opens P2's draft; `handover` asks for the user's check and waits, commits the handover before it marks the draft ready; the draft's last commit has one CI run; every link in its description opens the right page (`WF-9`, `WF-10`, `WF-15`, `WF-17`).
   - `phase-close` records the pull request's link and CI's result, and stops before P3's documents with the `phase-spec` gate on (`WF-15`, `GT-5`).
@@ -406,7 +405,7 @@ In order. Each task takes one working session or less. Nothing needs measuring f
 | T3 | `handover` (§4.3.3). |
 | T4 | `phase-close` and `release` (§4.3.4, §4.3.5). |
 | T5 | `phase-docs` and `phase-start` (§4.3.6, §4.3.7), and the README (§4.3.8). |
-| T6 | With Daniel, the try repository (Q3). `try-kit` on it: a phase from its documents to its close (§4.3.9). |
+| T6 | The try repository, made with `gh repo create davamix/phase-kit-try --private` (Q3). `try-kit` on it: a phase from its documents to its close (§4.3.9). |
 | T7 | `try-kit`: a release's last phase up to its close (§4.3.9). |
 | T8 | The handover, with the `handover` of T3: P4's draft updated and marked ready (P4-D7), with one CI run on its last commit. |
 
@@ -426,17 +425,18 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | A review that answers every question as drafted, and changes nothing else: is the SPEC "agreed without changes" (`WF-12`)? | Yes. The questions move to §9.1 with their draft assumptions as decisions, as `phase-close` moves them (`WF-11`), and the status becomes `Ready` with the same version and no change-log row. Any other change, a different answer included, raises the version. With the `phase-spec` gate off, the SPEC becomes `Ready v0.1`, its answers starting `Assumed:` (P4-D8). |
-| Q2 | How does a session of a release's last phase find the acceptance record's template (`RL-5`)? A SPEC is a plain file, so it can't use `${CLAUDE_PLUGIN_ROOT}`, and a full path to the installed kit would put a machine's folders into the repository. | The SPEC names phase-kit's `templates/phase/ACCEPTANCE.md`, and `phase-start`, which starts every session, gives its path from `${CLAUDE_PLUGIN_ROOT}`. The other way: `phase-docs` writes ACCEPTANCE.md from the template with the SPEC and the handover, and the phase fills it in; CONTRACT.md §1 would then say so. |
-| Q3 | Where does P4 try the steps that need GitHub: pull requests, CI, merges and a release? A scratch project in a temporary folder has no remote. | In a private repository on Daniel's account, such as `davamix/phase-kit-try`, which Daniel makes at T6, or agrees that Claude makes with `gh repo create --private`. Plant Water is pushed there with a CI workflow of one quick job. Its tags and releases are tests. It stays for P6's run of the whole lifecycle, and nothing there is deleted without Daniel's go-ahead. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | A review that answers every question as drafted, and changes nothing else: is the SPEC "agreed without changes" (`WF-12`)? | Yes. The questions move to §9.1 with their draft assumptions as decisions, as `phase-close` moves them (`WF-11`), and the status becomes `Ready` with the same version and no change-log row. Any other change, a different answer included, raises the version. With the `phase-spec` gate off, the SPEC becomes `Ready v0.1`, its answers starting `Assumed:` (P4-D8). Specification v0.9 says so in `WF-12`. |
+| Q2 | How does a session of a release's last phase find the acceptance record's template (`RL-5`)? A SPEC is a plain file, so it can't use `${CLAUDE_PLUGIN_ROOT}`, and a full path to the installed kit would put a machine's folders into the repository. | The SPEC names phase-kit's `templates/phase/ACCEPTANCE.md`, and `phase-start`, which starts every session, gives its path from `${CLAUDE_PLUGIN_ROOT}`. |
+| Q3 | Where does P4 try the steps that need GitHub: pull requests, CI, merges and a release? A scratch project in a temporary folder has no remote. | In a private repository on Daniel's account, `davamix/phase-kit-try`, which Claude makes at T6 with `gh repo create --private`, with Daniel's go-ahead from this review. Plant Water is pushed there with a CI workflow of one quick job. Its merges, tags and releases are tests. It stays for P6's run of the whole lifecycle, and nothing there is deleted without Daniel's go-ahead. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-11 | Review: agreed, Ready. Q1 to Q3 answered as drafted. Specification v0.9 records Q1 in `WF-12`, quoted here. Q3: Claude makes the try repository at T6, with Daniel's go-ahead. |
 | 0.1 | 2026-12-11 | First draft |

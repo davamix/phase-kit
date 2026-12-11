@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p4-phases-and-releases` |
 | **Last session** | 2026-12-11 |
 
@@ -22,7 +22,7 @@ Start or continue phase P4 (Phases and releases) of phase-kit.
 4. Notes for this phase:
    - P4 is built in the main checkout, on its branch. The folder is switched to phase-kit-dev, so sessions there load this branch's kit (plan §6.1). If a session lists no phase-kit skills, check the junction first. Commit each skill's change whole: a session may load a half-changed one.
    - The pull request is a draft from T1 (P4-D7). At the end, the handover skill as T3 changes it updates the draft and marks it ready: its first use.
-   - T6 and T7 need the try repository (SPEC Q3), with my go-ahead. Ask me for it when T5 is done.
+   - T6 makes the try repository, davamix/phase-kit-try, private (SPEC Q3): I gave the go-ahead in the SPEC's review. The tries merge, tag and publish only there, and nothing there is deleted without my go-ahead.
    - The tries use try-kit. A claude -p session needs --plugin-dir and --add-dir, both <checkout>/plugins/phase-kit, can't run compound commands, and can't wait for an answer: its prompt gives the gates for that session and any go-ahead.
    - No script changes: no new tests and no deliberate bugs (P4-D6). CI's six jobs still run on each push.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
@@ -30,7 +30,7 @@ Start or continue phase P4 (Phases and releases) of phase-kit.
 
 ## Current state
 
-Not started. SPEC.md v0.1 waits for its review (the `phase-spec` gate is on). P2 and P3 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
+Not started. SPEC.md v0.2 is `Ready`: Q1 to Q3 answered as drafted, and specification v0.9 records Q1 in `WF-12`. P2 and P3 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
 
 ## Next steps
 
@@ -75,7 +75,7 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 
 | For | What | Where |
 |---|---|---|
-| P6 | The try repository, with Plant Water and its test releases, stays for P6's run of the whole lifecycle. Nothing there is deleted without Daniel's go-ahead. | [SPEC.md Q3](SPEC.md#9-open-questions) |
+| P6 | The try repository, with Plant Water and its test releases, stays for P6's run of the whole lifecycle. Nothing there is deleted without Daniel's go-ahead. | [SPEC.md Q3](SPEC.md#91-answered-questions) |
 | P6 | `release` handles a release with no build, as this repository's: the release is the tagged commit, with no artifact and no hash. | P4-D4; [SPEC.md §4.3.5](SPEC.md#435-release) |
 
 ## How to verify
@@ -88,6 +88,10 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-11 (review)
+
+- Done: Daniel agreed the SPEC, with Q1 to Q3 answered as drafted. Specification v0.9 records Q1 in `WF-12`; SPEC.md v0.2 is `Ready`. For Q3, Claude makes the try repository at T6.
 
 ### 2026-12-11
 
