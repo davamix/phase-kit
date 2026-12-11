@@ -43,7 +43,7 @@ The task IDs come from SPEC.md §7.
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | CONTRACT.md §1, §5, §6, §7 and §10; draft pull request opened |
-| T2 | To do | |
+| T2 | Done | SPEC template §6.2 and §8; HANDOVER template's prompt |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
