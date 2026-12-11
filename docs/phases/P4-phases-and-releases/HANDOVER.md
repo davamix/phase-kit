@@ -109,6 +109,7 @@ Newest first.
 ### 2026-12-11 (close)
 
 - Done: pull request [#4](https://github.com/davamix/phase-kit/pull/4) merged by Daniel on 2026-12-11, as `1df5d7a`. The phase is closed on `main`: plan §5.1 `Done`, SPEC §8 ticked, this handover finished. No pending wiring came from P4 or was for it.
+- Skills review, as Daniel picked: `try-kit` (`SK-1`) gets a step for what needs GitHub, on the try repository: a realistic sample project, the `claude -p` flags, each prompt's gates and answers, a session that ends early, the full SHA, worktrees inside the folder. At the user level, a new `~/.claude/CLAUDE.md` on Daniel's PC notes that an Edit sent beside a committing Bash command can be held while the commit goes ahead. CLAUDE.md and the phase rules: nothing to change. Feedback register: nothing new; the kit's flaws the tries found were fixed in P4 (P4-D9 to P4-D15).
 
 ### 2026-12-11 (implementation)
 
