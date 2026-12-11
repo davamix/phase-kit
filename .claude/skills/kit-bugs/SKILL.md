@@ -9,7 +9,7 @@ The kit's runner, `plugins/phase-kit/scripts/deliberate_bugs.py`, is used as the
 
 ## Steps
 
-1. **Write the bugs** in `<scratch>`, one file per target script, in the runner's format. Each bug is one small edit that a new test should catch, named after what it breaks: `B3-source`. Write the file with the Write tool, not a heredoc: bugs often hold backslashes. Check that each bug's old text occurs exactly once in the target; `list` shows the bugs.
+1. **Write the bugs** in `<scratch>`, one file per target script, in the runner's format. Each bug is one small edit that a new test should catch, named after what it breaks: `B3-source`. Write the file with the Write tool, not a heredoc: bugs often hold backslashes. Leave no blank line anywhere in it, not even between bugs: the runner keeps a blank line after a `--- new` block as part of the new text, which splits the line when a bug changes part of one (`FB-28`, until P2 fixes it). Check that each bug's old text occurs exactly once in the target; `list` shows the bugs.
 2. **The test command** runs the wrapper beside this skill, which prints `FAILED <test id>` for each failing test: `'<python>' -I '<checkout>/.claude/skills/kit-bugs/unittest_report.py' tests test_<name>.py`. Plain `unittest` won't do: the runner takes its summary line, `FAILED (failures=1)`, for a test's name (`FB-26`).
 3. **The runner,** from the repository's root: `python3 -I plugins/phase-kit/scripts/deliberate_bugs.py run <bugs> <scratch>/out '<command>'`.
    - **On Windows, until P2 is merged,** its bare `bash` is WSL's launcher (`FB-1`). Run a copy in `<scratch>` whose only change is `"C:/Program Files/Git/bin/bash.exe"` in place of `"bash"`.
@@ -18,4 +18,5 @@ The kit's runner, `plugins/phase-kit/scripts/deliberate_bugs.py`, is used as the
    - `git status` shows the target as it was.
    - Every test of the new test file is named in at least one "caught by" line.
    - A bug `NOT CAUGHT` means a missing test, or a bug that changes nothing: fix one or the other, and run again.
+   - A bug caught by every test, or by tests that have nothing to do with it: read its log, `<scratch>/out/<ID>.log`, before counting it. The wrapper names the failing tests, not why they failed, and a bug that breaks the file's syntax fails them all.
 6. **Record it** in the handover's session log: each bug, what it breaks, and the tests that caught it, as P1's handover does.

@@ -103,6 +103,10 @@ Newest first.
 - Pull request #2 merged on 2026-12-11, as `fc774e3`; CI passed on the merge to `main`. The phase closed with this checkout's `phase-close`, followed in this session: done in plan §5.1, SPEC §8 ticked, no open question in SPEC §9, this handover finished, "For later phases" completed with rows for P4, P5, P6 and `Any`. No pending wiring.
 - `gh run list` on `ef496f0`: one run, from the push. Marking the pull request ready started none (`WF-17`, P4).
 - The main checkout is back on `main`, and stays switched to `phase-kit-dev`.
+- Skills review, both agreed with Daniel:
+  - `try-kit` (`SK-1`) gets a way to try a skill in a new `claude -p` session (`--plugin-dir` and `--add-dir`, the permissions it needs, any go-ahead in the prompt), a project on an older contract built from `main`'s builder, and the clean-up of memory notes such sessions save.
+  - `kit-bugs` (`SK-2`) gets two pitfalls: no blank lines in a bugs file (`FB-28`), and a bug caught by every test is read in its log before it counts.
+  - Nothing for CLAUDE.md or the phase rules. Kit feedback: `FB-28`, already registered during T7.
 
 ### 2026-12-11, T7 and the handover
 
