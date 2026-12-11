@@ -20,8 +20,8 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p2-scripts. Commit after each task, once the checks pass.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
 4. Notes for this phase:
-   - P2 runs beside P3, in its own git worktree (plan PQ-3), such as F:\Development\phase-kit-p2. P3 holds the main checkout, on its branch (plan §6.1, P3 Q1): documents for main go through a temporary worktree on origin/main.
-   - Until P3 is merged, the installed phase-kit 0.1.0 drives the work. Once it is merged: merge main into this branch, give this handover the "For later phases" section that contract 2 requires, and from then on load the kit being built (SPEC §4.4).
+   - P2 works in its own git worktree (plan PQ-3, §6.1), such as F:\Development\phase-kit-p2, beside the phases that follow P3. P3 was merged on 2026-12-11, so P2's branch starts from a main on contract 2, with this handover's "For later phases" section already there.
+   - The installed phase-kit 0.1.0 stops on contract 2, so P2's sessions load the kit being built: switch the worktree's folder to the phase-kit-dev marketplace, which serves the main checkout's kit, or start Claude Code with `claude --plugin-dir <worktree>/plugins/phase-kit` (P3 handover, "For later phases").
    - To try this branch's skills, use `claude --plugin-dir <worktree>/plugins/phase-kit`, or follow the SKILL.md in this session: in VS Code, the phase-kit-dev marketplace loads the main checkout's kit, not this worktree's (SPEC §2.2).
    - Deliberate bugs: the kit-bugs skill, with its old steps until T2 and T5 are committed, then the branch's own runner (SPEC §4.3.9).
    - The pull request is a draft from T1. The installed handover skill would create a second one (FB-27): at its pull request step, update the draft with `gh pr edit --body-file` and `gh pr ready` instead (P2-D6).

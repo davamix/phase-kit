@@ -356,15 +356,15 @@ In order. Each task takes one working session or less. T1 measures what the desi
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
-- [ ] This repository passes `check_docs.py` as contract 2, and its sessions load the kit being built
-- [ ] A contract-1 scratch project moves to contract 2 with the kit being built, and passes the check
-- [ ] The manual checks of §6.2 pass, the user's ones included
-- [ ] Each new test is shown able to fail, and the handover lists the bugs and the tests that caught them
-- [ ] Each changed skill was tried with `try-kit`, and the handover says how
-- [ ] CLAUDE.md is within its budget
-- [ ] HANDOVER.md is up to date, with every decision, the pending wiring and the "For later phases" items
+- [x] All tasks done
+- [x] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
+- [x] This repository passes `check_docs.py` as contract 2, and its sessions load the kit being built
+- [x] A contract-1 scratch project moves to contract 2 with the kit being built, and passes the check
+- [x] The manual checks of §6.2 pass, the user's ones included
+- [x] Each new test is shown able to fail, and the handover lists the bugs and the tests that caught them
+- [x] Each changed skill was tried with `try-kit`, and the handover says how
+- [x] CLAUDE.md is within its budget
+- [x] HANDOVER.md is up to date, with every decision, the pending wiring and the "For later phases" items
 
 ## 9. Open questions
 
