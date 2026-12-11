@@ -49,7 +49,7 @@ The task IDs come from SPEC.md §7.
 | T5 | Done | `plan-draft`: the links to the plan in the specification and the README, the stack's rules in P1. `phase-close`: the user level in step 6, kit feedback by the line in step 7, the report. |
 | T6 | Done | The README: two install steps and the check; the round of questions in "Start a project"; a "Kit feedback" section; where feedback arrives from. |
 | T7 | To do | |
-| T8 | To do | |
+| T8 | Done | `plan-draft`'s links, and `phase-close`'s review with kit feedback on, off and no line (session log). One issue on the try repository, closed. |
 | T9 | To do | |
 
 ## Decisions and deviations
@@ -79,6 +79,7 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | For | What | Where |
 |---|---|---|
 | P6 | exam-practice-simulator's CLAUDE.md has no `Kit feedback` line, and its kit feedback file has its own form. Moving it to contract 2 doesn't add the line: the first skill that would add an item asks (`LS-6`), and `check_docs.py` doesn't check the file. | P5-D1, P5-D2; [SPEC.md §4.3.1](SPEC.md#431-the-contract) |
+| Any | The sample project, `tests/sample_project.py`, gives Python as `python3` in CLAUDE.md, which fails on Daniel's PC; its plan lists a project skill `run-app` that has no folder; and its `Done` phase's handover has no closing edits. Sessions trying a skill on it note these: a whole-lifecycle run sets them right first. | [Session log](#session-log), T8 |
 | P6 | The README's version examples, such as `#v0.1.0`, the specification's §4.2 and the plan's §2.1, which don't list the kit feedback template, are left for the release. | [SPEC.md, Out of scope](SPEC.md#out-of-scope) |
 
 ## How to verify
@@ -88,6 +89,17 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-11 (T8)
+
+- T8, `try-kit` on `plan-draft` and `phase-close`, with `claude -p` sessions and this branch's kit, as in T7.
+  - **`plan-draft`,** on T7's project a: `doc-review` with every answer as drafted (specification v0.2, agreed), then `plan-draft`. Its commit `Plan v0.1: first draft` holds the plan, CLAUDE.md, and the links: the specification's introduction says "the base for the [implementation plan](IMPLEMENTATION_PLAN.md)", and the README "[the implementation plan's §5.1](docs/IMPLEMENTATION_PLAN.md#51-overview)". The specification stays v0.2. `check_docs.py` clean. The session added three more `KF-n` items on its own.
+  - **`phase-close`'s review,** from step 6 for P1, on three copies of Plant Water made by `setup_t8.py` in the scratchpad: "After the merge" removed from P1 and P2, and P1's session log given a lesson about the kit (no example of a manual check for a phase with no screen) and a note about the machine (VS Code's `f:\`). The sample's `skills` gate is off.
+    - **On,** with KF-1 `none yet` in the file: the lesson became KF-2; both were offered; KF-2 was filed on the try repository as [davamix/phase-kit-try#4](https://github.com/davamix/phase-kit-try/issues/4), its link written into the item, and the issue then closed; KF-1, never to be filed, became `not to be filed` with the reason. Commit `Kit feedback after P1: …` on `main`.
+    - **Off:** step 7 skipped; no file, no item, no proposal.
+    - **No line:** it asked whether to keep the file; with "yes", it wrote the `on` line after the Review gates line, committed it, created the file from the template and added the lesson as KF-1; with "not now", KF-1 stays `none yet`.
+    - In all three, the note about the machine was proposed for `~/.claude/CLAUDE.md` and listed, never written.
+- Found, not P5's: the sample project's CLAUDE.md gives Python as `python3`, which fails on Daniel's PC, its plan lists a project skill `run-app` with no folder, and its handovers have no closing edits. Sessions noted all three (For later phases).
 
 ### 2026-12-11 (T4 to T7)
 
