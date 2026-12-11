@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.4 |
+| **Status** | Ready v0.5 |
 | **Phase** | P2, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P1 |
 | **Branch** | `phase/p2-scripts` |
@@ -242,7 +242,7 @@ The runner finds Bash before the first run, so a missing Bash applies no bug. It
 
 #### 4.3.4 Only the bug's own reports (`TE-4`)
 
-- Before each run, the first run included, the runner records every report file it can see: under `--results` globs, or anywhere under the repository's root outside `SKIP_DIRS`. For each it keeps the path, size and modification time in nanoseconds.
+- Before each bug's run, the runner records every report file it can see: under `--results` globs, or anywhere under the repository's root outside `SKIP_DIRS`. For each it keeps the path, size and modification time in nanoseconds.
 - After the run, it reads only reports that are new, or whose size or modification time changed.
 - A bug whose command fails without writing a report, such as one that breaks an import, is never credited with the previous bug's report.
 
@@ -428,11 +428,13 @@ The checks that must all pass before the phase is merged.
 | Q2 | Does Git's `bin/bash.exe -c`, started from Python, run a command unchanged, with Git's tools on its PATH, under Git Bash and under PowerShell? | Yes: T1 measured it on Daniel's PC, from both shells, with 14 commands (handover, session log). Before that: yes until T1 measures it, as P1's T8 ran its test command this way from both shells; if it finds a difference, it is recorded, and the design changes through the `deviation` gate. |
 | Q3 | Who makes the check that plan §5.2 gives P2: "on Daniel's PC, a deliberate-bugs run works from Git Bash and from PowerShell (User, before the pull request)"? | Both. Claude runs it from its Git Bash and PowerShell tools in T8, then Daniel repeats it in VS Code's terminals, with the commands the handover gives. |
 | Q4 | Where does each catching test's first line go (`TE-6`)? | On its own line under the bug's line, indented by two spaces: `<test>: <first line>`, cut at 160 characters. The bug's line stays as it is today. |
+| Q5 | §4.3.4 said the runner records the report files before each run, "the first run included". The first run reads no report, only its exit code, so nothing would read that record (P2-D16). | Before each bug's run only: the SPEC follows the code, and nothing observable changes. Daniel agreed at the phase's close. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.5 | 2026-12-11 | At the close, Daniel agreed P2-D16 (Q5): §4.3.4's runner records the report files before each bug's run, not before the first run, which reads none. Wording only. |
 | 0.4 | 2026-12-11 | `FB-28` triaged with Daniel before T1: accepted as `TE-13` (specification v0.8, plan v0.8), for T3. §2 quotes v0.8 and adds `TE-13`; new §4.3.10; one test in §6.1; T3's scope; §4.3.8 and §4.3.9 say what the skill and `kit-bugs` say about blank lines. |
 | 0.3 | 2026-12-11 | After P3's merge, Daniel's decision (plan v0.7): P2 is built in the main checkout, not a worktree, and P4 waits for it. §2.1 quotes plan v0.7; §2.2 takes P3's "For later phases" rows for P2 and `Any`, `FB-28` to triage before T1 among them; §4.4 says P3 is merged. |
 | 0.2 | 2026-12-11 | Review: agreed, Ready. Q1 to Q4 answered as drafted; D-3 quoted from plan v0.5, where `PHASE_KIT_BASH` works on every system (Q1). T1 still measures Q2. |

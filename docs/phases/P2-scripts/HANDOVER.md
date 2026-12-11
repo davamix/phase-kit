@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Done. Merged in pull request [#3](https://github.com/davamix/phase-kit/pull/3) on 2026-12-11. |
-| **Spec** | [SPEC.md](SPEC.md), version v0.4 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.5 |
 | **Branch** | `phase/p2-scripts` |
 | **Last session** | 2026-12-11 |
 
@@ -21,11 +21,11 @@ Merged into `main` in pull request [#3](https://github.com/davamix/phase-kit/pul
 - `wait_ci.py` replaces `wait_ci.sh`, and `handover` starts it with Python.
 - The `deliberate-bugs` skill, the CLAUDE.md template's Commands row, `kit-bugs` and this repository's CLAUDE.md follow.
 - Every check in CLAUDE.md passes from Git Bash and from PowerShell. 47 deliberate bugs, all caught. Daniel's check passed in both VS Code terminals.
-- SPEC.md v0.4, `Ready`. One decision is marked `To review`: P2-D16.
+- SPEC.md v0.5: at the close, §4.3.4's wording followed the code (P2-D16, Q5).
 
 ## Next steps
 
-None for P2. P2-D16 waits for Daniel's review (Decisions and deviations).
+None for P2.
 
 P4 (Phases and releases) can start now: its dependency, P3, is `Done`, and plan v0.7 has it wait for P2, now `Done` too. Its SPEC.md and HANDOVER.md don't exist yet: `phase-docs` writes them. P5 waits for P4, and P6 for P2 and P5.
 
@@ -59,7 +59,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P2-D13 | 2026-12-11 | Reading failures, where SPEC §4.3.5 leaves it open: a bug with both tests and files that didn't load is caught by the tests, and its line doesn't name the files; with several files, the line says "files didn't load: a, b"; a first line is cut at 160 characters with no mark. dotnet's console gives no first line, as the SPEC's table has none. | The SPEC gives the one-file form and the cut only. | — |
 | P2-D14 | 2026-12-11 | CLAUDE.md's Code structure names `wait_ci.py` in T6, not T7. | T6 deletes `wait_ci.sh`. | — |
 | P2-D15 | 2026-12-11 | `wait_ci.py`'s details: `--interval` and `--timeout` take fractions of a second, which the tests use; runs are listed by ID, with one `see why with` line per failed run after them; a run with no conclusion counts as failed; once a run appears there's no time limit, as `gh run watch` had none; "git not found on PATH" and "gh, the GitHub CLI, not found on PATH" end with `CI exit=2`. No test hides `gh`: on Linux it sits next to git, in `/usr/bin`. | SPEC §4.3.7 leaves them open. | — |
-| P2-D16 | 2026-12-11 | The runner records the report files before each bug's run, not before the first run, though SPEC §4.3.4 says "the first run included". | The first run reads no report, only its exit code, so that record would never be read. Nothing observable changes. | To review |
+| P2-D16 | 2026-12-11 | The runner records the report files before each bug's run, not before the first run, though SPEC §4.3.4 says "the first run included". | The first run reads no report, only its exit code, so that record would never be read. Nothing observable changes. Agreed at the close: SPEC v0.5 follows the code (Q5). | Agreed |
 
 ## Known issues
 
