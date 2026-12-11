@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.7, agreed |
+| **Status** | v0.8, agreed |
 | **Last updated** | 2026-12-11 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
 
@@ -62,7 +62,7 @@ The kit is the process, not the technology: it knows nothing about a language, a
 
 ### Planned for 0.2.0
 
-- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, and `FB-25` to `FB-27` from the work on P1: the deliberate-bugs runner (`TE-3` to `TE-12`), the workflow's gaps (`WF-9` to `WF-17`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-10`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
+- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, `FB-25` to `FB-27` from the work on P1, and `FB-28` from P3: the deliberate-bugs runner (`TE-3` to `TE-13`), the workflow's gaps (`WF-9` to `WF-17`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-10`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
 - **An optional kit feedback file** in each project, on by default (`LS-5`, `LS-6`), and notes for the user level (`EX-8`).
 - **The kit's repository on its own contract** (`KD-1` to `KD-3`), with tests for its scripts on Windows and Linux (`NF-4`) and LF line endings (`NF-8`).
 - **Contract version 2,** for one new required section, "For later phases", in each handover (Q7, `WF-16`). A project on contract 1 moves to it as `CT-9` says.
@@ -216,6 +216,10 @@ Three more came from P1, the first phase of the kit built with itself:
 - `FB-26`, from its deliberate bugs, another assumption Python exposed: the runner takes `unittest`'s summary line, `FAILED (failures=1)`, for a failing test's name, and has no way to name `unittest`'s tests (`TE-2`).
 - `FB-27`, from its close, a process gap: `handover` always creates the pull request, even when the phase opened it early as a draft so that CI runs while it is built (`WF-6`).
 
+One more came from P3's deliberate bugs:
+
+- `FB-28`, a core fault: the runner keeps a blank line that ends a bugs file's `new` block as part of the bug's text. A bug that changes part of a line then splits it, and the syntax error that follows counts as a catch (`TE-1`).
+
 ## 5. Functional requirements
 
 Requirements are grouped by area. Each area has its own ID prefix:
@@ -310,6 +314,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | TE-10 | The `deliberate-bugs` skill says to check that each catching test fits its bug, to build a test's state inside the test, and to record in CLAUDE.md's Commands the test command that writes a report. | Agreed | — |
 | TE-11 | Each write of a bug's file, the bug and the restore, lands in a later whole second than the file's previous write, the runner waiting if needed. So a cache that checks a file's modification time, such as Python's `__pycache__`, never serves the bug's code once the file is restored. The file's original modification time isn't put back: tools that rebuild only what is newer than its output, such as `make`, would then keep the bug's build. | Agreed | — |
 | TE-12 | The runner reads a console line as a failing test only when the line names one: a summary line such as `FAILED (failures=1)` never does. Its common console formats (`TE-2`) include Python's `unittest`, whose `FAIL:` and `ERROR:` lines name each failing test. A test module that didn't load counts as a file, as `TE-7` says. | Agreed | — |
+| TE-13 | A blank line at the end of a bugs file's `old` or `new` block isn't part of its text: a block's text ends at its last line that isn't blank. Blank lines inside a block are kept. | Agreed | — |
 
 ### 5.6 Releases
 
@@ -441,6 +446,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.8 | 2026-12-11 | From the work on P3, agreed, for 0.2.0: `FB-28` accepted, as `TE-13`: a blank line that ends a bugs file's block isn't part of the bug's text. |
 | 0.7 | 2026-12-11 | From the work on P1, both agreed, for 0.2.0: `FB-26` accepted, as `TE-12`: the runner never takes a summary line for a failing test, and it reads `unittest`'s failure lines. `FB-27` accepted, as `WF-17`: `handover` uses a pull request that the phase opened early as a draft. §4.3's rule 1 names the runner's console formats among what the core may know. |
 | 0.6 | 2026-12-10 | From the P1 spec review: `FB-25` accepted, as `TE-11`, agreed, for 0.2.0: each write of a bug's file lands in a later whole second than the one before, so no cache serves the bug's code after the restore. |
 | 0.5 | 2026-12-10 | Third review: the remaining 23 proposals agreed, with the feedback register's decisions. `LS-2` marked as partly met by 0.1.0, since v0.4 added a destination to it. The specification is agreed: the base for the plan of 0.2.0. |
