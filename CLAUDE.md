@@ -63,7 +63,7 @@ Rules `phase-docs` applies when it writes a phase's SPEC.md, on top of the kit's
 - `plugins/phase-kit/CONTRACT.md`: the single source of a project's document structure, IDs, statuses, review gates, git rules and where lessons go. Its fenced `headings`, `header`, `columns` and `gates` blocks are read by `check_docs.py`.
 - `plugins/phase-kit/templates/`: a project's documents. `PROJECT_CLAUDE.md` is the template of a project's CLAUDE.md; it isn't named CLAUDE.md, so Claude Code doesn't load it as instructions here.
 - `plugins/phase-kit/skills/<name>/SKILL.md`: the kit's skills, invoked in projects as `phase-kit:<name>`.
-- `plugins/phase-kit/scripts/`: `check_docs.py`, `deliberate_bugs.py` and `wait_ci.sh`.
+- `plugins/phase-kit/scripts/`: `check_docs.py`, `deliberate_bugs.py` and `wait_ci.py`.
 - `tests/`: the scripts' tests (`test_*.py`, standard `unittest`), run as users run the scripts: as subprocesses. `sample_project.py` builds Plant Water from the templates; `support.py` holds the helpers. Outside the plugin, so installs don't carry them (D-8).
 - `.github/workflows/ci.yml`: CI on pull requests and pushes to `main`. Six jobs: Ubuntu, and Windows in Git Bash and in PowerShell, each with Python 3.9 and the latest. The 3.9 job on Linux runs on Ubuntu 24.04, the last with 3.9.
 - `.gitattributes`: LF line endings in every checkout (`NF-8`), whatever `core.autocrlf` says.

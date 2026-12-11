@@ -5,7 +5,7 @@ description: End-of-session routine for a phase of a phase-kit project. It runs 
 
 # Hand over a phase
 
-**Scripts:** `<python>` is Python's command from CLAUDE.md's Environment. [wait_ci.sh](${CLAUDE_PLUGIN_ROOT}/scripts/wait_ci.sh) waits for CI.
+**Scripts:** `<python>` is Python's command from CLAUDE.md's Environment. [wait_ci.py](${CLAUDE_PLUGIN_ROOT}/scripts/wait_ci.py) waits for CI.
 
 ## Steps
 
@@ -19,7 +19,7 @@ description: End-of-session routine for a phase of a phase-kit project. It runs 
 3. **Open the pull request, if the phase is complete:** every done criterion in SPEC §8 passes, apart from those that need the pull request itself. Open it before writing the handover, so the handover can record its number and CI's result.
    - Commit any remaining work on the phase branch, and push it.
    - Write the body (template below) to a file outside the repository, then `gh pr create --base main --head phase/pN-<name> --title "PN: <phase name>" --body-file <file>`.
-   - **Wait for CI:** run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/wait_ci.sh"` in the background, and wait for it. `CI exit=0` means every run passed. Otherwise `gh run view <run> --log-failed` shows why: fix the cause on the branch, push, and wait again.
+   - **Wait for CI:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/wait_ci.py"` in the background, and wait for it. `CI exit=0` means every run passed. Otherwise `gh run view <run> --log-failed` shows why: fix the cause on the branch, push, and wait again.
 4. **Update HANDOVER.md** in the phase folder:
    - **Last session:** today's date.
    - **Status:** `In progress`, `Blocked` or `Done`. With a pull request open: `In progress: all tasks done; pull request [#N](<url>) is open`.
