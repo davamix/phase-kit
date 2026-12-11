@@ -32,13 +32,14 @@ Start or continue phase P3 (Contract 2) of phase-kit.
 
 Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1). SPEC.md v0.2 is `Ready`.
 
-- **T2 is done:** `check_docs.py` warns about a question still open in the SPEC of a `Done` phase (`CT-8`). The tests: 33, all passing, apart from the 2 marked for `W-1`, which fail as expected on Windows.
+- **T3 is committed, not pushed (P3-D5):** CONTRACT.md is contract 2, with "For later phases" and §12, "Contract versions"; the templates follow it; `check_docs.py` names an older project's version and §12, asks for a kit update on a newer one, and checks the new section's For column. The tests: 38, all passing, apart from the 2 marked for `W-1`, which fail as expected on Windows. This repository's own check fails by design until T4 moves it: 5 errors, the version in CLAUDE.md and the plan, and the section missing in three handovers.
+- **T2 is done:** `check_docs.py` warns about a question still open in the SPEC of a `Done` phase (`CT-8`).
 - **T1 is done:** the main checkout's folder is switched to `phase-kit-dev`, and sessions there, in VS Code and in the CLI, load this branch's working copy of the kit. Its skills are still 0.1.0's, and the repository follows contract 1, until T3.
 - **Draft pull request:** [#2](https://github.com/davamix/phase-kit/pull/2) is open, so CI runs on every push (P3-D6). Its six jobs passed on `a99cc10`.
 
 ## Next steps
 
-1. T3, contract 2 (SPEC §4.3.1 to §4.3.3 and §4.3.6): CONTRACT.md, the templates, `check_docs.py`'s version messages and For check, the sample project, and tests. Commit it, but push it only with T4 (P3-D5).
+1. T4: the contract check in the six skills (SPEC §4.2, Q3). Then, in a new session in this folder, which loads this branch's kit, run one of those skills: it stops on the contract-1 repository and offers the move. With Daniel's go-ahead, and his agreement to P1's rows (SPEC §4.3.5), move the repository as CONTRACT.md §12 says. Once every check passes, push T3 and T4 together.
 
 ## Tasks
 
@@ -48,7 +49,7 @@ The task IDs come from SPEC.md §7.
 |---|---|---|
 | T1 | Done | VS Code and the CLI, in the main checkout switched to `phase-kit-dev`, load this branch's kit (session log). Draft pull request [#2](https://github.com/davamix/phase-kit/pull/2). |
 | T2 | Done | `check_docs.py` warns for each question still open in a `Done` phase's SPEC (`CT-8`); 2 new tests. Their deliberate bugs come in T7. |
-| T3 | To do | |
+| T3 | Done | Contract 2: CONTRACT.md, the templates, `check_docs.py`'s version messages and For check, the sample project; 6 new or changed tests. Committed, not pushed: this repository's own check fails until T4 (P3-D5). |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
@@ -80,6 +81,21 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 ## Session log
 
 Newest first.
+
+### 2026-12-11, T3
+
+- CONTRACT.md, contract 2:
+  - the version line, and the top paragraph: an older project moves as §12 says, with the user's go-ahead; a newer one needs a newer kit;
+  - §1's "Self-contained phases": lessons come from each `Done` phase's "For later phases";
+  - §2: the handover's heading and columns block, `For later phases | For | What | Where`;
+  - §7: what `handover` and `phase-close` do with the section and with answered questions;
+  - §9: the destination "a later phase", and a paragraph on the section, which holds knowledge, not work;
+  - §12, "Contract versions": the table of versions, what a skill does with an older project, and the four steps from 1 to 2 (Q2: a `contract-2` branch and a pull request).
+- Templates: the HANDOVER's section, between "Pending wiring" and "How to verify"; contract 2 in the CLAUDE.md template's Kit line and in the plan template's Kit row and §6.
+- `check_docs.py`: an older contract gives "follows contract 1, but this kit is contract 2: with the user's go-ahead, move the project as CONTRACT.md §12 says. Don't change the number by hand."; a newer one gives "…: update the kit." Every other check still runs (P3-D2). Each For in "For later phases" must be `Any` or phases of plan §5.1; empty rows and an empty table pass (P3-D3).
+- `sample_project.py`: P1's section gets one row, for P2; P2's stays empty.
+- Tests: run before the checker changed, the 4 for its new messages failed: older contract, newer contract, a For that isn't a phase, a For left empty. Passing from the start: a handover without the section (the contract's blocks find it), and rows for `P2, P3` and `Any`.
+- The tests: 38 run on Windows, from Git Bash and from PowerShell. All pass, apart from the 2 marked for `W-1`. The templates pass `--templates`. This repository's own check gives the 5 errors the move fixes, as P3-D5 expects.
 
 ### 2026-12-11, T2
 

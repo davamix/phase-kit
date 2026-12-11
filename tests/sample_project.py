@@ -201,6 +201,8 @@ PHASE_DOCS = {
         "tasks": [("T1", "The app's skeleton, with CI.", "Done"), ("T2", "The plant list.", "Done")],
         "handover": ("Done", "Plants are sorted by their next watering date.", "The user asked for it in a session."),
         "wiring": ["W-1", "The plant list opens the watering screen.", "P2"],
+        "later": [["P2", "The next watering date is computed when shown, so a watering only records its date.",
+                   "P1-D1"]],
     },
     "P2": {
         "requirements": ["WT-1", "WT-2"],
@@ -209,6 +211,7 @@ PHASE_DOCS = {
                   ("T3", "The watering history.", "To do")],
         "handover": ("In progress", "The history shows the last 30 waterings.", "A longer list was slow to draw."),
         "wiring": ["W-2", "Reminders use each plant's next watering date.", "P3"],
+        "later": [],
     },
 }
 
@@ -235,6 +238,7 @@ def handover(phase, slug, title):
     t.table("Tasks", [[task, state, ""] for task, _, state in data["tasks"]])
     t.table("Decisions and deviations", [[f"{phase}-D2", DATE, decision, reason, "To review"]])
     t.table("Pending wiring", [data["wiring"]])
+    t.table("For later phases", data["later"])
     return t.text
 
 

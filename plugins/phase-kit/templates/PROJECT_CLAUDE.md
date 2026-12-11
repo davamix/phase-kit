@@ -6,7 +6,7 @@
 
 ## Process
 
-- **Kit:** phase-kit, contract 1. Its CONTRACT.md defines the documents, IDs, statuses, git rules and review gates.
+- **Kit:** phase-kit, contract 2. Its CONTRACT.md defines the documents, IDs, statuses, git rules and review gates.
 - **Review gates:** all
 - **This file's budget:** 12 KB. It is loaded in every session, so it holds only what every session needs; a lesson for one layer or a few phases goes into a project skill in `.claude/skills/`.
 - **Documents:** `docs/SPECIFICATION.md` (what; requirements `XX-n`, questions `Qn`), `docs/IMPLEMENTATION_PLAN.md` (how; decisions `D-n`, phases `PN` and their status in §5.1, pending wiring `W-n`), and one folder per phase, `docs/phases/PN-<name>/`, with its `SPEC.md` and `HANDOVER.md`.

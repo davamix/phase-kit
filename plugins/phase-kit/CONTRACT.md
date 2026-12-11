@@ -1,11 +1,11 @@
 # phase-kit contract
 
-**Contract version:** 1
+**Contract version:** 2
 **CLAUDE.md budget:** 12 KB
 
-This is the one place that defines how a phase-kit project is organised: its documents and their sections, the IDs, the statuses, the review gates, the git rules, the pending-wiring register and where lessons go. The kit's skills and templates follow it, and `scripts/check_docs.py` checks a project against it.
+This is the one place that defines how a phase-kit project is organised: its documents and their sections, the IDs, the statuses, the review gates, the git rules, the pending-wiring register, where lessons go, and how a project moves to a newer contract. The kit's skills and templates follow it, and `scripts/check_docs.py` checks a project against it.
 
-A project records the contract version it follows in two places: CLAUDE.md's "Process" section (`phase-kit, contract 1`) and the plan's header row **Kit**. When a project's version differs from this one, the skills stop and say so: the documents would no longer match what the skills expect.
+A project records the contract version it follows in two places: CLAUDE.md's "Process" section (`phase-kit, contract 2`) and the plan's header row **Kit**. When a project's version differs from this one, the skills stop: the documents would no longer match what the skills expect. A project on an older version can move to this one, as §12 says, and only with the user's go-ahead. A project on a newer version needs a newer kit.
 
 The skills read only the sections they need. Where a skill says "CONTRACT.md §5", that is this file.
 
@@ -23,7 +23,7 @@ The skills read only the sections they need. Where a skill says "CONTRACT.md §5
 
 The templates live in the kit (`templates/`). A project doesn't copy them.
 
-**Self-contained phases.** A phase SPEC.md quotes the requirement text, the plan decisions and the lessons from earlier phases that it needs. A session working on a phase reads CLAUDE.md, the phase's HANDOVER.md and its SPEC.md, and nothing else. When it has to open another document, that is a gap, noted in the handover.
+**Self-contained phases.** A phase SPEC.md quotes the requirement text, the plan decisions and the lessons from earlier phases that it needs. It takes those lessons from the "For later phases" section of each `Done` phase's handover (§9). A session working on a phase reads CLAUDE.md, the phase's HANDOVER.md and its SPEC.md, and nothing else. When it has to open another document, that is a gap, noted in the handover.
 
 **Precedence.** The specification, then the plan, then a phase SPEC. A problem found in a higher document is fixed there first, with a new version, and then flows down.
 
@@ -163,6 +163,7 @@ Handover
 ## Decisions and deviations
 ## Known issues
 ## Pending wiring
+## For later phases
 ## How to verify
 ## Session log
 ```
@@ -178,6 +179,7 @@ Last session
 Tasks | Task | Status | Notes
 Decisions and deviations | ID | Date | Decision | Reason | Review
 Pending wiring | ID | What | For
+For later phases | For | What | Where
 ```
 
 ```headings docs/phases/*/ACCEPTANCE.md
@@ -303,8 +305,8 @@ skills
    1. `phase-docs` writes its SPEC.md and HANDOVER.md, and applies their review: the phase becomes `Ready`.
    2. `phase-start` begins each session: branch or worktree, status, next steps.
    3. Work follows SPEC.md, task by task, committing after each.
-   4. `handover` ends each session: the checks, the handover, commit and push; when the done criteria pass, the pull request.
-   5. After the merge, `phase-close` marks the phase `Done`, updates the pending-wiring register, and reviews the skills and CLAUDE.md.
+   4. `handover` ends each session: the checks, the handover, commit and push; when the done criteria pass, the pull request. It adds to the handover's "For later phases" what the session found that a later phase needs.
+   5. After the merge, `phase-close` moves the SPEC's answered questions to its §9.1, completes "For later phases", marks the phase `Done`, updates the pending-wiring register, and reviews the skills and CLAUDE.md.
 4. **Release:** the release's last phase checks every requirement it adds or changes, in ACCEPTANCE.md, and ends with the `release` skill.
 
 **Measure first.** When a design depends on platform or device behaviour that nobody has measured (timing, what the system does in the background, a permission dialog, a library's limit), the phase's first tasks measure it with a throwaway probe, and its SPEC says what it assumes until then.
@@ -335,8 +337,11 @@ Each phase runs in fresh sessions, so a lesson not written down is lost. Where i
 | One layer, one kind of task or a few phases of this project | A project skill, `.claude/skills/<topic>/SKILL.md`, which loads only when its description matches the task |
 | The next phase's documents | `Phase rules` in CLAUDE.md, which `phase-docs` applies |
 | One phase only | That phase's SPEC.md or HANDOVER.md |
+| A later phase of this project | This phase's handover, "For later phases", which `phase-docs` reads when it writes that phase's documents |
 | Any project on the same stack | A project skill for now, marked `Stack candidate` in plan §7, to move into a stack plugin later |
 | Any project: the process itself | Kit feedback: proposed to the user, and with their go-ahead filed as an issue on the kit's repository |
+
+**For later phases.** Each handover's section holds what its phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. Each row names the phase it is for (a phase ID, several, or `Any`), says the knowledge itself in a sentence or two, and links to the exact place that says more. `handover` adds rows as they come up, and `phase-close` completes the section. `phase-docs` takes a new phase's rows from every `Done` phase, those for that phase or `Any`, instead of searching their other sections. It holds knowledge, not work: a connection left to make is pending wiring (§8).
 
 **CLAUDE.md budget.** CLAUDE.md is loaded in every session, so it holds only what every session needs: the project, its process line, commands, checks, phase rules, code structure, conventions, release, environment and git. Its budget is at the top of this file. `check_docs.py` warns above it, and `phase-close` then proposes moving sections into project skills. A lesson that only one layer needs, such as the pitfalls of the UI tests, is a skill from the start.
 
@@ -356,3 +361,24 @@ Each phase runs in fresh sessions, so a lesson not written down is lost. Where i
 - **UI text** quoted in the specification is fixed wording. Elsewhere it is a suggestion: the project's resource files hold the final wording, and changing it needs no new SPEC version.
 - **Keep the structure:** the headings and tables of §2, and rows in their order rather than sorted by ID.
 - **Plain, short sentences.** Name things by their ID the first time they come up in a paragraph.
+
+## 12. Contract versions
+
+The contract's version changes only when existing projects' documents would have to change to keep working with the skills. Each version, what it changed, and the first kit release that follows it:
+
+| Version | What changed | First kit |
+|---|---|---|
+| 1 | The first contract. | 0.1.0 |
+| 2 | Each HANDOVER.md has a "For later phases" section after "Pending wiring", with the table `\| For \| What \| Where \|` (§9). | 0.2.0 |
+
+**When a project is older.** A skill that finds a project on an older contract stops and offers to move it, one version at a time, with the steps below. It moves the project only with the user's go-ahead, whatever the review gates say. `check_docs.py` names the project's version and this section; its other errors then show what the move will change. Don't change the version's number by hand: the documents must change with it.
+
+**Moving from 1 to 2:**
+
+1. **A branch:** `contract-2`, from an up-to-date `main`. The move is one commit there, merged through a pull request like a small fix (§6).
+2. **Each HANDOVER.md on `main`** gets the section "For later phases", after "Pending wiring", with the template's text and table:
+   - **A `Done` phase:** fill it from what the phase's documents leave for later. That is its SPEC's "Out of scope" and §4.5, and its handover's decisions and known issues. Each row names the phase it is for, or `Any`, and where it is said. Show the rows to the user before committing.
+   - **A phase not started yet:** the empty table.
+   - **A phase in progress on its own branch:** nothing on `main`. Its branch gets the section when it next merges `main`, with what the phase knows by then.
+3. **The version:** CLAUDE.md's Process line and the plan's Kit row say `contract 2`, as does any other place in the plan that names the contract's number. Like a status change, this needs no new plan version.
+4. **The check:** `check_docs.py` passes. Then commit, push the branch, and open the pull request.

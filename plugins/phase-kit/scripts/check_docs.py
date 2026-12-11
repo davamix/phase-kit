@@ -304,8 +304,13 @@ def check_version(where, text, contract, report, what):
     match = re.search(r"contract\s+(\d+)", text or "")
     if not match:
         report.error(where, f"{what} doesn't say which phase-kit contract it follows ('phase-kit, contract {contract.version}')")
-    elif int(match.group(1)) != contract.version:
-        report.error(where, f"{what} follows contract {match.group(1)}, but this kit is contract {contract.version}: the documents and the skills may not match")
+        return
+    version = int(match.group(1))
+    if version < contract.version:
+        # CT-9: the move needs the user's go-ahead, so a skill that fixes every error mustn't just change the number.
+        report.error(where, f"{what} follows contract {version}, but this kit is contract {contract.version}: with the user's go-ahead, move the project as CONTRACT.md §12 says. Don't change the number by hand.")
+    elif version > contract.version:
+        report.error(where, f"{what} follows contract {version}, but this kit is contract {contract.version}: update the kit.")
 
 
 def check_claude(doc, contract, report, template=False):
@@ -458,7 +463,9 @@ def check_phase_spec(doc, report, phases=None):
             report.warn(doc.where(line), f"{question} is still open, but {phase} is Done: answer it, and move it to §9.1")
 
 
-def check_handover(doc, w_ids, report):
+def check_handover(doc, w_ids, report, phases=None):
+    """A handover's status, decisions, pending wiring and "For later phases". phases is the plan's
+    {phase: (folder, status, line)}, or None without a plan."""
     phase = phase_of(doc)
     status = doc.header_value("Status") or ""
     if not any(status.startswith(s) for s in HANDOVER_STATUSES):
@@ -478,6 +485,16 @@ def check_handover(doc, w_ids, report):
                 report.error(doc.where(line), f"wiring ID '{value}' should be — or W-n")
             elif w_ids is not None and value not in w_ids:
                 report.error(doc.where(line), f"{value} isn't in plan §5.4")
+    later = table_at(doc, "For later phases")
+    if later:
+        # D-6: For is Any, or one or more phases of plan §5.1. An empty table is fine (P3-D3).
+        for line, value, cells in rows_with(later, "For"):
+            if not any(clean(c) for c in cells):
+                continue
+            names = [n.strip() for n in value.split(",")]
+            known = phases is None or all(n in phases for n in names)
+            if value != "Any" and not (all(re.fullmatch(r"P\d+", n) for n in names) and known):
+                report.error(doc.where(line), f"For '{value}' should be phases in plan §5.1, or Any")
 
 
 def list_assumed(root):
@@ -548,7 +565,7 @@ def check_project(root, contract, report):
             if not (doc.path.parent / "HANDOVER.md").is_file():
                 report.error(rel, "has no HANDOVER.md beside it")
         elif fnmatch.fnmatch(rel, "docs/phases/*/HANDOVER.md"):
-            check_handover(doc, w_ids, report)
+            check_handover(doc, w_ids, report, phases if "docs/IMPLEMENTATION_PLAN.md" in docs else None)
 
 
 def main():
