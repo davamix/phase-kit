@@ -136,7 +136,7 @@ The seams the skills read, with what 0.2.0 adds:
 | Phase | Name | Folder | Release | Depends on | Status |
 |---|---|---|---|---|---|
 | P1 | Test harness | `docs/phases/P1-test-harness/` | 0.2.0 | — | Done |
-| P2 | Scripts on Windows, and the bug runner | `docs/phases/P2-scripts/` | 0.2.0 | P1 | In progress |
+| P2 | Scripts on Windows, and the bug runner | `docs/phases/P2-scripts/` | 0.2.0 | P1 | Done |
 | P3 | Contract 2 | `docs/phases/P3-contract-2/` | 0.2.0 | P1 | Done |
 | P4 | Phases and releases | `docs/phases/P4-phases-and-releases/` | 0.2.0 | P3 | Planned |
 | P5 | Starting a project, and kit feedback | `docs/phases/P5-project-start/` | 0.2.0 | P4 | Planned |
@@ -264,7 +264,8 @@ Connections between phases left for later. `phase-close` adds each phase's items
 
 | ID | From | For | What | Status |
 |---|---|---|---|---|
-| W-1 | P1 | P2 | P1 measured that a bare `bash` isn't Git Bash on GitHub's Windows runners, so the 2 `deliberate_bugs.py` tests that need the test command to run are marked as expected to fail on Windows (`needs_the_test_command` in `tests/test_deliberate_bugs.py`). P2 finds Git Bash (D-3) and removes the marks. | Open |
+| W-1 | P1 | P2 | P1 measured that a bare `bash` isn't Git Bash on GitHub's Windows runners, so the 2 `deliberate_bugs.py` tests that need the test command to run are marked as expected to fail on Windows (`needs_the_test_command` in `tests/test_deliberate_bugs.py`). P2 finds Git Bash (D-3) and removes the marks. | Done (P2) |
+| W-2 | P2 | P6 | The specification's §4.2 and §6 describe 0.1.0's scripts and name `wait_ci.sh`, which P2 replaced with `wait_ci.py`. P6 brings them to 0.2.0 with the release, as it does the README and the CHANGELOG. | Open |
 
 ## 6. Working method
 

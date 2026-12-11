@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#3](https://github.com/davamix/phase-kit/pull/3) is open |
+| **Status** | Done. Merged in pull request [#3](https://github.com/davamix/phase-kit/pull/3) on 2026-12-11. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.4 |
 | **Branch** | `phase/p2-scripts` |
 | **Last session** | 2026-12-11 |
@@ -11,27 +11,11 @@ This document tracks the phase as it's built. Update it at the end of every sess
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit.
-
-1. Use the phase-kit:phase-start skill for P2. Read only docs/phases/P2-scripts/HANDOVER.md and SPEC.md; they contain everything needed. If "Next steps" starts with a question for me, ask it first.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p2-scripts. Commit after each task, once the checks pass.
-3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
-4. Notes for this phase:
-   - P2 is built in the main checkout, F:\Development\phase-kit, on its branch, as P3 was: P4 waits for P2 (plan v0.7 §6.1). That folder is switched to the phase-kit-dev marketplace, so sessions there load this branch's kit, P2's changed skills included. Documents for main go through a temporary worktree on origin/main.
-   - The installed phase-kit 0.1.0 stops on this repository's contract 2. If a session in the main checkout lists no phase-kit skills, check the phase-kit-dev junction first (SPEC §2.2).
-   - To try a changed skill on a scratch project, use try-kit's new-session way (SPEC §2.2).
-   - Deliberate bugs: the kit-bugs skill as it is now, with this checkout's runner and plain unittest (SPEC §4.3.9).
-   - Pull request #3 is open and ready for review: first see whether it was merged or has review comments. After the merge, phase-close closes P2 on main. Until P4, the handover skill would create a second pull request (FB-27): if the description needs changing, use `gh pr edit 3 --body-file` (P2-D6).
-   - P2-D16 is marked To review: ask me whether SPEC §4.3.4's wording follows the code.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; with the pr gate on, wait for me to merge it.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-All tasks done; pull request [#3](https://github.com/davamix/phase-kit/pull/3) is open and ready for review, with CI passing on its head, `8db14f5`: all six jobs, 72 tests each, no expected failure. The handover's own commit runs CI once more.
+Merged into `main` in pull request [#3](https://github.com/davamix/phase-kit/pull/3) on 2026-12-11, with CI passing on its last commit, `3ebaa56`: all six jobs, 72 tests each, no expected failure.
 
 - `deliberate_bugs.py` finds Bash (Git Bash on Windows, or `PHASE_KIT_BASH`), runs the tests once before any bug, credits a bug only with its own run's reports, writes each change of a file in a later whole second, shows each catching test's first line, reads `unittest`'s lines, treats files that didn't load as files, drops a block's trailing blank lines, and exits 0 only when every bug was caught. `W-1`'s marks are gone.
 - `wait_ci.py` replaces `wait_ci.sh`, and `handover` starts it with Python.
@@ -41,10 +25,9 @@ All tasks done; pull request [#3](https://github.com/davamix/phase-kit/pull/3) i
 
 ## Next steps
 
-1. Daniel reviews pull request [#3](https://github.com/davamix/phase-kit/pull/3). Deal with review comments on the branch; a change to the description goes through `gh pr edit 3 --body-file` (P2-D6).
-2. P2-D16: Daniel says whether SPEC §4.3.4's "the first run included" should follow the code (a wording change at the close, no new behaviour) or the code should record the reports before the first run too.
-3. After the merge, `phase-close` on `main`: SPEC §9.1's Q2, "Yes until T1 measures it", can say it was measured: yes, from both shells; `W-1` is done; the pending-wiring row for P6 is registered; the "For later phases" rows are completed.
-4. `F:\Development\phase-kit-p2-check`, the toy repository of Daniel's check, can be deleted.
+None for P2. P2-D16 waits for Daniel's review (Decisions and deviations).
+
+P4 (Phases and releases) can start now: its dependency, P3, is `Done`, and plan v0.7 has it wait for P2, now `Done` too. Its SPEC.md and HANDOVER.md don't exist yet: `phase-docs` writes them. P5 waits for P4, and P6 for P2 and P5.
 
 ## Tasks
 
@@ -59,7 +42,7 @@ The task IDs come from SPEC.md §7.
 | T5 | Done | Failures read as name, first line, and file or test, from JUnit, TRX and the console, `unittest`'s lines included (P2-D13); 9 new tests, with a real `unittest` module in the toy repository (P2-D4). CI's six jobs passed; `test_unittest_for_real` passed on 3.9's lines and the latest's. |
 | T6 | Done | `wait_ci.py`, 9 tests in `tests/test_wait_ci.py` with a stand-in `gh` (P2-D5); `wait_ci.sh` deleted; `handover`'s two lines and CLAUDE.md's `scripts/` line (P2-D14). Details in P2-D15. CI's six jobs passed, waited for with `wait_ci.py` itself. |
 | T7 | Done | The `deliberate-bugs` skill rewritten (`TE-10`, `TE-13`); the template's Commands row; `kit-bugs` with plain `unittest` and no wrapper; CLAUDE.md's `kit-bugs` line and Commands row. Tried with `try-kit` (session log). |
-| T8 | In review | 47 deliberate bugs on `deliberate_bugs.py` and `wait_ci.py`, all caught (session log). The toy check passed from Claude's Git Bash and PowerShell, then from Daniel's VS Code terminals. Pull request [#3](https://github.com/davamix/phase-kit/pull/3) described and made ready (P2-D6); CI passed. |
+| T8 | Done | 47 deliberate bugs on `deliberate_bugs.py` and `wait_ci.py`, all caught (session log). The toy check passed from Claude's Git Bash and PowerShell, then from Daniel's VS Code terminals. Pull request [#3](https://github.com/davamix/phase-kit/pull/3) described and made ready (P2-D6); CI passed. |
 
 ## Decisions and deviations
 
@@ -88,7 +71,7 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 
 | ID | What | For |
 |---|---|---|
-| — | The specification's §4.2 and §6 describe 0.1.0's scripts and name `wait_ci.sh`, which P2 replaces with `wait_ci.py`. P6 brings them to 0.2.0 with the release, as it does the README and the CHANGELOG. | P6 |
+| W-2 | The specification's §4.2 and §6 describe 0.1.0's scripts and name `wait_ci.sh`, which P2 replaces with `wait_ci.py`. P6 brings them to 0.2.0 with the release, as it does the README and the CHANGELOG. | P6 |
 
 ## For later phases
 
@@ -101,6 +84,10 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | Any | Deliberate bugs on this repository: `kit-bugs` as it is, this checkout's runner on plain `unittest`, filtered with `-k` to the classes that can catch each group, so a group of 15 bugs takes minutes. Bugs files may have blank lines now. Never run the tests while a bug run changes a script they start. | `.claude/skills/kit-bugs`; session log, T8 |
 | Any | `test_deliberate_bugs.py` takes about a minute: each restore after a quick command waits for the clock's next second (`TE-11`). A new test there dates its toy files back, as `setUp` does, unless it tests the waits. | P2-D12 |
 | Any | A `claude -p` session for `try-kit` allowed `Bash(python *)` can't run `python …; echo $?`: a compound command needs its own approval. Ask the session for the output only, and check the exit code by rerunning the command. | Session log, T7 |
+| P6 | What 0.2.0 changes for a user of the scripts, for the CHANGELOG and the specification's §4.2 and §6 (`W-2`): `deliberate_bugs.py run` gains `--by-exit-code` and `PHASE_KIT_BASH`, a first run before any bug (`first-run.log`), a first line under each catching test, and exit codes 0, 1 and 130; a bugs file with no bug is refused; blank lines that end a block are ignored. `wait_ci.py [<commit>] [--interval] [--timeout]` replaces `bash wait_ci.sh`, with exit codes 0, 1 and 2. | SPEC §4.2; P2-D10, P2-D15 |
+| Any | On Windows, a script that starts Bash uses `<git --exec-path>/../../../bin/bash.exe`: a bare `bash` from Python starts System32's WSL launcher in both shells, and `shutil.which("bash")` finds that launcher from PowerShell, Git's `usr\bin\bash.EXE` from Git Bash. T1 measured that Git's `bin/bash.exe -c` runs a command unchanged from both shells. | `find_bash()` in `deliberate_bugs.py`; D-3; session log, T1 |
+| Any | One stack's reporter options, such as Vitest's JUnit reporter, stay out of the core kit: a project records its command in CLAUDE.md's Commands, or a stack kit holds it (specification §4.3, rule 1). | SPEC §3, Out of scope |
+| Any | Not covered by tests, so a change there is checked by hand: `deliberate_bugs.py` reading the console when the reports name only files, the "files didn't load" line with several files, and the first lines of JUnit's and dotnet's console formats; `wait_ci.py` with no `gh` on PATH, since on Linux it sits next to git. | P2-D13, P2-D15 |
 
 ## How to verify
 
@@ -115,6 +102,10 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-11 (close)
+
+- Pull request [#3](https://github.com/davamix/phase-kit/pull/3) merged by Daniel; P2 closed on `main` with `phase-close`: `Done` in plan §5.1, SPEC §8 ticked, Q2's decision says T1 measured it. Register: `W-1` `Done (P2)`; the P6 item registered as `W-2`. "For later phases" completed.
 
 ### 2026-12-11, P2's first session
 

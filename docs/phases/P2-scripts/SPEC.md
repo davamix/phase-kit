@@ -407,13 +407,13 @@ In order. Each task takes one working session or less. T1 measures what the desi
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] The checks in CLAUDE.md pass locally, from Git Bash and from PowerShell, and CI's six jobs pass on the pull request, with no expected failure left
-- [ ] The manual checks of §6.2 pass, the user's one included
-- [ ] Each new test is shown able to fail, and the handover lists the bugs and the tests that caught them
-- [ ] Each changed skill was tried with `try-kit`, and the handover says how
-- [ ] CLAUDE.md is within its budget
-- [ ] HANDOVER.md is up to date, with every decision and the pending wiring left for later
+- [x] All tasks done
+- [x] The checks in CLAUDE.md pass locally, from Git Bash and from PowerShell, and CI's six jobs pass on the pull request, with no expected failure left
+- [x] The manual checks of §6.2 pass, the user's one included
+- [x] Each new test is shown able to fail, and the handover lists the bugs and the tests that caught them
+- [x] Each changed skill was tried with `try-kit`, and the handover says how
+- [x] CLAUDE.md is within its budget
+- [x] HANDOVER.md is up to date, with every decision and the pending wiring left for later
 
 ## 9. Open questions
 
@@ -425,7 +425,7 @@ The checks that must all pass before the phase is merged.
 | # | Question | Decision |
 |---|---|---|
 | Q1 | Does `PHASE_KIT_BASH` work on every system, or only on Windows? D-3, as plan v0.4 had it, left it open. | On every system: the skill says one thing everywhere, and the Linux CI jobs test the variable too. Plan v0.5's D-3 says so. |
-| Q2 | Does Git's `bin/bash.exe -c`, started from Python, run a command unchanged, with Git's tools on its PATH, under Git Bash and under PowerShell? | Yes until T1 measures it, as P1's T8 ran its test command this way from both shells; if it finds a difference, it is recorded, and the design changes through the `deviation` gate. |
+| Q2 | Does Git's `bin/bash.exe -c`, started from Python, run a command unchanged, with Git's tools on its PATH, under Git Bash and under PowerShell? | Yes: T1 measured it on Daniel's PC, from both shells, with 14 commands (handover, session log). Before that: yes until T1 measures it, as P1's T8 ran its test command this way from both shells; if it finds a difference, it is recorded, and the design changes through the `deviation` gate. |
 | Q3 | Who makes the check that plan §5.2 gives P2: "on Daniel's PC, a deliberate-bugs run works from Git Bash and from PowerShell (User, before the pull request)"? | Both. Claude runs it from its Git Bash and PowerShell tools in T8, then Daniel repeats it in VS Code's terminals, with the commands the handover gives. |
 | Q4 | Where does each catching test's first line go (`TE-6`)? | On its own line under the bug's line, indented by two spaces: `<test>: <first line>`, cut at 160 characters. The bug's line stays as it is today. |
 
