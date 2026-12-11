@@ -1,5 +1,6 @@
-"""Tests for check_docs.py, as 0.1.0 has it (SPEC §4.3.2): the templates and the sample project pass, each kind of
-error and warning is found, and --list-assumed lists what was taken without review."""
+"""Tests for check_docs.py: the templates and the sample project pass, each kind of error and warning is found, and
+--list-assumed lists what was taken without review. P1 SPEC §4.3.2 lists 0.1.0's checks; P3 SPEC §6.1 adds
+contract 2's."""
 import pathlib
 import re
 import tempfile
@@ -15,6 +16,28 @@ P1_HANDOVER = "docs/phases/P1-foundation/HANDOVER.md"
 P2_SPEC = "docs/phases/P2-watering/SPEC.md"
 P2_HANDOVER = "docs/phases/P2-watering/HANDOVER.md"
 CLEAN = "0 error(s), 0 warning(s)"
+LATER = "| For | What | Where |\n|---|---|---|\n"
+LATER_ROW = "| P2 | "
+OPEN_QUESTIONS = "| # | Question | Draft assumption |\n|---|---|---|\n"
+
+
+def kit_contract():
+    """The contract version of the kit being tested, from its CONTRACT.md."""
+    return int(re.search(r"\*\*Contract version:\*\*\s*(\d+)", (KIT / "CONTRACT.md").read_text(encoding="utf-8")).group(1))
+
+
+def follow_contract_1(root):
+    """Turns a sample project into one on contract 1: the version in CLAUDE.md and the plan, and no handover has
+    "For later phases", the section contract 2 added."""
+    for path in (root / "CLAUDE.md", root / PLAN):
+        text = path.read_bytes().decode("utf-8")
+        path.write_bytes(re.sub(r"contract \d+", "contract 1", text).encode("utf-8"))
+    for path in (root / "docs" / "phases").glob("*/HANDOVER.md"):
+        text = path.read_bytes().decode("utf-8")
+        text, count = re.subn(r"\n## For later phases\n.*?(?=\n## How to verify\n)", "", text, flags=re.S)
+        assert count == 1, f"{path}: no 'For later phases' section to remove"
+        path.write_bytes(text.encode("utf-8"))
+OPEN_QUESTION = "| Q2 | Does a plant moved indoors keep its interval? | Yes, until the user changes it. |\n"
 
 
 class CheckDocsTest(unittest.TestCase):
@@ -125,12 +148,27 @@ class FindsInThePlan(CheckDocsTest):
         self.error(root, PLAN, "wiring status 'Pending' should be Open, Done (PN) or Dropped")
 
     def test_a_kit_row_on_another_contract_version(self):
+        # A newer contract than the kit's (CT-3): the kit needs updating.
         root = self.project()
         row = next(line for line in (root / PLAN).read_text(encoding="utf-8").splitlines()
                    if line.startswith("| **Kit** |"))
         version = int(re.search(r"contract (\d+)", row).group(1))
         edit(root / PLAN, row, row.replace(f"contract {version}", f"contract {version + 1}"))
-        self.error(root, PLAN, f"Kit row follows contract {version + 1}, but this kit is contract {version}")
+        self.error(root, PLAN, f"Kit row follows contract {version + 1}, but this kit is contract {version}",
+                   "update the kit")
+
+    def test_a_project_on_an_older_contract(self):
+        # CT-9: a project on contract 1 is named as one, with the way to move it, at each place that records its
+        # version; the other checks still run, so the sections the move adds show as missing (P3-D2).
+        root = self.project()
+        follow_contract_1(root)
+        result = self.check(root)
+        move = "with the user's go-ahead, move the project as CONTRACT.md §12 says"
+        self.assert_finds(result, "ERROR", "CLAUDE.md", "Process section follows contract 1, but this kit is "
+                          f"contract {kit_contract()}", move, code=1)
+        self.assert_finds(result, "ERROR", PLAN, f"Kit row follows contract 1, but this kit is contract {kit_contract()}",
+                          move, code=1)
+        self.assert_finds(result, "ERROR", P1_HANDOVER, "missing heading '## For later phases'", code=1)
 
     def test_a_phase_folder_the_plan_does_not_list(self):
         root = self.project()
@@ -158,6 +196,52 @@ class FindsInThePhases(CheckDocsTest):
         root = self.project()
         edit(root / P1_SPEC, "| ID | Task |", "| Task | ID |")
         self.error(root, P1_SPEC, "table under '7. Tasks' has columns ['Task', 'ID'], expected ['ID', 'Task']")
+
+    def test_a_handover_without_for_later_phases(self):
+        # WF-16: contract 2's required section.
+        root = self.project()
+        edit(root / P2_HANDOVER, "\n## For later phases\n", "\n## Later\n")
+        self.error(root, P2_HANDOVER, "missing heading '## For later phases'")
+
+    def test_a_for_later_phases_row_for_a_phase_that_is_not_listed(self):
+        # D-6: For is a phase in plan §5.1, several, or Any.
+        root = self.project()
+        edit(root / P1_HANDOVER, LATER + LATER_ROW, LATER + "| P9 | ")
+        self.error(root, P1_HANDOVER, "For 'P9' should be phases in plan §5.1, or Any")
+
+    def test_a_for_later_phases_row_without_its_phase(self):
+        root = self.project()
+        edit(root / P1_HANDOVER, LATER + LATER_ROW, LATER + "|  | ")
+        self.error(root, P1_HANDOVER, "For '' should be phases in plan §5.1, or Any")
+
+    def test_a_for_later_phases_table_with_its_columns_swapped(self):
+        # D-6: the columns come from CONTRACT.md's block.
+        root = self.project()
+        edit(root / P1_HANDOVER, "| For | What | Where |", "| What | For | Where |")
+        self.error(root, P1_HANDOVER, "table under 'For later phases' has columns ['What', 'For', 'Where'], "
+                   "expected ['For', 'What', 'Where']")
+
+    def test_for_later_phases_rows_for_several_phases_or_any(self):
+        root = self.project()
+        edit(root / P1_HANDOVER, LATER + LATER_ROW, LATER + "| P2, P3 | ")
+        edit(root / P2_HANDOVER, LATER, LATER + "| Any | Each watering keeps its own date. | P2-D1 |\n")
+        result = self.check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(CLEAN, result.stdout)
+
+    def test_an_open_question_in_a_done_phase(self):
+        # CT-8: P1 is Done in the sample plan.
+        root = self.project()
+        edit(root / P1_SPEC, OPEN_QUESTIONS, OPEN_QUESTIONS + OPEN_QUESTION)
+        self.warning(root, P1_SPEC, "Q2 is still open, but P1 is Done: answer it, and move it to §9.1")
+
+    def test_an_open_question_in_a_phase_in_progress(self):
+        # CT-8 warns only for Done phases: P2 is In progress in the sample plan.
+        root = self.project()
+        edit(root / P2_SPEC, OPEN_QUESTIONS, OPEN_QUESTIONS + OPEN_QUESTION)
+        result = self.check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(CLEAN, result.stdout)
 
 
 class FindsInClaudeMd(CheckDocsTest):

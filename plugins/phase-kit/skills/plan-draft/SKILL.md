@@ -10,6 +10,7 @@ The plan says *how* the project is built. Every phase's SPEC.md expands its summ
 ## Before
 
 - Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md), all of it: the plan sets up everything it describes.
+- Check CLAUDE.md's Process line. If the project follows an older contract than CONTRACT.md's, stop: offer to move it as CONTRACT.md §12 says, and move it only with the user's go-ahead. If it follows a newer one, stop and say the kit needs updating.
 - The specification's status must be `agreed` or `agreed with assumptions`. If it is still a draft, stop and say which questions are open, unless the `spec` gate is off: then run `doc-review` with the assumptions first.
 - If the plan exists already, this is a new release: go to "Adding a release".
 

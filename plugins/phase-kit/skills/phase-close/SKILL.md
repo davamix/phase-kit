@@ -7,6 +7,8 @@ description: Close a phase of a phase-kit project once its pull request is merge
 
 Input: a phase ID, e.g. `P3`. If none is given, take it from the merged pull request or the current branch. The phases and their folders are in plan §5.1.
 
+Check CLAUDE.md's Process line first. If the project follows an older contract than [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md), stop: offer to move it as CONTRACT.md §12 says, and move it only with the user's go-ahead. If it follows a newer one, stop and say the kit needs updating.
+
 **Scripts:** `<python>` is Python's command from CLAUDE.md's Environment.
 
 ## Steps
@@ -16,6 +18,7 @@ Input: a phase ID, e.g. `P3`. If none is given, take it from the merged pull req
 3. **Close the documents.** These edits go straight to `main`, because the phase branch is merged.
    - **Plan §5.1:** the phase's status becomes `Done`.
    - **SPEC.md §8:** tick every done criterion (`- [x]`). Ticking isn't a spec change: no new version.
+   - **SPEC.md §9:** move every question that has been answered, by a review or a measurement, to §9.1 as `| Qn | <question> | <decision> |`, keeping its number. This isn't a spec change either: no new version. A question still without an answer is asked now: `check_docs.py` warns while one stays open in a `Done` phase.
    - **HANDOVER.md:**
      - **Status:** `Done. Merged in pull request [#N](<url>) on <date>.`
      - **Last session:** today's date.
@@ -23,6 +26,7 @@ Input: a phase ID, e.g. `P3`. If none is given, take it from the merged pull req
      - **Current state:** merged into `main`, keeping the summary of what was built.
      - **Next steps:** "None for PN.", then the phases that can start now: those in plan §5.1 whose dependencies are all `Done`.
      - **Tasks:** the last task becomes `Done`.
+     - **For later phases:** complete it. Start with SPEC.md's "Out of scope" and §4.5, and the handover's decisions, known issues and session log, then anything else in the phase's documents that a later phase needs. Add a row for each thing the section doesn't have yet. `phase-docs` reads only this section of earlier handovers, so what isn't here is lost to later phases.
      - **Session log:** a new entry at the top, `### <date> (close)`: the pull request is merged and the phase closed.
 4. **Update the pending-wiring register,** plan §5.4 (CONTRACT.md §8):
    - Each item in the handover's "Pending wiring" with ID `—` gets the next free `W-n`: a row `| W-n | PN | <For> | <What> | Open |`. Write the ID back into the handover's row.
@@ -35,6 +39,7 @@ Input: a phase ID, e.g. `P3`. If none is given, take it from the merged pull req
      - every session of this project: CLAUDE.md, if it still fits the budget;
      - one layer, one kind of task or a few phases: a project skill in `.claude/skills/<topic>/`, new or existing, whose description says when it applies;
      - how the next phases' documents are written: CLAUDE.md's "Phase rules";
+     - what a named later phase needs to know, or `Any` phase: a row in the handover's "For later phases", which `phase-docs` reads when it writes that phase's documents;
      - any project on the same stack: a project skill for now, marked `Stack candidate` in plan §7;
      - any project, because it is about the process itself: kit feedback, below.
    - **Check CLAUDE.md's size.** If `check_docs.py` warned that it is over budget, propose which sections move into project skills, starting with those only one layer or a few phases need.

@@ -5,7 +5,7 @@
 | **Status** | v0.1, draft for review |
 | **Last updated** | YYYY-MM-DD |
 | **Based on** | [SPECIFICATION.md](SPECIFICATION.md) vX.Y |
-| **Kit** | phase-kit, contract 1 |
+| **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the project does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release.
 
@@ -124,7 +124,7 @@ Connections between phases left for later. `phase-close` adds each phase's items
 
 ## 6. Working method
 
-This project follows [phase-kit](https://github.com/davamix/phase-kit), contract 1: its CONTRACT.md defines the phase documents, the phase lifecycle, the git workflow, the review gates, the pending-wiring register and releases. CLAUDE.md sets which review gates are on.
+This project follows [phase-kit](https://github.com/davamix/phase-kit), contract 2: its CONTRACT.md defines the phase documents, the phase lifecycle, the git workflow, the review gates, the pending-wiring register and releases. CLAUDE.md sets which review gates are on.
 
 ### 6.1 Project rules
 
