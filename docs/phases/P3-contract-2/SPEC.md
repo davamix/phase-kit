@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.2 |
+| **Status** | Ready v0.3 |
 | **Phase** | P3, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P1 |
 | **Branch** | `phase/p3-contract-2` |
@@ -212,9 +212,8 @@ Then, under "Moving from 1 to 2", the steps of §4.3.1.
   1. **Only with the user's go-ahead.** A skill that finds a project on contract 1 stops and offers the move.
   2. **Where it lands:** in one commit, on a branch `contract-2` from `main`, merged through a pull request like a small fix (§6, Q2).
   3. **Each HANDOVER.md on `main` gets the section** after "Pending wiring", with its table.
-     - A `Done` phase's section is filled from what its documents leave for later: its SPEC's "Out of scope" and §4.5, and its handover's decisions and known issues. Each row names the phase it is for and where it is said. Show the rows to the user before committing.
-     - A phase not yet started gets the empty table.
-     - A phase in progress on its own branch gets the section when it next merges `main`.
+     - A `Done` phase's section is filled from what its documents leave for later. Start with its SPEC's "Out of scope" and §4.5, and its handover's decisions and known issues, then anything else in them that a later phase needs. Each row names the phase it is for and where it is said. Show the rows to the user before committing.
+     - Every other phase gets the empty table on `main`, since its handover is there from `phase-docs` on. A phase in progress on its own branch takes the section into the branch when it next merges `main`, and adds its rows there (Q4).
   4. **CLAUDE.md and the plan:** CLAUDE.md's Process line and the plan's Kit row say contract 2, as does any other mention of the contract's number in the plan. Like a status change, this needs no new plan version.
   5. **The check:** `check_docs.py` passes.
 
@@ -246,7 +245,7 @@ Then, under "Moving from 1 to 2", the steps of §4.3.1.
 - **`handover`, step 4:** a bullet, **For later phases**. Add what this session found that a later phase needs: a decision, a limit, something left out of scope, a pitfall. Each row gives the phase it is for (or `Any`), the knowledge in a sentence or two, and where it is said.
 - **`phase-close`:**
   - **Before closing the documents:** every question in the SPEC's §9 that has an answer moves to §9.1, without a new version (`WF-11`). A question with no answer is asked now. The checker warns while one stays open (`CT-8`).
-  - **Completing "For later phases":** read the SPEC's "Out of scope" and §4.5, and the handover's decisions, known issues and session log. Add what a later phase needs and the section doesn't have yet.
+  - **Completing "For later phases":** start with the SPEC's "Out of scope" and §4.5, and the handover's decisions, known issues and session log, then anything else in the phase's documents that a later phase needs (Q4). Add what the section doesn't have yet.
   - **Sorting lessons (step 6):** a new destination, "a later phase: the handover's 'For later phases'" (`LS-2`).
 - **`phase-docs`, step 4:**
   - The lessons come from the "For later phases" section of every `Done` phase: the rows whose For names this phase or `Any`. Follow a row's Where only for what the row doesn't say.
@@ -379,10 +378,12 @@ The checks that must all pass before the phase is merged.
 | Q1 | Where is P3 built, so that its sessions load P3's branch's kit in VS Code once the branch is on contract 2? The `phase-kit-dev` junction points to the main checkout, and a session in a worktree loads what the junction points to. | In the main checkout, `F:\Development\phase-kit`, on P3's branch. From T1 on, that folder is switched to `phase-kit-dev`, so the junction serves P3's kit unchanged. P2 works in its own worktree. Documents for `main` are committed from a temporary worktree on `origin/main`, as the skills do when the working copy is busy. P2's handover says so. Plan v0.6 §6.1. |
 | Q2 | How does a project's move to contract 2 land? | In one commit, on a branch `contract-2` from `main`, merged through a pull request like a small fix (contract §6), as PQ-1 chose for exam-practice-simulator. In this repository, P3's branch carries it instead (P3-D4). Plan v0.6 §2.3. |
 | Q3 | Which skills check the contract version first? Until now only `doc-review`, `phase-docs` and `phase-start` did. | The six that change a project's documents: those three, `plan-draft`, `handover` and `phase-close`. `project-init` writes the current contract, and `deliberate-bugs` and `release` change no document that the contract defines. The checker's message also tells a skill not to change the number by hand. |
+| Q4 | Found in T6, moving a contract-1 scratch project with a new session: the move gave a phase in progress nothing on `main`, but every phase's HANDOVER.md is on `main` from `phase-docs` on, so `main`'s check would fail on it. And the list of where a `Done` phase's rows come from read as complete: the session left out a lesson from the SPEC's requirements. | Agreed with Daniel: every phase that isn't `Done` gets the empty table on `main`, and a phase in progress takes the section into its branch when it next merges `main`, adding its rows there. A `Done` phase's rows, and `phase-close`'s, start with the listed sections and take anything else a later phase needs (§4.3.1, §4.3.4). |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.3 | 2026-12-11 | Q4, from T6: during the move, every phase that isn't `Done` gets the empty section on `main`; the sources of a `Done` phase's rows, and of `phase-close`'s, are where to start, not a complete list. |
 | 0.2 | 2026-12-11 | Review: agreed, Ready. Q1 to Q3 answered as drafted; plan v0.6 records Q1 (§6.1), Q2 (§2.3) and Q3 (P3's scope), quoted here. |
 | 0.1 | 2026-12-11 | First draft |
