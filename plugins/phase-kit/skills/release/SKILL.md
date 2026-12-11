@@ -9,9 +9,11 @@ Input: the version, `X.Y.Z` (CONTRACT.md §10: minor for new features, patch for
 
 CLAUDE.md's "Release" section says how this project's release is built and checked. If it is still the template's placeholder, stop: the release's last phase fills it in first.
 
+**No build:** when the Release section says the release has no build, the release is the tagged commit. Steps 1 and 2 run its checks on `main`, step 3 is skipped, the notes leave out "Verifying", `gh release create` gets no files, and step 6 checks only that the release is published.
+
 ## Before
 
-- The release's changes are merged into `main`, and CI passed there.
+- The release's changes are merged into `main`, the last phase's pull request included, and CI passed there. That phase stays open: `phase-close` closes it after this skill, once the release is published (CONTRACT.md §7).
 - The release's acceptance record (`docs/phases/PN-<name>/ACCEPTANCE.md`) says every requirement passes, or the user has said which may wait.
 - Plan §5.4 has no `Open` wiring item for this release.
 - The version is set where CLAUDE.md says, to `X.Y.Z`, with anything else the platform requires raised (a build number, a version code). If not, that change goes through a pull request first.
@@ -24,7 +26,9 @@ Work in a scratch folder outside the repository for everything that isn't in it:
 1. **Build on `main`:** `git switch main && git pull --ff-only`, note the commit (`git rev-parse HEAD`), and run CLAUDE.md's build command, writing its output to a file and checking its exit code.
 2. **Run CLAUDE.md's release checks** on the artifact: its signature, its contents, its version. A check that fails stops the release: say what failed.
 3. **Copy and hash:** copy each artifact into `<scratch>/release/` with the version in its name (`<project>-X.Y.Z.<ext>`), and take its SHA-256.
-4. **Release notes:** write them to `<scratch>/release/notes.md` from the template below, and **show them to the user before anything is published**, for example as an AskUserQuestion with "Publish as shown" and "Change the notes first". In a public repository: no personal data.
+4. **Release notes:** write them to `<scratch>/release/notes.md` from the template below, and **show them to the user before anything is published**, for example as an AskUserQuestion with "Publish as shown", "Change the notes first" and "Change the repository first". In a public repository: no personal data.
+   - **A change to the notes:** make it, and show them again.
+   - **A change to the repository** (the code, a document, the version): stop the release. The change goes through a pull request, as a small fix (CONTRACT.md §6), and CI passes on `main`. Then start again from step 1 on the new commit. Keep the notes and the artifact's hash the user saw: if the new ones are the same, their agreement still counts, and step 5 follows without asking again. With no build, the notes alone decide. Otherwise, show the notes again.
 5. **Tag and publish,** once the user agrees:
 
    ```bash
@@ -34,7 +38,7 @@ Work in a scratch folder outside the repository for everything that isn't in it:
 
 6. **Check what was published:** download the assets into `<scratch>/release/download` (`gh release download vX.Y.Z -D <folder> --clobber`) and compare their SHA-256 with the notes. `gh release view vX.Y.Z --json isDraft,isPrerelease,assets` must show the release published, not a pre-release unless asked, with every asset.
 7. **Try it over the previous release,** as CLAUDE.md's install or upgrade check says: install or deploy the downloaded artifact where the previous version runs, and check the version, that the user's data is kept, and anything the release notes promise.
-8. **Record it:** CLAUDE.md's status line, the specification's header row **Releases** with the date, and whatever phase or document asked for the release.
+8. **Record it:** CLAUDE.md's status line, the specification's header row **Releases** with the date, and whatever phase or document asked for the release. Then `phase-close` closes the release's last phase: it checks the release is published, and ticks its done criteria after the merge.
 
 ## Release notes template
 

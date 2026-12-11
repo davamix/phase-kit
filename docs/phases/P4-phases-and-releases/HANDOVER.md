@@ -45,7 +45,7 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | CONTRACT.md §1, §5, §6, §7 and §10; draft pull request opened |
 | T2 | Done | SPEC template §6.2 and §8; HANDOVER template's prompt |
 | T3 | Done | `handover`: the user's checks, the open pull request, the handover pushed first, full links, a release's last phase |
-| T4 | To do | |
+| T4 | Done | `phase-close`: the release's check, the pull request's link, the `phase-spec` gate; `release`: no build, a change on seeing the notes |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
