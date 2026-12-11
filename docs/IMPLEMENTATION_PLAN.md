@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.5, agreed |
+| **Status** | v0.6, agreed |
 | **Last updated** | 2026-12-11 |
 | **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.7 |
 | **Kit** | phase-kit, contract 1 |
@@ -98,7 +98,7 @@ docs/                               this repository's documents
 Phases P3 to P5 must agree on what contract 2 is:
 
 - **What changes:** each HANDOVER.md has a required section, "For later phases", after "Pending wiring", with the columns of D-6. CONTRACT.md's version line says 2, and its new "Versions" section says what changed and how a project moves from 1 (D-5).
-- **How a project moves:** with the user's go-ahead, each HANDOVER.md gets the section, filled for `Done` phases from what their SPEC's "Out of scope" and §4.5 and their handover's decisions leave for later; CLAUDE.md's Process line and the plan's Kit row say contract 2; `check_docs.py` passes.
+- **How a project moves:** with the user's go-ahead, each HANDOVER.md gets the section, filled for `Done` phases from what their SPEC's "Out of scope" and §4.5 and their handover's decisions leave for later; CLAUDE.md's Process line and the plan's Kit row say contract 2; `check_docs.py` passes. The move is one commit, on a branch `contract-2` merged through a pull request, like a small fix (P3 Q2).
 - **The kit itself moves first:** this repository's documents move to contract 2 in P3, as the first use of `CT-9`.
 - **The installed kit:** once this repository follows contract 2, the installed 0.1.0 stops on it (`CT-3`). Sessions here load the kit being built instead (§6.1).
 
@@ -198,7 +198,7 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
   - CONTRACT.md: version 2, the "For later phases" section (D-6), the lesson routing of §9, and the "Versions" section (D-5).
   - The HANDOVER template.
   - `check_docs.py`: open questions in `Done` phases, and the message for an older contract, with tests.
-  - The skills: every contract check offers the move; `handover` adds items as they come up; `phase-close` completes the section and moves answered questions; `phase-docs` reads the section from every `Done` phase.
+  - The skills: the contract check, in the six skills that change a project's documents, offers the move (P3 Q3); `handover` adds items as they come up; `phase-close` completes the section and moves answered questions; `phase-docs` reads the section from every `Done` phase.
   - This repository moved to contract 2: its CLAUDE.md, plan and handovers.
 - **Done when:** the tests pass; a contract-1 scratch project moves to contract 2 and passes the check; this repository passes as contract 2, with sessions loading the kit being built.
 
@@ -272,7 +272,7 @@ This project follows [phase-kit](https://github.com/davamix/phase-kit), contract
 
 ### 6.1 Project rules
 
-- **From P3 on, sessions load the kit being built.** Once this repository follows contract 2, the installed 0.1.0 stops on it (`CT-3`). Until then, the installed kit drives the work. The way to load the kit being built in the VS Code extension is measured in P1; in the CLI it is `claude --plugin-dir ./plugins/phase-kit`.
+- **From P3 on, sessions load the kit being built.** Once this repository follows contract 2, the installed 0.1.0 stops on it (`CT-3`). Until then, the installed kit drives the work. The way to load the kit being built in the VS Code extension is measured in P1; in the CLI it is `claude --plugin-dir ./plugins/phase-kit`. In VS Code, the `phase-kit-dev` junction serves the main checkout's kit, so P3 is built in the main checkout, on its branch, and P2 in its own worktree (P3 Q1).
 - **CLAUDE.md's phase rules apply to every phase:** each names the feedback items it settles; contract first; a changed skill is tried with `SK-1`; specification §4.3 decides where a piece belongs.
 - **Tags come from Daniel's PC:** cloud sessions can't push them (CLAUDE.md's Release).
 
@@ -302,6 +302,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.6 | 2026-12-11 | From the P3 spec review (P3 Q1 to Q3): a project's move to contract 2 is one commit on a `contract-2` branch, merged through a pull request (§2.3); the contract check, in the six skills that change a project's documents, offers the move (P3's scope); P3 is built in the main checkout, which the `phase-kit-dev` junction serves, and P2 in its own worktree (§6.1). |
 | 0.5 | 2026-12-11 | From the P2 spec review (P2 Q1): D-3's `PHASE_KIT_BASH` overrides the path on every system, not only on Windows. |
 | 0.4 | 2026-12-11 | Based on specification v0.7: P2 also covers `TE-12` and settles `FB-26`, and simplifies `SK-2`; P4 also covers `WF-17` and settles `FB-27`. |
 | 0.3 | 2026-12-10 | Based on specification v0.6: P2 also covers `TE-11` and settles `FB-25`, found in the P1 spec review. |
