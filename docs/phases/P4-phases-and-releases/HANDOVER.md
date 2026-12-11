@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#4](https://github.com/davamix/phase-kit/pull/4) |
+| **Status** | Done. Merged in pull request [#4](https://github.com/davamix/phase-kit/pull/4) on 2026-12-11. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p4-phases-and-releases` |
 | **Last session** | 2026-12-11 |
@@ -11,26 +11,11 @@ This document tracks the phase as it's built. Update it at the end of every sess
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P4 (Phases and releases) of phase-kit.
-
-1. Use the phase-kit:phase-start skill for P4. Read only docs/phases/P4-phases-and-releases/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p4-phases-and-releases. Commit after each task, once the checks pass.
-3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Notes for this phase:
-   - Pull request #4 is open, marked ready by the handover skill as P4 changed it: it may have been merged, or have review comments (gh pr view 4 --comments).
-   - P4 is built in the main checkout, on its branch. The folder is switched to phase-kit-dev, so sessions there load this branch's kit (plan §6.1). If a session lists no phase-kit skills, check the junction first. Commit each skill's change whole: a session may load a half-changed one.
-   - The try repository, davamix/phase-kit-try, is private and stays for P6 (SPEC Q3). Nothing there is deleted without my go-ahead.
-   - The tries use try-kit. A claude -p session needs --plugin-dir and --add-dir, both <checkout>/plugins/phase-kit, can't run compound commands, and can't wait for an answer: its prompt gives the gates for that session and any go-ahead.
-   - No script changes: no new tests and no deliberate bugs (P4-D6). CI's six jobs still run on each push.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-All tasks are done, on `phase/p4-phases-and-releases`. Pull request [#4](https://github.com/davamix/phase-kit/pull/4), a draft since T1, is updated and marked ready from this commit.
+Merged into `main` in pull request [#4](https://github.com/davamix/phase-kit/pull/4) on 2026-12-11, as `1df5d7a`. SPEC.md v0.2; all done criteria pass. The pull request was a draft from T1; the `handover` skill as P4 changed it updated its description and marked it ready (P4-D7). CI's six jobs passed on its last commit, `dc25f29`, in one run, [48841398842](https://github.com/davamix/phase-kit/actions/runs/48841398842), from the push: marking it ready started none. Daniel merged it with no review comments. The two checks left for the reviewer stayed unticked in its description: his merge is taken as their result. The decisions P4-D5 to P4-D15 stay `To review` until he says otherwise.
 
 - **The contract** (T1, T6, T7): CONTRACT.md §5 lists every stop each gate makes. §6 has a pull request opened early as a draft, one CI run, and full links. §7 has the manual checks' who and when, "ready and start" in one commit, and the order at a release's end. §10 has a change asked for on seeing the release notes. §1 says a SPEC agreed without changes keeps its version, and names the acceptance record's template. With P4-D10 and P4-D15: the review's checks with the `pr` gate off, and a release's record.
 - **The templates** (T2): the SPEC template's §6.2 says who makes each manual check and when, and its §8 has the group "After the merge" for a release's last phase. The HANDOVER template's prompt describes each gate as a condition.
@@ -41,9 +26,13 @@ All tasks are done, on `phase/p4-phases-and-releases`. Pull request [#4](https:/
 
 ## Next steps
 
-1. Daniel reviews pull request [#4](https://github.com/davamix/phase-kit/pull/4): the two checks SPEC §6.2 leaves for the review, and the decisions P4-D9 to P4-D15.
-2. If the `pr` gate is on, Daniel merges it after the review, and review comments are dealt with first. If it is off, `handover` merges it once CI passes.
-3. Then `phase-close` closes P4 on `main`. P5 can start after it.
+None for P4.
+
+The phase that can start now, with every dependency `Done` in plan §5.1:
+
+- **P5** (Starting a project, and kit feedback): no SPEC.md or HANDOVER.md yet. `phase-docs` writes them, taking this section's rows for P5.
+
+P6 waits for P5.
 
 ## Tasks
 
@@ -58,7 +47,7 @@ The task IDs come from SPEC.md §7.
 | T5 | Done | `phase-docs`, `phase-start` and the README's gates section |
 | T6 | Done | Try repository `davamix/phase-kit-try`; Plant Water's P2 from start to close, P3's documents, review and start, in five sessions; P4-D9 to P4-D13 from them |
 | T7 | Done | Plant Water's P3, release 1.0's last phase, from its tasks to its close, in three sessions: `v1.0.0` published; P4-D14 and P4-D15 from them |
-| T8 | In review | This handover, with the changed `handover`: draft #4 updated and marked ready |
+| T8 | Done | This handover, with the changed `handover`: draft #4 updated and marked ready |
 
 ## Decisions and deviations
 
@@ -99,6 +88,10 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | P6 | `release` records a release straight on `main`, with no new version: the specification's Releases row takes `X.Y.Z (<date>, tag vX.Y.Z, commit <short sha>)`. | P4-D15 |
 | P6 | What 0.2.0 changes for a user, from P4, for the CHANGELOG: every stop of each gate in CONTRACT.md §5 and the README; a manual check's who and when; full links, a draft pull request used, and one CI run; a SPEC agreed without changes keeps its version; "ready and start" in one commit; a release's last phase ends with the merge, `release`, then `phase-close`; `release` with no build, and a change asked for on seeing the notes. | SPEC §2; P4-D9 to P4-D15 |
 | P5 | The files P5 changes carry P4's lines. Keep them: `phase-close` step 1's release check, step 3's pull request link and CI result and both groups of done criteria, step 8's `phase-spec` gate; CONTRACT.md §1's release record and SPEC agreed without changes, §6's three bullets on pull requests, §7's manual checks. | SPEC §4.3.1, §4.3.4; P4-D10, P4-D15 |
+| P6 | P6 is 0.2.0's last phase: its SPEC's §8 has the group "After the merge", and names the acceptance record's template, as `phase-docs` now writes them. It ends with its pull request, the merge, `release`, then `phase-close`, which checks `v0.2.0` is published before closing it (`RL-4`). | CONTRACT.md §7; P4-D3 |
+| P6 | P4-D14 and P4-D15 weren't tried after their fix: P6's release of 0.2.0 is their first use. `release` may start with `Open` wiring that P6 itself completes, and records the release straight on `main`. | P4-D14, P4-D15 |
+| P6 | For the lifecycle with the gates off (`GT-4`): with `phase-spec` off, `phase-close` goes straight on to the next phase's documents, and `phase-docs` commits a new SPEC once, as `Ready v0.1`, its answers `Assumed:`. Neither was tried in P4, whose tries had `phase-spec` on at those steps. | P4-D5, P4-D8 |
+| Any | `tests/sample_project.py` keeps the SPEC template's "After the merge" group in every phase, and writes no §1 goal or §2.2. A try that needs a realistic phase, or that runs `handover` (which reads that group), sets these up first, as T6 did. | [Session log](#session-log), T6 |
 | Any | `try-kit` with a GitHub repository: a `claude -p` session can push, open and merge pull requests and publish a release with `--permission-mode acceptEdits` and `--allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)"`. Give it `< /dev/null`, or it waits 3 s for input. It may put a worktree inside the project's folder, `.worktrees/`, which it can't leave: remove it afterwards. | [Session log](#session-log), T6, T7 |
 
 ## How to verify
@@ -112,6 +105,10 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-11 (close)
+
+- Done: pull request [#4](https://github.com/davamix/phase-kit/pull/4) merged by Daniel on 2026-12-11, as `1df5d7a`. The phase is closed on `main`: plan §5.1 `Done`, SPEC §8 ticked, this handover finished. No pending wiring came from P4 or was for it.
 
 ### 2026-12-11 (implementation)
 
