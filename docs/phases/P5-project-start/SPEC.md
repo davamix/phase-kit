@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P5, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P4 |
 | **Branch** | `phase/p5-project-start` |
@@ -293,7 +293,7 @@ The steps, in order, with what changes:
 
 1. **Check the folder,** as now, and: if its git remote is the kit's own repository, the `repository` of the kit's `.claude-plugin/plugin.json`, stop and say so. The project needs a repository of its own (`WF-13`).
 2. **Ask what the brief leaves open,** in one round of at most four questions (AskUserQuestion). In this order, skipping what the brief already says (Q3):
-   1. **The repository:** where it lives, and whether it is public. This is the only question about it: step 8 uses the answer. If the brief names the kit's own repository, it names no repository for the project: ask.
+   1. **The repository:** where it lives, whether it is public, and, if it doesn't exist yet, whether to create it on GitHub with the first commit. This is the only question about it: step 8 does what the answer says (Q6). If the brief names the kit's own repository, it names no repository for the project: ask.
    2. **The review gates,** every gate recommended for a first project.
    3. **Kit feedback:** whether to keep a kit feedback file, on by default (`LS-6`).
    4. **Who uses it,** and the platform and devices it runs on.
@@ -312,7 +312,7 @@ The steps, in order, with what changes:
    - `.gitattributes` as §4.2 shows (`DO-10`), and `.gitignore` as now.
    - With kit feedback on, `docs/PHASE_KIT_FEEDBACK.md` from the kit's template `templates/PHASE_KIT_FEEDBACK.md`, which the skill links through `${CLAUDE_PLUGIN_ROOT}` (P5-D2).
 7. **Check the documents,** as now.
-8. **Commit,** as now. Without a remote, ask only whether to create it with `gh repo create`, public or private as step 2's answer says (`WF-13`). Create it only with a yes, and never as the kit's repository.
+8. **Commit,** as now, then do what step 2's answer says, asking nothing more (`WF-13`, Q6): with a remote, push to `main`; without one, create it with `gh repo create`, public or private, and push; or, if the answer was to create it later, leave the project local. Never create or use the kit's own repository.
 9. **Next, by the `spec` gate,** as now. The report also says whether kit feedback is on, and lists any note proposed for the user level.
 
 The skill's description names `.gitattributes` and the kit feedback file among what it writes.
@@ -395,6 +395,7 @@ Each try's result goes into the handover's session log.
 | P5-D11 | P5's pull request opens as a draft at T1. At the end, `handover` updates it and marks it ready. | As in P2 to P4: CI runs on each task's push (CONTRACT.md §6). |
 | P5-D12 | An item's Issue is `none yet`, the issue's link, or `not to be filed` with the user's reason. `phase-close` offers only the items `none yet`. | An item the user declines once is offered again; one they never want filed isn't. |
 | P5-D13 | `tests/sample_project.py` writes the kit feedback file from the template. | Its CLAUDE.md says `on`, as `project-init` writes it, and T8's tries start from it. |
+| P5-D16 | `project-init` asks, with the repository's other question in step 2, whether to create it on GitHub with the first commit. Step 8 asks nothing: it pushes, creates the repository, or leaves the project local, as that answer says (Q6). | T7's tries: step 8's question about creating the repository was a second one about it, after step 2 had settled where it lives (`WF-13`). The answer in step 2 is the user's go-ahead to create it. |
 
 ## 5. Security and privacy
 
@@ -477,9 +478,11 @@ The checks that must all pass before the phase is merged.
 | Q3 | `project-init`'s round can now have five questions to ask, and AskUserQuestion takes four. Which give way? | Asked in this order, skipping what the brief says: the repository, the review gates, kit feedback, who uses it and where, and the scope's open point. What doesn't fit becomes a specification question with its draft assumption (P5-D6). The brief template's sections make five open questions rare. |
 | Q4 | Does a skill write a note for the user level into `~/.claude/CLAUDE.md` itself, and does a gate decide it? | It proposes the note, and adds it only with the user's go-ahead, whatever the gates: the file is outside the project, and loads in every project on the machine (P5-D7). With the `skills` gate off, `phase-close` lists it for review. |
 | Q5 | Where does T8 try filing kit feedback as an issue? Filing on the kit's own repository would put test issues on a public repository. | On the private try repository `davamix/phase-kit-try`, which the session's prompt names in place of the kit's, with Daniel's go-ahead from this review. The issue is closed after the try. |
+| Q6 | In T7's tries, step 8 still asked whether to create the repository with `gh repo create`, after step 2's answer had said where it lives and that it would be created later: a second question about the repository (`WF-13`). How does `project-init` handle creating it? | Step 2's repository question also asks, when the repository doesn't exist yet, whether to create it on GitHub with the first commit. Step 8 then asks nothing: it pushes, creates the repository as that answer says, or leaves the project local (P5-D16). Daniel's answer, during T7. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-11 | From T7's tries (Q6): `project-init` asks whether to create the repository in step 2, with its other question about it, and step 8 asks nothing more (§4.3.4, P5-D16). |
 | 0.1 | 2026-12-11 | First draft |
