@@ -30,12 +30,11 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
 
 ## Current state
 
-In progress: T1 to T6 done, T7 next. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
+In progress: T1 to T7 done, T8 next. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
 
 ## Next steps
 
-1. T7: the `deliberate-bugs` skill, the template's Commands row, `kit-bugs` without its wrapper, and CLAUDE.md's remaining lines (SPEC §4.1, §4.3.8, §4.3.9); tried with `try-kit`.
-2. From now on, deliberate bugs on this repository use the branch's runner with plain `unittest` (SPEC §4.3.9): T2 and T5 are committed.
+1. T8: deliberate bugs on the new tests' targets, `deliberate_bugs.py` and `wait_ci.py`, with `kit-bugs` as it now is (this checkout's runner, plain `unittest`), from Git Bash and from PowerShell; recorded in the session log. Then a toy repository for Daniel's check in both shells (SPEC §6.2, Q3), and the pull request made ready with `gh pr edit --body-file` and `gh pr ready` (P2-D6), through the `handover` skill.
 
 ## Tasks
 
@@ -48,8 +47,8 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | The first run, `--by-exit-code`, the exit code, and a block's trailing blank lines dropped (`TE-13`); 9 new tests. A bugs file with no bug is refused (P2-D10). CI's six jobs passed. |
 | T4 | Done | Reports compared by size and time before and after each bug's run; each write of a bug's file in a later whole second (P2-D11); 3 new tests (P2-D12). CI's six jobs passed. |
 | T5 | Done | Failures read as name, first line, and file or test, from JUnit, TRX and the console, `unittest`'s lines included (P2-D13); 9 new tests, with a real `unittest` module in the toy repository (P2-D4). CI's six jobs passed; `test_unittest_for_real` passed on 3.9's lines and the latest's. |
-| T6 | Done | `wait_ci.py`, 9 tests in `tests/test_wait_ci.py` with a stand-in `gh` (P2-D5); `wait_ci.sh` deleted; `handover`'s two lines and CLAUDE.md's `scripts/` line (P2-D14). Details in P2-D15. |
-| T7 | To do | |
+| T6 | Done | `wait_ci.py`, 9 tests in `tests/test_wait_ci.py` with a stand-in `gh` (P2-D5); `wait_ci.sh` deleted; `handover`'s two lines and CLAUDE.md's `scripts/` line (P2-D14). Details in P2-D15. CI's six jobs passed, waited for with `wait_ci.py` itself. |
+| T7 | Done | The `deliberate-bugs` skill rewritten (`TE-10`, `TE-13`); the template's Commands row; `kit-bugs` with plain `unittest` and no wrapper; CLAUDE.md's `kit-bugs` line and Commands row. Tried with `try-kit` (session log). |
 | T8 | To do | |
 
 ## Decisions and deviations
@@ -108,7 +107,9 @@ Newest first.
 - T3: tests first again. On T2's runner, 8 of the 9 new tests failed for the expected reason (`TE-1`). The ninth, `test_every_bug_caught_exits_0`, can't fail on a runner that always exits 0: T8's deliberate bugs cover it. A side effect of `TE-13`: the last bug of a bugs file that ends with a newline no longer gains a trailing newline in its new text. With the change, the 51 tests pass from Git Bash and from PowerShell.
 - T4: tests first. On T3's runner, all 3 new tests failed in each of three runs: the bug with no report was credited with the previous bug's report, so was the old report, and the bytecode test saw `flipped` NOT CAUGHT or `plus` caught by `flipped`'s check. With the change, they passed three runs in a row, and the 54 tests pass from Git Bash and from PowerShell (36 s: each restore after a quick command waits for the next second).
 - T5: tests first. The toy repository's stand-in runner gained `--trx`, `--classname` and `--unloaded class|path`, with messages on its checks, and the repository a real `unittest` module, `unit_tests/test_plants.py`, with a subtest. On T4's runner, all 9 new tests failed for their own reason: no first lines, `py > check_needs_water`, files read as tests, and `caught by (failures=1)` (`FB-26`). With the change, the 63 tests pass from Git Bash and from PowerShell on Python 3.12; there's no 3.9 on the PC, so CI's 3.9 jobs check `unittest`'s older lines.
-- T6: `wait_ci.py` written from SPEC §4.3.7, then its 9 tests, which passed at once from Git Bash and from PowerShell (on Windows through the stand-in's `gh.cmd`): T8's deliberate bugs show they can fail. The 72 tests pass from both shells.
+- T6: `wait_ci.py` written from SPEC §4.3.7, then its 9 tests, which passed at once from Git Bash and from PowerShell (on Windows through the stand-in's `gh.cmd`): T8's deliberate bugs show they can fail. The 72 tests pass from both shells. Then the phase's own CI, waited for as `handover`'s new line says, `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/wait_ci.py"`, from PowerShell, in the background: `run 48763988014 (CI) for 1572d32: success`, `CI exit=0`.
+- T7: the `deliberate-bugs` skill (SPEC §4.3.8): each test's own state, the test command from Commands, the bugs file's blank and `#` lines, the first run, `--by-exit-code`, the shell, the timing, first lines to check against each bug, the exit code. `kit-bugs` as SPEC §4.3.9 says, its wrapper deleted. Both descriptions loaded, so their YAML parses; CLAUDE.md is 10.1 KB.
+  - Tried with `try-kit`, the new-session way: the sample project, with a toy `src/plants.py` and a stand-in checker whose `--junit` option writes a report, then `claude -p` there with `--plugin-dir` and `--add-dir` on this checkout's kit, asked to follow the skill. It filled the template's placeholder Commands row with `python -I -B run_checks.py --junit reports/junit.xml`, with `--results 'reports/*.xml'`; wrote 4 bugs, with blank lines between bugs and `#` lines after each `===` line; and ran the branch's runner. All 4 were caught, each by its own check only, with first lines that fit (`AssertionError: 4 days until watering, expected 5` for an off-by-one). It checked each first line against its bug, as step 6 asks. Rerun by hand: the same output, exit 0, `git status` showing only its CLAUDE.md row. It added `-B` because the scratch project tracked a `.pyc` by mistake; nothing in the skill was unclear.
 
 ### 2026-12-11, after P3's close
 

@@ -21,7 +21,7 @@ The kit being built drives the work here (plan §6.1), as `phase-kit:<name>`: `p
 This project's own skills, in `.claude/skills/` (plan §7):
 
 - `try-kit` (`SK-1`): tries the kit being built on a scratch project made from the templates. Every phase that changes a script or a skill uses it.
-- `kit-bugs` (`SK-2`): runs deliberate bugs on this repository's own tests, with the `unittest` wrapper the runner needs. Every phase that adds tests uses it.
+- `kit-bugs` (`SK-2`): runs deliberate bugs on this repository's own tests, with this checkout's runner and plain `unittest`. Every phase that adds tests uses it.
 
 ## Commands
 
@@ -34,6 +34,7 @@ On Windows, `python` instead of `python3`.
 | Validate the marketplace and the plugin | `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit` |
 | Look for positional parameters in skills | `grep -n '\$[0-9]' plugins/phase-kit/skills/*/SKILL.md`, which must print nothing |
 | Run the tests | `python3 -I -m unittest discover -s tests -v` |
+| Run one test file, for deliberate bugs | `python3 -I -m unittest discover -s tests -p 'test_<name>.py'`, whose `FAIL:` and `ERROR:` lines name the tests (`TE-12`) |
 | Build the sample project, Plant Water | `python3 -I tests/sample_project.py <folder>`, with `<folder>` outside the repository |
 | Load the kit being built, for one session | `claude --plugin-dir ./plugins/phase-kit` |
 | Load the kit being built in VS Code, in one folder | From that folder: `claude plugin enable phase-kit@phase-kit-dev --scope local` and `claude plugin disable phase-kit@phase-kit --scope local` (P1 SPEC Q2). `disable phase-kit@phase-kit-dev --scope local` and `enable phase-kit@phase-kit --scope local` undo it. |
