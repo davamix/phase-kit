@@ -1,0 +1,95 @@
+# P4 — Phases and releases: Handover
+
+| | |
+|---|---|
+| **Status** | Not started |
+| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Branch** | `phase/p4-phases-and-releases` |
+| **Last session** | 2026-12-11 |
+
+This document tracks the phase as it's built. Update it at the end of every session, so the next one can continue from here.
+
+## Prompt to start or continue
+
+Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
+
+```text
+Start or continue phase P4 (Phases and releases) of phase-kit.
+
+1. Use the phase-kit:phase-start skill for P4. Read only docs/phases/P4-phases-and-releases/HANDOVER.md and SPEC.md; they contain everything needed.
+2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p4-phases-and-releases. Commit after each task, once the checks pass.
+3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
+4. Notes for this phase:
+   - P4 is built in the main checkout, on its branch. The folder is switched to phase-kit-dev, so sessions there load this branch's kit (plan §6.1). If a session lists no phase-kit skills, check the junction first. Commit each skill's change whole: a session may load a half-changed one.
+   - The pull request is a draft from T1 (P4-D7). At the end, the handover skill as T3 changes it updates the draft and marks it ready: its first use.
+   - T6 and T7 need the try repository (SPEC Q3), with my go-ahead. Ask me for it when T5 is done.
+   - The tries use try-kit. A claude -p session needs --plugin-dir and --add-dir, both <checkout>/plugins/phase-kit, can't run compound commands, and can't wait for an answer: its prompt gives the gates for that session and any go-ahead.
+   - No script changes: no new tests and no deliberate bugs (P4-D6). CI's six jobs still run on each push.
+5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
+```
+
+## Current state
+
+Not started. SPEC.md v0.1 waits for its review (the `phase-spec` gate is on). P2 and P3 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
+
+## Next steps
+
+1. Once SPEC.md is `Ready`, start the phase with `phase-start` in the main checkout, and run T1: CONTRACT.md's §1, §5, §6, §7 and §10, then push the branch and open the draft pull request.
+
+## Tasks
+
+The task IDs come from SPEC.md §7.
+
+| Task | Status | Notes |
+|---|---|---|
+| T1 | To do | |
+| T2 | To do | |
+| T3 | To do | |
+| T4 | To do | |
+| T5 | To do | |
+| T6 | To do | |
+| T7 | To do | |
+| T8 | To do | |
+
+## Decisions and deviations
+
+Anything decided during implementation that SPEC.md doesn't say, or that changes it. A change to a requirement goes into SPEC.md, the plan or the specification first. Review: `—` when the decision settles a point SPEC.md left open; `To review` when it was taken with a review gate off, or the user should see it; `Agreed` once they have.
+
+| ID | Date | Decision | Reason | Review |
+|---|---|---|---|---|
+
+## Known issues
+
+None yet.
+
+## Pending wiring
+
+Connections to other phases left for later. ID `—` until `phase-close` registers the item in plan §5.4. For: the phase that completes it, or `—` if not chosen yet.
+
+| ID | What | For |
+|---|---|---|
+
+## For later phases
+
+What this phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. `handover` adds items as they come up, `phase-close` completes the section, and `phase-docs` reads it when it writes a later phase's documents. For: a phase ID, several (`P4, P5`), or `Any`. What: the knowledge itself, in a sentence or two. Where: the exact place that says more, a file and section, or an ID.
+
+| For | What | Where |
+|---|---|---|
+| P6 | The try repository, with Plant Water and its test releases, stays for P6's run of the whole lifecycle. Nothing there is deleted without Daniel's go-ahead. | [SPEC.md Q3](SPEC.md#9-open-questions) |
+| P6 | `release` handles a release with no build, as this repository's: the release is the tagged commit, with no artifact and no hash. | P4-D4; [SPEC.md §4.3.5](SPEC.md#435-release) |
+
+## How to verify
+
+- The tests: `python -I -m unittest discover -s tests -v` from the repository's root (`python3` on Linux).
+- The documents and the templates: `python -I plugins/phase-kit/scripts/check_docs.py`, and the same with `--templates`.
+- The plugin: `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit`.
+- Positional parameters: `grep -n '\$[0-9]' plugins/phase-kit/skills/*/SKILL.md` prints nothing.
+
+## Session log
+
+Newest first.
+
+### 2026-12-11
+
+- Done: SPEC.md v0.1 and this handover written, with `phase-docs`.
+- Notes: the phase waits for the SPEC's review (the `phase-spec` gate is on).
