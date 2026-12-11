@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T4 |
+| **Status** | In progress: T5 |
 | **Spec** | [SPEC.md](SPEC.md), version v0.1 |
 | **Branch** | `phase/p5-project-start` |
 | **Last session** | 2026-12-11 |
@@ -45,7 +45,7 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | CONTRACT.md §1, §3, §5, §6 and §9. Draft pull request [#5](https://github.com/davamix/phase-kit/pull/5) opened by `phase-start`. |
 | T2 | Done | The CLAUDE.md template's `Kit feedback` and Git lines; the brief's Repository example and Kit feedback section; the specification template names the plan as plain text; the new `templates/PHASE_KIT_FEEDBACK.md`; `sample_project.py` writes the file. |
 | T3 | Done | `check_kit_feedback` in `check_docs.py`, two new tests; 9 deliberate bugs, all caught (session log). |
-| T4 | To do | |
+| T4 | Done | `project-init`: the round's order (Q3), the kit's repository never the project's, the `Kit feedback` line, the user level, the README with no status, `.gitattributes`, the kit feedback file, the repository asked once. |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
