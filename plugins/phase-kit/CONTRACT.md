@@ -17,7 +17,7 @@ The skills read only the sections they need. Where a skill says "CONTRACT.md §5
 | `docs/IMPLEMENTATION_PLAN.md` | How it is built: stack, decisions, architecture, phases. | `plan-draft` (v0.1) | `doc-review`; status changes by the phase skills |
 | `docs/phases/PN-<name>/SPEC.md` | One phase, self-contained. | `phase-docs` | `phase-docs` |
 | `docs/phases/PN-<name>/HANDOVER.md` | One phase's progress, decisions and next steps. | `phase-docs` | `phase-start`, `handover`, `phase-close` |
-| `docs/phases/PN-<name>/ACCEPTANCE.md` | A release's acceptance record, written in its last phase. | that phase | that phase |
+| `docs/phases/PN-<name>/ACCEPTANCE.md` | A release's acceptance record, written in its last phase from the kit's template `templates/phase/ACCEPTANCE.md`, which that phase's SPEC names. | that phase | that phase |
 | `CLAUDE.md` | What every session needs. | `project-init` | every phase; `phase-close` keeps it within budget |
 | `.claude/skills/<name>/` | The project's own skills. | `phase-close` (skills review) | `phase-close` |
 
@@ -27,7 +27,7 @@ The templates live in the kit (`templates/`). A project doesn't copy them.
 
 **Precedence.** The specification, then the plan, then a phase SPEC. A problem found in a higher document is fixed there first, with a new version, and then flows down.
 
-**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria and register updates don't need a new version.
+**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria and register updates don't need a new version. Nor does a phase SPEC agreed without changes, its questions all answered as their draft assumptions: its status changes to `Ready`, and the questions move to its answered table. Any other change raises the version.
 
 ## 2. Required structure
 
@@ -272,13 +272,13 @@ skills
 | Gate | With the gate on, Claude stops… | With the gate off, Claude… |
 |---|---|---|
 | `spec` | after each specification version that has open questions or proposals, until the user answers. | takes each draft assumption as the answer and accepts each proposal as written, marked `Assumed`, and goes on to the plan. |
-| `plan` | after each plan version that has open questions or proposals, until the user answers. | does the same for the plan, and goes on to the first phase's documents. |
-| `phase-spec` | after writing or changing a phase SPEC, until the user agrees it is `Ready`. | sets it `Ready` with its draft assumptions marked `Assumed`, and goes on. |
-| `deviation` | when something found during implementation contradicts a phase SPEC, the specification or the plan. | makes the smallest change that keeps every requirement, through the usual flow (higher document first, new version), records it as a decision to review, and goes on. |
-| `pr` | once a phase's pull request is open: the user merges it. | merges it itself, once CI passes on its last commit and every done criterion passes, then closes the phase. |
+| `plan` | once the specification is agreed, before writing the plan, until the user asks for it. Then after each plan version that has open questions or proposals, until the user answers. | writes the plan, does for it what `spec` does for the specification, and goes on to the first phase's documents. |
+| `phase-spec` | before writing a phase's documents, until the user asks for them: the first phase's once the plan is agreed, and the next phase's once a phase is closed. Then after writing or changing a phase SPEC, until the user agrees it is `Ready`. | writes them, sets the SPEC `Ready` with its draft assumptions marked `Assumed`, and goes on to implement it. |
+| `deviation` | when something found during implementation contradicts a phase SPEC, the specification or the plan, before changing course. | makes the smallest change that keeps every requirement, through the usual flow (higher document first, new version), records it as a decision to review, and goes on. |
+| `pr` | once a phase's pull request is open, until the user merges it. | merges it itself, once CI passes on its last commit and every done criterion passes, then closes the phase. In a release's last phase, `release` comes between the merge and the close, and still waits for the user's go-ahead. |
 | `skills` | after the skills review at a phase's close, until the user picks which changes to make. | makes the changes to the project's own skills and CLAUDE.md that clearly save time later, and lists them for review. |
 
-**Moving on.** With a gate on, Claude also waits for the user before starting the step that gate reviews, unless the user has already asked it to go on: once the specification is agreed, the plan is written when the user asks. With the gate off, it goes straight on.
+A stop before a step ends when the user asks for that step, which they can do in the answer that agrees the step before ("agreed; start P3").
 
 **Always a stop, whatever the gates.** Tagging or publishing a release. Anything that can't be undone: force-pushing, rewriting `main`'s history, deleting branches, tags, repositories or the user's data on a device. Dropping or weakening a requirement. A change to security and privacy (plan §3): a new permission, network access, a secret, or a dependency outside the plan's list. Spending money or creating accounts. Filing kit feedback (§9).
 
@@ -294,6 +294,9 @@ skills
 - **On the phase branch:** the code, the tests and every HANDOVER.md update until the merge.
 - A phase is merged through a pull request with green CI, as a merge commit (`gh pr merge --merge`). The `pr` gate decides who merges.
 - CI runs on pull requests and on pushes to `main`. A push to a phase branch that has no pull request yet starts no run.
+- **A pull request opened early.** A phase may open its pull request as a draft once its branch has its first commit, so that CI runs on each push while it is built. Its SPEC says so. `handover` then updates that pull request and marks it ready for review, instead of opening another.
+- **One CI run for the pull request.** `handover` commits and pushes the handover before it opens the pull request, or marks the draft ready, which starts no run. `phase-close` records the pull request's link and CI's result on `main`.
+- **Links in a pull request's description** are full addresses, `https://github.com/<owner>/<repo>/blob/<branch>/<path>`, never relative paths: GitHub resolves a relative link against the pull request's own page, where it leads nowhere. The plan and the specification link to `main`, the phase's own files to its branch.
 - **Small fixes** need no phase: a bug, or a small change that needs no design decision and fits in one session, is tracked as a GitHub issue, built on `fix/<name>` from `main` and merged through a pull request. If it changes what the specification describes, the specification changes first. Anything bigger is a phase.
 - A public repository never gets personal data or secrets: examples and test data use the specification's example (§4.4).
 
@@ -302,16 +305,18 @@ skills
 1. **Start:** `project-init` writes specification v0.1 from the brief. `doc-review` applies each review round until it is agreed.
 2. **Plan:** `plan-draft` writes plan v0.1 from the agreed specification. `doc-review` applies its reviews.
 3. **Each phase:**
-   1. `phase-docs` writes its SPEC.md and HANDOVER.md, and applies their review: the phase becomes `Ready`.
+   1. `phase-docs` writes its SPEC.md and HANDOVER.md, and applies their review: the phase becomes `Ready`. A SPEC agreed without changes keeps its version (§1). When the user agrees it and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit.
    2. `phase-start` begins each session: branch or worktree, status, next steps.
    3. Work follows SPEC.md, task by task, committing after each.
-   4. `handover` ends each session: the checks, the handover, commit and push; when the done criteria pass, the pull request. It adds to the handover's "For later phases" what the session found that a later phase needs.
-   5. After the merge, `phase-close` moves the SPEC's answered questions to its §9.1, completes "For later phases", marks the phase `Done`, updates the pending-wiring register, and reviews the skills and CLAUDE.md.
-4. **Release:** the release's last phase checks every requirement it adds or changes, in ACCEPTANCE.md, and ends with the `release` skill.
+   4. `handover` ends each session: the checks, the handover, commit and push; when the done criteria pass, the pull request, once the handover is pushed (§6). It adds to the handover's "For later phases" what the session found that a later phase needs.
+   5. After the merge, `phase-close` moves the SPEC's answered questions to its §9.1, completes "For later phases", marks the phase `Done`, records the pull request's link and CI's result, updates the pending-wiring register, and reviews the skills and CLAUDE.md.
+4. **Release:** the release's last phase checks every requirement it adds or changes, in ACCEPTANCE.md, written from the kit's template. It ends in this order: its pull request, the merge, the `release` skill, then `phase-close`, which checks that the release is published before marking the phase `Done`. Its SPEC's done criteria come in two groups, before the merge and after it.
 
 **Measure first.** When a design depends on platform or device behaviour that nobody has measured (timing, what the system does in the background, a permission dialog, a library's limit), the phase's first tasks measure it with a throwaway probe, and its SPEC says what it assumes until then.
 
 **Tests that can fail.** A new test that passes on its first run is shown able to fail: one deliberate bug at a time in the code under test (the `deliberate-bugs` skill). The handover records each bug and the tests that caught it.
+
+**Manual checks.** Each manual check in a SPEC's §6.2 starts with who makes it and when: `(User, before the pull request)`. `handover` asks for the user's checks that come before the pull request, and waits for them whatever the gates; those for the review go into the pull request's list for the reviewer.
 
 ## 8. Pending wiring
 
@@ -352,7 +357,8 @@ Each phase runs in fresh sessions, so a lesson not written down is lost. Where i
 - **Living documents.** One specification and one plan cover every release. Specification §2 says what each release holds, and §10 is the backlog.
 - **Planning a release:** pick ideas from the backlog and turn them into requirements with new IDs (`doc-review`), listed under the release in specification §2. Then `plan-draft` adds the release's phases to the plan, numbered on from the last phase.
 - **Version numbers:** a release with new features raises the minor version (1.1.0); one with only fixes raises the patch (1.0.1).
-- **A release's last phase** records how each requirement the release adds or changes was checked, in its ACCEPTANCE.md, and ends with the `release` skill. Only the user's go-ahead tags and publishes it.
+- **A release's last phase** records how each requirement the release adds or changes was checked, in its ACCEPTANCE.md, written from the kit's template. It ends in this order: its pull request, the merge, the `release` skill, then `phase-close`, which checks that the release is published before marking the phase `Done` (§7). Only the user's go-ahead tags and publishes it.
+- **A change on seeing the release notes:** a change to the repository goes through a pull request, and `release` starts again from its first step on the new commit. The user's agreement to the notes still counts if the notes and the artifact's hash are unchanged.
 
 ## 11. Writing documents
 
