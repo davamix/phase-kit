@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.3 |
+| **Status** | Ready v0.4 |
 | **Phase** | P2, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P1 |
 | **Branch** | `phase/p2-scripts` |
@@ -16,7 +16,7 @@ Deliberate bugs give results that can be trusted, with any test runner, on Windo
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.7). This phase settles the feedback items `FB-1` (with D-2 and D-3), `FB-2`, `FB-3`, `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25` and `FB-26`.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.8). This phase settles the feedback items `FB-1` (with D-2 and D-3), `FB-2`, `FB-3`, `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25`, `FB-26` and `FB-28`.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
@@ -31,12 +31,13 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
 | TE-10 | The `deliberate-bugs` skill says to check that each catching test fits its bug, to build a test's state inside the test, and to record in CLAUDE.md's Commands the test command that writes a report. | The skill's steps, and one row in the CLAUDE.md template's Commands. This repository's CLAUDE.md gets its own row. |
 | TE-11 | Each write of a bug's file, the bug and the restore, lands in a later whole second than the file's previous write, the runner waiting if needed. So a cache that checks a file's modification time, such as Python's `__pycache__`, never serves the bug's code once the file is restored. The file's original modification time isn't put back: tools that rebuild only what is newer than its output, such as `make`, would then keep the bug's build. | The runner checks each write's modification time, and waits and writes again if needed (§4.3.3). |
 | TE-12 | The runner reads a console line as a failing test only when the line names one: a summary line such as `FAILED (failures=1)` never does. Its common console formats (`TE-2`) include Python's `unittest`, whose `FAIL:` and `ERROR:` lines name each failing test. A test module that didn't load counts as a file, as `TE-7` says. | A console name never starts with `(`. The runner reads `unittest`'s lines in their Python 3.9 form and their 3.11+ form. |
+| TE-13 | A blank line at the end of a bugs file's `old` or `new` block isn't part of its text: a block's text ends at its last line that isn't blank. Blank lines inside a block are kept. | The runner drops a block's trailing blank lines as it reads the bugs file (§4.3.10). |
 | NF-1 | Windows first: every script and skill works on Windows 11 from Git Bash and from PowerShell, as well as on macOS and Linux. A script that runs a project's command finds its shell explicitly, never by a bare name the system may resolve to another program. | Git Bash is found from `git --exec-path` (D-3), and `PHASE_KIT_BASH` overrides it on every system (Q1). `wait_ci.py` finds `git` and `gh` by their full paths. The tests run in CI from both Windows shells. |
 | WF-6, the CI wait | `handover` ends a session: the checks from CLAUDE.md, the handover, commit and push. When the done criteria pass, it opens the pull request and waits for CI on its commit. | `wait_ci.py` replaces `wait_ci.sh` (D-2), and `handover`'s two lines that start it use Python. The rest of `WF-6` belongs to P4. |
 
 ### 2.1 Quoted from the specification and the plan
 
-- **The core test** (specification §4.3, rule 1, v0.7): "A piece belongs in the core kit only if it would read the same in a project on any stack, on any machine. It names no language, framework, build tool, test runner, device or vendor tool. Open formats and the platform the kit is built on are fine: Markdown, git, GitHub, Python for the kit's own scripts, JUnit XML and TRX as test report formats, and the common console formats from which the deliberate-bugs runner reads failing tests (`TE-2`, `TE-12`)." The runner's options for one stack's reporters stay out of the kit: they go in a project's Commands, or in a stack kit.
+- **The core test** (specification §4.3, rule 1, v0.8): "A piece belongs in the core kit only if it would read the same in a project on any stack, on any machine. It names no language, framework, build tool, test runner, device or vendor tool. Open formats and the platform the kit is built on are fine: Markdown, git, GitHub, Python for the kit's own scripts, JUnit XML and TRX as test report formats, and the common console formats from which the deliberate-bugs runner reads failing tests (`TE-2`, `TE-12`)." The runner's options for one stack's reporters stay out of the kit: they go in a project's Commands, or in a stack kit.
 - **Rule 7:** "A fault in the core is fixed in the core, even when only one environment or stack shows it. If the core's own code assumed something about a stack or a machine, removing the assumption is a core fix. Only the stack's or machine's knowledge stays outside."
 - **Test evidence** (`TE-1`): "A new test that passes on its first run is shown able to fail with deliberate bugs, one at a time, each file restored byte for byte, and the handover records which tests caught each bug."
 - **Dependencies** (`NF-2`): "The scripts need only Python 3.9 or later with its standard library, git, and the GitHub CLI for pull requests, CI and releases."
@@ -45,7 +46,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
 - **D-3** (plan v0.5): "On Windows, `deliberate_bugs.py` runs the project's command with the Git Bash next to git: `git --exec-path`, three folders up, then `bin/bash.exe`. Elsewhere it runs `bash` from PATH. On every system, a variable, `PHASE_KIT_BASH`, overrides the path (P2 Q1)." Reason: "A bare `bash` is WSL's launcher on Windows, and `shutil.which` finds that one from PowerShell (`FB-1`). A project's commands are written for Bash, as CLAUDE.md's Commands list them."
 - **D-8:** "The tests live in `tests/` at the repository's root, outside the plugin, so installs don't carry them. They build every project they need in temporary folders, from the kit's templates, with invented data."
 - **Plan §4, testing:**
-  - "`deliberate_bugs.py`: a toy repository with a stand-in test command that writes JUnit XML or TRX reports, covering `FB-1` to `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25` and `FB-26`, and files with Windows line endings."
+  - "`deliberate_bugs.py`: a toy repository with a stand-in test command that writes JUnit XML or TRX reports, covering `FB-1` to `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25`, `FB-26` and `FB-28`, and files with Windows line endings."
   - "`wait_ci.py`: with a stand-in for `gh`."
   - "Deliberate bugs on the kit's own scripts: new tests that pass at once are shown able to fail with the kit's runner (`TE-1`)."
   - "Skills can't be unit-tested. Each phase that changes a skill tries it in a session that loads the kit being built, on a scratch project made with `SK-1`, and its handover says what was tried."
@@ -64,6 +65,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
   - It exits 0 whatever happened (`FB-4`).
   - It keeps the last dotted part of a class name (`FB-11`).
   - It reads pytest's `FAILED`, JUnit's `1) name(Class)` and dotnet's `Failed` console lines.
+  - In a bugs file, it ignores blank and `#` lines only before a bug's first block. A blank line after a block's text is part of it (`FB-28`).
 - **The CI wait today:** `wait_ci.sh [<commit>]`, 38 lines.
   - It waits on the commit's SHA, not on the pull request: right after a push, `gh pr checks` can still show the previous commit's finished run, a false green.
   - It polls `gh run list` every 10 seconds for up to 10 minutes, then waits 15 seconds for other workflows of the same push, and watches each run with `gh run watch`.
@@ -90,7 +92,7 @@ From P1 (Test harness), all in its [HANDOVER.md](../P1-test-harness/HANDOVER.md)
 From P3 (Contract 2), its [HANDOVER.md](../P3-contract-2/HANDOVER.md)'s "For later phases", the rows for P2 and `Any`:
 
 - **The kit being built:** `main` follows contract 2, where the installed 0.1.0 stops; P2's sessions load the kit being built, in the main checkout. If a session there lists no `phase-kit` skills, check the `phase-kit-dev` junction first: it disappeared once between sessions. A session whose skills came from the installed kit stops here: start a new one in the main checkout.
-- **`FB-28`, for the runner P2 owns:** `deliberate_bugs.py` keeps a blank line after a `--- new` block as part of the new text, so a bug that changes part of a line splits it, and the syntax error counts as a catch. It waits for triage, before T1. Until it is fixed, bugs files have no blank lines (`kit-bugs`, step 1).
+- **`FB-28`, for the runner P2 owns:** `deliberate_bugs.py` keeps a blank line after a `--- new` block as part of the new text, so a bug that changes part of a line splits it, and the syntax error counts as a catch. Triaged before T1 with Daniel: accepted as `TE-13`, for T3 (specification v0.8, plan v0.8). Until T3 is committed, bugs files have no blank lines (`kit-bugs`, step 1).
 - **New sessions on a scratch project:** a `claude -p` session can't read the kit's files outside its folder: start it with `--plugin-dir` and `--add-dir`, both `<checkout>/plugins/phase-kit` (`try-kit`).
 - **Shared lines:** P3 added the contract check as the first bullet of `handover`'s step 1, and a "For later phases" bullet in its step 4. P2's two lines, the "Scripts" line and step 3's "Wait for CI", are as P1 left them.
 
@@ -107,6 +109,7 @@ From P3 (Contract 2), its [HANDOVER.md](../P3-contract-2/HANDOVER.md)'s "For lat
   - Files that didn't load, and class names that are file paths.
   - Each write of a bug's file in a later whole second than the one before.
   - No summary line read as a test, and `unittest`'s failure lines read.
+  - No blank line that ends a bugs file's block read as part of the bug.
 - `wait_ci.py` in place of `wait_ci.sh`, and `handover`'s two lines that start it.
 - The `deliberate-bugs` skill (`TE-10`), and one Commands row in the CLAUDE.md template.
 - Tests for every change, in `tests/test_deliberate_bugs.py` and a new `tests/test_wait_ci.py`; `W-1`'s marks removed.
@@ -164,7 +167,7 @@ python3 -I deliberate_bugs.py run <bugs file> <output folder> '<test command>' [
 python3 -I deliberate_bugs.py list <bugs file>
 ```
 
-- The bugs file's format and `list` are unchanged.
+- The bugs file's format and `list` are unchanged, except that blank lines at the end of a block are no longer part of its text (§4.3.10).
 - **`PHASE_KIT_BASH`:** the full path of the Bash that runs the test command, on every system (Q1). If it is not set, the runner finds Bash as §4.3.1 says.
 - **Output of `run`:** the first run's line, one line per bug, then the total. Under a caught bug, one line per catching test, indented by two spaces, with the first line of its failure, cut at 160 characters (Q4):
 
@@ -290,6 +293,7 @@ As §4.2 says. The total line, `caught N of M`, stays.
 
 The steps stay. They change where the runner changed, and gain what `TE-10` asks for:
 
+- **The bugs file:** its example's comment says where blank and `#` lines are ignored: before the first bug, between a bug's `=== ` line and its first block, and, for blank lines only, at the end of a block (`TE-13`). A `#` line inside a block is text, since it may be code.
 - **Before writing tests' bugs:** build each test's state inside the test, not in shared setup that loads once. Otherwise one failure can break a whole file's tests, which then reads as a file that didn't load (`FB-20`).
 - **The test command:** use the one CLAUDE.md's Commands records for deliberate bugs, the command that writes a report. If there is none yet, find the runner's report option, then add the row.
 - **The run:**
@@ -309,7 +313,16 @@ The steps stay. They change where the runner changed, and gain what `TE-10` asks
   - the copy of the runner that starts Git Bash;
   - the mirror for bugs on `deliberate_bugs.py`.
 - **Bugs on `deliberate_bugs.py` itself:** the runner can apply them. The running runner has already loaded its code, and the tests start the changed file as a new process.
-- **Until each part is on the branch:** P2's own tasks use the old steps until T2 (Git Bash) and T5 (`unittest`'s lines) are committed, then the branch's runner.
+- **Blank lines:** step 1's rule against blank lines in a bugs file goes (`FB-28`, `TE-13`).
+- **Until each part is on the branch:** P2's own tasks use the old steps until T2 (Git Bash) and T5 (`unittest`'s lines) are committed, then the branch's runner. Their bugs files have no blank lines until T3 is committed.
+
+#### 4.3.10 Reading the bugs file (`TE-13`)
+
+- A block's text, `old` or `new`, ends at its last line that isn't blank. Blank lines between it and the next marker (`--- old`, `--- new`, `=== `) or the file's end are dropped. A line of only spaces or tabs is blank, as it is between blocks today.
+- Blank lines inside a block, between two lines that aren't blank, are kept.
+- A block of only blank lines is empty: a `new` one deletes the old text, as an empty `new` does today.
+- A bug whose text must end in a blank line takes in the next line too, so that its last line isn't blank.
+- Nothing else in the format changes: a `#` line inside a block is still text.
 
 ### 4.4 Dependencies
 
@@ -360,6 +373,7 @@ Unless the table says otherwise, the toy repository's test command runs with `-B
 | A class name that is a file path keeps its file's name | unit | `TE-8` |
 | Two bugs on the same file that keep its size, with a command under a second and without `-B`: each caught by its own check; a run of the tests after the restore passes; the restored file's modification time is in a later second than before | unit | `TE-11` |
 | `unittest` for real: a bug caught is named `<Class> > <test>`, never `(failures=1)`; a bug that stops the test module from loading is "failed with no failing test found" | unit, on 3.9 and the latest in CI | `TE-12`, `TE-7` |
+| A bugs file with blank lines between bugs and between a bug's blocks, and one inside a `new` block: a bug that changes part of a line keeps the line whole and is caught only by its own check; the blank line inside the block is kept | unit | `TE-13` |
 | The behaviour P1 tested, unchanged: not caught, not applied, no file, CRLF restored byte for byte, several bugs, `list`, refused bugs files | unit | `TE-1`, `TE-2` |
 | `test_wait_ci.py`, with the stand-in `gh`: every run passes (exit 0); one fails (exit 1, and the `--log-failed` hint); no run before the timeout (exit 2); a run in progress, then completed; a second workflow that registers late is waited for; a commit that doesn't exist (exit 2) | unit | `WF-6`, `NF-1`, D-2 |
 | CI, all six jobs, with no expected failure left | CI | `NF-1`, `NF-4` |
@@ -382,7 +396,7 @@ In order. Each task takes one working session or less. T1 measures what the desi
 |---|---|
 | T1 | Measure, on Daniel's PC, from Git Bash and from PowerShell, with a throwaway script in the scratchpad: starting `<git>/bin/bash.exe -c` from Python passes a command unchanged, with single and double quotes, `$`, a pipe and a quoted Windows path; `grep` and `tee` are on its PATH; `python` and `git` resolve. Record the results in the handover and settle Q2. Then push the branch and open the draft pull request (P2-D6). |
 | T2 | Finding Bash (§4.3.1) and `PHASE_KIT_BASH`; `W-1`'s marks removed; tests. CI's Windows jobs pass on the draft. |
-| T3 | The first run, `--by-exit-code` and the exit code (§4.3.2, §4.3.6); tests. |
+| T3 | The first run, `--by-exit-code` and the exit code (§4.3.2, §4.3.6); a block's trailing blank lines in the bugs file (§4.3.10); tests. |
 | T4 | Only the bug's own reports, and each write in a later second (§4.3.3, §4.3.4); tests. |
 | T5 | Reading the failing tests: first lines, files that didn't load, file-path class names, console summary lines and `unittest`'s lines (§4.3.5); tests. |
 | T6 | `wait_ci.py` and `tests/test_wait_ci.py`; `wait_ci.sh` deleted; `handover`'s two lines. Wait for this phase's own CI with it. |
@@ -419,6 +433,7 @@ The checks that must all pass before the phase is merged.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.4 | 2026-12-11 | `FB-28` triaged with Daniel before T1: accepted as `TE-13` (specification v0.8, plan v0.8), for T3. §2 quotes v0.8 and adds `TE-13`; new §4.3.10; one test in §6.1; T3's scope; §4.3.8 and §4.3.9 say what the skill and `kit-bugs` say about blank lines. |
 | 0.3 | 2026-12-11 | After P3's merge, Daniel's decision (plan v0.7): P2 is built in the main checkout, not a worktree, and P4 waits for it. §2.1 quotes plan v0.7; §2.2 takes P3's "For later phases" rows for P2 and `Any`, `FB-28` to triage before T1 among them; §4.4 says P3 is merged. |
 | 0.2 | 2026-12-11 | Review: agreed, Ready. Q1 to Q4 answered as drafted; D-3 quoted from plan v0.5, where `PHASE_KIT_BASH` works on every system (Q1). T1 still measures Q2. |
 | 0.1 | 2026-12-11 | First draft |
