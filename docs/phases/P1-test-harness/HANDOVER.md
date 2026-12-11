@@ -77,6 +77,21 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 |---|---|---|
 | W-1 | T1 found that a bare `bash` isn't Git Bash on GitHub's Windows runners, so the `deliberate_bugs.py` tests that need the test command to run are marked as expected to fail on Windows (P1-D5). P2 removes the marks. | P2 |
 
+## For later phases
+
+What this phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. `handover` adds items as they come up, `phase-close` completes the section, and `phase-docs` reads it when it writes a later phase's documents. For: a phase ID, several (`P4, P5`), or `Any`. What: the knowledge itself, in a sentence or two. Where: the exact place that says more, a file and section, or an ID.
+
+Filled when this repository moved to contract 2, in P3, from P1's documents, with Daniel's agreement.
+
+| For | What | Where |
+|---|---|---|
+| P2 | On Windows, a bare `bash` is WSL's launcher; Git Bash is three folders above `git --exec-path`, then `bin/bash.exe`. | [Known issues](#known-issues), P1-D5 |
+| P2 | P1's deliberate bugs ran with a `unittest` wrapper and a runner that starts Git Bash. | P1-D8; the `kit-bugs` skill |
+| P2 | `wait_ci.sh` has no tests: P2 tests `wait_ci.py`. | [SPEC.md, Out of scope](SPEC.md#out-of-scope) |
+| P3 | The kit being built loads in VS Code through the `phase-kit-dev` junction. A session in another worktree loads the working copy the junction points to. | [SPEC.md Q2](SPEC.md#91-answered-questions), P1-D7 |
+| P5 | A project's `.gitattributes` (`DO-10`) is P5's; the kit's own is `* text=auto eol=lf`. | [SPEC.md, Out of scope](SPEC.md#out-of-scope); T6 in [Tasks](#tasks) |
+| Any | CI's Python 3.9 job on Linux runs on `ubuntu-24.04`, the last Ubuntu with 3.9: move it when GitHub retires that image. | [SPEC.md Q3](SPEC.md#91-answered-questions) |
+
 ## How to verify
 
 - The tests: `python3 -I -m unittest discover -s tests -v` from the repository's root (`python` on Windows): 31 run; on Windows, 2 fail as expected.

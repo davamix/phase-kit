@@ -17,12 +17,11 @@ Paste this prompt into a new Claude Code session to start or continue the phase.
 Start or continue phase P3 (Contract 2) of phase-kit.
 
 1. Use the phase-kit:phase-start skill for P3. Read only docs/phases/P3-contract-2/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p3-contract-2. Commit after each task, once the checks pass; T3 and T4 are pushed together (P3-D5).
+2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p3-contract-2. Commit after each task, once the checks pass.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
 4. Notes for this phase:
    - P3 runs beside P2 (plan PQ-3). P3 is built in the main checkout, F:\Development\phase-kit, on its branch; from T1 on, that folder is switched to the phase-kit-dev marketplace, so the junction serves this branch's kit (SPEC Q1). P2 works in its own worktree. Documents for main go through a temporary worktree on origin/main.
-   - Since T1, sessions in the main checkout load this branch's kit through the phase-kit-dev junction, not the installed one. Its skills are 0.1.0's until this phase changes them; from T3 on, the branch is on contract 2, where the installed kit would stop.
-   - Moving this repository to contract 2 (T4) needs my go-ahead, and my agreement to P1's "For later phases" rows.
+   - Since T1, sessions in the main checkout load this branch's kit through the phase-kit-dev junction, not the installed one. Since T4, this branch follows contract 2, where the installed 0.1.0 stops: if a session here lists no phase-kit skills, or the installed ones, check the junction and the folder's switch first.
    - Deliberate bugs on check_docs.py: the kit-bugs skill, as it is on this branch (until P2 is merged, with its unittest wrapper and, on Windows, a runner that starts Git Bash).
    - The pull request is a draft from T1. The handover skill would create a second one (FB-27): at its pull request step, update the draft with `gh pr edit --body-file` and `gh pr ready` instead (P3-D6).
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; with the pr gate on, wait for me to merge it.
@@ -32,14 +31,16 @@ Start or continue phase P3 (Contract 2) of phase-kit.
 
 Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1). SPEC.md v0.2 is `Ready`.
 
-- **T3 is committed, not pushed (P3-D5):** CONTRACT.md is contract 2, with "For later phases" and §12, "Contract versions"; the templates follow it; `check_docs.py` names an older project's version and §12, asks for a kit update on a newer one, and checks the new section's For column. The tests: 38, all passing, apart from the 2 marked for `W-1`, which fail as expected on Windows. This repository's own check fails by design until T4 moves it: 5 errors, the version in CLAUDE.md and the plan, and the section missing in three handovers.
-- **T2 is done:** `check_docs.py` warns about a question still open in the SPEC of a `Done` phase (`CT-8`).
-- **T1 is done:** the main checkout's folder is switched to `phase-kit-dev`, and sessions there, in VS Code and in the CLI, load this branch's working copy of the kit. Its skills are still 0.1.0's, and the repository follows contract 1, until T3.
-- **Draft pull request:** [#2](https://github.com/davamix/phase-kit/pull/2) is open, so CI runs on every push (P3-D6). Its six jobs passed on `a99cc10`.
+- **This repository follows contract 2** (T4), on this branch: CLAUDE.md, the plan's Kit row and §6, and the "For later phases" section in the three handovers, P1's filled with Daniel's agreement. `check_docs.py` passes on it, and on the templates.
+- **The contract and the checker** (T3): CONTRACT.md is contract 2, with "For later phases" and §12, "Contract versions"; the templates follow it. `check_docs.py` names an older project's version and §12, asks for a kit update on a newer one, checks the new section's For column, and warns about questions left open in `Done` phases (T2).
+- **The skills** (T4): six of them check the contract first, and offer the move on an older one. Still to do in T5: what `handover`, `phase-close` and `phase-docs` do with the new section.
+- **Loading the kit** (T1): the main checkout's folder is switched to `phase-kit-dev`, and sessions there, in VS Code and in the CLI, load this branch's working copy of the kit.
+- **Tests:** 38, all passing, apart from the 2 marked for `W-1`, which fail as expected on Windows.
+- **Draft pull request:** [#2](https://github.com/davamix/phase-kit/pull/2), so CI runs on every push (P3-D6).
 
 ## Next steps
 
-1. T4: the contract check in the six skills (SPEC §4.2, Q3). Then, in a new session in this folder, which loads this branch's kit, run one of those skills: it stops on the contract-1 repository and offers the move. With Daniel's go-ahead, and his agreement to P1's rows (SPEC §4.3.5), move the repository as CONTRACT.md §12 says. Once every check passes, push T3 and T4 together.
+1. T5 (SPEC §4.3.4): in `handover`, a step-4 bullet that adds to "For later phases"; in `phase-close`, moving answered questions to §9.1 (`WF-11`), completing the section, and the lesson destination "a later phase" (`LS-2`); in `phase-docs`, step 4 takes earlier phases' lessons from that section of every `Done` phase (`WF-16`, `DO-2`), and step 6 starts it empty. Then CLAUDE.md's Skills paragraph and Environment line, and the README's sentence on contract versions (SPEC §4.1).
 
 ## Tasks
 
@@ -50,7 +51,7 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | VS Code and the CLI, in the main checkout switched to `phase-kit-dev`, load this branch's kit (session log). Draft pull request [#2](https://github.com/davamix/phase-kit/pull/2). |
 | T2 | Done | `check_docs.py` warns for each question still open in a `Done` phase's SPEC (`CT-8`); 2 new tests. Their deliberate bugs come in T7. |
 | T3 | Done | Contract 2: CONTRACT.md, the templates, `check_docs.py`'s version messages and For check, the sample project; 6 new or changed tests. Committed, not pushed: this repository's own check fails until T4 (P3-D5). |
-| T4 | To do | |
+| T4 | Done | The six skills' contract check; a new `claude -p` session on this branch's kit stopped at `phase-start` and offered the move. This repository moved to contract 2 with Daniel's go-ahead (P3-D7). T3 and T4 pushed together. |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
@@ -61,10 +62,11 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P3-D7 | 2026-12-11 | The skill's offer and the move came from two sessions. A new `claude -p` session on this branch's kit ran `phase-start` with read-only tools, stopped at its contract check and offered the move. This session then made the move, following CONTRACT.md §12 as it is on this branch, once Daniel had agreed. | This session loaded its skills before T1 switched the folder. A read-only session shows the offer without being able to act on it, and the move needed Daniel's go-ahead and his agreement to the rows, which he gave here. | Agreed |
 
 ## Known issues
 
-- Between T3 and T4, the repository's own check fails by design: CONTRACT.md says 2, and the documents still say 1 (P3-D5).
+- None. The repository's own check failed between T3 and T4, by design (P3-D5); T3 and T4 were pushed together, so CI never saw it.
 
 ## Pending wiring
 
@@ -72,6 +74,16 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 
 | ID | What | For |
 |---|---|---|
+
+## For later phases
+
+What this phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. `handover` adds items as they come up, `phase-close` completes the section, and `phase-docs` reads it when it writes a later phase's documents. For: a phase ID, several (`P4, P5`), or `Any`. What: the knowledge itself, in a sentence or two. Where: the exact place that says more, a file and section, or an ID.
+
+| For | What | Where |
+|---|---|---|
+| P2 | After merging `main` once P3 is in, P2's handover needs this section, and its sessions need the kit being built: switch its worktree's folder to `phase-kit-dev`, which serves the main checkout's kit. | CONTRACT.md §12; [SPEC.md Q1](SPEC.md#91-answered-questions) |
+| P6 | exam-practice-simulator moves with CONTRACT.md §12's steps, on a `contract-2` branch merged through a pull request. | CONTRACT.md §12; [SPEC.md Q2](SPEC.md#91-answered-questions) |
+| Any | The `phase-kit-dev` junction disappeared once between sessions. If a session in the main checkout lists no `phase-kit` skills, check the junction first. | [Session log](#session-log), T1 |
 
 ## How to verify
 
@@ -81,6 +93,17 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 ## Session log
 
 Newest first.
+
+### 2026-12-11, T4
+
+- The contract check (SPEC §4.2, Q3) in `doc-review`, `phase-docs` and `phase-start`, which had one that only stopped, and new in `plan-draft` (under "Before"), `handover` (the first bullet of step 1, away from the lines P2 changes) and `phase-close` (after its Input).
+- `CT-9` in a new session: `claude -p` in the main checkout, which loads this branch's kit, with only the Skill, Read, Glob and Grep tools, asked to run `phase-start` for P3 as far as its step 2. It stopped at the contract check: "CLAUDE.md's Process line says `phase-kit, contract 1` … CONTRACT.md at `**Contract version:** 2`. So this project is on an older contract, and the skill stops here." It quoted the skill's sentence, offered the move, and listed §12's four steps. It also noted that P3-D4 moves this repository on P3's branch instead. It read CONTRACT.md through the checkout's path: reading through the junction's path needed a permission it hadn't been given.
+- The move, with Daniel's go-ahead and his agreement to the rows (P3-D7):
+  - CLAUDE.md's Kit line, the plan's Kit row and §6's first line: contract 2. Plan §5.2's goal, "a project on contract 1 can move to contract 2", stays as it is.
+  - P1's handover: the section with the six rows of SPEC §4.3.5, their Where as links.
+  - P2's handover, as it is on `main` (P2 not started): the empty section.
+  - This handover: the section with three rows, for P2, P6 and `Any`.
+- `check_docs.py` on this repository: 0 errors, 0 warnings, contract 2.
 
 ### 2026-12-11, T3
 

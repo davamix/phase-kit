@@ -6,7 +6,7 @@ This repository is a Claude Code plugin marketplace. It holds the core plugin, `
 
 ## Process
 
-- **Kit:** phase-kit, contract 1. The kit is built with itself (specification `KD-1`): the CONTRACT.md in `plugins/phase-kit/` defines this repository's documents too.
+- **Kit:** phase-kit, contract 2. The kit is built with itself (specification `KD-1`): the CONTRACT.md in `plugins/phase-kit/` defines this repository's documents too.
 - **Review gates:** all
 - **Kit feedback:** off. This repository is the kit: a problem found in it while working here goes straight into the feedback register, `docs/FEEDBACK.md`, as the next `FB-n`, from `phase-kit`.
 - **This file's budget:** 12 KB. It is loaded in every session, so it holds only what every session needs; a lesson for one layer or a few phases goes into a project skill in `.claude/skills/`.
