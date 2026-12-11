@@ -70,14 +70,16 @@ CLAUDE.md's Process section holds one line, `- **Review gates:** …`. It is `al
 
 | Gate | Claude stops for you… |
 |---|---|
-| `spec` | after each specification version with open questions |
-| `plan` | after each plan version with open questions |
-| `phase-spec` | after each phase SPEC, before implementing it |
-| `deviation` | when the work contradicts a SPEC, the plan or the specification |
+| `spec` | after each specification version with open questions or proposals |
+| `plan` | before writing the plan, and after each plan version with open questions or proposals |
+| `phase-spec` | before writing each phase's documents, and after each phase SPEC is written or changed, until you agree it |
+| `deviation` | when the work contradicts a SPEC, the plan or the specification, before changing course |
 | `pr` | at each pull request: you merge it |
 | `skills` | at each skills review after a phase |
 
-With a gate off, Claude takes its draft assumption or the smallest change, marks it `Assumed` or `To review`, and carries on. `doc-review` lists everything assumed so you can review it later. Some things always stop, whatever the gates: releases, anything that can't be undone, dropping a requirement, and security or privacy changes. Examples:
+With a gate off, Claude takes its draft assumption or the smallest change, marks it `Assumed` or `To review`, and carries on. `doc-review` lists everything assumed so you can review it later. [CONTRACT.md](plugins/phase-kit/CONTRACT.md) §5 says what each gate does, on and off.
+
+Some things always stop, whatever the gates: tagging or publishing a release, anything that can't be undone, dropping a requirement, security or privacy changes, spending money, and filing kit feedback. A manual check that is yours also waits for you: each phase's SPEC says who makes each check, and when. Examples:
 
 - `- **Review gates:** all`: review every step, phase by phase.
 - `- **Review gates:** spec, plan, pr`: agree the specification and the plan, then review only each phase's pull request.
