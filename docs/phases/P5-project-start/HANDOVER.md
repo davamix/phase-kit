@@ -42,7 +42,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | CONTRACT.md §1, §3, §5, §6 and §9. Draft pull request [#5](https://github.com/davamix/phase-kit/pull/5) opened by `phase-start`. |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |

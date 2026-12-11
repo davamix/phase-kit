@@ -20,6 +20,7 @@ The skills read only the sections they need. Where a skill says "CONTRACT.md §5
 | `docs/phases/PN-<name>/ACCEPTANCE.md` | A release's acceptance record, written in its last phase from the kit's template `templates/phase/ACCEPTANCE.md`, which that phase's SPEC names. | that phase | that phase |
 | `CLAUDE.md` | What every session needs. | `project-init` | every phase; `phase-close` keeps it within budget |
 | `.claude/skills/<name>/` | The project's own skills. | `phase-close` (skills review) | `phase-close` |
+| `docs/PHASE_KIT_FEEDBACK.md` | What the project found wrong, unclear or missing in the kit, as `KF-n` items, if it keeps the file (§9). | `project-init`, from the kit's template `templates/PHASE_KIT_FEEDBACK.md`, when kit feedback is on | any session, as it finds a problem; `phase-close` reviews it |
 
 The templates live in the kit (`templates/`). A project doesn't copy them.
 
@@ -27,7 +28,7 @@ The templates live in the kit (`templates/`). A project doesn't copy them.
 
 **Precedence.** The specification, then the plan, then a phase SPEC. A problem found in a higher document is fixed there first, with a new version, and then flows down.
 
-**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria, register updates and a release's record don't need a new version. Nor does a phase SPEC agreed without changes, its questions all answered as their draft assumptions: its status changes to `Ready`, and the questions move to its answered table. Any other change raises the version.
+**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria, register updates, a release's record and a link to the plan once it exists don't need a new version. Nor does a phase SPEC agreed without changes, its questions all answered as their draft assumptions: its status changes to `Ready`, and the questions move to its answered table. Any other change raises the version.
 
 ## 2. Required structure
 
@@ -229,6 +230,7 @@ Specification
 | `PN Qn` | A question about a phase SPEC (`P5 Q3`). | Phase SPEC §9, then §9.1 |
 | `PN Tn` | A task of a phase (`P2 T4`). | Phase SPEC §7 |
 | `An` | A check of a release's acceptance (`A7`). | ACCEPTANCE.md §5 |
+| `KF-n` | An item of the kit feedback file. | `docs/PHASE_KIT_FEEDBACK.md` |
 
 - **IDs are never reused or renumbered.** A discarded requirement keeps its ID in specification §9.2. A new question takes the number after the highest ever used, answered ones included. A new task takes the next free number; only tasks not yet started may be renumbered.
 - **Phase numbers go on across releases.** The second release's first phase is the one after the first release's last. Code, commits and documents cite IDs such as `P3-D2`, so each must stay unique.
@@ -280,7 +282,7 @@ skills
 
 A stop before a step ends when the user asks for that step, which they can do in the answer that agrees the step before ("agreed; start P3").
 
-**Always a stop, whatever the gates.** Tagging or publishing a release. Anything that can't be undone: force-pushing, rewriting `main`'s history, deleting branches, tags, repositories or the user's data on a device. Dropping or weakening a requirement. A change to security and privacy (plan §3): a new permission, network access, a secret, or a dependency outside the plan's list. Spending money or creating accounts. Filing kit feedback (§9).
+**Always a stop, whatever the gates.** Tagging or publishing a release. Anything that can't be undone: force-pushing, rewriting `main`'s history, deleting branches, tags, repositories or the user's data on a device. Dropping or weakening a requirement. A change to security and privacy (plan §3): a new permission, network access, a secret, or a dependency outside the plan's list. Spending money or creating accounts. Filing kit feedback as an issue on the kit's repository (§9); adding an item to the project's kit feedback file needs no stop.
 
 **Assumed answers are findable.** An answer taken with a gate off starts with `Assumed:` in its answered table; a requirement accepted that way has Source `Assumed`; a decision taken that way has `To review` in the handover's Review column, and the pull request lists it. The user can review them all later: the `doc-review` skill lists every `Assumed` item and applies the answers like any review.
 
@@ -290,7 +292,7 @@ A stop before a step ends when the user asks for that step, which they can do in
 
 - `main` always builds and passes CI.
 - Each phase is built on its own branch, `phase/pN-<name>`, where `<name>` is the phase folder's name without its `PN-` prefix. The branch is created from `main` with `--no-track` and pushed with `-u`, so a plain `git push` never pushes to `main`. Phases running in parallel use separate git worktrees.
-- **Straight to `main`:** every version of the specification, the plan and a phase SPEC (one made during implementation too, then merged into the phase branch); phase status changes; the pending-wiring register; a release's record, once it is published; the closing edits after a phase is merged.
+- **Straight to `main`:** every version of the specification, the plan and a phase SPEC (one made during implementation too, then merged into the phase branch); phase status changes; the pending-wiring register; the kit feedback file (§9); a release's record, once it is published; the closing edits after a phase is merged.
 - **On the phase branch:** the code, the tests and every HANDOVER.md update until the merge.
 - A phase is merged through a pull request with green CI, as a merge commit (`gh pr merge --merge`). The `pr` gate decides who merges.
 - CI runs on pull requests and on pushes to `main`. A push to a phase branch that has no pull request yet starts no run.
@@ -344,9 +346,18 @@ Each phase runs in fresh sessions, so a lesson not written down is lost. Where i
 | One phase only | That phase's SPEC.md or HANDOVER.md |
 | A later phase of this project | This phase's handover, "For later phases", which `phase-docs` reads when it writes that phase's documents |
 | Any project on the same stack | A project skill for now, marked `Stack candidate` in plan §7, to move into a stack plugin later |
-| Any project: the process itself | Kit feedback: proposed to the user, and with their go-ahead filed as an issue on the kit's repository |
+| Every project on this machine, whatever the stack: its shell, its paths, how a tool behaves there | The user level, `~/.claude/CLAUDE.md`: proposed to the user, and added only with their go-ahead, whatever the gates |
+| Any project: the process itself | The project's kit feedback file, if it keeps one; filed as an issue on the kit's repository only with the user's go-ahead |
 
 **For later phases.** Each handover's section holds what its phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. Each row names the phase it is for (a phase ID, several, or `Any`), says the knowledge itself in a sentence or two, and links to the exact place that says more. `handover` adds rows as they come up, and `phase-close` completes the section. `phase-docs` takes a new phase's rows from every `Done` phase, those for that phase or `Any`, instead of searching their other sections. It holds knowledge, not work: a connection left to make is pending wiring (§8).
+
+**Kit feedback.** A project keeps a kit feedback file, `docs/PHASE_KIT_FEEDBACK.md`, when CLAUDE.md's Process section says `- **Kit feedback:** on`, the default. That line holds the rule, so every session follows it: as soon as a session finds the kit wrong, unclear or missing something, it adds an item with the next `KF-n`: what happened, the cause and a suggested change, with no private data from the project. The file goes straight to `main` (§6). `phase-close` reviews it after each phase, and offers to file each item with no issue yet on the kit's repository. It files one only with the user's go-ahead, whatever the gates, and the item records the issue.
+
+- **`off`:** no skill writes the file or proposes kit feedback.
+- **No line,** as in a project started with kit 0.1.0: the first skill that would add an item asks whether to keep the file, and records the answer as the line. Until then, nothing is written.
+- The user can change the line at any time. A skill that finds it `on` with no file creates the file from the kit's template.
+
+**The user level.** A note that holds for every project on one machine, whatever the stack, such as a shell's quirk, goes to `~/.claude/CLAUDE.md`, not to the project. A skill that meets one proposes the line, unless that file says it already, and adds it only with the user's go-ahead: the file is outside the project, and loads in every project on the machine.
 
 **CLAUDE.md budget.** CLAUDE.md is loaded in every session, so it holds only what every session needs: the project, its process line, commands, checks, phase rules, code structure, conventions, release, environment and git. Its budget is at the top of this file. `check_docs.py` warns above it, and `phase-close` then proposes moving sections into project skills. A lesson that only one layer needs, such as the pitfalls of the UI tests, is a skill from the start.
 
