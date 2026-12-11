@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | v0.6, agreed |
-| **Last updated** | 2026-12-10 |
+| **Status** | v0.7, agreed |
+| **Last updated** | 2026-12-11 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
 
 This document describes *what* phase-kit is and does: its current state, its parts and their purpose, and the line between what belongs in the kit and what belongs in a stack kit, a project or one machine. Once it is agreed, it is the base for how the kit changes from one release to the next ([§4.6](#46-lifecycle-of-a-kit-change)).
@@ -62,7 +62,7 @@ The kit is the process, not the technology: it knows nothing about a language, a
 
 ### Planned for 0.2.0
 
-- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, and `FB-25` from P1's review: the deliberate-bugs runner (`TE-3` to `TE-11`), the workflow's gaps (`WF-9` to `WF-16`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-10`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
+- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, and `FB-25` to `FB-27` from the work on P1: the deliberate-bugs runner (`TE-3` to `TE-12`), the workflow's gaps (`WF-9` to `WF-17`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-10`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
 - **An optional kit feedback file** in each project, on by default (`LS-5`, `LS-6`), and notes for the user level (`EX-8`).
 - **The kit's repository on its own contract** (`KD-1` to `KD-3`), with tests for its scripts on Windows and Linux (`NF-4`) and LF line endings (`NF-8`).
 - **Contract version 2,** for one new required section, "For later phases", in each handover (Q7, `WF-16`). A project on contract 1 moves to it as `CT-9` says.
@@ -150,7 +150,7 @@ The parts of release 0.1.0:
 
 Where a piece of knowledge, a procedure or a fix belongs:
 
-1. **The core test.** A piece belongs in the core kit only if it would read the same in a project on any stack, on any machine. It names no language, framework, build tool, test runner, device or vendor tool. Open formats and the platform the kit is built on are fine: Markdown, git, GitHub, Python for the kit's own scripts, JUnit XML and TRX as test report formats.
+1. **The core test.** A piece belongs in the core kit only if it would read the same in a project on any stack, on any machine. It names no language, framework, build tool, test runner, device or vendor tool. Open formats and the platform the kit is built on are fine: Markdown, git, GitHub, Python for the kit's own scripts, JUnit XML and TRX as test report formats, and the common console formats from which the deliberate-bugs runner reads failing tests (`TE-2`, `TE-12`).
 2. **The stack test.** A piece that is the same for every project on one stack, but not for other stacks, belongs in that stack's kit. Until the stack kit exists, it is a project skill, marked `Stack candidate` in the project's plan §7.
 3. **The machine test.** A piece that is true for every project on one machine, whatever the stack (its shell, its paths, how a tool behaves there), belongs at the user level, in `~/.claude/CLAUDE.md`. It doesn't go into the kit or into each project.
 4. **The project test.** Everything else is the project's: CLAUDE.md if every session needs it and it fits the budget, otherwise a project skill or the phase documents (contract §9).
@@ -210,7 +210,11 @@ From exam-practice-simulator's [feedback round](https://github.com/davamix/exam-
 | Onboarding and wording | KF-15, KF-17 | `WF-1`, `DS-1` |
 | Process weight, an idea | KF-18 | — |
 
-One more was found while P1's SPEC was reviewed, `FB-25`, an assumption that Python exposed: after a bug, Python's bytecode cache can go on serving the bug's code once the file is restored, since it checks only the file's size and its modification time in whole seconds (`TE-1`).
+Three more came from P1, the first phase of the kit built with itself:
+
+- `FB-25`, found while its SPEC was reviewed, an assumption that Python exposed: after a bug, Python's bytecode cache can go on serving the bug's code once the file is restored, since it checks only the file's size and its modification time in whole seconds (`TE-1`).
+- `FB-26`, from its deliberate bugs, another assumption Python exposed: the runner takes `unittest`'s summary line, `FAILED (failures=1)`, for a failing test's name, and has no way to name `unittest`'s tests (`TE-2`).
+- `FB-27`, from its close, a process gap: `handover` always creates the pull request, even when the phase opened it early as a draft so that CI runs while it is built (`WF-6`).
 
 ## 5. Functional requirements
 
@@ -278,6 +282,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | WF-14 | When the user agrees a phase SPEC and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit. | Agreed | — |
 | WF-15 | CI runs once for a phase's pull request: `handover` commits before opening it, and `phase-close` records the pull request's link on `main`. | Agreed | — |
 | WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). | Requested | — |
+| WF-17 | `handover` uses the phase's pull request when one is already open, such as a draft opened early so that CI runs while the phase is built. It updates the pull request's title and description and marks it ready for review, instead of opening another. The contract says a phase may open its pull request that way. | Agreed | — |
 
 ### 5.4 Review gates
 
@@ -304,6 +309,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | TE-9 | A mode for commands that check without tests, such as a type check, where a failing command alone counts as a caught bug. It needs the first run of `TE-3`. | Agreed | — |
 | TE-10 | The `deliberate-bugs` skill says to check that each catching test fits its bug, to build a test's state inside the test, and to record in CLAUDE.md's Commands the test command that writes a report. | Agreed | — |
 | TE-11 | Each write of a bug's file, the bug and the restore, lands in a later whole second than the file's previous write, the runner waiting if needed. So a cache that checks a file's modification time, such as Python's `__pycache__`, never serves the bug's code once the file is restored. The file's original modification time isn't put back: tools that rebuild only what is newer than its output, such as `make`, would then keep the bug's build. | Agreed | — |
+| TE-12 | The runner reads a console line as a failing test only when the line names one: a summary line such as `FAILED (failures=1)` never does. Its common console formats (`TE-2`) include Python's `unittest`, whose `FAIL:` and `ERROR:` lines name each failing test. A test module that didn't load counts as a file, as `TE-7` says. | Agreed | — |
 
 ### 5.6 Releases
 
@@ -435,6 +441,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.7 | 2026-12-11 | From the work on P1, both agreed, for 0.2.0: `FB-26` accepted, as `TE-12`: the runner never takes a summary line for a failing test, and it reads `unittest`'s failure lines. `FB-27` accepted, as `WF-17`: `handover` uses a pull request that the phase opened early as a draft. §4.3's rule 1 names the runner's console formats among what the core may know. |
 | 0.6 | 2026-12-10 | From the P1 spec review: `FB-25` accepted, as `TE-11`, agreed, for 0.2.0: each write of a bug's file lands in a later whole second than the one before, so no cache serves the bug's code after the restore. |
 | 0.5 | 2026-12-10 | Third review: the remaining 23 proposals agreed, with the feedback register's decisions. `LS-2` marked as partly met by 0.1.0, since v0.4 added a destination to it. The specification is agreed: the base for the plan of 0.2.0. |
 | 0.4 | 2026-12-10 | Second review: Q6 and Q8 answered as drafted, so `WF-10`, `WF-14` and `WF-15` are agreed. Q7 answered with the alternative: a "For later phases" section in each handover (`WF-16` rewritten, `LS-2` changed to match), so 0.2.0 raises the contract to version 2. Added `CT-9`, proposed: how a project on contract 1 moves to contract 2. |

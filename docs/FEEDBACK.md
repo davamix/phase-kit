@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Round R1 and FB-25 triaged and agreed; FB-26 and FB-27 to triage |
-| **Last updated** | 2026-12-10 |
+| **Status** | Round R1 and FB-25 to FB-27 triaged and agreed |
+| **Last updated** | 2026-12-11 |
 | **Rounds** | R1 |
 
 This register takes every problem that projects find in the kit ([specification](SPECIFICATION.md) `KD-2`). Items arrive from projects' kit feedback files (`LS-5`), from issues on this repository, or from work on the kit itself. Each gets an ID, `FB-n`, which is never reused, and is triaged here: its group, the decision, the requirements it becomes, and the release that delivers it. Accepted items become requirements in the specification through `doc-review`, and the plan's phases cover them (`KD-3`).
@@ -54,8 +54,8 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-23 | R1 KF-23 | Nothing says when a release's last phase is closed, since its release comes after the merge. No skill names the acceptance record's template. | Process gap | Accept | `RL-4`, `RL-5` | 0.2.0 |
 | FB-24 | R1 KF-24 | No step for a change the user asks for when they see the release notes. | Process gap | Accept | `RL-6` | 0.2.0 |
 | FB-25 | phase-kit, P1 spec review | `deliberate_bugs.py` restores a Python file byte for byte, yet Python can go on running the bug's code. Its bytecode cache in `__pycache__` checks only the source's size and its modification time in whole seconds. When a bug keeps the file's size and the test run takes under a second, the bug's bytecode is still used after the restore: by the next bug on that file, and by the project's own later test runs. A probe showed both on Windows with Python 3.12. | Stack | Accept: each write of the file, the bug and the restore, lands in a later whole second than the one before. Putting back the original modification time instead would leave `make`-style builds with the bug's code. | `TE-11` | 0.2.0 |
-| FB-26 | phase-kit, P1 T8 | `deliberate_bugs.py` misreads Python's `unittest`. A failed `unittest` run ends with `FAILED (failures=1)`, which matches the runner's pattern for pytest's `FAILED <test>` line, so every bug is "caught by (failures=1)". `unittest` writes no JUnit report, so the runner can't name its tests at all. Shown in P1's T8, which used a wrapper printing `FAILED <test id>` instead (P1-D8). | Stack | To triage | — | — |
-| FB-27 | phase-kit, P1 close | The `handover` skill always creates the pull request, but a phase may open it earlier as a draft, so that CI runs while it works: CI runs only on pull requests and on `main` (`WF-6`), as P1's T5 did. The skill should then find that pull request, update its description, and mark it ready for review. | Process gap | To triage | — | — |
+| FB-26 | phase-kit, P1 T8 | `deliberate_bugs.py` misreads Python's `unittest`. A failed `unittest` run ends with `FAILED (failures=1)`, which matches the runner's pattern for pytest's `FAILED <test>` line, so every bug is "caught by (failures=1)". `unittest` writes no JUnit report, so the runner can't name its tests at all. Shown in P1's T8, which used a wrapper printing `FAILED <test id>` instead (P1-D8). | Stack | Accept: a summary line is never read as a test, and the runner reads `unittest`'s `FAIL:` and `ERROR:` lines as one of its common console formats; a test module that didn't load counts as a file (`TE-7`). The `kit-bugs` project skill then needs no wrapper. | `TE-12` | 0.2.0 |
+| FB-27 | phase-kit, P1 close | The `handover` skill always creates the pull request, but a phase may open it earlier as a draft, so that CI runs while it works: CI runs only on pull requests and on `main` (`WF-6`), as P1's T5 did. The skill should then find that pull request, update its description, and mark it ready for review. | Process gap | Accept: the contract says a phase may open its pull request early as a draft, and `handover` then updates that one and marks it ready, instead of creating another. Marking it ready starts no CI run, so `WF-15`'s one run holds. | `WF-17` | 0.2.0 |
 
 ## 3. Outside the kit
 
