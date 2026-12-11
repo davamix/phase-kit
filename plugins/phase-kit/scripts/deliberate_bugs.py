@@ -13,7 +13,9 @@ full path; otherwise, on Windows, the Git Bash next to git (a bare `bash` there 
 Output: the first run's line, then one line per bug: "caught by <tests>", "NOT CAUGHT", "failed with no failing test
 found" (most likely the bug doesn't compile; its log says), or "not applied". Every bug's line ends with "restored"
 or "NOT RESTORED". With --by-exit-code, for checks without tests, a bug whose command fails is "caught by the exit
-code". The logs go in the output folder: first-run.log, and one per bug. The exit code is 0 only if every bug was
+code". The logs go in the output folder: first-run.log, and one per bug. Each write of a bug's file, the bug and
+the restore, lands in a later whole second than the one before, waiting up to a second if needed, so that no cache
+that trusts a file's time serves the bug's code once the file is restored. The exit code is 0 only if every bug was
 applied and caught; 130 if interrupted; otherwise 1.
 
 The failing tests' names come from test reports written during the bug's run (JUnit XML, which most test runners
@@ -135,8 +137,8 @@ def apply(bug):
     return text.encode("utf-8"), None
 
 
-def reports(root, since, globs):
-    """Test report files written since the given time."""
+def report_files(root, globs):
+    """Every test report file the runner can see, with its size and modification time: {path: (size, mtime_ns)}."""
     if globs:
         candidates = [p for g in globs for p in root.glob(g)]
     else:
@@ -144,14 +146,40 @@ def reports(root, since, globs):
         for folder, dirs, files in os.walk(root):
             dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
             candidates += [pathlib.Path(folder, f) for f in files if f.endswith((".xml", ".trx"))]
-    found = []
+    found = {}
     for path in candidates:
         try:
-            if path.is_file() and path.stat().st_mtime >= since:
-                found.append(path)
+            if path.is_file():
+                info = path.stat()
+                found[path] = (info.st_size, info.st_mtime_ns)
         except OSError:
             pass
     return found
+
+
+def written(before, after):
+    """The reports a run wrote or changed: new ones, and those whose size or modification time changed (TE-4)."""
+    return [path for path, state in after.items() if before.get(path) != state]
+
+
+def whole_second(path):
+    return path.stat().st_mtime_ns // 1_000_000_000
+
+
+def write_later(path, data, previous):
+    """Writes data to path so that its modification time lands in a later whole second than `previous`, the whole
+    second of the file's write before (TE-11). If it lands in the same second, waits for the clock's next second and
+    writes the same bytes again. A cache that trusts a file's size and its time in whole seconds, as Python's
+    __pycache__ does, then never serves the code of another write. Gives up after three writes: a file whose time is
+    ahead of the clock. Returns the file's whole second."""
+    for attempt in range(3):
+        if attempt:
+            time.sleep(1.01 - time.time() % 1)
+        path.write_bytes(data)
+        second = whole_second(path)
+        if second > previous:
+            break
+    return second
 
 
 def failing_tests(paths):
@@ -204,14 +232,15 @@ def run(args):
     bash = find_bash()
     out = pathlib.Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
-    current = {"file": None, "original": None}
+    # The file a bug changed, its original bytes, and the whole second of its last write.
+    current = {"file": None, "original": None, "second": None}
 
     def restore():
         if current["file"] is None:
             return "restored"
         target = current["file"]
         try:
-            target.write_bytes(current["original"])
+            write_later(target, current["original"], current["second"])
             ok = target.read_bytes() == current["original"]
         except OSError:
             ok = False
@@ -249,13 +278,14 @@ def run(args):
             print(f"{bug['id']}: not applied ({problem}); restored", flush=True)
             continue
         (out / f"{bug['id']}.original").write_bytes(original)
-        current["file"], current["original"] = target, original
-        target.write_bytes(mutated)
-        started = time.time() - 1
+        current.update(file=target, original=original, second=whole_second(target))
+        current["second"] = write_later(target, mutated, current["second"])
+        seen = report_files(root, args.results)
         code = run_command(bash, args.command, log_path)
+        reports = written(seen, report_files(root, args.results))
         state = restore()
         text = log_path.read_text(encoding="utf-8", errors="replace")
-        names = failing_tests(reports(root, started, args.results)) or console_failures(text)
+        names = failing_tests(reports) or console_failures(text)
         if code == 0:
             print(f"{bug['id']}: NOT CAUGHT; {state}", flush=True)
         elif args.by_exit_code:

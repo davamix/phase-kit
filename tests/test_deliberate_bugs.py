@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 from support import edit, run_script, script
@@ -108,6 +109,31 @@ file: src/plants.py
 --- new
     return days_since >=
 """
+NO_IMPORT = """=== no-import
+file: src/plants.py
+--- old
+def needs_water(days_since, interval):
+--- new
+def needs_water(days_since, interval)
+"""
+# Two bugs that keep the file's size, for Python's bytecode cache (TE-11).
+SAME_SIZE = """=== flipped
+file: src/plants.py
+--- old
+    return days_since >= interval
+--- new
+    return days_since <= interval
+=== plus
+file: src/plants.py
+--- old
+    return max(interval - days_since, 0)
+--- new
+    return max(interval + days_since, 0)
+"""
+OLD_REPORT = """<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="OldChecks" tests="1"><testcase classname="toy.OldChecks" name="check_from_an_old_run">
+<failure message="AssertionError()"/></testcase></testsuite>
+"""
 # TE-13: blank lines around bugs and between blocks aren't part of a bug's text; blank lines inside a block are.
 # `partial` changes part of a line: a blank line kept after its new text would split the line. `inside` holds blank
 # lines within its blocks, and the file ends with a blank line after its new text.
@@ -147,6 +173,10 @@ class DeliberateBugsTest(unittest.TestCase):
         self.repo, self.out, self.bugs = base / "toy", base / "out", base / "bugs.txt"
         (self.repo / "src").mkdir(parents=True)
         (self.repo / "src" / "plants.py").write_bytes(PLANTS.replace("\n", "\r\n").encode("utf-8"))
+        # Written a minute ago, as a project's files usually are: a bug's write then never waits for the clock's
+        # next second (TE-11), and only the restore after a quick command does.
+        a_minute_ago = time.time() - 60
+        os.utime(self.repo / "src" / "plants.py", (a_minute_ago, a_minute_ago))
         (self.repo / "run_tests.py").write_bytes(RUNNER.encode("utf-8"))
         subprocess.run([shutil.which("git"), "init", "-q", str(self.repo)], check=True, stdin=subprocess.DEVNULL)
         self.before = self.snapshot()
@@ -316,6 +346,54 @@ class ExitCode(DeliberateBugsTest):
         result = self.run_bugs(CAUGHT, NOT_ONCE)
         self.assertIn("caught 1 of 2", result.stdout)
         self.assertEqual(result.returncode, 1)
+
+
+class OwnReports(DeliberateBugsTest):
+    """SPEC §4.3.4: a bug is credited only with the reports its own run wrote or changed (TE-4)."""
+
+    def test_a_bug_with_no_report_is_not_credited_with_the_previous_bugs_report(self):
+        result = self.run_bugs(CAUGHT, NO_IMPORT)
+        self.assertEqual(self.line(result, "caught"), "caught: caught by PlantChecks > check_needs_water; restored")
+        self.assertTrue(self.line(result, "no-import").startswith("no-import: failed with no failing test found"))
+        self.assertIn("SyntaxError", (self.out / "no-import.log").read_text(encoding="utf-8"))
+        self.assert_left_as_before()
+
+    def test_a_failing_report_left_from_an_old_run_is_not_credited(self):
+        old = self.repo / "reports" / "old-run.xml"
+        old.parent.mkdir()
+        old.write_bytes(OLD_REPORT.encode("utf-8"))
+        # Its time is in the future, so that only what the run changed, not timing, keeps it out.
+        future = time.time() + 30
+        os.utime(old, (future, future))
+        result = self.run_bugs(NO_IMPORT)
+        self.assertTrue(self.line(result, "no-import").startswith("no-import: failed with no failing test found"))
+        self.assertNotIn("check_from_an_old_run", result.stdout)
+        self.assert_left_as_before()
+
+
+class Timestamps(DeliberateBugsTest):
+    """SPEC §4.3.3: each write of a bug's file lands in a later whole second than the one before it (TE-11)."""
+
+    def test_python_never_runs_a_bugs_bytecode_after_its_file_is_restored(self):
+        plants = self.repo / "src" / "plants.py"
+        # Written just now, so that the bug's write, not only the restore, can fall in the same second as the last.
+        os.utime(plants, None)
+        second_before = plants.stat().st_mtime_ns // 10**9
+        # Without -B, Python writes bytecode for src/plants.py, which it trusts while the file's size and its
+        # modification time in whole seconds are unchanged (FB-25). The command takes well under a second.
+        python = shlex.quote(sys.executable.replace(os.sep, "/"))
+        self.command = f"{python} -I run_tests.py"
+        result = self.run_bugs(SAME_SIZE)
+        after = subprocess.run([sys.executable, "-I", "run_tests.py"], cwd=str(self.repo), stdin=subprocess.DEVNULL,
+                               capture_output=True, text=True)
+        self.assertEqual(self.line(result, "flipped"),
+                         "flipped: caught by PlantChecks > check_does_not_need_water; restored")
+        self.assertEqual(self.line(result, "plus"), "plus: caught by PlantChecks > check_days_until_watering; restored")
+        self.assertEqual(after.returncode, 0, "a run after the restore used a bug's bytecode:\n" + after.stdout)
+        self.assertGreater(plants.stat().st_mtime_ns // 10**9, second_before)
+        self.assertTrue(any((self.repo / "src" / "__pycache__").glob("plants.*.pyc")), "Python wrote no bytecode")
+        files = {name: data for name, data in self.snapshot().items() if "__pycache__" not in name}
+        self.assertEqual(files, self.before)
 
 
 class Restoring(DeliberateBugsTest):
