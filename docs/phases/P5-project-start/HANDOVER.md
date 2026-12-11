@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Not started |
+| **Status** | In progress: T1 |
 | **Spec** | [SPEC.md](SPEC.md), version v0.1 |
 | **Branch** | `phase/p5-project-start` |
 | **Last session** | 2026-12-11 |
@@ -30,7 +30,7 @@ Start or continue phase P5 (Starting a project, and kit feedback) of phase-kit.
 
 ## Current state
 
-Not started. SPEC.md v0.1 is `Ready`: agreed without changes, Q1 to Q5 as drafted, with Daniel's go-ahead for T8's issue on the try repository (Q5). P1 to P4 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
+Started on 2026-12-11, on `phase/p5-project-start`, with the pull request open as a draft (P5-D11). SPEC.md v0.1 is `Ready`: agreed without changes, Q1 to Q5 as drafted, with Daniel's go-ahead for T8's issue on the try repository (Q5). P1 to P4 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
 
 ## Next steps
 
