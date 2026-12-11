@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.6, agreed |
+| **Status** | v0.7, agreed |
 | **Last updated** | 2026-12-11 |
 | **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.7 |
 | **Kit** | phase-kit, contract 2 |
@@ -152,14 +152,14 @@ flowchart LR
     P5 --> P6
 ```
 
-**Running phases in parallel:** after P1, P2 runs beside P3, P4 and P5: it owns the scripts other than the checker, while those three change the contract, the templates and the skills. P3, P4 and P5 run one after the other, because they change the same skills and sections of the contract. The critical path is P1, P3, P4, P5, P6. The riskiest phase is P3: it changes the contract every project follows, and moves this repository first.
+**Running phases in parallel:** after P1, P2 can run beside P3, P4 and P5: it owns the scripts other than the checker, while those three change the contract, the templates and the skills. P3, P4 and P5 run one after the other, because they change the same skills and sections of the contract. As it turned out, P2 starts once P3 is merged, and P4 waits for P2 to be done (§6.1). The critical path is P1, P3, P4, P5, P6. The riskiest phase is P3: it changes the contract every project follows, and moves this repository first.
 
 **Rules that make parallel work safe:**
 
 - **Ownership.** Each phase owns the files its SPEC lists. P2 owns `deliberate_bugs.py`, `wait_ci.py` and the `deliberate-bugs` skill; P3 owns `check_docs.py` and CONTRACT.md during its phase. A change to a file another phase owns is listed line by line in both SPECs: P2 changes only the lines of `handover` that start the CI wait, and one Commands row of the CLAUDE.md template.
 - **Tests per script.** Each script has its own test file, so P2 and P3 don't edit the same tests.
 - **Pending wiring.** A connection left for later goes into §5.4.
-- **Branches.** Each phase works on its own branch, in its own git worktree when phases run in parallel. P2 merges `main` into its branch after P3 is merged, which also brings its handover to contract 2.
+- **Branches.** Each phase works on its own branch, in its own git worktree when phases run in parallel. P2's branch starts from `main` after P3 is merged, so its handover follows contract 2 from the start.
 
 ### 5.2 Phase details
 
@@ -272,7 +272,7 @@ This project follows [phase-kit](https://github.com/davamix/phase-kit), contract
 
 ### 6.1 Project rules
 
-- **From P3 on, sessions load the kit being built.** Once this repository follows contract 2, the installed 0.1.0 stops on it (`CT-3`). Until then, the installed kit drives the work. The way to load the kit being built in the VS Code extension is measured in P1; in the CLI it is `claude --plugin-dir ./plugins/phase-kit`. In VS Code, the `phase-kit-dev` junction serves the main checkout's kit, so P3 is built in the main checkout, on its branch, and P2 in its own worktree (P3 Q1).
+- **From P3 on, sessions load the kit being built.** Once this repository follows contract 2, the installed 0.1.0 stops on it (`CT-3`). Until then, the installed kit drives the work. The way to load the kit being built in the VS Code extension is measured in P1; in the CLI it is `claude --plugin-dir ./plugins/phase-kit`. In VS Code, the `phase-kit-dev` junction serves the main checkout's kit, so P3 is built in the main checkout, on its branch (P3 Q1). P2 follows it there, since P4 waits for P2: with one phase at a time, the junction serves the branch being built.
 - **CLAUDE.md's phase rules apply to every phase:** each names the feedback items it settles; contract first; a changed skill is tried with `SK-1`; specification §4.3 decides where a piece belongs.
 - **Tags come from Daniel's PC:** cloud sessions can't push them (CLAUDE.md's Release).
 
@@ -302,6 +302,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.7 | 2026-12-11 | After P3's close, Daniel's decision: P2 starts now, built in the main checkout like P3, and P4 waits for P2 to be done (§5.1, §6.1). P2's branch starts from `main` on contract 2. |
 | 0.6 | 2026-12-11 | From the P3 spec review (P3 Q1 to Q3): a project's move to contract 2 is one commit on a `contract-2` branch, merged through a pull request (§2.3); the contract check, in the six skills that change a project's documents, offers the move (P3's scope); P3 is built in the main checkout, which the `phase-kit-dev` junction serves, and P2 in its own worktree (§6.1). |
 | 0.5 | 2026-12-11 | From the P2 spec review (P2 Q1): D-3's `PHASE_KIT_BASH` overrides the path on every system, not only on Windows. |
 | 0.4 | 2026-12-11 | Based on specification v0.7: P2 also covers `TE-12` and settles `FB-26`, and simplifies `SK-2`; P4 also covers `WF-17` and settles `FB-27`. |
