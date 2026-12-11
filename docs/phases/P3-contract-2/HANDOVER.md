@@ -33,7 +33,8 @@ Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1).
 
 - **This repository follows contract 2** (T4), on this branch: CLAUDE.md, the plan's Kit row and §6, and the "For later phases" section in the three handovers, P1's filled with Daniel's agreement. `check_docs.py` passes on it, and on the templates.
 - **The contract and the checker** (T3): CONTRACT.md is contract 2, with "For later phases" and §12, "Contract versions"; the templates follow it. `check_docs.py` names an older project's version and §12, asks for a kit update on a newer one, checks the new section's For column, and warns about questions left open in `Done` phases (T2).
-- **The skills** (T4, T5): six of them check the contract first, and offer the move on an older one. `handover` adds rows to "For later phases", `phase-close` completes it and moves answered questions to §9.1, and `phase-docs` takes earlier phases' lessons from it. Not yet tried on a scratch project: T6.
+- **The skills** (T4, T5): six of them check the contract first, and offer the move on an older one. `handover` adds rows to "For later phases", `phase-close` completes it and moves answered questions to §9.1, and `phase-docs` takes earlier phases' lessons from it. Each was tried by a new session on a moved scratch project (T6).
+- **SPEC v0.3** (Q4, from T6): the move gives every phase that isn't `Done` the empty section on `main`, and the sources of a `Done` phase's rows are where to start, not a complete list.
 - **CLAUDE.md and the README** (T5): the kit being built drives the work here, and the main checkout loads it; an older project is offered the move. CLAUDE.md is at 10.0 KB of its 12 KB.
 - **Loading the kit** (T1): the main checkout's folder is switched to `phase-kit-dev`, and sessions there, in VS Code and in the CLI, load this branch's working copy of the kit.
 - **Tests:** 38, all passing, apart from the 2 marked for `W-1`, which fail as expected on Windows.
@@ -41,7 +42,7 @@ Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1).
 
 ## Next steps
 
-1. T6, `try-kit` (SPEC §6.2): build a contract-1 scratch project with `main`'s `tests/sample_project.py` (from a detached worktree on `origin/main`, while `main` is still on contract 1). Let a skill of this branch's kit meet it: it stops and offers the move. Move it, and check it with this branch's `check_docs.py`. Then, on the moved project, try `phase-docs` (writing P3's documents from P1's "For later phases"), `handover` (adding a row) and `phase-close` (completing the section and moving an answered question).
+1. T7: deliberate bugs on `check_docs.py`'s new code and on CONTRACT.md's new blocks, with `kit-bugs` (P2 isn't merged: its `unittest` wrapper, and on Windows a copy of the runner that starts Git Bash). Record the bugs and the tests that caught them. Then `handover`: update the draft pull request's description and mark it ready (P3-D6).
 
 ## Tasks
 
@@ -54,7 +55,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | Contract 2: CONTRACT.md, the templates, `check_docs.py`'s version messages and For check, the sample project; 6 new or changed tests. Committed, not pushed: this repository's own check fails until T4 (P3-D5). |
 | T4 | Done | The six skills' contract check; a new `claude -p` session on this branch's kit stopped at `phase-start` and offered the move. This repository moved to contract 2 with Daniel's go-ahead (P3-D7). T3 and T4 pushed together. |
 | T5 | Done | `handover` adds to "For later phases"; `phase-close` moves answered questions, completes the section and routes lessons to a later phase; `phase-docs` takes lessons from the section. CLAUDE.md's Skills and Environment, and the README. Tried in T6. |
-| T6 | In progress | The move tried on a contract-1 scratch project by a new session: it found SPEC Q4, now SPEC v0.3, CONTRACT.md §12 and `phase-close`. Still to try: `phase-docs`, `handover` and `phase-close` on the moved project. |
+| T6 | Done | New `claude -p` sessions on this branch's kit, on a contract-1 scratch project: the move (which found SPEC Q4, now v0.3), then `phase-docs`, `handover` and `phase-close` on the moved project. The checker passed after each, and warned for an open question in a `Done` phase (session log). |
 | T7 | To do | |
 
 ## Decisions and deviations
@@ -95,6 +96,16 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-11, T6 (second part)
+
+- The scratch move finished as its user would: P1's rows agreed, with the one for PL-3 that the session had offered (SPEC Q4 now covers it), committed on `contract-2` and merged into `master`. This branch's `check_docs.py`: 0 errors, 0 warnings.
+- **`phase-docs`**, in a new session on the moved project, wrote P3's documents and stopped before `phase-start`, as asked. Its SPEC §2.2 took W-2 from plan §5.4 and both of P1's rows for P3 (P1-D1, PL-3), quoted from P1's "For later phases". It said it searched no other section of earlier handovers. It took nothing from P2, which wasn't `Done`, and found no `Any` row. The checker passed.
+- **`handover`**, in a new session asked to follow only step 4's new bullet for P2, with a finding about local dates. It added one row, For P3, Where P2's SPEC §2, `WT-1`, and noted that the finding was written down nowhere better. So the bullet now also allows "this session's entry in the session log" as the Where.
+- **`phase-close`**, in a new session asked to follow only step 3 for P2, as if merged. Setup: P2's SPEC had an open Q1, answered by P2-D1. It moved Q1 to §9.1 with its decision, no new version (`WF-11`). It completed "For later phases" from P2's decisions, with two `Any` rows, and kept W-2 in pending wiring. It also set P2 `Done`. The checker passed. With P2 `Done` and P2's SPEC put back with Q1 open, the checker warned: "Q1 is still open, but P2 is Done: answer it, and move it to §9.1", exit 0 (`CT-8`).
+- Each session ran with `--plugin-dir` and `--add-dir` this checkout's `plugins/phase-kit`, `--permission-mode acceptEdits`, and only the Bash commands it needed.
+- Clean-up: the scratch project, the control folder and the detached worktree on `origin/main` are deleted. The memory note the first scratch session saved, in `~/.claude/projects/…-scratchpad-try-kit/memory`, is deleted too. The `-p` sessions' transcripts stay there, as for every session.
+- CI's six jobs passed on `e5de595`, `cb70e9a` and `acec75c`.
 
 ### 2026-12-11, T6 (first part)
 
