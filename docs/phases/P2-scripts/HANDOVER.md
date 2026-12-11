@@ -30,11 +30,12 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
 
 ## Current state
 
-In progress: T1 to T4 done, T5 next. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
+In progress: T1 to T5 done, T6 next. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
 
 ## Next steps
 
-1. T5: reading the failing tests: first lines, files that didn't load, file-path class names, console summary lines and `unittest`'s lines (SPEC §4.3.5), with tests. Once T5 is committed, deliberate bugs on this repository use the branch's runner with plain `unittest` (SPEC §4.3.9).
+1. T6: `wait_ci.py` and `tests/test_wait_ci.py`, `wait_ci.sh` deleted, `handover`'s two lines (SPEC §4.3.7). Then wait for this phase's own CI with it.
+2. From now on, deliberate bugs on this repository use the branch's runner with plain `unittest` (SPEC §4.3.9): T2 and T5 are committed.
 
 ## Tasks
 
@@ -45,8 +46,8 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | Q2 measured: yes, from both shells (session log). Draft pull request [#3](https://github.com/davamix/phase-kit/pull/3) opened. |
 | T2 | Done | `find_bash()` in `deliberate_bugs.py`; `W-1`'s marks removed; 3 new tests in `FindingBash` (P2-D8). CLAUDE.md's Checks lose the `W-1` exception (P2-D9). CI's six jobs passed on the draft, 42 tests each, with no expected failure. |
 | T3 | Done | The first run, `--by-exit-code`, the exit code, and a block's trailing blank lines dropped (`TE-13`); 9 new tests. A bugs file with no bug is refused (P2-D10). CI's six jobs passed. |
-| T4 | Done | Reports compared by size and time before and after each bug's run; each write of a bug's file in a later whole second (P2-D11); 3 new tests (P2-D12). |
-| T5 | To do | |
+| T4 | Done | Reports compared by size and time before and after each bug's run; each write of a bug's file in a later whole second (P2-D11); 3 new tests (P2-D12). CI's six jobs passed. |
+| T5 | Done | Failures read as name, first line, and file or test, from JUnit, TRX and the console, `unittest`'s lines included (P2-D13); 9 new tests, with a real `unittest` module in the toy repository (P2-D4). |
 | T6 | To do | |
 | T7 | To do | |
 | T8 | To do | |
@@ -63,6 +64,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P2-D10 | 2026-12-11 | A bugs file with no bug in it is refused: "no bugs in <file>: each bug starts with a '=== <ID>' line", exit 1, for `run` and `list`. | With no bug, "every bug was applied and caught" would hold, and the run would exit 0 having shown nothing (`TE-5`). | — |
 | P2-D11 | 2026-12-11 | A write that lands in the same whole second is repeated after the clock's next second, at most three writes in all; then the runner goes on. | Three writes cover a file system with 2-second times, such as FAT. A file timestamped ahead of the clock would otherwise make the runner wait until that time. | — |
 | P2-D12 | 2026-12-11 | The toy repository's `src/plants.py` is dated a minute back in `setUp`, so a bug's write never waits; the `TE-11` test touches it first, so both its writes can. The old-report test dates its report 30 seconds ahead, so only the before-and-after comparison keeps it out. | Without it, the waits took the file's tests from 7 s to 44 s (30 s with it). Each test still fails on T3's runner for its own reason. | — |
+| P2-D13 | 2026-12-11 | Reading failures, where SPEC §4.3.5 leaves it open: a bug with both tests and files that didn't load is caught by the tests, and its line doesn't name the files; with several files, the line says "files didn't load: a, b"; a first line is cut at 160 characters with no mark. dotnet's console gives no first line, as the SPEC's table has none. | The SPEC gives the one-file form and the cut only. | — |
 
 ## Known issues
 
@@ -103,6 +105,7 @@ Newest first.
 - T2: the runner finds Bash as SPEC §4.3.1 says, before it creates the output folder. The tests were written first and run on the old runner, where all 5 failed for the expected reason (`TE-1`): the 2 `W-1` tests and the `PHASE_KIT_BASH` test got "failed with no failing test found" from WSL's launcher, and the other 2 found no message. With the change, the 12 tests of `test_deliberate_bugs.py` pass from Git Bash and from PowerShell. T8 still runs deliberate bugs on `find_bash()`.
 - T3: tests first again. On T2's runner, 8 of the 9 new tests failed for the expected reason (`TE-1`). The ninth, `test_every_bug_caught_exits_0`, can't fail on a runner that always exits 0: T8's deliberate bugs cover it. A side effect of `TE-13`: the last bug of a bugs file that ends with a newline no longer gains a trailing newline in its new text. With the change, the 51 tests pass from Git Bash and from PowerShell.
 - T4: tests first. On T3's runner, all 3 new tests failed in each of three runs: the bug with no report was credited with the previous bug's report, so was the old report, and the bytecode test saw `flipped` NOT CAUGHT or `plus` caught by `flipped`'s check. With the change, they passed three runs in a row, and the 54 tests pass from Git Bash and from PowerShell (36 s: each restore after a quick command waits for the next second).
+- T5: tests first. The toy repository's stand-in runner gained `--trx`, `--classname` and `--unloaded class|path`, with messages on its checks, and the repository a real `unittest` module, `unit_tests/test_plants.py`, with a subtest. On T4's runner, all 9 new tests failed for their own reason: no first lines, `py > check_needs_water`, files read as tests, and `caught by (failures=1)` (`FB-26`). With the change, the 63 tests pass from Git Bash and from PowerShell on Python 3.12; there's no 3.9 on the PC, so CI's 3.9 jobs check `unittest`'s older lines.
 
 ### 2026-12-11, after P3's close
 

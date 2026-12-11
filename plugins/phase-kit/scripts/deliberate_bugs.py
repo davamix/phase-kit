@@ -18,11 +18,16 @@ the restore, lands in a later whole second than the one before, waiting up to a 
 that trusts a file's time serves the bug's code once the file is restored. The exit code is 0 only if every bug was
 applied and caught; 130 if interrupted; otherwise 1.
 
-The failing tests' names come from test reports written during the bug's run (JUnit XML, which most test runners
-can write, and .NET's TRX), searched under the repository or only under --results globs, and otherwise from common
-console formats (JUnit's "1) name(Class)", pytest's "FAILED", dotnet's "Failed").
+The failing tests' names come from test reports written or changed during the bug's run (JUnit XML, which most
+test runners can write, and .NET's TRX), searched under the repository or only under --results globs, and otherwise
+from common console formats (JUnit's "1) name(Class)", pytest's "FAILED <id> - <message>", dotnet's "Failed",
+unittest's "FAIL:" and "ERROR:"). Under a caught bug's line, each catching test gets a line with the first line of
+its failure, so that a timeout stands out from a failed check. A failed entry that is a file that didn't load, such
+as a report case named like its class or by a file path, isn't a test: if every failed entry is one, the bug "failed
+with no failing test found", and the line names the files.
 """
 import argparse
+import collections
 import os
 import pathlib
 import re
@@ -34,11 +39,19 @@ import time
 import xml.etree.ElementTree as ET
 
 SKIP_DIRS = {".git", "node_modules", ".gradle", ".venv", "venv", "__pycache__", ".idea", ".vs"}
-CONSOLE = [
-    (re.compile(r"^\d+\) (\S+)\((?:.*\.)?([A-Za-z0-9_$]+)\)\s*$"), lambda m: f"{m.group(2)} > {m.group(1)}"),
-    (re.compile(r"^FAILED (\S+?)(?: - .*)?$"), lambda m: m.group(1)),
-    (re.compile(r"^\s*Failed (\S+) \["), lambda m: m.group(1)),
-]
+# A failure read from a report or the console: the test's name, the first line of its failure (None if there is
+# none), and whether it is a file that didn't load rather than a test (TE-7).
+Failure = collections.namedtuple("Failure", "name first file")
+FIRST_LINE_MAX = 160
+
+# Console formats (TE-2, TE-12). A name never starts with "(": unittest's "FAILED (failures=1)" names no test.
+JUNIT_CONSOLE = re.compile(r"^\d+\) (\S+)\((?:.*\.)?([A-Za-z0-9_$]+)\)\s*$")
+PYTEST_CONSOLE = re.compile(r"^FAILED ([^\s(]\S*?)(?: - (.*))?$")
+DOTNET_CONSOLE = re.compile(r"^\s*Failed (\S+) \[")
+# unittest's "FAIL: <test> (<dotted path>)", anything after the bracket ignored, such as a subtest's parameters. The
+# path is module.Class up to Python 3.10, and module.Class.test from 3.11.
+UNITTEST_CONSOLE = re.compile(r"^(?:FAIL|ERROR): (\w+) \(([\w.]+)\)")
+UNITTEST_SEPARATOR = re.compile(r"^(?:={20,}|-{20,})\s*$")
 
 
 def parse(path):
@@ -182,38 +195,117 @@ def write_later(path, data, previous):
     return second
 
 
-def failing_tests(paths):
-    names = []
+def first_line(text):
+    """The first line of a text that isn't blank, stripped; or None."""
+    for line in (text or "").splitlines():
+        if line.strip():
+            return line.strip()
+    return None
+
+
+def is_path(name):
+    """A name that is a file path: it contains / or \\ and ends in a file extension."""
+    return bool(re.search(r"[/\\]", name) and re.search(r"\.[A-Za-z0-9]+$", name))
+
+
+def local(tag):
+    return tag.split("}")[-1]
+
+
+def junit_failures(root):
+    found = []
+    for case in root.iter("testcase"):
+        problem = case.find("failure")
+        if problem is None:
+            problem = case.find("error")
+        if problem is None:
+            continue
+        name, classname = case.get("name") or "", case.get("classname") or ""
+        message = problem.get("message") or ""
+        # A class name that is a file path keeps its file's name (TE-8); any other keeps its last dotted part.
+        short = re.split(r"[/\\]", classname)[-1] if re.search(r"[/\\]", classname) else classname.split(".")[-1]
+        # A file that didn't load (TE-7): a case named like its class, or by a path, or pytest's collection failure.
+        if name in (classname, short) or is_path(name) or message.startswith("collection failure"):
+            found.append(Failure(name if is_path(name) else (classname or name), None, True))
+        else:
+            found.append(Failure(f"{short} > {name}" if short else name,
+                                 first_line(message) or first_line(problem.text), False))
+    return found
+
+
+def trx_failures(root):
+    found = []
+    for result in root.iter():
+        if local(result.tag) == "UnitTestResult" and result.get("outcome") == "Failed":
+            message = None
+            for element in result.iter():
+                if local(element.tag) == "ErrorInfo":
+                    message = next((first_line(child.text) for child in element if local(child.tag) == "Message"),
+                                   None)
+            found.append(Failure(result.get("testName"), message, False))
+    return found
+
+
+def report_failures(paths):
+    """The failures in these JUnit XML and TRX reports."""
+    found = []
     for path in paths:
         try:
-            tree = ET.parse(path)
+            root = ET.parse(path).getroot()
         except (ET.ParseError, OSError):
             continue
-        root = tree.getroot()
-        tag = root.tag.split("}")[-1]
-        if tag in ("testsuite", "testsuites"):
-            for case in root.iter("testcase"):
-                problem = case.find("failure") if case.find("failure") is not None else case.find("error")
-                # A test file that doesn't load (pytest's "collection failure") is a compile error, not a caught bug.
-                if problem is not None and not (problem.get("message") or "").startswith("collection failure"):
-                    cls = (case.get("classname") or "").split(".")[-1]
-                    names.append(f"{cls} > {case.get('name')}" if cls else case.get("name"))
-        elif tag == "TestRun":
-            for result in root.iter():
-                if result.tag.split("}")[-1] == "UnitTestResult" and result.get("outcome") == "Failed":
-                    names.append(result.get("testName"))
-    return names
+        if local(root.tag) in ("testsuite", "testsuites"):
+            found += junit_failures(root)
+        elif local(root.tag) == "TestRun":
+            found += trx_failures(root)
+    return found
+
+
+def unittest_exception(lines, start):
+    """The exception line that ends the traceback of a unittest failure, whose block starts at lines[start]."""
+    if start < len(lines) and UNITTEST_SEPARATOR.match(lines[start]):
+        start += 1
+    block = []
+    for line in lines[start:]:
+        if UNITTEST_SEPARATOR.match(line):
+            break
+        block.append(line)
+    tracebacks = [number for number, line in enumerate(block) if line.startswith("Traceback (most recent call last)")]
+    if not tracebacks:
+        return None
+    # After the last traceback's header, its frames are indented: the exception is the first line that isn't.
+    return next((line.strip() for line in block[tracebacks[-1] + 1:] if line.strip() and not line[0].isspace()), None)
 
 
 def console_failures(log):
-    names = []
-    for line in log.splitlines():
-        for pattern, name in CONSOLE:
-            match = pattern.match(line)
-            if match:
-                names.append(name(match))
-                break
-    return names
+    """The failures named in a run's console output, in the common formats."""
+    lines = log.splitlines()
+    found = []
+    for number, line in enumerate(lines):
+        match = JUNIT_CONSOLE.match(line)
+        if match:
+            following = lines[number + 1] if number + 1 < len(lines) else ""
+            found.append(Failure(f"{match.group(2)} > {match.group(1)}", first_line(following), False))
+            continue
+        match = PYTEST_CONSOLE.match(line)
+        if match:
+            found.append(Failure(match.group(1), first_line(match.group(2)), False))
+            continue
+        match = DOTNET_CONSOLE.match(line)
+        if match:
+            found.append(Failure(match.group(1), None, False))
+            continue
+        match = UNITTEST_CONSOLE.match(line)
+        if match:
+            test, parts = match.group(1), match.group(2).split(".")
+            if len(parts) > 1 and parts[-1] == test:
+                parts = parts[:-1]
+            if parts[-1] == "_FailedTest":
+                # A test module that didn't load: unittest names it as the test (TE-7).
+                found.append(Failure(test, None, True))
+            else:
+                found.append(Failure(f"{parts[-1]} > {test}", unittest_exception(lines, number + 1), False))
+    return found
 
 
 def run_command(bash, command, log_path):
@@ -285,17 +377,27 @@ def run(args):
         reports = written(seen, report_files(root, args.results))
         state = restore()
         text = log_path.read_text(encoding="utf-8", errors="replace")
-        names = failing_tests(reports) or console_failures(text)
+        # The bug's own reports first; if they name no failing test, the console too.
+        failures = report_failures(reports)
+        if all(failure.file for failure in failures):
+            failures += console_failures(text)
+        tests = {}
+        for failure in failures:
+            if not failure.file:
+                tests.setdefault(failure.name, failure.first)
+        files = list(dict.fromkeys(failure.name for failure in failures if failure.file))
         if code == 0:
             print(f"{bug['id']}: NOT CAUGHT; {state}", flush=True)
-        elif args.by_exit_code:
+        elif args.by_exit_code or tests:
             caught += 1
-            print(f"{bug['id']}: caught by the exit code (exit {code}); {state}", flush=True)
-        elif names:
-            caught += 1
-            print(f"{bug['id']}: caught by {'; '.join(dict.fromkeys(names))}; {state}", flush=True)
+            how = f"the exit code (exit {code})" if args.by_exit_code else "; ".join(tests)
+            print(f"{bug['id']}: caught by {how}; {state}", flush=True)
+            for name, first in tests.items():
+                print(f"  {name}: {(first or '(no message)')[:FIRST_LINE_MAX]}", flush=True)
         else:
-            print(f"{bug['id']}: failed with no failing test found (exit {code}: a compile error? see {log_path}); {state}", flush=True)
+            unloaded = f"; {'a file' if len(files) == 1 else 'files'} didn't load: {', '.join(files)}" if files else ""
+            print(f"{bug['id']}: failed with no failing test found (exit {code}{unloaded}; see {log_path}); {state}",
+                  flush=True)
         if state != "restored":
             sys.exit(f"deliberate_bugs.py: {bug['file']} NOT RESTORED: stopping; its original is {out / (bug['id'] + '.original')}")
         (out / f"{bug['id']}.original").unlink()
