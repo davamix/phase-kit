@@ -1,6 +1,6 @@
-"""Tests for deliberate_bugs.py, as 0.1.0 has it, in the behaviour P2 keeps (SPEC §4.3.3). Each test makes a toy
-repository in a temporary folder: src/plants.py, with Windows line endings, and a stand-in test runner that writes
-a JUnit XML report. The bugs file and the output folder are outside the toy repository."""
+"""Tests for deliberate_bugs.py. Each test makes a toy repository in a temporary folder: src/plants.py, with Windows
+line endings, and a stand-in test runner that writes a JUnit XML report. The bugs file and the output folder are
+outside the toy repository."""
 import os
 import pathlib
 import shlex
@@ -10,12 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from support import run_script
-
-# W-1 (P1-D5): on Windows, deliberate_bugs.py's bare `bash` is WSL's launcher, not Git Bash, so the test command
-# never runs. The tests whose result depends on it are expected to fail there until P2 finds Git Bash and removes
-# this mark.
-needs_the_test_command = unittest.expectedFailure if os.name == "nt" else (lambda test: test)
+from support import run_script, script
 
 PLANTS = '''"""Plant Water's watering rules: invented, for the deliberate-bugs tests."""
 
@@ -136,6 +131,21 @@ class DeliberateBugsTest(unittest.TestCase):
         self.bugs.write_bytes("".join(bugs).encode("utf-8"))
         return run_script("deliberate_bugs.py", "run", str(self.bugs), str(self.out), self.command, cwd=self.repo)
 
+    def run_bugs_with(self, environment, *bugs, command=None):
+        """As run_bugs, with these environment variables changed: a value of None removes the variable."""
+        self.bugs.write_bytes("".join(bugs).encode("utf-8"))
+        env = dict(os.environ)
+        for name, value in environment.items():
+            env.pop(name, None)
+            if value is not None:
+                env[name] = value
+        return subprocess.run(
+            [sys.executable, "-I", str(script("deliberate_bugs.py")), "run", str(self.bugs), str(self.out),
+             command or self.command],
+            cwd=str(self.repo), env=env, stdin=subprocess.DEVNULL, capture_output=True,
+            text=True, encoding="utf-8", errors="replace", timeout=120,
+        )
+
     def line(self, result, bug):
         lines = [line for line in result.stdout.splitlines() if line.startswith(bug + ": ")]
         self.assertEqual(len(lines), 1, f"no single line for {bug} in:\n{result.stdout}{result.stderr}")
@@ -148,14 +158,12 @@ class DeliberateBugsTest(unittest.TestCase):
 
 
 class Results(DeliberateBugsTest):
-    @needs_the_test_command
     def test_a_bug_a_check_catches(self):
         result = self.run_bugs(CAUGHT)
         self.assertEqual(self.line(result, "caught"), "caught: caught by PlantChecks > check_needs_water; restored")
         self.assertIn("caught 1 of 1", result.stdout)
         self.assert_left_as_before()
 
-    @needs_the_test_command
     def test_a_bug_no_check_catches(self):
         result = self.run_bugs(NOT_CAUGHT)
         self.assertEqual(self.line(result, "not-caught"), "not-caught: NOT CAUGHT; restored")
@@ -175,6 +183,44 @@ class Results(DeliberateBugsTest):
         result = self.run_bugs(NO_FILE)
         self.assertEqual(self.line(result, "no-file"), "no-file: not applied (no file src/missing.py); restored")
         self.assert_left_as_before()
+
+
+class FindingBash(DeliberateBugsTest):
+    """SPEC §4.3.1: PHASE_KIT_BASH, else on Windows the Git Bash next to git, else bash from PATH (NF-1, D-3)."""
+
+    def assert_nothing_ran(self, result):
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "", "no bug should be applied")
+        self.assertFalse(self.out.exists(), "nothing should run before Bash is found")
+        self.assert_left_as_before()
+
+    def test_phase_kit_bash_naming_a_missing_file_is_refused(self):
+        missing = str(self.repo.parent / "no-bash-here" / "bash.exe")
+        result = self.run_bugs_with({"PHASE_KIT_BASH": missing}, CAUGHT)
+        self.assertIn("PHASE_KIT_BASH", result.stderr)
+        self.assertIn(missing, result.stderr)
+        self.assert_nothing_ran(result)
+
+    def test_phase_kit_bash_names_the_program_that_runs_the_command(self):
+        # Python stands in for Bash: it runs the command as `python -c <command>`, so a command written in Python
+        # runs only if the variable was used. It keeps Python from writing bytecode, as -B does (FB-25).
+        command = ("import runpy, sys; sys.dont_write_bytecode = True; "
+                   "runpy.run_path('run_tests.py', run_name='__main__')")
+        result = self.run_bugs_with({"PHASE_KIT_BASH": sys.executable}, CAUGHT, NOT_CAUGHT, command=command)
+        self.assertEqual(self.line(result, "caught"), "caught: caught by PlantChecks > check_needs_water; restored")
+        self.assertEqual(self.line(result, "not-caught"), "not-caught: NOT CAUGHT; restored")
+        self.assert_left_as_before()
+
+    def test_with_no_bash_to_find_no_bug_is_applied(self):
+        # An empty PATH: on Windows git can't be found, so neither can its Git Bash; elsewhere bash can't be found.
+        result = self.run_bugs_with({"PATH": "", "PHASE_KIT_BASH": None}, CAUGHT)
+        if os.name == "nt":
+            self.assertIn("Git Bash not found: install Git for Windows, or set PHASE_KIT_BASH to bash.exe's full path",
+                          result.stderr)
+        else:
+            self.assertIn("bash not found", result.stderr)
+            self.assertIn("PHASE_KIT_BASH", result.stderr)
+        self.assert_nothing_ran(result)
 
 
 class Restoring(DeliberateBugsTest):

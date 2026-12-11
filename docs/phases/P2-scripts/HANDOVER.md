@@ -30,11 +30,11 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
 
 ## Current state
 
-In progress: T1 done, T2 next. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
+In progress: T1 and T2 done, T3 next. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
 
 ## Next steps
 
-1. T2: finding Bash (SPEC §4.3.1) and `PHASE_KIT_BASH`, `W-1`'s marks removed, with tests. CI's Windows jobs must pass on the draft pull request.
+1. T3: the first run, `--by-exit-code` and the exit code (SPEC §4.3.2, §4.3.6), and a block's trailing blank lines in the bugs file (§4.3.10), with tests.
 
 ## Tasks
 
@@ -42,8 +42,8 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | Done | Q2 measured: yes, from both shells (session log). Draft pull request opened. |
-| T2 | To do | |
+| T1 | Done | Q2 measured: yes, from both shells (session log). Draft pull request [#3](https://github.com/davamix/phase-kit/pull/3) opened. |
+| T2 | Done | `find_bash()` in `deliberate_bugs.py`; `W-1`'s marks removed; 3 new tests in `FindingBash` (P2-D8). CLAUDE.md's Checks lose the `W-1` exception (P2-D9). |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -57,10 +57,12 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P2-D7 | 2026-12-11 | Outside Windows, with no `bash` on PATH, the runner stops with "bash not found on PATH: install it, or set PHASE_KIT_BASH to its full path". An empty `PHASE_KIT_BASH` counts as unset. | SPEC §4.3.1 gives Windows' message only, and says "if set". | — |
+| P2-D8 | 2026-12-11 | Besides §6.1's test of a missing file, two tests for finding Bash: Python stands in for Bash through `PHASE_KIT_BASH`, running a command written in Python, so the variable is shown to choose the program on every system; and with an empty PATH, no Bash is found and no bug is applied. | Q1 says the Linux jobs test the variable too; §4.3.1 says a missing Bash applies no bug. | — |
+| P2-D9 | 2026-12-11 | CLAUDE.md's Checks lose the `W-1` exception in T2, not T7. | T2 removes the marks, so the line would be wrong from then on. | — |
 
 ## Known issues
 
-- On Windows, `deliberate_bugs.py` starts WSL's launcher instead of Git Bash (`FB-1`), so its two tests marked for `W-1` fail as expected. T2 fixes it.
 - `deliberate_bugs.py` reads `unittest`'s summary line as a test's name (`FB-26`). Until T5, deliberate bugs on this repository's tests need `kit-bugs`'s wrapper.
 - `deliberate_bugs.py` keeps a blank line that ends a bugs file's block as part of the bug (`FB-28`). Until T3, bugs files have no blank lines.
 
@@ -81,7 +83,7 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 
 ## How to verify
 
-- The tests: `python -I -m unittest discover -s tests -v` from the repository's root, in Git Bash and in PowerShell (`python3` on Linux). Until T2, the 2 marked for `W-1` fail as expected on Windows.
+- The tests: `python -I -m unittest discover -s tests -v` from the repository's root, in Git Bash and in PowerShell (`python3` on Linux).
 - The documents: `python -I plugins/phase-kit/scripts/check_docs.py`.
 
 ## Session log
@@ -96,6 +98,7 @@ Newest first.
   - All 14 commands passed from both shells: single and double quotes; `$` expanded in double quotes and kept in single quotes; a pipe into `grep`; backslashes inside quotes; a quoted Windows path with spaces, with backslashes in double or single quotes, and with forward slashes; `grep` and `tee` on PATH; a glob; a double quote inside the command; exit code 3 passed through; UTF-8 output; `python` resolves to the caller's own Python; `git` resolves.
   - `shutil.which("bash")` differs by shell: from PowerShell it is `C:\windows\system32\bash.EXE`, WSL's launcher; from Git Bash, Git's `usr\bin\bash.EXE`. Neither is what a bare `bash` starts (P1 measured System32's in both), so the runner never looks Bash up by name on Windows, as D-3 says.
   - Q2 settled: yes. Git's `bin/bash.exe -c`, started from Python, runs a command unchanged from both shells, with Git's tools on its PATH. The design stands; `phase-close` records Q2 as measured.
+- T2: the runner finds Bash as SPEC §4.3.1 says, before it creates the output folder. The tests were written first and run on the old runner, where all 5 failed for the expected reason (`TE-1`): the 2 `W-1` tests and the `PHASE_KIT_BASH` test got "failed with no failing test found" from WSL's launcher, and the other 2 found no message. With the change, the 12 tests of `test_deliberate_bugs.py` pass from Git Bash and from PowerShell. T8 still runs deliberate bugs on `find_bash()`.
 
 ### 2026-12-11, after P3's close
 

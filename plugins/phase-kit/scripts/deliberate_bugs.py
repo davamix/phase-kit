@@ -6,7 +6,8 @@ and checks it byte for byte. See the deliberate-bugs skill.
     python3 -I deliberate_bugs.py list <bugs file>
 
 Run it from the repository's root. The test command runs with `bash -c`, once per bug, with no stdin. It must exit
-non-zero when a test fails. One line per bug: "caught by <tests>", "NOT CAUGHT", "failed with no failing test found"
+non-zero when a test fails. Bash is the one PHASE_KIT_BASH names, by its full path; otherwise, on Windows, the Git
+Bash next to git (a bare `bash` there can be WSL's launcher), and elsewhere `bash` from PATH. One line per bug: "caught by <tests>", "NOT CAUGHT", "failed with no failing test found"
 (most likely the bug doesn't compile; its log says), or "not applied". Every line ends with "restored" or
 "NOT RESTORED". The logs go in the output folder, one per bug.
 
@@ -18,6 +19,7 @@ import argparse
 import os
 import pathlib
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -78,6 +80,33 @@ def parse(path):
         if not b["pairs"] or any(new is None for _, new in b["pairs"]):
             sys.exit(f"{b['id']}: needs '--- old' and '--- new' blocks, in pairs")
     return bugs
+
+
+def find_bash():
+    """The full path of the Bash that runs the test command, or exits saying why there is none (NF-1)."""
+    named = os.environ.get("PHASE_KIT_BASH")
+    if named:
+        if not pathlib.Path(named).is_file():
+            sys.exit(f"deliberate_bugs.py: PHASE_KIT_BASH names no file: {named}")
+        return named
+    if os.name == "nt":
+        # Git for Windows: git --exec-path is <Git>/<mingw64 or ucrt64>/libexec/git-core, and Git Bash is
+        # <Git>/bin/bash.exe. A bare `bash` would be System32's WSL launcher, which Windows finds before PATH.
+        git, bash = shutil.which("git"), None
+        if git:
+            exec_path = subprocess.run([git, "--exec-path"], stdin=subprocess.DEVNULL, capture_output=True,
+                                       text=True).stdout.strip()
+            parents = pathlib.Path(exec_path).parents
+            if exec_path and len(parents) >= 3:
+                bash = parents[2] / "bin" / "bash.exe"
+        if bash is None or not bash.is_file():
+            sys.exit("deliberate_bugs.py: Git Bash not found: install Git for Windows, "
+                     "or set PHASE_KIT_BASH to bash.exe's full path")
+        return str(bash)
+    bash = shutil.which("bash")
+    if not bash:
+        sys.exit("deliberate_bugs.py: bash not found on PATH: install it, or set PHASE_KIT_BASH to its full path")
+    return bash
 
 
 def apply(bug):
@@ -154,6 +183,7 @@ def run(args):
     if not (root / ".git").exists():
         sys.exit("deliberate_bugs.py: run it from the repository's root")
     bugs = parse(args.bugs)
+    bash = find_bash()
     out = pathlib.Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     current = {"file": None, "original": None}
@@ -196,7 +226,7 @@ def run(args):
         target.write_bytes(mutated)
         started = time.time() - 1
         with open(log_path, "w", encoding="utf-8", errors="replace") as log:
-            code = subprocess.run(["bash", "-c", args.command], stdin=subprocess.DEVNULL, stdout=log,
+            code = subprocess.run([bash, "-c", args.command], stdin=subprocess.DEVNULL, stdout=log,
                                   stderr=subprocess.STDOUT).returncode
         state = restore()
         text = log_path.read_text(encoding="utf-8", errors="replace")

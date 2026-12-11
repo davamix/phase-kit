@@ -45,7 +45,7 @@ What the `handover` skill runs at the end of a session, in this order.
 1. Both checks with `check_docs.py`: the templates, then this repository's documents.
 2. Both plugin validations.
 3. The search for positional parameters in skills.
-4. The tests. On Windows, the 2 marked for `W-1` fail as expected until P2. CI runs them on Linux, and on Windows from Git Bash and from PowerShell (`NF-1`). When a script changed, also run them locally in both Windows shells, and say in the handover where each ran.
+4. The tests. CI runs them on Linux, and on Windows from Git Bash and from PowerShell (`NF-1`). When a script changed, also run them locally in both Windows shells, and say in the handover where each ran.
 
 ## Phase rules
 
