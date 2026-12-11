@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from support import run_script, script
+from support import edit, run_script, script
 
 PLANTS = '''"""Plant Water's watering rules: invented, for the deliberate-bugs tests."""
 
@@ -100,6 +100,42 @@ file: src/missing.py
     return days_since >= interval
 --- new
     return days_since > interval
+"""
+SYNTAX = """=== syntax
+file: src/plants.py
+--- old
+    return days_since >= interval
+--- new
+    return days_since >=
+"""
+# TE-13: blank lines around bugs and between blocks aren't part of a bug's text; blank lines inside a block are.
+# `partial` changes part of a line: a blank line kept after its new text would split the line. `inside` holds blank
+# lines within its blocks, and the file ends with a blank line after its new text.
+BLANKS = """# Blank lines here, and around each bug and block, are ignored.
+
+=== partial
+file: src/plants.py
+
+--- old
+    return days_since >=
+
+--- new
+    return days_since >
+
+
+=== inside
+file: src/plants.py
+--- old
+    return max(interval - days_since, 0)
+
+
+def label
+--- new
+    return max(interval - days_since, 0) + 1
+
+
+def label
+
 """
 
 
@@ -223,6 +259,65 @@ class FindingBash(DeliberateBugsTest):
         self.assert_nothing_ran(result)
 
 
+class FirstRun(DeliberateBugsTest):
+    """SPEC §4.3.2: a run before any bug (TE-3), and --by-exit-code (TE-9)."""
+
+    def test_a_passing_first_run_comes_first(self):
+        result = self.run_bugs(CAUGHT)
+        self.assertRegex(result.stdout.splitlines()[0], r"^first run: passed \(exit 0, \d+ s\)$")
+        self.assertTrue((self.out / "first-run.log").is_file())
+
+    def test_a_command_that_fails_before_any_bug_applies_no_bug(self):
+        edit(self.repo / "src" / "plants.py", "days_since >= interval", "days_since > interval")
+        self.before = self.snapshot()
+        result = self.run_bugs(NOT_CAUGHT, NOT_ONCE)
+        log = self.out / "first-run.log"
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.splitlines(),
+                         [f"first run: FAILED (exit 1): the tests must pass before any bug; see {log}"])
+        self.assertIn("check failed: check_needs_water", log.read_text(encoding="utf-8"))
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["first-run.log"])
+        self.assert_left_as_before()
+
+    def test_by_exit_code_a_failing_command_without_tests_catches_a_bug(self):
+        # A check without tests, as a type check would be: Python compiles the file, and writes no report.
+        check = 'compile(open("src/plants.py", encoding="utf-8").read(), "plants.py", "exec")'
+        command = f"{shlex.quote(sys.executable.replace(os.sep, '/'))} -I -B -c {shlex.quote(check)}"
+        self.bugs.write_bytes((SYNTAX + NOT_CAUGHT).encode("utf-8"))
+        result = run_script("deliberate_bugs.py", "run", str(self.bugs), str(self.out), command, "--by-exit-code",
+                            cwd=self.repo)
+        self.assertEqual(self.line(result, "syntax"), "syntax: caught by the exit code (exit 1); restored")
+        self.assertEqual(self.line(result, "not-caught"), "not-caught: NOT CAUGHT; restored")
+        self.assertIn("caught 1 of 2", result.stdout)
+        self.assertEqual(result.returncode, 1)
+        self.assert_left_as_before()
+
+    def test_without_by_exit_code_a_failure_with_no_test_is_not_a_catch(self):
+        result = self.run_bugs(SYNTAX)
+        self.assertTrue(self.line(result, "syntax").startswith("syntax: failed with no failing test found (exit 1"))
+        self.assertEqual(result.returncode, 1)
+        self.assert_left_as_before()
+
+
+class ExitCode(DeliberateBugsTest):
+    """SPEC §4.2 and §4.3.6: 0 only when every bug was applied and caught (TE-5)."""
+
+    def test_every_bug_caught_exits_0(self):
+        result = self.run_bugs(CAUGHT)
+        self.assertIn("caught 1 of 1", result.stdout)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_a_bug_not_caught_exits_1(self):
+        result = self.run_bugs(CAUGHT, NOT_CAUGHT)
+        self.assertIn("caught 1 of 2", result.stdout)
+        self.assertEqual(result.returncode, 1)
+
+    def test_a_bug_not_applied_exits_1(self):
+        result = self.run_bugs(CAUGHT, NOT_ONCE)
+        self.assertIn("caught 1 of 2", result.stdout)
+        self.assertEqual(result.returncode, 1)
+
+
 class Restoring(DeliberateBugsTest):
     def test_a_file_with_windows_line_endings_is_restored_byte_for_byte(self):
         original = (self.repo / "src" / "plants.py").read_bytes()
@@ -257,6 +352,27 @@ class BugsFiles(DeliberateBugsTest):
         self.assertEqual(result.returncode, 1)
         self.assertIn("a bug ID is empty, repeated", result.stderr)
         self.assertIn("'caught'", result.stderr)
+        self.assertFalse(self.out.exists(), "nothing should run before the bugs file is read")
+        self.assert_left_as_before()
+
+    def test_blank_lines_that_end_a_block_are_not_part_of_the_bug(self):
+        # The command prints the file first, so each bug's log shows the file as the bug left it.
+        self.command = "cat src/plants.py && " + self.command
+        result = self.run_bugs(BLANKS)
+        self.assertEqual(self.line(result, "partial"), "partial: caught by PlantChecks > check_needs_water; restored")
+        self.assertEqual(self.line(result, "inside"),
+                         "inside: caught by PlantChecks > check_days_until_watering; restored")
+        self.assertIn(b"    return days_since > interval\r\n\r\n\r\ndef days_until_watering",
+                      (self.out / "partial.log").read_bytes())
+        self.assertIn(b"    return max(interval - days_since, 0) + 1\r\n\r\n\r\ndef label(name, place):",
+                      (self.out / "inside.log").read_bytes())
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assert_left_as_before()
+
+    def test_a_bugs_file_with_no_bug_is_refused(self):
+        result = self.run_bugs("# Bugs to come.\n\n")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("no bugs in", result.stderr)
         self.assertFalse(self.out.exists(), "nothing should run before the bugs file is read")
         self.assert_left_as_before()
 

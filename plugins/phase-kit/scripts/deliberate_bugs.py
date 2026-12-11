@@ -2,14 +2,19 @@
 """Shows that tests can fail: applies each bug of a bugs file on its own, runs the test command, puts the file back
 and checks it byte for byte. See the deliberate-bugs skill.
 
-    python3 -I deliberate_bugs.py run <bugs file> <output folder> '<test command>' [--results GLOB ...]
+    python3 -I deliberate_bugs.py run <bugs file> <output folder> '<test command>' [--results GLOB ...] [--by-exit-code]
     python3 -I deliberate_bugs.py list <bugs file>
 
-Run it from the repository's root. The test command runs with `bash -c`, once per bug, with no stdin. It must exit
-non-zero when a test fails. Bash is the one PHASE_KIT_BASH names, by its full path; otherwise, on Windows, the Git
-Bash next to git (a bare `bash` there can be WSL's launcher), and elsewhere `bash` from PATH. One line per bug: "caught by <tests>", "NOT CAUGHT", "failed with no failing test found"
-(most likely the bug doesn't compile; its log says), or "not applied". Every line ends with "restored" or
-"NOT RESTORED". The logs go in the output folder, one per bug.
+Run it from the repository's root. The test command runs with `bash -c`, with no stdin: once before any bug, when it
+must pass, then once per bug. It must exit non-zero when a test fails. Bash is the one PHASE_KIT_BASH names, by its
+full path; otherwise, on Windows, the Git Bash next to git (a bare `bash` there can be WSL's launcher), and elsewhere
+`bash` from PATH.
+
+Output: the first run's line, then one line per bug: "caught by <tests>", "NOT CAUGHT", "failed with no failing test
+found" (most likely the bug doesn't compile; its log says), or "not applied". Every bug's line ends with "restored"
+or "NOT RESTORED". With --by-exit-code, for checks without tests, a bug whose command fails is "caught by the exit
+code". The logs go in the output folder: first-run.log, and one per bug. The exit code is 0 only if every bug was
+applied and caught; 130 if interrupted; otherwise 1.
 
 The failing tests' names come from test reports written during the bug's run (JUnit XML, which most test runners
 can write, and .NET's TRX), searched under the repository or only under --results globs, and otherwise from common
@@ -42,6 +47,9 @@ def parse(path):
         nonlocal block, lines
         if block is None:
             return
+        # Blank lines that end a block are layout, not text (TE-13): kept, they would split a line the bug changes.
+        while lines and not lines[-1].strip():
+            lines.pop()
         text = "\n".join(lines)
         if block == "old":
             bug["pairs"].append([text, None])
@@ -70,6 +78,8 @@ def parse(path):
             sys.exit(f"{bug['id']}: unexpected line outside a block: {line}")
     close_block()
 
+    if not bugs:
+        sys.exit(f"deliberate_bugs.py: no bugs in {path}: each bug starts with a '=== <ID>' line")
     seen = set()
     for b in bugs:
         if not re.fullmatch(r"[A-Za-z0-9._-]+", b["id"] or "") or b["id"] in seen:
@@ -178,7 +188,15 @@ def console_failures(log):
     return names
 
 
+def run_command(bash, command, log_path):
+    """Runs the test command with Bash, with no stdin and its output in log_path; returns its exit code."""
+    with open(log_path, "w", encoding="utf-8", errors="replace") as log:
+        return subprocess.run([bash, "-c", command], stdin=subprocess.DEVNULL, stdout=log,
+                              stderr=subprocess.STDOUT).returncode
+
+
 def run(args):
+    """Runs every bug; returns the exit code: 0 only if every bug was applied and caught (TE-5)."""
     root = pathlib.Path.cwd()
     if not (root / ".git").exists():
         sys.exit("deliberate_bugs.py: run it from the repository's root")
@@ -209,6 +227,15 @@ def run(args):
     if hasattr(signal, "SIGTERM"):
         signal.signal(signal.SIGTERM, interrupted)
 
+    # A command that fails with every file as it is would "catch" every bug (TE-3).
+    first_log = out / "first-run.log"
+    began = time.monotonic()
+    code = run_command(bash, args.command, first_log)
+    if code != 0:
+        print(f"first run: FAILED (exit {code}): the tests must pass before any bug; see {first_log}", flush=True)
+        return 1
+    print(f"first run: passed (exit 0, {round(time.monotonic() - began)} s)", flush=True)
+
     caught = 0
     for bug in bugs:
         target = root / bug["file"]
@@ -225,14 +252,15 @@ def run(args):
         current["file"], current["original"] = target, original
         target.write_bytes(mutated)
         started = time.time() - 1
-        with open(log_path, "w", encoding="utf-8", errors="replace") as log:
-            code = subprocess.run([bash, "-c", args.command], stdin=subprocess.DEVNULL, stdout=log,
-                                  stderr=subprocess.STDOUT).returncode
+        code = run_command(bash, args.command, log_path)
         state = restore()
         text = log_path.read_text(encoding="utf-8", errors="replace")
         names = failing_tests(reports(root, started, args.results)) or console_failures(text)
         if code == 0:
             print(f"{bug['id']}: NOT CAUGHT; {state}", flush=True)
+        elif args.by_exit_code:
+            caught += 1
+            print(f"{bug['id']}: caught by the exit code (exit {code}); {state}", flush=True)
         elif names:
             caught += 1
             print(f"{bug['id']}: caught by {'; '.join(dict.fromkeys(names))}; {state}", flush=True)
@@ -242,6 +270,7 @@ def run(args):
             sys.exit(f"deliberate_bugs.py: {bug['file']} NOT RESTORED: stopping; its original is {out / (bug['id'] + '.original')}")
         (out / f"{bug['id']}.original").unlink()
     print(f"caught {caught} of {len(bugs)}")
+    return 0 if caught == len(bugs) else 1
 
 
 def main():
@@ -256,12 +285,14 @@ def main():
     running.add_argument("output")
     running.add_argument("command")
     running.add_argument("--results", action="append", default=[], help="glob of test report files, from the root")
+    running.add_argument("--by-exit-code", action="store_true",
+                         help="a bug whose command fails is caught, test or no test: for checks without tests")
     args = parser.parse_args()
     if args.action == "list":
         for bug in parse(args.bugs):
             print(f"{bug['id']}\t{bug['file']}")
     else:
-        run(args)
+        sys.exit(run(args))
 
 
 if __name__ == "__main__":

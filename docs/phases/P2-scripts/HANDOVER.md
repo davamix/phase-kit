@@ -30,11 +30,11 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
 
 ## Current state
 
-In progress: T1 and T2 done, T3 next. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
+In progress: T1 to T3 done, T4 next. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
 
 ## Next steps
 
-1. T3: the first run, `--by-exit-code` and the exit code (SPEC §4.3.2, §4.3.6), and a block's trailing blank lines in the bugs file (§4.3.10), with tests.
+1. T4: only the bug's own reports, and each write in a later second (SPEC §4.3.3, §4.3.4), with tests.
 
 ## Tasks
 
@@ -43,8 +43,8 @@ The task IDs come from SPEC.md §7.
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | Q2 measured: yes, from both shells (session log). Draft pull request [#3](https://github.com/davamix/phase-kit/pull/3) opened. |
-| T2 | Done | `find_bash()` in `deliberate_bugs.py`; `W-1`'s marks removed; 3 new tests in `FindingBash` (P2-D8). CLAUDE.md's Checks lose the `W-1` exception (P2-D9). |
-| T3 | To do | |
+| T2 | Done | `find_bash()` in `deliberate_bugs.py`; `W-1`'s marks removed; 3 new tests in `FindingBash` (P2-D8). CLAUDE.md's Checks lose the `W-1` exception (P2-D9). CI's six jobs passed on the draft, 42 tests each, with no expected failure. |
+| T3 | Done | The first run, `--by-exit-code`, the exit code, and a block's trailing blank lines dropped (`TE-13`); 9 new tests. A bugs file with no bug is refused (P2-D10). |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
@@ -60,11 +60,11 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P2-D7 | 2026-12-11 | Outside Windows, with no `bash` on PATH, the runner stops with "bash not found on PATH: install it, or set PHASE_KIT_BASH to its full path". An empty `PHASE_KIT_BASH` counts as unset. | SPEC §4.3.1 gives Windows' message only, and says "if set". | — |
 | P2-D8 | 2026-12-11 | Besides §6.1's test of a missing file, two tests for finding Bash: Python stands in for Bash through `PHASE_KIT_BASH`, running a command written in Python, so the variable is shown to choose the program on every system; and with an empty PATH, no Bash is found and no bug is applied. | Q1 says the Linux jobs test the variable too; §4.3.1 says a missing Bash applies no bug. | — |
 | P2-D9 | 2026-12-11 | CLAUDE.md's Checks lose the `W-1` exception in T2, not T7. | T2 removes the marks, so the line would be wrong from then on. | — |
+| P2-D10 | 2026-12-11 | A bugs file with no bug in it is refused: "no bugs in <file>: each bug starts with a '=== <ID>' line", exit 1, for `run` and `list`. | With no bug, "every bug was applied and caught" would hold, and the run would exit 0 having shown nothing (`TE-5`). | — |
 
 ## Known issues
 
 - `deliberate_bugs.py` reads `unittest`'s summary line as a test's name (`FB-26`). Until T5, deliberate bugs on this repository's tests need `kit-bugs`'s wrapper.
-- `deliberate_bugs.py` keeps a blank line that ends a bugs file's block as part of the bug (`FB-28`). Until T3, bugs files have no blank lines.
 
 ## Pending wiring
 
@@ -99,6 +99,7 @@ Newest first.
   - `shutil.which("bash")` differs by shell: from PowerShell it is `C:\windows\system32\bash.EXE`, WSL's launcher; from Git Bash, Git's `usr\bin\bash.EXE`. Neither is what a bare `bash` starts (P1 measured System32's in both), so the runner never looks Bash up by name on Windows, as D-3 says.
   - Q2 settled: yes. Git's `bin/bash.exe -c`, started from Python, runs a command unchanged from both shells, with Git's tools on its PATH. The design stands; `phase-close` records Q2 as measured.
 - T2: the runner finds Bash as SPEC §4.3.1 says, before it creates the output folder. The tests were written first and run on the old runner, where all 5 failed for the expected reason (`TE-1`): the 2 `W-1` tests and the `PHASE_KIT_BASH` test got "failed with no failing test found" from WSL's launcher, and the other 2 found no message. With the change, the 12 tests of `test_deliberate_bugs.py` pass from Git Bash and from PowerShell. T8 still runs deliberate bugs on `find_bash()`.
+- T3: tests first again. On T2's runner, 8 of the 9 new tests failed for the expected reason (`TE-1`). The ninth, `test_every_bug_caught_exits_0`, can't fail on a runner that always exits 0: T8's deliberate bugs cover it. A side effect of `TE-13`: the last bug of a bugs file that ends with a newline no longer gains a trailing newline in its new text. With the change, the 51 tests pass from Git Bash and from PowerShell.
 
 ### 2026-12-11, after P3's close
 
