@@ -21,7 +21,7 @@ Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §1–§5 first: the docum
    - Anything else already there (a README, a licence, a `.gitignore`, a `.gitattributes`, the brief) stays.
    - If it isn't a git repository yet, run `git init -b main`.
 2. **Read the brief, then ask what it leaves open,** in one round of at most four questions (AskUserQuestion), and only what changes the scope or can't be assumed. Ask in this order, skipping each one the brief already answers:
-   1. **The repository:** where the project lives, and whether it is public, which rules out personal data in it. This is the only question about it: step 8 uses the answer. A brief that names the kit's own repository names none for the project: ask.
+   1. **The repository:** where the project lives; whether it is public, which rules out personal data in it; and, if it doesn't exist yet, whether to create it on GitHub with the first commit, or later. This is the only question about it: step 8 does what the answer says. A brief that names the kit's own repository names none for the project: ask.
    2. **The review gates** (CONTRACT.md §5): every gate, recommended for a first project, or fewer.
    3. **Kit feedback:** whether to keep a kit feedback file, `docs/PHASE_KIT_FEEDBACK.md`, where the project's sessions record what they find wrong with phase-kit itself. On is the default, and recommended.
    4. **Who uses it,** and the platform and devices it runs on.
@@ -64,9 +64,12 @@ Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §1–§5 first: the docum
    - **`.gitignore`,** with only what no stack decides (`.claude/settings.local.json`, OS files); P1 adds the stack's entries.
    - **With kit feedback on, `docs/PHASE_KIT_FEEDBACK.md`** from [the template](${CLAUDE_PLUGIN_ROOT}/templates/PHASE_KIT_FEEDBACK.md), with the project's name.
 7. **Check the documents:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"` from the repository's root, and fix every error.
-8. **Commit** everything with the message `Specification v0.1 and the phase workflow`.
-   - With a remote, push to `main`.
-   - Without one, ask only whether to create it with `gh repo create`: public or private, as step 2's answer says, which isn't asked again. Create it only with a yes, and never as the kit's own repository.
+8. **Commit** everything with the message `Specification v0.1 and the phase workflow`. Then do what step 2's answer about the repository says, without asking again:
+   - **With a remote:** push to `main`.
+   - **Without one, to be created now:** create it with `gh repo create`, public or private as the answer says, with this folder as its source, and push.
+   - **Without one, to be created later:** leave the project local, and say so in the report.
+
+   Never create the kit's own repository, or push to it.
 9. **Next, by the `spec` gate:**
    - **On:** report a short summary of the specification; whether kit feedback is on; any note proposed for the user level; then the open questions, each with its draft assumption, and the `Proposed` requirements, so the user can answer in one message ("Q1: yes. Q4: …. XX-7: discard."). Their answers go through the `doc-review` skill. Stop here.
    - **Off:** apply the `doc-review` skill with every draft assumption as the answer and every proposal accepted, each marked `Assumed`, then go on with the `plan-draft` skill.

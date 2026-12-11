@@ -32,7 +32,7 @@ How you'll judge the first release: a scenario you'll try from start to end.
 
 ## Repository
 
-Where the project will live, and whether it is public: for example, "`my-project` on GitHub, private, to be created". Not phase-kit's own repository: the kit is a plugin, installed apart. Earlier projects to borrow from.
+Where the project will live, and whether it is public: for example, "`my-project` on GitHub, private, to be created with the first commit". Not phase-kit's own repository: the kit is a plugin, installed apart. Earlier projects to borrow from.
 
 ## Review gates
 
