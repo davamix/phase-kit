@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.7, agreed |
+| **Status** | v0.8, agreed |
 | **Last updated** | 2026-12-11 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.7 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.8 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -122,7 +122,7 @@ The seams the skills read, with what 0.2.0 adds:
 
 - **Unit tests** (`unittest`, D-8), one file per script:
   - `check_docs.py`: a project built from the templates passes; each kind of error, introduced one at a time, is found; a contract-1 project is named as one, with the way to move it.
-  - `deliberate_bugs.py`: a toy repository with a stand-in test command that writes JUnit XML or TRX reports, covering `FB-1` to `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25` and `FB-26`, and files with Windows line endings.
+  - `deliberate_bugs.py`: a toy repository with a stand-in test command that writes JUnit XML or TRX reports, covering `FB-1` to `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25`, `FB-26` and `FB-28`, and files with Windows line endings.
   - `wait_ci.py`: with a stand-in for `gh`.
 - **CI** (D-9): on Ubuntu and on Windows, from Git Bash and from PowerShell, with Python 3.9 and the latest.
 - **Deliberate bugs on the kit's own scripts:** new tests that pass at once are shown able to fail with the kit's runner (`TE-1`).
@@ -181,9 +181,9 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 #### P2 — Scripts on Windows, and the bug runner
 
 - **Goal:** deliberate bugs give results that can be trusted, with any test runner and on Windows, and the CI wait runs without a shell.
-- **Covers:** `TE-2` to `TE-12`, `NF-1`, and `WF-6`'s CI wait. Settles `FB-1` to `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25` and `FB-26`.
+- **Covers:** `TE-2` to `TE-13`, `NF-1`, and `WF-6`'s CI wait. Settles `FB-1` to `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25`, `FB-26` and `FB-28`.
 - **Scope:**
-  - `deliberate_bugs.py`: Git Bash on Windows (D-3); a first run without any bug; only the reports of each bug's own run; an exit code that says whether every bug was caught; each failure's first line; files that didn't load; class names that are file paths; `--by-exit-code`; each write of a bug's file in a later whole second than the one before; no summary line taken for a test, and `unittest`'s failure lines read.
+  - `deliberate_bugs.py`: Git Bash on Windows (D-3); a first run without any bug; only the reports of each bug's own run; an exit code that says whether every bug was caught; each failure's first line; files that didn't load; class names that are file paths; `--by-exit-code`; each write of a bug's file in a later whole second than the one before; no summary line taken for a test, and `unittest`'s failure lines read; no blank line that ends a bugs file's block taken as part of the bug.
   - The `deliberate-bugs` skill (`TE-10`), and the CLAUDE.md template's Commands row for a test command that writes a report.
   - `wait_ci.py` in place of `wait_ci.sh` (D-2), and `handover`'s lines that start it.
   - Tests for every change; the expected-failure marks of `W-1` removed.
@@ -246,7 +246,7 @@ Every requirement in the specification is assigned to a phase, to release 0.1.0,
 |---|---|
 | `CT-1`–`CT-7`, `DO-1`, `DO-3`, `DO-5`, `DO-6`, `WF-2`, `WF-3`, `WF-5`, `GT-2`, `GT-3`, `TE-1`, `RL-1`, `LS-1`, `LS-3`, `EX-1`, `EX-2`, `NF-2`, `NF-3`, `NF-5`–`NF-7` | 0.1.0, built before this plan. P1's tests cover the scripts' part of them. |
 | `NF-4`, `NF-8`, `KD-1` | P1 |
-| `TE-2`–`TE-12`, `NF-1` | P2 |
+| `TE-2`–`TE-13`, `NF-1` | P2 |
 | `CT-8`, `CT-9`, `WF-11`, `WF-16`, `DO-2`, `LS-2` | P3 |
 | `WF-4` | P3 (`WF-16`), P4 (`WF-12`, `RL-5`) |
 | `WF-6` | P2 (the CI wait), P4 (links, manual checks, one CI run) |
@@ -302,6 +302,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.8 | 2026-12-11 | Based on specification v0.8: P2 also covers `TE-13` and settles `FB-28`, found in P3's deliberate bugs. |
 | 0.7 | 2026-12-11 | After P3's close, Daniel's decision: P2 starts now, built in the main checkout like P3, and P4 waits for P2 to be done (§5.1, §6.1). P2's branch starts from `main` on contract 2. |
 | 0.6 | 2026-12-11 | From the P3 spec review (P3 Q1 to Q3): a project's move to contract 2 is one commit on a `contract-2` branch, merged through a pull request (§2.3); the contract check, in the six skills that change a project's documents, offers the move (P3's scope); P3 is built in the main checkout, which the `phase-kit-dev` junction serves, and P2 in its own worktree (§6.1). |
 | 0.5 | 2026-12-11 | From the P2 spec review (P2 Q1): D-3's `PHASE_KIT_BASH` overrides the path on every system, not only on Windows. |
