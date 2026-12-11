@@ -26,7 +26,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
      - **Current state:** merged into `main`, keeping the summary of what was built.
      - **Next steps:** "None for PN.", then the phases that can start now: those in plan §5.1 whose dependencies are all `Done`.
      - **Tasks:** the last task becomes `Done`.
-     - **For later phases:** complete it. Read SPEC.md's "Out of scope" and §4.5, and the handover's decisions, known issues and session log, and add a row for each thing a later phase needs that the section doesn't have yet. `phase-docs` reads only this section of earlier handovers, so what isn't here is lost to later phases.
+     - **For later phases:** complete it. Start with SPEC.md's "Out of scope" and §4.5, and the handover's decisions, known issues and session log, then anything else in the phase's documents that a later phase needs. Add a row for each thing the section doesn't have yet. `phase-docs` reads only this section of earlier handovers, so what isn't here is lost to later phases.
      - **Session log:** a new entry at the top, `### <date> (close)`: the pull request is merged and the phase closed.
 4. **Update the pending-wiring register,** plan §5.4 (CONTRACT.md §8):
    - Each item in the handover's "Pending wiring" with ID `—` gets the next free `W-n`: a row `| W-n | PN | <For> | <What> | Open |`. Write the ID back into the handover's row.

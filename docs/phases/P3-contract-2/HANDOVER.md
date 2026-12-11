@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | In progress: T1, measuring how this branch's kit loads in VS Code |
-| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p3-contract-2` |
 | **Last session** | 2026-12-11 |
 
@@ -54,7 +54,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | Contract 2: CONTRACT.md, the templates, `check_docs.py`'s version messages and For check, the sample project; 6 new or changed tests. Committed, not pushed: this repository's own check fails until T4 (P3-D5). |
 | T4 | Done | The six skills' contract check; a new `claude -p` session on this branch's kit stopped at `phase-start` and offered the move. This repository moved to contract 2 with Daniel's go-ahead (P3-D7). T3 and T4 pushed together. |
 | T5 | Done | `handover` adds to "For later phases"; `phase-close` moves answered questions, completes the section and routes lessons to a later phase; `phase-docs` takes lessons from the section. CLAUDE.md's Skills and Environment, and the README. Tried in T6. |
-| T6 | To do | |
+| T6 | In progress | The move tried on a contract-1 scratch project by a new session: it found SPEC Q4, now SPEC v0.3, CONTRACT.md §12 and `phase-close`. Still to try: `phase-docs`, `handover` and `phase-close` on the moved project. |
 | T7 | To do | |
 
 ## Decisions and deviations
@@ -85,6 +85,7 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | P2 | After merging `main` once P3 is in, P2's handover needs this section, and its sessions need the kit being built: switch its worktree's folder to `phase-kit-dev`, which serves the main checkout's kit. | CONTRACT.md §12; [SPEC.md Q1](SPEC.md#91-answered-questions) |
 | P6 | exam-practice-simulator moves with CONTRACT.md §12's steps, on a `contract-2` branch merged through a pull request. | CONTRACT.md §12; [SPEC.md Q2](SPEC.md#91-answered-questions) |
 | Any | The `phase-kit-dev` junction disappeared once between sessions. If a session in the main checkout lists no `phase-kit` skills, check the junction first. | [Session log](#session-log), T1 |
+| Any | A `claude -p` session trying the kit being built on a scratch project can't read the kit's files outside its folder: start it with `--plugin-dir` and `--add-dir`, both `<checkout>/plugins/phase-kit`. | [Session log](#session-log), T6 |
 
 ## How to verify
 
@@ -94,6 +95,15 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-11, T6 (first part)
+
+- A contract-1 scratch project: Plant Water built by `main`'s own `tests/sample_project.py`, from a detached worktree on `origin/main` (`7ea77f9`, contract 1), in the session's scratchpad, committed there. This branch's `check_docs.py` on it: 4 errors, the version in CLAUDE.md and the plan with the pointer to §12, and the section missing in both handovers.
+- The move by a new session: `claude -p` in the scratch project, with `--plugin-dir` this checkout's `plugins/phase-kit`, `--permission-mode acceptEdits` and git and Python allowed, asked to run `phase-docs` for P3, with the go-ahead for a move given in the prompt.
+  - The first run couldn't read the kit's CONTRACT.md, outside its folder: it stopped at the contract check, changed nothing, and asked for access. It also saved a memory note for the scratch folder (removed at clean-up). The second run, with `--add-dir` the same folder, made the move.
+  - It followed §12: a `contract-2` branch, from `master` (the scratch's default branch: git's default on this PC, not `main`); CLAUDE.md and the plan's Kit row and §6 line; P1's section with one row, for P3, from P1-D1; P2's with the empty table. It stopped before committing, to show the rows, as §12 says. This branch's `check_docs.py` then passed: 0 errors, 0 warnings.
+  - It found two things, agreed with Daniel under the `deviation` gate as SPEC Q4, now SPEC v0.3. First, §12 gave a phase in progress nothing on `main`, though its handover is there from `phase-docs` on. Second, the sources of a `Done` phase's rows read as a complete list, and it left out a real lesson: PL-3, built in P1, before reminders existed.
+- SPEC v0.3 committed on `main` (`91eae2c`) and merged into this branch. CONTRACT.md §12 step 2 and `phase-close`'s completion of the section changed to match.
 
 ### 2026-12-11, T5
 
