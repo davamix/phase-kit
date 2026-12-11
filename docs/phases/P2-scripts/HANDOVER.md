@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
+| **Status** | In progress |
+| **Spec** | [SPEC.md](SPEC.md), version v0.4 |
 | **Branch** | `phase/p2-scripts` |
 | **Last session** | 2026-12-11 |
 
@@ -30,12 +30,11 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
 
 ## Current state
 
-Not started. SPEC.md v0.3 is `Ready`. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
+In progress, from T1. SPEC.md v0.4 is `Ready`, with `FB-28` triaged as `TE-13`, for T3. P3 is merged, so `main` follows contract 2, and this handover has its "For later phases" section. Nothing is built yet: `deliberate_bugs.py` still starts a bare `bash`, and on Windows its two tests marked for `W-1` fail as expected.
 
 ## Next steps
 
-1. **Triage `FB-28` with Daniel, before the phase starts.** It is in docs/FEEDBACK.md, and is about `deliberate_bugs.py`, which P2 owns (SPEC §2.2). Show it with a suggested decision and the requirement it would become. Apply his answer with `doc-review`: the specification, then the plan's coverage, then the register, all on `main`. If it is accepted for P2, bring this SPEC in line with `phase-docs`: a new version, with the fix and its test in a task's scope.
-2. Start the phase with `phase-start` in the main checkout, which creates the branch there (plan v0.7 §6.1). Then T1: the measurements of Git Bash started from Python, on Daniel's PC from both shells. Then push the branch and open the draft pull request.
+1. T1: the measurements of Git Bash started from Python, on Daniel's PC from both shells. Then open the draft pull request (P2-D6).
 
 ## Tasks
 
@@ -63,6 +62,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 - On Windows, `deliberate_bugs.py` starts WSL's launcher instead of Git Bash (`FB-1`), so its two tests marked for `W-1` fail as expected. T2 fixes it.
 - `deliberate_bugs.py` reads `unittest`'s summary line as a test's name (`FB-26`). Until T5, deliberate bugs on this repository's tests need `kit-bugs`'s wrapper.
+- `deliberate_bugs.py` keeps a blank line that ends a bugs file's block as part of the bug (`FB-28`). Until T3, bugs files have no blank lines.
 
 ## Pending wiring
 
@@ -87,6 +87,10 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-11, P2's first session
+
+- `FB-28` triaged with Daniel before the phase started: accepted as `TE-13`, for T3 (specification v0.8, plan v0.8, SPEC v0.4, all on `main`). P2 marked in progress on `main`; branch created in the main checkout.
 
 ### 2026-12-11, after P3's close
 
