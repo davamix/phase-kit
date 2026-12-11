@@ -1,6 +1,6 @@
 """Tests for check_docs.py: the templates and the sample project pass, each kind of error and warning is found, and
 --list-assumed lists what was taken without review. P1 SPEC §4.3.2 lists 0.1.0's checks; P3 SPEC §6.1 adds
-contract 2's."""
+contract 2's; P5 SPEC §6.1 adds the Kit feedback line's."""
 import pathlib
 import re
 import tempfile
@@ -38,6 +38,21 @@ def follow_contract_1(root):
         assert count == 1, f"{path}: no 'For later phases' section to remove"
         path.write_bytes(text.encode("utf-8"))
 OPEN_QUESTION = "| Q2 | Does a plant moved indoors keep its interval? | Yes, until the user changes it. |\n"
+
+
+def set_kit_feedback(root, line):
+    """Replaces CLAUDE.md's `- **Kit feedback:** …` line with line, or removes it when line is None. Returns the
+    line's number, counted from 1."""
+    path = root / "CLAUDE.md"
+    lines = path.read_bytes().decode("utf-8").split("\n")
+    found = [i for i, text in enumerate(lines) if text.startswith("- **Kit feedback:**")]
+    assert len(found) == 1, f"{path}: expected one Kit feedback line, found {len(found)}"
+    if line is None:
+        del lines[found[0]]
+    else:
+        lines[found[0]] = line
+    path.write_bytes("\n".join(lines).encode("utf-8"))
+    return found[0] + 1
 
 
 class CheckDocsTest(unittest.TestCase):
@@ -95,6 +110,23 @@ class Passes(CheckDocsTest):
             self.assertTrue([line for line in lines if line.startswith(document + ":") and item in line],
                             f"{item} of {document} not listed in:\n{result.stdout}")
         self.assertIn("4 item(s) taken without review", result.stdout)
+
+    def test_kit_feedback_off_with_an_explanation_or_no_line_at_all(self):
+        """P5-D4: only the line's first word counts. LS-6: a project with no line, such as one started with 0.1.0, is
+        valid. The template's `on` line passes in test_sample_project_passes."""
+        lines = [
+            "- **Kit feedback:** off",
+            "- **Kit feedback:** `off`",
+            "- **Kit feedback:** Off. This repository is the kit: its problems go to its own register.",
+            None,
+        ]
+        for line in lines:
+            with self.subTest(line=line):
+                root = self.project()
+                set_kit_feedback(root, line)
+                result = self.check(root)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(CLEAN, result.stdout)
 
 
 class FindsInTheSpecification(CheckDocsTest):
@@ -249,6 +281,14 @@ class FindsInClaudeMd(CheckDocsTest):
         root = self.project()
         edit(root / "CLAUDE.md", "- **Review gates:** spec, plan, pr", "- **Review gates:** spec, plan, nope")
         self.error(root, "CLAUDE.md", "unknown review gate 'nope'")
+
+    def test_a_kit_feedback_value_that_is_neither_on_nor_off(self):
+        """LS-6: the line says on or off. The error names what it says, at its line."""
+        for value, said in (("yes. Keep the file.", "says 'yes.'"), ("", "says nothing")):
+            with self.subTest(value=value):
+                root = self.project()
+                number = set_kit_feedback(root, f"- **Kit feedback:** {value}".rstrip())
+                self.error(root, f"CLAUDE.md:{number}:", f"Kit feedback line {said}: use on or off")
 
     def test_claude_md_over_its_budget(self):
         root = self.project()

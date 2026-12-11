@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 |
+| **Status** | In progress: T4 |
 | **Spec** | [SPEC.md](SPEC.md), version v0.1 |
 | **Branch** | `phase/p5-project-start` |
 | **Last session** | 2026-12-11 |
@@ -44,7 +44,7 @@ The task IDs come from SPEC.md §7.
 |---|---|---|
 | T1 | Done | CONTRACT.md §1, §3, §5, §6 and §9. Draft pull request [#5](https://github.com/davamix/phase-kit/pull/5) opened by `phase-start`. |
 | T2 | Done | The CLAUDE.md template's `Kit feedback` and Git lines; the brief's Repository example and Kit feedback section; the specification template names the plan as plain text; the new `templates/PHASE_KIT_FEEDBACK.md`; `sample_project.py` writes the file. |
-| T3 | To do | |
+| T3 | Done | `check_kit_feedback` in `check_docs.py`, two new tests; 9 deliberate bugs, all caught (session log). |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
@@ -61,7 +61,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 ## Known issues
 
-None yet.
+- `FB-29`, to triage, on `main` in docs/FEEDBACK.md: `deliberate_bugs.py` shows "(no message)" for a `unittest` test with a docstring, instead of its failure's first line. The catch still counts; read the bug's log for the assertion. Not P5's to fix: the runner is P2's.
 
 ## Pending wiring
 
@@ -86,6 +86,25 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-11 (T1 to T3)
+
+- Done: `phase-start` (P5 `In progress` on `main`, the branch, draft [#5](https://github.com/davamix/phase-kit/pull/5)); T1, the contract; T2, the templates and `sample_project.py`; T3, `check_docs.py`'s `Kit feedback` check.
+- T3's deliberate bugs, with `kit-bugs`: this checkout's runner, `unittest` on `test_check_docs.py` filtered with `-k Passes -k FindsInClaudeMd`. First run passed; caught 9 of 9, exit 0, `check_docs.py` restored.
+
+  | Bug | What it breaks | Caught by |
+  |---|---|---|
+  | B1-no-check | `check_claude` no longer calls the check | `test_a_kit_feedback_value_that_is_neither_on_nor_off` |
+  | B2-any-value | any word passes | `test_a_kit_feedback_value_that_is_neither_on_nor_off` (`yes.`) |
+  | B3-case | `Off.` is refused | `test_kit_feedback_off_with_an_explanation_or_no_line_at_all` |
+  | B4-backticks | `` `off` `` is refused | `test_kit_feedback_off_with_an_explanation_or_no_line_at_all` |
+  | B5-punctuation | `Off.` and the template's `on.` are refused | the same, `test_templates_pass`, both `test_sample_project_passes…`, `test_claude_md_over_its_budget` (an error beside its warning) |
+  | B6-line-number | the error names the line before | `test_a_kit_feedback_value_that_is_neither_on_nor_off` |
+  | B7-missing-line-error | no line is an error | `test_kit_feedback_off_with_an_explanation_or_no_line_at_all` (`line=None`) |
+  | B8-empty-said | an empty value is shown as `''` | `test_a_kit_feedback_value_that_is_neither_on_nor_off` (`value=''`) |
+  | B9-last-word | the line's last word is read | both new tests, the templates and sample tests, `test_claude_md_over_its_budget` |
+
+  Each catching assertion fits its bug, read from the logs. The new tests' catches showed "(no message)": a runner gap, recorded as `FB-29` (Known issues).
 
 ### 2026-12-11
 

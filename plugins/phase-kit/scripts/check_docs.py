@@ -313,6 +313,22 @@ def check_version(where, text, contract, report, what):
         report.error(where, f"{what} follows contract {version}, but this kit is contract {contract.version}: update the kit.")
 
 
+def check_kit_feedback(doc, report):
+    """CLAUDE.md's `- **Kit feedback:** on` or `off` line (CONTRACT.md §9). Only its first word counts, in any case,
+    in backticks or not, with the punctuation after it: the line may explain itself after its value (P5-D4)."""
+    line = re.search(r"^\s*-\s*\*\*Kit feedback:\*\*(.*)$", doc.text, re.M)
+    if not line:
+        return  # LS-6: valid, as in a project started with kit 0.1.0; the first skill that would add an item asks
+    words = line.group(1).split()
+    first = words[0] if words else ""
+    value = re.fullmatch(r"`?(\w+)`?[.,;:]?", first)
+    if value and value.group(1).lower() in ("on", "off"):
+        return
+    number = doc.text.count("\n", 0, line.start()) + 1
+    said = f"'{first}'" if first else "nothing"
+    report.error(doc.where(number), f"CLAUDE.md's Kit feedback line says {said}: use on or off (CONTRACT.md §9)")
+
+
 def check_claude(doc, contract, report, template=False):
     size = len(doc.text.encode("utf-8"))
     if contract.budget_kb and size > contract.budget_kb * 1024 and not template:
@@ -320,6 +336,7 @@ def check_claude(doc, contract, report, template=False):
     process = doc.heading_index("Process")
     kit_line = re.search(r"^\s*-\s*\*\*Kit:\*\*(.*)$", doc.text, re.M)
     check_version(doc.where(doc.headings[process][2] if process is not None else None), kit_line.group(1) if kit_line else "", contract, report, "CLAUDE.md's Process section")
+    check_kit_feedback(doc, report)
     gates = re.search(r"^\s*-\s*\*\*Review gates:\*\*(.*)$", doc.text, re.M)
     if not gates:
         report.error(doc.where(), "no '- **Review gates:** …' line in the Process section")
