@@ -30,7 +30,7 @@ Start or continue phase P5 (Starting a project, and kit feedback) of phase-kit.
 
 ## Current state
 
-Not started. SPEC.md v0.1 waits for its review (the `phase-spec` gate is on). P1 to P4 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
+Not started. SPEC.md v0.1 is `Ready`: agreed without changes, Q1 to Q5 as drafted, with Daniel's go-ahead for T8's issue on the try repository (Q5). P1 to P4 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
 
 ## Next steps
 
@@ -90,4 +90,4 @@ Newest first.
 ### 2026-12-11
 
 - Done: SPEC.md v0.1 and this handover, written by `phase-docs`.
-- Notes: the `phase-spec` gate is on: the SPEC's five questions wait for review.
+- Notes: the review agreed the SPEC without changes, Q1 to Q5 as drafted, so it stays v0.1 and is `Ready`. Q5's go-ahead: T8 files its one issue on the private try repository.

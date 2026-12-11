@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.1 |
 | **Phase** | P5, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P4 |
 | **Branch** | `phase/p5-project-start` |
@@ -467,16 +467,16 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | Does the kit get a template for the kit feedback file, and does `project-init` write the file at the start when kit feedback is on, rather than the first item creating it? | Yes, both (P5-D2). The file then says its own rules from the first commit, which a session following CLAUDE.md needs: CLAUDE.md can't point at the kit's files. `check_docs.py` doesn't check the file, so an older one keeps its own form. |
-| Q2 | Where is a kit feedback item committed when a session on a phase branch finds the problem? | Straight to `main`, like the pending-wiring register, from a worktree on `origin/main`, so phases in parallel never take the same `KF-n` (P5-D5). The CLAUDE.md template's Git line and CONTRACT.md §6 say so. The other way, on the branch with the phase's work, would renumber items when a merge conflicts. |
-| Q3 | `project-init`'s round can now have five questions to ask, and AskUserQuestion takes four. Which give way? | Asked in this order, skipping what the brief says: the repository, the review gates, kit feedback, who uses it and where, and the scope's open point. What doesn't fit becomes a specification question with its draft assumption (P5-D6). The brief template's sections make five open questions rare. |
-| Q4 | Does a skill write a note for the user level into `~/.claude/CLAUDE.md` itself, and does a gate decide it? | It proposes the note, and adds it only with the user's go-ahead, whatever the gates: the file is outside the project, and loads in every project on the machine (P5-D7). With the `skills` gate off, `phase-close` lists it for review. |
-| Q5 | Where does T8 try filing kit feedback as an issue? Filing on the kit's own repository would put test issues on a public repository. | On the private try repository `davamix/phase-kit-try`, which the session's prompt names in place of the kit's, with Daniel's go-ahead from this review. The issue is closed after the try. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | Does the kit get a template for the kit feedback file, and does `project-init` write the file at the start when kit feedback is on, rather than the first item creating it? | Yes, both (P5-D2). The file then says its own rules from the first commit, which a session following CLAUDE.md needs: CLAUDE.md can't point at the kit's files. `check_docs.py` doesn't check the file, so an older one keeps its own form. |
+| Q2 | Where is a kit feedback item committed when a session on a phase branch finds the problem? | Straight to `main`, like the pending-wiring register, from a worktree on `origin/main`, so phases in parallel never take the same `KF-n` (P5-D5). The CLAUDE.md template's Git line and CONTRACT.md §6 say so. The other way, on the branch with the phase's work, would renumber items when a merge conflicts. |
+| Q3 | `project-init`'s round can now have five questions to ask, and AskUserQuestion takes four. Which give way? | Asked in this order, skipping what the brief says: the repository, the review gates, kit feedback, who uses it and where, and the scope's open point. What doesn't fit becomes a specification question with its draft assumption (P5-D6). The brief template's sections make five open questions rare. |
+| Q4 | Does a skill write a note for the user level into `~/.claude/CLAUDE.md` itself, and does a gate decide it? | It proposes the note, and adds it only with the user's go-ahead, whatever the gates: the file is outside the project, and loads in every project on the machine (P5-D7). With the `skills` gate off, `phase-close` lists it for review. |
+| Q5 | Where does T8 try filing kit feedback as an issue? Filing on the kit's own repository would put test issues on a public repository. | On the private try repository `davamix/phase-kit-try`, which the session's prompt names in place of the kit's, with Daniel's go-ahead from this review. The issue is closed after the try. |
 
 ## 10. Change log
 
