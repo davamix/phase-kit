@@ -24,7 +24,7 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
    - The installed phase-kit 0.1.0 stops on this repository's contract 2. If a session in the main checkout lists no phase-kit skills, check the phase-kit-dev junction first (SPEC §2.2).
    - To try a changed skill on a scratch project, use try-kit's new-session way (SPEC §2.2).
    - Deliberate bugs: the kit-bugs skill, with its old steps until T2 and T5 are committed, then the branch's own runner (SPEC §4.3.9).
-   - The pull request is a draft from T1. The installed handover skill would create a second one (FB-27): at its pull request step, update the draft with `gh pr edit --body-file` and `gh pr ready` instead (P2-D6).
+   - The pull request is a draft from T1. Until P4, the handover skill would create a second one (FB-27): at its pull request step, update the draft with `gh pr edit --body-file` and `gh pr ready` instead (P2-D6).
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request; with the pr gate on, wait for me to merge it.
 ```
 
