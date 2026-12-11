@@ -61,6 +61,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P4-D10 | 2026-12-11 | With the `pr` gate off, `handover` asks for the user's checks for the review, and waits for them, before it merges. CONTRACT.md §7 says so too. | With the gate off there is no reviewer, and the merge needs every done criterion, manual checks included. SPEC §4.3.3 left it open. | To review |
 | P4-D11 | 2026-12-11 | `handover`'s next steps for a complete phase say who merges as a condition of the `pr` gate, as the prompt does. | T6's second session: P2's handover assumed the gate was on, and that session's prompt turned it off. `DO-9`'s reason holds for the next steps too. | To review |
 | P4-D12 | 2026-12-11 | In a release's last phase, `phase-docs` replaces the end of the prompt's point 5, instead of adding to it: "…if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close." | T6's third session: added to the template's "…merges it once CI passes, and closes the phase", it contradicted itself. SPEC §4.2's wording is a suggestion; this one says what `RL-4` needs. | To review |
+| P4-D13 | 2026-12-11 | `phase-start` gives a kit template's path in the conversation only, and never writes it into the project's files. | T6's fourth session wrote the template's absolute path into P3's handover. With an installed kit, that path is in the user's folder and can hold their name (`NF-5`), which Q2 meant to keep out of the repository. | To review |
 
 ## Known issues
 
