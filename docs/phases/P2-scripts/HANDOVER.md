@@ -20,7 +20,7 @@ Start or continue phase P2 (Scripts on Windows, and the bug runner) of phase-kit
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p2-scripts. Commit after each task, once the checks pass.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
 4. Notes for this phase:
-   - P2 runs beside P3, in its own git worktree (plan PQ-3), such as F:\Development\phase-kit-p2. The main checkout stays on main, for documents.
+   - P2 runs beside P3, in its own git worktree (plan PQ-3), such as F:\Development\phase-kit-p2. P3 holds the main checkout, on its branch (plan §6.1, P3 Q1): documents for main go through a temporary worktree on origin/main.
    - Until P3 is merged, the installed phase-kit 0.1.0 drives the work. Once it is merged: merge main into this branch, give this handover the "For later phases" section that contract 2 requires, and from then on load the kit being built (SPEC §4.4).
    - To try this branch's skills, use `claude --plugin-dir <worktree>/plugins/phase-kit`, or follow the SKILL.md in this session: in VS Code, the phase-kit-dev marketplace loads the main checkout's kit, not this worktree's (SPEC §2.2).
    - Deliberate bugs: the kit-bugs skill, with its old steps until T2 and T5 are committed, then the branch's own runner (SPEC §4.3.9).

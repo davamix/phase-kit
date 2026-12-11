@@ -137,7 +137,7 @@ The seams the skills read, with what 0.2.0 adds:
 |---|---|---|---|---|---|
 | P1 | Test harness | `docs/phases/P1-test-harness/` | 0.2.0 | — | Done |
 | P2 | Scripts on Windows, and the bug runner | `docs/phases/P2-scripts/` | 0.2.0 | P1 | Ready |
-| P3 | Contract 2 | `docs/phases/P3-contract-2/` | 0.2.0 | P1 | Spec draft |
+| P3 | Contract 2 | `docs/phases/P3-contract-2/` | 0.2.0 | P1 | Ready |
 | P4 | Phases and releases | `docs/phases/P4-phases-and-releases/` | 0.2.0 | P3 | Planned |
 | P5 | Starting a project, and kit feedback | `docs/phases/P5-project-start/` | 0.2.0 | P4 | Planned |
 | P6 | Release 0.2.0 | `docs/phases/P6-release/` | 0.2.0 | P2, P5 | Planned |

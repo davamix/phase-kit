@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p3-contract-2` |
 | **Last session** | 2026-12-11 |
 
@@ -20,7 +20,7 @@ Start or continue phase P3 (Contract 2) of phase-kit.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p3-contract-2. Commit after each task, once the checks pass; T3 and T4 are pushed together (P3-D5).
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
 4. Notes for this phase:
-   - P3 runs beside P2 (plan PQ-3). Where P3 is built, and how its sessions load its own kit in VS Code, is SPEC Q1: see its answer in SPEC §9.1.
+   - P3 runs beside P2 (plan PQ-3). P3 is built in the main checkout, F:\Development\phase-kit, on its branch; from T1 on, that folder is switched to the phase-kit-dev marketplace, so the junction serves this branch's kit (SPEC Q1). P2 works in its own worktree. Documents for main go through a temporary worktree on origin/main.
    - Until T3, the installed phase-kit 0.1.0 drives the work. From T3 on, this branch is on contract 2, the installed kit stops on it, and sessions load this branch's kit.
    - Moving this repository to contract 2 (T4) needs my go-ahead, and my agreement to P1's "For later phases" rows.
    - Deliberate bugs on check_docs.py: the kit-bugs skill, as it is on this branch (until P2 is merged, with its unittest wrapper and, on Windows, a runner that starts Git Bash).
@@ -30,11 +30,11 @@ Start or continue phase P3 (Contract 2) of phase-kit.
 
 ## Current state
 
-Not started. SPEC.md v0.1 waits for its review (the `phase-spec` gate is on). This repository follows contract 1, and the installed phase-kit 0.1.0 drives the work.
+Not started. SPEC.md v0.2 is `Ready`: its review answered Q1 to Q3 as drafted. This repository follows contract 1, and the installed phase-kit 0.1.0 drives the work.
 
 ## Next steps
 
-1. Once SPEC.md is `Ready`, start the phase with `phase-start`, as Q1's answer says, and run T1 with Daniel: a VS Code session in P3's working copy loads P3's branch's kit.
+1. Start the phase with `phase-start` in the main checkout, which creates the branch there (SPEC Q1). Then run T1 with Daniel: switch the main checkout's folder to `phase-kit-dev`, and check that a new VS Code session there loads this branch's kit.
 
 ## Tasks
 
@@ -79,5 +79,5 @@ Newest first.
 
 ### 2026-12-11
 
-- Done: SPEC.md v0.1 and this handover written, with `phase-docs`, after P2's SPEC was agreed.
-- Notes: the phase waits for the SPEC's review (the `phase-spec` gate is on).
+- Done: SPEC.md v0.1 and this handover written, with `phase-docs`, after P2's SPEC was agreed. Then the SPEC's review: Q1 to Q3 answered as drafted, recorded in plan v0.6, SPEC v0.2 `Ready`.
+- Notes: Daniel starts P2 and P3 when he chooses; neither is started yet.

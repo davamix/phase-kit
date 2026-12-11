@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P3, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P1 |
 | **Branch** | `phase/p3-contract-2` |
@@ -39,9 +39,9 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
 - **D-4:** "CONTRACT.md's fenced blocks stay the single source of the required headings, header rows and table columns. Contract 2 adds the handover's "For later phases" section there."
 - **D-5:** "CONTRACT.md gets a "Versions" section: what each contract version changed, and the steps that move a project to it. Every skill's contract check points there when a project is older; there is no separate skill. `check_docs.py` names the project's version and that section." Reason: "`CT-9`. One place to keep up to date, and the skills the specification lists stay the same."
 - **D-6:** "'For later phases' is a table, `| For | What | Where |`. For is a phase ID, several, or `Any`. What is the knowledge itself, in a sentence or two. Where links to the exact place that says more: a file and section, or an ID." Reason: "`WF-16`, Q7: a later phase gets the exact knowledge, or a link to it, without reading whole documents."
-- **Plan §2.3, contract version 2:**
+- **Plan §2.3, contract version 2** (plan v0.6):
   - "**What changes:** each HANDOVER.md has a required section, "For later phases", after "Pending wiring", with the columns of D-6. CONTRACT.md's version line says 2, and its new "Versions" section says what changed and how a project moves from 1 (D-5)."
-  - "**How a project moves:** with the user's go-ahead, each HANDOVER.md gets the section, filled for `Done` phases from what their SPEC's "Out of scope" and §4.5 and their handover's decisions leave for later; CLAUDE.md's Process line and the plan's Kit row say contract 2; `check_docs.py` passes."
+  - "**How a project moves:** with the user's go-ahead, each HANDOVER.md gets the section, filled for `Done` phases from what their SPEC's "Out of scope" and §4.5 and their handover's decisions leave for later; CLAUDE.md's Process line and the plan's Kit row say contract 2; `check_docs.py` passes. The move is one commit, on a branch `contract-2` merged through a pull request, like a small fix (P3 Q2)."
   - "**The kit itself moves first:** this repository's documents move to contract 2 in P3, as the first use of `CT-9`."
   - "**The installed kit:** once this repository follows contract 2, the installed 0.1.0 stops on it (`CT-3`). Sessions here load the kit being built instead (§6.1)."
 - **Plan §4, testing:** "`check_docs.py`: a project built from the templates passes; each kind of error, introduced one at a time, is found; a contract-1 project is named as one, with the way to move it." And: "Skills can't be unit-tested. Each phase that changes a skill tries it in a session that loads the kit being built, on a scratch project made with `SK-1`, and its handover says what was tried."
@@ -50,7 +50,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
   - "Each script has its own test file, so P2 and P3 don't edit the same tests."
   - "P2 merges `main` into its branch after P3 is merged, which also brings its handover to contract 2."
   - P3 is the riskiest phase: "it changes the contract every project follows, and moves this repository first."
-- **Plan §6.1:** "From P3 on, sessions load the kit being built. Once this repository follows contract 2, the installed 0.1.0 stops on it (`CT-3`). Until then, the installed kit drives the work."
+- **Plan §6.1:** "From P3 on, sessions load the kit being built. Once this repository follows contract 2, the installed 0.1.0 stops on it (`CT-3`). Until then, the installed kit drives the work. […] In VS Code, the `phase-kit-dev` junction serves the main checkout's kit, so P3 is built in the main checkout, on its branch, and P2 in its own worktree (P3 Q1)."
 - **PQ-1:** P6 moves exam-practice-simulator to contract 2 "with Daniel's go-ahead, on a branch of that repository, merged through a pull request there: the first real use of `CT-9`". Not this phase.
 - **CLAUDE.md's phase rule "Contract first":** "A phase that changes a section, an ID, a status or a gate changes CONTRACT.md first, then the templates, the skills that cite it and `check_docs.py`, all in the same phase."
 - **Contract 1 today:**
@@ -132,7 +132,7 @@ Shared files changed, line by line:
 - `plugins/phase-kit/templates/IMPLEMENTATION_PLAN.md`: the **Kit** row and the first line of §6, contract 2.
 - `README.md`: the "Versions" bullet on the contract: the skills offer the move.
 - `CLAUDE.md`, this repository's:
-  - **P3:** the `Kit:` line in Process (the move); the first paragraph of Skills, since the kit being built now drives the work (plan §6.1); and, if Q1 says so, the Commands row on loading the kit in VS Code.
+  - **P3:** the `Kit:` line in Process (the move); the first paragraph of Skills, since the kit being built now drives the work (plan §6.1); and the Environment line on the kit being built, which says the main checkout is switched to it from P3 on (Q1).
   - **P2:** the `kit-bugs` line, a Commands row, Checks step 4, and the `scripts/` line of Code structure.
 - `docs/IMPLEMENTATION_PLAN.md`: the **Kit** row and §6's first line, on P3's branch (P3-D4). Status changes still go straight to `main`.
 - `docs/phases/*/HANDOVER.md`: the new section, as the move says (§4.3.5).
@@ -371,17 +371,18 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | Where is P3 built, so that its sessions load P3's branch's kit in VS Code once the branch is on contract 2? The `phase-kit-dev` junction points to the main checkout, and a session in a worktree loads what the junction points to. | In the main checkout, `F:\Development\phase-kit`, on P3's branch. From T1 on, that folder is switched to `phase-kit-dev`, so the junction serves P3's kit unchanged. P2 works in its own worktree. Documents for `main` are committed from a temporary worktree on `origin/main`, as the skills already do when the working copy is busy. P2's handover then changes on `main`: "The main checkout stays on main" becomes "P3 holds the main checkout". The other way: P3 in its own worktree, with the junction pointed at it until P3 is merged. |
-| Q2 | How does a project's move to contract 2 land? | In one commit, on a branch `contract-2` from `main`, merged through a pull request like a small fix (contract §6). PQ-1 chose this for exam-practice-simulator. In this repository, P3's branch carries it instead (P3-D4). The other way: straight to `main`, like a phase's closing edits. |
-| Q3 | Which skills check the contract version first? Today only `doc-review`, `phase-docs` and `phase-start` do. | The six that change a project's documents: those three, `plan-draft`, `handover` and `phase-close`. `project-init` writes the current contract, and `deliberate-bugs` and `release` change no document that the contract defines. The checker's message also tells a skill not to change the number by hand. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | Where is P3 built, so that its sessions load P3's branch's kit in VS Code once the branch is on contract 2? The `phase-kit-dev` junction points to the main checkout, and a session in a worktree loads what the junction points to. | In the main checkout, `F:\Development\phase-kit`, on P3's branch. From T1 on, that folder is switched to `phase-kit-dev`, so the junction serves P3's kit unchanged. P2 works in its own worktree. Documents for `main` are committed from a temporary worktree on `origin/main`, as the skills do when the working copy is busy. P2's handover says so. Plan v0.6 §6.1. |
+| Q2 | How does a project's move to contract 2 land? | In one commit, on a branch `contract-2` from `main`, merged through a pull request like a small fix (contract §6), as PQ-1 chose for exam-practice-simulator. In this repository, P3's branch carries it instead (P3-D4). Plan v0.6 §2.3. |
+| Q3 | Which skills check the contract version first? Until now only `doc-review`, `phase-docs` and `phase-start` did. | The six that change a project's documents: those three, `plan-draft`, `handover` and `phase-close`. `project-init` writes the current contract, and `deliberate-bugs` and `release` change no document that the contract defines. The checker's message also tells a skill not to change the number by hand. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-11 | Review: agreed, Ready. Q1 to Q3 answered as drafted; plan v0.6 records Q1 (§6.1), Q2 (§2.3) and Q3 (P3's scope), quoted here. |
 | 0.1 | 2026-12-11 | First draft |
