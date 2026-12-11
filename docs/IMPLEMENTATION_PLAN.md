@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.4, agreed |
+| **Status** | v0.5, agreed |
 | **Last updated** | 2026-12-11 |
 | **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.7 |
 | **Kit** | phase-kit, contract 1 |
@@ -54,7 +54,7 @@ How to read it:
 |---|---|---|
 | D-1 | The plugin stays plain files: Markdown for the contract, templates and skills, and Python scripts. No build step. | The kit is instructions and small tools; there is nothing to compile. `DS-1`. |
 | D-2 | Every script is Python with its standard library only. `wait_ci.sh` becomes `wait_ci.py`. | Python is already required (`NF-2`). A shell script isn't started the same way from Git Bash and from PowerShell (`FB-1`, `NF-1`). |
-| D-3 | On Windows, `deliberate_bugs.py` runs the project's command with the Git Bash next to git: `git --exec-path`, three folders up, then `bin/bash.exe`. A variable, `PHASE_KIT_BASH`, overrides the path. Elsewhere it runs `bash` from PATH. | A bare `bash` is WSL's launcher on Windows, and `shutil.which` finds that one from PowerShell (`FB-1`). A project's commands are written for Bash, as CLAUDE.md's Commands list them. |
+| D-3 | On Windows, `deliberate_bugs.py` runs the project's command with the Git Bash next to git: `git --exec-path`, three folders up, then `bin/bash.exe`. Elsewhere it runs `bash` from PATH. On every system, a variable, `PHASE_KIT_BASH`, overrides the path (P2 Q1). | A bare `bash` is WSL's launcher on Windows, and `shutil.which` finds that one from PowerShell (`FB-1`). A project's commands are written for Bash, as CLAUDE.md's Commands list them. |
 | D-4 | CONTRACT.md's fenced blocks stay the single source of the required headings, header rows and table columns. Contract 2 adds the handover's "For later phases" section there. | `CT-4`: the checker and the templates can't drift apart. |
 | D-5 | CONTRACT.md gets a "Versions" section: what each contract version changed, and the steps that move a project to it. Every skill's contract check points there when a project is older; there is no separate skill. `check_docs.py` names the project's version and that section. | `CT-9`. One place to keep up to date, and the skills the specification lists stay the same. |
 | D-6 | "For later phases" is a table, `\| For \| What \| Where \|`. For is a phase ID, several, or `Any`. What is the knowledge itself, in a sentence or two. Where links to the exact place that says more: a file and section, or an ID. | `WF-16`, Q7: a later phase gets the exact knowledge, or a link to it, without reading whole documents. |
@@ -136,7 +136,7 @@ The seams the skills read, with what 0.2.0 adds:
 | Phase | Name | Folder | Release | Depends on | Status |
 |---|---|---|---|---|---|
 | P1 | Test harness | `docs/phases/P1-test-harness/` | 0.2.0 | — | Done |
-| P2 | Scripts on Windows, and the bug runner | `docs/phases/P2-scripts/` | 0.2.0 | P1 | Spec draft |
+| P2 | Scripts on Windows, and the bug runner | `docs/phases/P2-scripts/` | 0.2.0 | P1 | Ready |
 | P3 | Contract 2 | `docs/phases/P3-contract-2/` | 0.2.0 | P1 | Planned |
 | P4 | Phases and releases | `docs/phases/P4-phases-and-releases/` | 0.2.0 | P3 | Planned |
 | P5 | Starting a project, and kit feedback | `docs/phases/P5-project-start/` | 0.2.0 | P4 | Planned |
@@ -302,6 +302,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.5 | 2026-12-11 | From the P2 spec review (P2 Q1): D-3's `PHASE_KIT_BASH` overrides the path on every system, not only on Windows. |
 | 0.4 | 2026-12-11 | Based on specification v0.7: P2 also covers `TE-12` and settles `FB-26`, and simplifies `SK-2`; P4 also covers `WF-17` and settles `FB-27`. |
 | 0.3 | 2026-12-10 | Based on specification v0.6: P2 also covers `TE-11` and settles `FB-25`, found in the P1 spec review. |
 | 0.2 | 2026-12-10 | First review: PQ-1 to PQ-3 answered as drafted. The plan is agreed. |
