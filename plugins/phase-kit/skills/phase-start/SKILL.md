@@ -13,6 +13,7 @@ Input: a phase ID, e.g. `P3`. The phases and their folders are in plan §5.1 (`d
 
 1. **Load the phase.** Read `docs/phases/PN-*/HANDOVER.md` first, then its `SPEC.md`.
    - If the phase has no SPEC.md yet, write it with `phase-docs`, then follow its `phase-spec` gate. Once the SPEC is `Ready`, carry on here from step 2 in the same session. Never implement a draft.
+   - If `phase-docs` left the SPEC's review uncommitted, because the user agreed it and asked to start the phase in the same answer, step 3 commits it.
    - Don't read the specification or the whole plan: the phase documents are meant to be enough. Open them only when the phase documents point to something they don't contain, and note that gap in the handover.
 2. **Check that the phase can start.**
    - In plan §5.1, every dependency must be `Done`. If one isn't, stop and say so: work can still go ahead with the fakes SPEC.md names, if the user agrees, or if the gates are all off and SPEC.md names the fakes.
@@ -22,12 +23,14 @@ Input: a phase ID, e.g. `P3`. The phases and their folders are in plan §5.1 (`d
    - **If the branch exists,** switch to it, or to its worktree, and go to step 5.
    - **Otherwise, this is the first session.** Mark the phase in progress on `main` first, so the branch starts from that commit:
      1. Get an up-to-date `main`: `git switch main && git pull --ff-only`. If this working copy is busy with another phase, don't switch it: use a new worktree, and work there from now on: `git worktree add --detach ../<repo>-pN origin/main`.
-     2. In plan §5.1, set the phase's status to `In progress`. Commit, then push with `git push origin HEAD:main`.
+     2. In plan §5.1, set the phase's status to `In progress`. With the SPEC's review uncommitted (step 1), one commit holds both: `PN spec vX.Y ready; PN in progress` (CONTRACT.md §7). Otherwise commit `PN in progress`. Push with `git push origin HEAD:main`.
      3. Create the branch from there: `git switch --no-track -c phase/pN-<name>`. Without `--no-track`, a branch made from `origin/main` would track `main`, and a plain `git push` would push to `main`.
      4. Push it, setting the upstream: `git push -u origin phase/pN-<name>`.
-4. **Mark it in progress in the handover** (first session only): its status becomes `In progress`. Commit it on the phase branch.
+4. **Mark it in progress in the handover** (first session only): its status becomes `In progress`. Commit it on the phase branch, and push.
+   - **A pull request opened early:** if SPEC.md says the pull request opens early, open it now as a draft: `gh pr create --draft --base main --head phase/pN-<name> --title "PN: <phase name>" --body "<goal, from SPEC §1>. Draft: in progress."`. CI then runs on each push, and `handover` fills in the description and marks it ready at the end (CONTRACT.md §6).
 5. **Check what the phase needs.** If the handover's prompt or SPEC.md names a device, an emulator or a service, check it is there, with the project skill that drives it if there is one. If it isn't, say so before starting work that needs it.
-6. **Tell the user** the current state, the next steps from the handover, the review gates that are on, and what you are going to do now.
+   - **A template of the kit,** such as the acceptance record's in a release's last phase: SPEC.md names it as phase-kit's `templates/<path>`. Give its path in the kit: `${CLAUDE_PLUGIN_ROOT}/templates/<path>`, for example [the acceptance record's](${CLAUDE_PLUGIN_ROOT}/templates/phase/ACCEPTANCE.md). That path is this machine's, and can hold the user's name: say it in the conversation, and never write it into the project's files, where the kit's name for the template is enough.
+6. **Tell the user** the current state, the next steps from the handover, the review gates in force (CLAUDE.md's, or as the session's prompt changed them), and what you are going to do now.
 
 ## While working
 

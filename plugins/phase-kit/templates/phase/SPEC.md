@@ -81,7 +81,14 @@ What this phase must respect or check, with reference to plan §3: where persona
 
 ### 6.2 Manual checks
 
-Steps and expected results, naming the device or environment for each.
+Each check starts with who makes it and when, then gives its steps and the expected result, naming the device or environment.
+
+- **Who:** `Claude`, `User`, or `User and Claude`.
+- **When:** `before the pull request`, or the task that makes it (`T3`); or `during the review`. In a release's last phase, also `after the merge`: the release's own checks, which `release` makes.
+
+`handover` asks for the user's checks before the pull request, and waits for them. Those during the review go into the pull request's list for the reviewer.
+
+- **(User, before the pull request)** <steps, device or environment, expected result>
 
 ## 7. Tasks
 
@@ -93,12 +100,17 @@ In order. Each task takes one working session or less. Tasks that measure what t
 
 ## 8. Done criteria
 
-The checks that must all pass before the phase is merged.
+The checks that must all pass before the phase is merged. A release's last phase adds a second group, after the merge; other phases leave it out.
 
 - [ ] All tasks done
 - [ ] The checks in CLAUDE.md pass locally, and CI passes
 - [ ] The manual checks pass on the devices they name
 - [ ] HANDOVER.md is up to date, with every decision and the pending wiring left for later
+
+**After the merge** (a release's last phase only; `phase-close` checks them before it marks the phase `Done`):
+
+- [ ] `release` published the release, and checked what was published
+- [ ] The install or upgrade check in CLAUDE.md's Release section passes
 
 ## 9. Open questions
 
