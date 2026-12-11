@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1, measuring how this branch's kit loads in VS Code |
+| **Status** | In progress: all tasks done; pull request [#2](https://github.com/davamix/phase-kit/pull/2) is open |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p3-contract-2` |
 | **Last session** | 2026-12-11 |
@@ -29,7 +29,7 @@ Start or continue phase P3 (Contract 2) of phase-kit.
 
 ## Current state
 
-Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1). SPEC.md v0.2 is `Ready`.
+All seven tasks are done, on `phase/p3-contract-2`, built in the main checkout (SPEC Q1). SPEC.md is v0.3. Pull request [#2](https://github.com/davamix/phase-kit/pull/2) is ready for review; the `pr` gate is on, so Daniel merges it.
 
 - **This repository follows contract 2** (T4), on this branch: CLAUDE.md, the plan's Kit row and §6, and the "For later phases" section in the three handovers, P1's filled with Daniel's agreement. `check_docs.py` passes on it, and on the templates.
 - **The contract and the checker** (T3): CONTRACT.md is contract 2, with "For later phases" and §12, "Contract versions"; the templates follow it. `check_docs.py` names an older project's version and §12, asks for a kit update on a newer one, checks the new section's For column, and warns about questions left open in `Done` phases (T2).
@@ -37,12 +37,15 @@ Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1).
 - **SPEC v0.3** (Q4, from T6): the move gives every phase that isn't `Done` the empty section on `main`, and the sources of a `Done` phase's rows are where to start, not a complete list.
 - **CLAUDE.md and the README** (T5): the kit being built drives the work here, and the main checkout loads it; an older project is offered the move. CLAUDE.md is at 10.0 KB of its 12 KB.
 - **Loading the kit** (T1): the main checkout's folder is switched to `phase-kit-dev`, and sessions there, in VS Code and in the CLI, load this branch's working copy of the kit.
-- **Tests:** 38, all passing, apart from the 2 marked for `W-1`, which fail as expected on Windows.
-- **Draft pull request:** [#2](https://github.com/davamix/phase-kit/pull/2), so CI runs on every push (P3-D6).
+- **Tests:** 39, all passing, apart from the 2 marked for `W-1`, which fail as expected on Windows. 14 deliberate bugs on the new code, all caught; each of the 9 new or changed tests caught at least one (T7).
+- **A session on the kit being built** in the main checkout found contract 2 in CLAUDE.md, the plan and the kit, let `phase-start` go on, and got `check_docs: 0 error(s), 0 warning(s), contract 2`.
+- **Pull request:** [#2](https://github.com/davamix/phase-kit/pull/2), a draft from T1 (P3-D6), now ready for review. CI's six jobs passed on every push so far; the last run is on the pull request.
 
 ## Next steps
 
-1. T7: deliberate bugs on `check_docs.py`'s new code and on CONTRACT.md's new blocks, with `kit-bugs` (P2 isn't merged: its `unittest` wrapper, and on Windows a copy of the runner that starts Git Bash). Record the bugs and the tests that caught them. Then `handover`: update the draft pull request's description and mark it ready (P3-D6).
+1. Daniel reviews and merges pull request [#2](https://github.com/davamix/phase-kit/pull/2). Review comments are dealt with on this branch.
+2. After the merge: `phase-close` for P3, from a session that loads the kit being built. The main checkout goes back to `main`, and stays switched to `phase-kit-dev`.
+3. Then P2, in its own worktree, merges `main` and gives its handover its "For later phases" rows (this section, the row for P2). P4's documents can be written once P3 is `Done`.
 
 ## Tasks
 
@@ -56,7 +59,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | The six skills' contract check; a new `claude -p` session on this branch's kit stopped at `phase-start` and offered the move. This repository moved to contract 2 with Daniel's go-ahead (P3-D7). T3 and T4 pushed together. |
 | T5 | Done | `handover` adds to "For later phases"; `phase-close` moves answered questions, completes the section and routes lessons to a later phase; `phase-docs` takes lessons from the section. CLAUDE.md's Skills and Environment, and the README. Tried in T6. |
 | T6 | Done | New `claude -p` sessions on this branch's kit, on a contract-1 scratch project: the move (which found SPEC Q4, now v0.3), then `phase-docs`, `handover` and `phase-close` on the moved project. The checker passed after each, and warned for an open question in a `Done` phase (session log). |
-| T7 | To do | |
+| T7 | Done | 14 deliberate bugs, on `check_docs.py`'s new code and CONTRACT.md's new blocks, all caught (session log); one new test, for the section's columns. Found `FB-28`. Pull request made ready. |
 
 ## Decisions and deviations
 
@@ -84,18 +87,45 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | For | What | Where |
 |---|---|---|
 | P2 | After merging `main` once P3 is in, P2's handover needs this section, and its sessions need the kit being built: switch its worktree's folder to `phase-kit-dev`, which serves the main checkout's kit. | CONTRACT.md §12; [SPEC.md Q1](SPEC.md#91-answered-questions) |
+| P2 | `deliberate_bugs.py` keeps a blank line after a `--- new` block as part of the new text, so a bug that changes part of a line splits it, and the syntax error counts as a catch. Until it is fixed, write bugs files with no blank lines. | `FB-28` in docs/FEEDBACK.md, to triage; [Session log](#session-log), T7 |
 | P6 | exam-practice-simulator moves with CONTRACT.md §12's steps, on a `contract-2` branch merged through a pull request. | CONTRACT.md §12; [SPEC.md Q2](SPEC.md#91-answered-questions) |
 | Any | The `phase-kit-dev` junction disappeared once between sessions. If a session in the main checkout lists no `phase-kit` skills, check the junction first. | [Session log](#session-log), T1 |
 | Any | A `claude -p` session trying the kit being built on a scratch project can't read the kit's files outside its folder: start it with `--plugin-dir` and `--add-dir`, both `<checkout>/plugins/phase-kit`. | [Session log](#session-log), T6 |
 
 ## How to verify
 
-- The tests: `python -I -m unittest discover -s tests -v` from the repository's root (`python3` on Linux).
-- The documents and the templates: `python -I plugins/phase-kit/scripts/check_docs.py`, and the same with `--templates`.
+- The tests: `python -I -m unittest discover -s tests -v` from the repository's root (`python3` on Linux): 39 run; on Windows, the 2 marked for `W-1` fail as expected.
+- The documents and the templates: `python -I plugins/phase-kit/scripts/check_docs.py`, and the same with `--templates`: no error, no warning, contract 2.
+- CI: the six jobs of the pull request's last run, with `gh pr checks 2`.
+- The kit being built in VS Code: a new session in the main checkout lists the `phase-kit` skills, and runs them on this repository without stopping on the contract.
+- The move on another project: build Plant Water with `main`'s `tests/sample_project.py` from before the merge, as in T6, and let a skill of this kit meet it.
 
 ## Session log
 
 Newest first.
+
+### 2026-12-11, T7 and the handover
+
+- A new test first, `test_a_for_later_phases_table_with_its_columns_swapped`: without it, a bug that drops the section's columns line from CONTRACT.md would go uncaught.
+- Deliberate bugs with `kit-bugs`, as it is until P2: the test command `'<python>' -I '<checkout>/.claude/skills/kit-bugs/unittest_report.py' tests test_check_docs.py`, and a copy of the runner, in the scratchpad, that starts `C:/Program Files/Git/bin/bash.exe`. Each bug's old text was found exactly once; every file was restored byte for byte, and `git status` showed only the new test. 14 bugs, all caught; the tests of `test_check_docs.py` that caught each:
+  - C1, open questions warned for any phase but `Planned`: `test_an_open_question_in_a_phase_in_progress`.
+  - C2, the warning reads §9.1 instead of §9: `test_an_open_question_in_a_done_phase`.
+  - C3, an older contract without the way to move: `test_a_project_on_an_older_contract`.
+  - C4, a newer contract without "update the kit": `test_a_kit_row_on_another_contract_version`.
+  - C5, older and newer swapped: those two.
+  - C6, the same version taken for a newer one: both "passes" tests, the templates test, and six others through their exit codes.
+  - C7, `Any` refused: `test_for_later_phases_rows_for_several_phases_or_any`.
+  - C8, a list of phases split on `;`: the same test.
+  - C9, an unknown phase accepted: `test_a_for_later_phases_row_for_a_phase_that_is_not_listed`.
+  - C10, a row with an empty For skipped: `test_a_for_later_phases_row_without_its_phase`.
+  - C11, the section never read: those two.
+  - K1, the heading not required by CONTRACT.md: `test_a_handover_without_for_later_phases`, `test_a_project_on_an_older_contract`.
+  - K2, the section's columns not in CONTRACT.md: `test_a_for_later_phases_table_with_its_columns_swapped`.
+  - K3, CONTRACT.md's version ahead of the templates: both "passes" tests, the templates test, and seven others.
+- The first run's bugs file had blank lines between bugs. The runner kept each blank line as part of the bug's new text. For C7, which changes part of a line, that split the line: `check_docs.py` didn't parse, and all 29 tests "caught" it. Its log showed the `SyntaxError`. The other 13 were unaffected, since an extra blank line is harmless where they change whole lines. Run again from a file without blank lines, all 14 were caught as listed, and no log holds a traceback. Registered on `main` as `FB-28`, to triage (`c21ebf6`).
+- A new `claude -p` session in the main checkout, which loads this branch's kit through the junction: `phase-start` for P3 as far as step 2 found contract 2 in CLAUDE.md, the plan and CONTRACT.md, and let the phase go on. The kit's `check_docs.py`, run from the junction's path: `0 error(s), 0 warning(s), contract 2`.
+- The handover, following this branch's `handover` skill in this session, since the session loaded the installed 0.1.0, which this repository's contract stops. CLAUDE.md's checks, on Windows with Python 3.12.8: both `check_docs.py` runs, 0 errors and 0 warnings, contract 2; both plugin validations pass; no positional parameter in a skill; the tests, from Git Bash and from PowerShell, 39 run, all passing apart from the 2 marked for `W-1`. CLAUDE.md is 10.0 KB of its 12 KB. The draft pull request's description is replaced, and the pull request is marked ready (P3-D6).
+- What the session left on Daniel's PC: the junction and the main checkout's switch to `phase-kit-dev`, on purpose (T1). Scratch files only in the session's scratchpad.
 
 ### 2026-12-11, T6 (second part)
 

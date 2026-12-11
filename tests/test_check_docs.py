@@ -214,6 +214,13 @@ class FindsInThePhases(CheckDocsTest):
         edit(root / P1_HANDOVER, LATER + LATER_ROW, LATER + "|  | ")
         self.error(root, P1_HANDOVER, "For '' should be phases in plan §5.1, or Any")
 
+    def test_a_for_later_phases_table_with_its_columns_swapped(self):
+        # D-6: the columns come from CONTRACT.md's block.
+        root = self.project()
+        edit(root / P1_HANDOVER, "| For | What | Where |", "| What | For | Where |")
+        self.error(root, P1_HANDOVER, "table under 'For later phases' has columns ['What', 'For', 'Where'], "
+                   "expected ['For', 'What', 'Where']")
+
     def test_for_later_phases_rows_for_several_phases_or_any(self):
         root = self.project()
         edit(root / P1_HANDOVER, LATER + LATER_ROW, LATER + "| P2, P3 | ")
