@@ -21,7 +21,7 @@ Start or continue phase P3 (Contract 2) of phase-kit.
 3. Follow SPEC.md. If something in it is wrong or unclear, follow the review gates in CLAUDE.md: with the deviation gate on, stop and ask me before changing course. Record every decision or deviation in the handover.
 4. Notes for this phase:
    - P3 runs beside P2 (plan PQ-3). P3 is built in the main checkout, F:\Development\phase-kit, on its branch; from T1 on, that folder is switched to the phase-kit-dev marketplace, so the junction serves this branch's kit (SPEC Q1). P2 works in its own worktree. Documents for main go through a temporary worktree on origin/main.
-   - Until T3, the installed phase-kit 0.1.0 drives the work. From T3 on, this branch is on contract 2, the installed kit stops on it, and sessions load this branch's kit.
+   - Since T1, sessions in the main checkout load this branch's kit through the phase-kit-dev junction, not the installed one. Its skills are 0.1.0's until this phase changes them; from T3 on, the branch is on contract 2, where the installed kit would stop.
    - Moving this repository to contract 2 (T4) needs my go-ahead, and my agreement to P1's "For later phases" rows.
    - Deliberate bugs on check_docs.py: the kit-bugs skill, as it is on this branch (until P2 is merged, with its unittest wrapper and, on Windows, a runner that starts Git Bash).
    - The pull request is a draft from T1. The handover skill would create a second one (FB-27): at its pull request step, update the draft with `gh pr edit --body-file` and `gh pr ready` instead (P3-D6).
@@ -30,11 +30,14 @@ Start or continue phase P3 (Contract 2) of phase-kit.
 
 ## Current state
 
-Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1). SPEC.md v0.2 is `Ready`. This repository follows contract 1, and the installed phase-kit 0.1.0 drives the work until T3.
+Started on 2026-12-11, in the main checkout, on `phase/p3-contract-2` (SPEC Q1). SPEC.md v0.2 is `Ready`.
+
+- **T1 is done:** the main checkout's folder is switched to `phase-kit-dev`, and sessions there, in VS Code and in the CLI, load this branch's working copy of the kit. Its skills are still 0.1.0's, and the repository follows contract 1, until T3.
+- **Draft pull request:** [#2](https://github.com/davamix/phase-kit/pull/2) is open, so CI runs on every push (P3-D6). Its six jobs passed on `a99cc10`.
 
 ## Next steps
 
-1. Start the phase with `phase-start` in the main checkout, which creates the branch there (SPEC Q1). Then run T1 with Daniel: switch the main checkout's folder to `phase-kit-dev`, and check that a new VS Code session there loads this branch's kit.
+1. T2: in `check_docs.py`, a warning for each question still open in the SPEC of a phase that plan §5.1 marks `Done` (`CT-8`, SPEC §4.3.3), with tests in `tests/test_check_docs.py`.
 
 ## Tasks
 
@@ -42,7 +45,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | VS Code and the CLI, in the main checkout switched to `phase-kit-dev`, load this branch's kit (session log). Draft pull request [#2](https://github.com/davamix/phase-kit/pull/2). |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |
@@ -76,6 +79,17 @@ Connections to other phases left for later. ID `—` until `phase-close` registe
 ## Session log
 
 Newest first.
+
+### 2026-12-11, T1
+
+- Started with `phase-start`, in the main checkout (SPEC Q1): P3 `In progress` on `main` (`7ea77f9`), then the branch and this handover's status.
+- T1, the measurement, with Daniel:
+  - The `phase-kit-dev` marketplace was still registered, but its junction, `F:\Development\phase-kit-dev\plugins\phase-kit`, was gone: the `plugins` folder was empty. With Daniel's go-ahead it was recreated with `cmd /c mklink /J`, to this checkout's `plugins\phase-kit`.
+  - The main checkout's folder was switched with `claude plugin enable phase-kit@phase-kit-dev --scope local` and `claude plugin disable phase-kit@phase-kit --scope local`, which wrote its gitignored `.claude/settings.local.json`. `claude plugin list` there shows the installed kit disabled, and `phase-kit-dev` enabled by the project's local settings.
+  - A temporary marker, "Branchprobe.", at the start of `phase-docs`' description, uncommitted on this branch. Asked to quote that description (`try-kit`'s check, CLI 2.1.340): a `claude -p` session in the main checkout gave "Branchprobe. Write the SPEC.md and HANDOVER.md of a"; one in a folder that isn't switched gave the installed 0.1.0's text. Daniel's new VS Code session in the main checkout gave "Branchprobe. Write the SPEC.md and HANDOVER.md of a" too.
+  - The marker was removed with `git restore`.
+- Draft pull request [#2](https://github.com/davamix/phase-kit/pull/2) opened, with links in full (`WF-9`). CI's six jobs passed on `a99cc10`.
+- What the session left on Daniel's PC, on purpose: the junction, recreated, and the main checkout switched to `phase-kit-dev` for the rest of the phase and after (plan §6.1). A scratch folder for the control session, in the session's scratchpad.
 
 ### 2026-12-11
 
