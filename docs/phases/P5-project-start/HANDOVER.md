@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T7 |
+| **Status** | In progress: T7, Daniel's check |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p5-project-start` |
 | **Last session** | 2026-12-11 |
@@ -48,7 +48,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | `project-init`: the round's order (Q3), the kit's repository never the project's, the `Kit feedback` line, the user level, the README with no status, `.gitattributes`, the kit feedback file, the repository asked once. |
 | T5 | Done | `plan-draft`: the links to the plan in the specification and the README, the stack's rules in P1. `phase-close`: the user level in step 6, kit feedback by the line in step 7, the report. |
 | T6 | Done | The README: two install steps and the check; the round of questions in "Start a project"; a "Kit feedback" section; where feedback arrives from. |
-| T7 | To do | |
+| T7 | In progress | Five tries of `project-init` (session log); SPEC v0.2 from them (Q6). Waits for Daniel's check in VS Code (SPEC §6.2), in a folder prepared for it. |
 | T8 | Done | `plan-draft`'s links, and `phase-close`'s review with kit feedback on, off and no line (session log). One issue on the try repository, closed. |
 | T9 | To do | |
 
@@ -109,7 +109,8 @@ Newest first.
   - **b, kit feedback off and a note about the machine** in the brief: no question about kit feedback, the `off` line, no file. The note about `python3` was proposed for the user level and not written; Environment records `python`.
   - **c, the kit's repository in the brief:** the session asked where the project lives instead, and never used the kit's address.
   - **d, the kit's repository as the folder's remote:** stopped at step 1, wrote nothing (P5-D14 adds the way out).
-  - **Found:** in a, b and c, step 8 still asked whether to create the repository, though step 2's answer already said "to be created later": a second question about it (`WF-13`). The SPEC said step 8 asks that, so Daniel was asked (deviation gate): step 2 now also asks whether to create the repository with the first commit, and step 8 asks nothing (SPEC v0.2, Q6, P5-D16). Tries b and c also asked which Source an answered question's requirement gets (P5-D15).
+  - **Found:** in a, b and c, step 8 still asked whether to create the repository, though step 2's answer already said "to be created later": a second question about it (`WF-13`). The SPEC said step 8 asks that, so Daniel was asked (deviation gate): step 2 now also asks whether to create the repository with the first commit, and step 8 asks nothing (SPEC v0.2, Q6, P5-D16).
+  - **e, after that change,** with try a's brief and the answer "private, created later": the round's repository question offered "created with the first commit" and "created later"; step 8 asked nothing, ran no `gh repo create`, and left the project local. Tries b and c also asked which Source an answered question's requirement gets (P5-D15).
 
 ### 2026-12-11 (T1 to T3)
 
