@@ -59,6 +59,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 |---|---|---|---|---|
 | P4-D9 | 2026-12-11 | When the user's checks before the pull request wait, `handover` still saves the session: it updates and pushes the handover, naming the checks that wait, and leaves the pull request as it is. | T6's first session met step 3's "stop until they report" beside "if it isn't complete, go on to step 4", and had to guess. SPEC §4.3.3 says only that it waits. | To review |
 | P4-D10 | 2026-12-11 | With the `pr` gate off, `handover` asks for the user's checks for the review, and waits for them, before it merges. CONTRACT.md §7 says so too. | With the gate off there is no reviewer, and the merge needs every done criterion, manual checks included. SPEC §4.3.3 left it open. | To review |
+| P4-D11 | 2026-12-11 | `handover`'s next steps for a complete phase say who merges as a condition of the `pr` gate, as the prompt does. | T6's second session: P2's handover assumed the gate was on, and that session's prompt turned it off. `DO-9`'s reason holds for the next steps too. | To review |
 
 ## Known issues
 
