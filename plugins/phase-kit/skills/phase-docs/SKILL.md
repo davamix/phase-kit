@@ -33,7 +33,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
    - **Status:** `Draft v0.1`.
 6. **Write HANDOVER.md** from [the template](${CLAUDE_PLUGIN_ROOT}/templates/phase/HANDOVER.md):
    - Status `Not started`, every task `To do`, next step `T1`.
-   - **The prompt:** fill in the phase's ID, name, folder, branch and the project's name. Point 4 holds the phase's own notes: a device that must be connected, fakes to use while a dependency isn't merged. Keep the template's gates as conditions. In a release's last phase, point 5 ends with what follows the merge: "After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close."
+   - **The prompt:** fill in the phase's ID, name, folder, branch and the project's name. Point 4 holds the phase's own notes: a device that must be connected, fakes to use while a dependency isn't merged. Keep the template's gates as conditions. In a release's last phase, the release comes before the close, so point 5's last sentence becomes: "If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close."
    - **Pending wiring:** the items from step 4 that this phase will leave for later, if already known.
    - **For later phases:** the template's empty table, or rows for what the phase already knows it leaves for a later one, such as its SPEC's "Out of scope".
 7. **Update the plan:** the phase's status in §5.1 becomes `Spec draft`. Status changes need no new plan version.
