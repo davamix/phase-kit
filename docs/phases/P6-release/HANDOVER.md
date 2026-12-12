@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Not started |
+| **Status** | In progress |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
 | **Last session** | 2026-12-12 |
@@ -31,7 +31,7 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-Not started. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
+In progress, no task done yet. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
 
 ## Next steps
 
