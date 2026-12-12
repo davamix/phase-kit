@@ -31,11 +31,12 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-In progress: T1 to T3 are done. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
+In progress: T1 to T4 are done, and Daniel's part of the gates-on run, A3, comes next. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. T4: the gates-on run, sessions on-1 to on-4 (SPEC §4.3.4, §4.3.5), then ask Daniel for A3.
+1. Daniel's A3 (SPEC §6.2), in VS Code, in `F:\Development\shelf-life-on`: ask for its result if it isn't in the session log.
+2. T5: on-5, Shelf Life's P2 to its pull request, then on-6, its release and close (SPEC §4.3.5).
 
 ## Tasks
 
@@ -46,8 +47,8 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | `unittest_exception` finds the traceback after a test's description; two new tests; 6 deliberate bugs, all caught (session log). Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) opened by `phase-start`. |
 | T2 | Done | The status line names releases only: the template, `project-init` step 5, `plan-draft` step 13, `release` step 8, and the sample project. The runs (T4 to T7) try the three skills. |
 | T3 | Done | Version 0.2.0; the CHANGELOG entry, marked "not released yet" until T10; the README's tag example and "Update it". |
-| T4 | In progress | The gates-on run: on-1 to on-3 done (session log). |
-| T5 | To do | Needs Daniel's A3 first |
+| T4 | Done | The gates-on run, on-1 to on-4 (session log). Shelf Life's P1 is built; its pull request [#1](https://github.com/davamix/shelf-life-on/pull/1) waits for Daniel's A3. |
+| T5 | To do | Needs Daniel's A3 first. `../shelf-life-on` is switched to `phase-kit-dev` for it. |
 | T6 | To do | |
 | T7 | To do | |
 | T8 | To do | Daniel sees the rows before the commit |
@@ -80,6 +81,10 @@ Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item 
 | F10 | on-3 KF-10 | `phase-docs` puts an assumption that a measurement will settle into §9 with the review questions, so the review marks it answered before it is measured. |
 | F11 | on-3 KF-11 | `phase-docs` has no rule for a wiring item the plan registered from the start, with this phase as its source: the handover template expects `—` as its ID. |
 | F12 | on-3 KF-12 | A requirement quoted word for word can hold links into the specification, which break in the phase folder. |
+| F13 | on-4 KF-13 | F10, seen to its end: the review agreed Q1 as "Yes", the measurement showed "No", and the SPEC's answered row still says "Yes". The handover has the result. |
+| F14 | on-4 KF-14 | After the review, the handover on `main` still says that the SPEC waits for its review: no skill updates it there. |
+| F15 | on-4 KF-15 | The skills' compound commands (`&&`) and worktrees beside the repository don't fit a session limited to one command at a time and to its folder. It comes from how the runs are made, not from a user's session. |
+| F16 | on-4 KF-16 | `deliberate_bugs.py` prints its results only to the console, so a long run's can be cut off; the logs per bug stay. |
 
 ## Pending wiring
 
@@ -122,6 +127,10 @@ Newest first.
   - **on-1, `project-init`:** one round of four questions (the repository, the gates, kit feedback, and how a food leaves the list); the repository asked about once, and `davamix/shelf-life-on` created, private, with the first commit, `ab7d602`. It wrote "No release yet: 1.0.0 is being built", a README with no status, `.gitattributes` and the kit feedback file, and stopped at `spec` with 7 questions. `check_docs.py` clean there. It proposed a note on `core.autocrlf` for the user level, not written. Findings F1 to F4 (Known issues).
   - **on-2, `doc-review`, then `plan-draft`,** as two turns of one conversation, so the stop between them was real. The review (Q1 answered with 5 days instead of 7, `NF-9` discarded, the rest as drafted) gave specification v0.2, agreed, with the new number in every place it touches and `NF-9` in §9.2. It stopped at `plan`, with no plan written. Asked for, the plan v0.1 came with two phases, four questions and both links to it, and the session stopped at `plan` again. The status line didn't change. `check_docs.py` clean. Findings F5 to F7.
   - **on-3, `doc-review` on the plan, then `phase-docs` for P1,** in two turns. The plan is v0.2, agreed. The session stopped at `phase-spec` with no phase folder. Asked for, P1's SPEC v0.1 quotes its 39 requirements, says who makes each manual check and when, and has four questions, two of them for a measurement. Plan §5.1 says `Spec draft`, and the session stopped at `phase-spec` again. `check_docs.py` clean. Findings F8 to F12.
+  - **on-4, "agreed, start P1",** up to P1's pull request. One commit on `main`, `e8e4d8a`, holds `Ready` and `In progress`; the SPEC kept v0.1, with no change-log row. `phase-start` opened the draft #1, as that SPEC asked. Nine tasks, 110 tests, and 110 deliberate bugs, all caught: the runner read `unittest`'s lines with no report. CI ran on each push.
+    - **`handover` stopped for the user's check** before the pull request, and left it a draft. Claude made that check in Daniel's place, with the session's commands, reading captured output and not a terminal window; the session recorded it that way.
+    - **The usage limit** ended the next turn in the middle of `handover`, with its edits not committed. Resumed with `-c` after the reset, it finished: the handover pushed, then #1 updated and marked ready; one CI run on its last commit, `94eaa37`, from the push; full links, checked; it stopped at `pr`.
+    - Findings F13 to F16. It also proposed a note for the user level: the Edit and Write tools turn a typed `\u` escape into its character.
 - The 76 tests pass on Daniel's PC from Git Bash and from PowerShell, with Python 3.12.
 
 ### 2026-12-12 (review)
