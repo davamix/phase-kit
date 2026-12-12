@@ -35,7 +35,7 @@ In progress: T1 to T4 are done, and Daniel's part of the gates-on run, A3, passe
 
 ## Next steps
 
-1. T5: on-5, Shelf Life's P2 to its pull request, then on-6, its release and close (SPEC §4.3.5).
+1. T5: on-5 waits for Daniel's look at the names in Windows Terminal (that SPEC's A4; resume it with `claude -c` in `../shelf-life-on`); then its pull request and on-6, its release and close (SPEC §4.3.5).
 
 ## Tasks
 
@@ -89,6 +89,9 @@ Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item 
 | F19 | A3 KF-19 | `release` step 3 puts the version in the artifact's name, even when a requirement fixes that name. |
 | F20 | A3 KF-20 | A release's last phase reads only its own documents, but its acceptance record needs every requirement of the release and the earlier phases' tests. `phase-docs` doesn't say to put that list in the SPEC. Both SPECs written for a last phase so far, Shelf Life's P2 and this P6, added it by hand. |
 | F21 | A3 KF-21 | "Measure first" names one time to measure, the phase's first tasks. What takes minutes can be measured while the SPEC is written. |
+| F22 | on-5 KF-22 | With the `skills` gate on, `phase-close` keeps its proposals only in the conversation, so a later session asked to make them has to rebuild them. |
+| F23 | on-5 KF-23 | A SPEC's measured result doesn't say how it was observed. Shelf Life's P2 held a wrong one that way, found in its T3. |
+| F24 | on-5 KF-24 | The acceptance record's template has no result for a check still to come, such as the user's or one after the merge, and no place for a discarded requirement's ID. |
 
 ## Pending wiring
 
@@ -141,6 +144,9 @@ Newest first.
   3. "Write P2's documents": SPEC v0.1 with two questions, then it stopped.
   4. "Agreed, start P2. Stop after phase-start. Don't file the feedback items.": one commit on `main`, `28d2911`, holds `Ready` and `In progress`. **The SPEC went to v0.2,** where SPEC §6.2 here expected it to keep its version: Q1's answer corrected plan decision D-14 (plan v0.3), which that SPEC quotes, so `WF-12` raises it. on-4 showed the other half, a SPEC agreed with nothing to change.
   - Claude checked the commits and files afterwards; `check_docs.py` clean; no issue was filed. Findings F17 to F21.
+- **T5, on-5, Shelf Life's P2,** started with the prompt of its own handover.
+  - **The `deviation` gate stopped it** in T3: output redirected through the README's PowerShell function was garbled, where that SPEC said it was UTF-8. It gave three measured options and changed nothing. Claude answered, as the user, with the one it recommended. By then T1, T2 and T4 were done, 21 deliberate bugs were caught and CI was green. Findings F22 and F23.
+  - **After the answer:** SPEC v0.3 on `main` first, merged into the branch, then the README and the acceptance record, its 41 rows taken from that SPEC's own list. The build is the same twice, 19,254 bytes, SHA-256 `1d1ee6e2…fa7fc`. The session stopped at T5 for A4, the names in a Windows Terminal window, which is Daniel's. Finding F24.
 - The 76 tests pass on Daniel's PC from Git Bash and from PowerShell, with Python 3.12.
 
 ### 2026-12-12 (review)
