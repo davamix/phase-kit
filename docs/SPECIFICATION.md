@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | v0.9, agreed |
-| **Last updated** | 2026-12-11 |
+| **Status** | v0.10, agreed |
+| **Last updated** | 2026-12-12 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
 
 This document describes *what* phase-kit is and does: its current state, its parts and their purpose, and the line between what belongs in the kit and what belongs in a stack kit, a project or one machine. Once it is agreed, it is the base for how the kit changes from one release to the next ([§4.6](#46-lifecycle-of-a-kit-change)).
@@ -62,7 +62,7 @@ The kit is the process, not the technology: it knows nothing about a language, a
 
 ### Planned for 0.2.0
 
-- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, `FB-25` to `FB-27` from the work on P1, and `FB-28` from P3: the deliberate-bugs runner (`TE-3` to `TE-13`), the workflow's gaps (`WF-9` to `WF-17`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-10`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
+- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, `FB-25` to `FB-27` from the work on P1, `FB-28` from P3, and `FB-29` and `FB-30` from P5: the deliberate-bugs runner (`TE-3` to `TE-13`), the workflow's gaps (`WF-9` to `WF-17`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-11`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
 - **An optional kit feedback file** in each project, on by default (`LS-5`, `LS-6`), and notes for the user level (`EX-8`).
 - **The kit's repository on its own contract** (`KD-1` to `KD-3`), with tests for its scripts on Windows and Linux (`NF-4`) and LF line endings (`NF-8`).
 - **Contract version 2,** for one new required section, "For later phases", in each handover (Q7, `WF-16`). A project on contract 1 moves to it as `CT-9` says.
@@ -220,6 +220,11 @@ One more came from P3's deliberate bugs:
 
 - `FB-28`, a core fault: the runner keeps a blank line that ends a bugs file's `new` block as part of the bug's text. A bug that changes part of a line then splits it, and the syntax error that follows counts as a catch (`TE-1`).
 
+Two more came from P5:
+
+- `FB-29`, from its deliberate bugs, an assumption `unittest` exposed: when a test has a docstring, the runner shows "(no message)" instead of the first line of its failure (`TE-6`).
+- `FB-30`, from its tries, a process gap: CLAUDE.md's status line says "plan draft" until the first release, since no skill changes it in between (`DO-11`).
+
 ## 5. Functional requirements
 
 Requirements are grouped by area. Each area has its own ID prefix:
@@ -265,6 +270,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | DO-8 | The specification template names the plan as plain text; `plan-draft` turns it into a link once the plan exists. | Agreed | — |
 | DO-9 | The handover's prompt describes each gate it mentions as a condition ("if the `deviation` gate is on"), never as if it were on. | Agreed | — |
 | DO-10 | `project-init` writes a `.gitattributes` that keeps line endings stable without choosing them for a stack: `* text=auto` and `*.sh text eol=lf`. P1, or a stack kit, adds the stack's rules. | Agreed | — |
+| DO-11 | The status line of a project's CLAUDE.md says which releases are out and which one is being built, and points to plan §5.1 for the phases' status. It gives no document's status or version, so only `project-init` and `release` write it. | Agreed | — |
 
 ### 5.3 Workflow skills
 
@@ -446,6 +452,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.10 | 2026-12-12 | From the work on P5, agreed, for 0.2.0: `FB-30` accepted, as `DO-11`: CLAUDE.md's status line gives no document's status, so it can't go out of date between releases. `FB-29` accepted too, with no new requirement: it is a fault against `TE-6`. |
 | 0.9 | 2026-12-11 | From the P4 spec review (P4 Q1): `WF-12` says what "agreed without changes" means. Questions answered as their draft assumptions move to the SPEC's answered table, and the version stays; any other change raises it. |
 | 0.8 | 2026-12-11 | From the work on P3, agreed, for 0.2.0: `FB-28` accepted, as `TE-13`: a blank line that ends a bugs file's block isn't part of the bug's text. |
 | 0.7 | 2026-12-11 | From the work on P1, both agreed, for 0.2.0: `FB-26` accepted, as `TE-12`: the runner never takes a summary line for a failing test, and it reads `unittest`'s failure lines. `FB-27` accepted, as `WF-17`: `handover` uses a pull request that the phase opened early as a draft. §4.3's rule 1 names the runner's console formats among what the core may know. |
