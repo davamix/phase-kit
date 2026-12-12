@@ -46,7 +46,7 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | `unittest_exception` finds the traceback after a test's description; two new tests; 6 deliberate bugs, all caught (session log). Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) opened by `phase-start`. |
 | T2 | Done | The status line names releases only: the template, `project-init` step 5, `plan-draft` step 13, `release` step 8, and the sample project. The runs (T4 to T7) try the three skills. |
 | T3 | Done | Version 0.2.0; the CHANGELOG entry, marked "not released yet" until T10; the README's tag example and "Update it". |
-| T4 | To do | |
+| T4 | In progress | The gates-on run: on-1 to on-3 done (session log). |
 | T5 | To do | Needs Daniel's A3 first |
 | T6 | To do | |
 | T7 | To do | |
@@ -64,7 +64,22 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 ## Known issues
 
-None yet.
+Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item of that run's own kit feedback file.
+
+| Finding | From | What |
+|---|---|---|
+| F1 | on-1 KF-1 | `project-init` doesn't say what to do when its round of questions can't be asked, or which Source an answer left to Claude's recommendation gives. |
+| F2 | on-1 KF-2 | No rule for the Source of a number Claude adds to a quality the brief asks for in words ("quick"). |
+| F3 | on-1 KF-3 | The CLAUDE.md template's Commands row asks for a test command that writes JUnit XML or TRX. The runner reads `unittest` and other console formats without a report, so the row misleads a project on one of them. |
+| F4 | on-1 KF-4 | The specification template's §6 table has a "Screen" column, with no word that a project without screens may rename it. |
+| F5 | on-2 KF-5 | `doc-review` has no rule for a confirmed draft assumption that holds a behaviour no requirement has. The session added a requirement, `NF-13`, as `Agreed`, and said so in its report. |
+| F6 | on-2 KF-6 | `doc-review` doesn't say whether the worked example's data may change when an answer moves a limit the example shows. |
+| F7 | on-2 KF-7 | `plan-draft` doesn't say what to do when the specification fixes the phases. The plan template's rules for parallel work name "the dependency container, navigation, the manifest", which are an app's. |
+| F8 | on-3 KF-8 | A plan decision, `D-n`, has no place for `Agreed` or `Assumed`. With the `plan` gate off, `--list-assumed` can't list the decisions taken without review, though CONTRACT.md §5 says they are findable. The gates-off run shows whether it matters (`GT-4`). |
+| F9 | on-3 KF-9 | `doc-review` step 3 names only some of the plan's sections, and doesn't say to search the plan for each answered ID, as it does for the specification. |
+| F10 | on-3 KF-10 | `phase-docs` puts an assumption that a measurement will settle into §9 with the review questions, so the review marks it answered before it is measured. |
+| F11 | on-3 KF-11 | `phase-docs` has no rule for a wiring item the plan registered from the start, with this phase as its source: the handover template expects `—` as its ID. |
+| F12 | on-3 KF-12 | A requirement quoted word for word can hold links into the specification, which break in the phase folder. |
 
 ## Pending wiring
 
@@ -103,6 +118,10 @@ Newest first.
   | B5-separator-kept | the block starts at the dashed line | both new tests, `test_unittest_for_real` |
   | B6-always-none | the wrong separator gives up | both new tests, `test_unittest_for_real` |
 
+- T4, the gates-on run, in `../shelf-life-on`. Each session loads this branch's kit, and its prompt gives the answers and where to stop.
+  - **on-1, `project-init`:** one round of four questions (the repository, the gates, kit feedback, and how a food leaves the list); the repository asked about once, and `davamix/shelf-life-on` created, private, with the first commit, `ab7d602`. It wrote "No release yet: 1.0.0 is being built", a README with no status, `.gitattributes` and the kit feedback file, and stopped at `spec` with 7 questions. `check_docs.py` clean there. It proposed a note on `core.autocrlf` for the user level, not written. Findings F1 to F4 (Known issues).
+  - **on-2, `doc-review`, then `plan-draft`,** as two turns of one conversation, so the stop between them was real. The review (Q1 answered with 5 days instead of 7, `NF-9` discarded, the rest as drafted) gave specification v0.2, agreed, with the new number in every place it touches and `NF-9` in §9.2. It stopped at `plan`, with no plan written. Asked for, the plan v0.1 came with two phases, four questions and both links to it, and the session stopped at `plan` again. The status line didn't change. `check_docs.py` clean. Findings F5 to F7.
+  - **on-3, `doc-review` on the plan, then `phase-docs` for P1,** in two turns. The plan is v0.2, agreed. The session stopped at `phase-spec` with no phase folder. Asked for, P1's SPEC v0.1 quotes its 39 requirements, says who makes each manual check and when, and has four questions, two of them for a measurement. Plan §5.1 says `Spec draft`, and the session stopped at `phase-spec` again. `check_docs.py` clean. Findings F8 to F12.
 - The 76 tests pass on Daniel's PC from Git Bash and from PowerShell, with Python 3.12.
 
 ### 2026-12-12 (review)
