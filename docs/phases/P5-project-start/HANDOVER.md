@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T9 |
+| **Status** | In progress: all tasks done; pull request [#5](https://github.com/davamix/phase-kit/pull/5) |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p5-project-start` |
-| **Last session** | 2026-12-11 |
+| **Last session** | 2026-12-12 |
 
 This document tracks the phase as it's built. Update it at the end of every session, so the next one can continue from here.
 
@@ -19,22 +19,23 @@ Start or continue phase P5 (Starting a project, and kit feedback) of phase-kit.
 1. Use the phase-kit:phase-start skill for P5. Read only docs/phases/P5-project-start/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p5-project-start. Commit after each task, once the checks pass.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Notes for this phase:
-   - P5 is built in the main checkout, on its branch. The folder is switched to phase-kit-dev, so sessions there load this branch's kit (plan §6.1). If a session lists no phase-kit skills, check the junction first. Commit each skill's change whole: a session may load a half-changed one.
-   - The pull request is a draft from T1 (P5-D11). At the end, the handover skill updates it and marks it ready.
-   - T3 adds tests: show they can fail with the kit-bugs skill before T3's commit, and never run the tests while a bug run changes check_docs.py.
-   - T7 and T8 use try-kit. A claude -p session needs --plugin-dir and --add-dir, both <checkout>/plugins/phase-kit, can't run compound commands, and can't wait for an answer: its prompt gives every answer and go-ahead, and says where to stop. No session writes ~/.claude/CLAUDE.md, and T8's one issue goes to the try repository, never to the kit's (SPEC Q5).
-   - After T7, ask me for my check of project-init in VS Code (SPEC §6.2), and wait for its result.
+4. Notes for this session:
+   - All tasks are done, and pull request #5 is ready for review. It may have been merged, or have review comments: check it first. Comments are dealt with on this branch, before the merge; once it is merged, use the phase-kit:phase-close skill for P5.
+   - P5-D14, P5-D15, P5-D17 and P5-D18 are To review, and FB-29 in docs/FEEDBACK.md waits for my triage. Neither stops the merge.
+   - This folder is switched to phase-kit-dev, so sessions there load this checkout's kit (plan §6.1). If a session lists no phase-kit skills, check the junction first.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
 ```
 
 ## Current state
 
-Started on 2026-12-11, on `phase/p5-project-start`, with the pull request open as a draft (P5-D11). SPEC.md v0.1 is `Ready`: agreed without changes, Q1 to Q5 as drafted, with Daniel's go-ahead for T8's issue on the try repository (Q5). P1 to P4 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
+All tasks are done, on `phase/p5-project-start`, with [#5](https://github.com/davamix/phase-kit/pull/5) as the pull request. The contract, the templates, `project-init`, `plan-draft`, `phase-close`, `check_docs.py` and the README hold what SPEC.md v0.2 describes: an optional kit feedback file, a project's start with one question about its repository, a README with no status, `.gitattributes`, links to the plan made once it exists, and notes about one machine sent to the user level. The contract stays at version 2.
+
+The checks pass on the PC, on `49ccd98`, after which only this handover changed: both document checks with no error or warning, both plugin validations, no positional parameter, and the 74 tests from Git Bash and from PowerShell 7. Daniel's check in VS Code passed. CI's six jobs passed on the same commit; `phase-close` records CI's result on the last one.
 
 ## Next steps
 
-1. Once SPEC.md is `Ready`, start the phase with `phase-start` in the main checkout, and run T1: CONTRACT.md's §1, §3, §5, §6 and §9, then push the branch and open the draft pull request.
+1. If the `pr` gate is on, Daniel reviews #5 and merges it; comments are dealt with first, on this branch. If it is off, `handover` merges once CI passes.
+2. After the merge, `phase-close` for P5. Then P6, whose dependencies, P2 and P5, are then both `Done`.
 
 ## Tasks
 
@@ -50,7 +51,7 @@ The task IDs come from SPEC.md §7.
 | T6 | Done | The README: two install steps and the check; the round of questions in "Start a project"; a "Kit feedback" section; where feedback arrives from. |
 | T7 | Done | Six tries of `project-init`, and Daniel's check in VS Code, passed (session log). From them: SPEC v0.2 (Q6), P5-D14, P5-D15, P5-D17 and P5-D18. |
 | T8 | Done | `plan-draft`'s links, and `phase-close`'s review with kit feedback on, off and no line (session log). One issue on the try repository, closed. |
-| T9 | To do | |
+| T9 | In review | This handover; #5 updated and marked ready. |
 
 ## Decisions and deviations
 
@@ -87,11 +88,17 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 
 ## How to verify
 
-Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`, with P5 `Spec draft` in plan §5.1.
+- CLAUDE.md's Checks, in order. The tests for this phase: `python -I -m unittest discover -s tests -p 'test_check_docs.py' -k kit_feedback`.
+- A start from a brief: `try-kit`, with `project-init` in a new folder that holds only a `BRIEF.md`. With kit feedback on, it writes the line in CLAUDE.md and `docs/PHASE_KIT_FEEDBACK.md`.
 
 ## Session log
 
 Newest first.
+
+### 2026-12-12 (T9)
+
+- Done: the checks (Current state), this handover, and #5 updated and marked ready.
+- Cleaned up: the scratch projects of T7 and T8 are deleted, with `setup_t8.py`, and so is everything in the folder of Daniel's check; the empty folder stays in the session's temporary files while VS Code has it open. The issue T8 filed on the try repository is closed and stays there. No try wrote `~/.claude/CLAUDE.md` or left memory notes.
 
 ### 2026-12-12 (T7, Daniel's check)
 
