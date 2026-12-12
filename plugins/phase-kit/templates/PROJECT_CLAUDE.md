@@ -2,7 +2,7 @@
 
 <One paragraph: what the project is, who uses it and where it runs.>
 
-**Status:** specification draft. The phases' status is in plan §5.1.
+**Status:** No release yet: <X.Y.Z> is being built. The phases' status is in plan §5.1.
 
 ## Process
 
