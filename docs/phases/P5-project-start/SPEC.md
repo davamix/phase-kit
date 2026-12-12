@@ -455,14 +455,14 @@ In order. Each task takes one working session or less. Nothing in the design nee
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
-- [ ] The new tests are shown able to fail with deliberate bugs, and the handover records which tests caught each bug
-- [ ] Each changed skill was tried with `try-kit`, and the handover says how
-- [ ] The manual checks of §6.2 pass, the user's before the pull request included
-- [ ] P5's pull request is its draft, updated and marked ready by `handover`
-- [ ] CLAUDE.md is within its budget
-- [ ] HANDOVER.md is up to date, with every decision, the pending wiring and the "For later phases" items
+- [x] All tasks done
+- [x] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
+- [x] The new tests are shown able to fail with deliberate bugs, and the handover records which tests caught each bug
+- [x] Each changed skill was tried with `try-kit`, and the handover says how
+- [x] The manual checks of §6.2 pass, the user's before the pull request included
+- [x] P5's pull request is its draft, updated and marked ready by `handover`
+- [x] CLAUDE.md is within its budget
+- [x] HANDOVER.md is up to date, with every decision, the pending wiring and the "For later phases" items
 
 ## 9. Open questions
 

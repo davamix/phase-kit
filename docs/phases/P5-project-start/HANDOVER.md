@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#5](https://github.com/davamix/phase-kit/pull/5) |
+| **Status** | Done. Merged in pull request [#5](https://github.com/davamix/phase-kit/pull/5) on 2026-12-12. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p5-project-start` |
 | **Last session** | 2026-12-12 |
@@ -11,31 +11,22 @@ This document tracks the phase as it's built. Update it at the end of every sess
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P5 (Starting a project, and kit feedback) of phase-kit.
-
-1. Use the phase-kit:phase-start skill for P5. Read only docs/phases/P5-project-start/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p5-project-start. Commit after each task, once the checks pass.
-3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Notes for this session:
-   - All tasks are done, and pull request #5 is ready for review. It may have been merged, or have review comments: check it first. Comments are dealt with on this branch, before the merge; once it is merged, use the phase-kit:phase-close skill for P5.
-   - P5-D14, P5-D15, P5-D17 and P5-D18 are To review, and FB-29 in docs/FEEDBACK.md waits for my triage. Neither stops the merge.
-   - This folder is switched to phase-kit-dev, so sessions there load this checkout's kit (plan §6.1). If a session lists no phase-kit skills, check the junction first.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-All tasks are done, on `phase/p5-project-start`, with [#5](https://github.com/davamix/phase-kit/pull/5) as the pull request. The contract, the templates, `project-init`, `plan-draft`, `phase-close`, `check_docs.py` and the README hold what SPEC.md v0.2 describes: an optional kit feedback file, a project's start with one question about its repository, a README with no status, `.gitattributes`, links to the plan made once it exists, and notes about one machine sent to the user level. The contract stays at version 2.
+Merged into `main` in pull request [#5](https://github.com/davamix/phase-kit/pull/5) on 2026-12-12, as `8c63a5c`. SPEC.md v0.2; all done criteria pass. The pull request was a draft from T1, which `handover` updated and marked ready (P5-D11). CI's six jobs passed on its last commit, `4c3cf99`, in one run, [48927836045](https://github.com/davamix/phase-kit/actions/runs/48927836045). Daniel merged it with no review comments; his merge is taken as the result of the one check left for the reviewer, the README's Install section. P5-D14, P5-D15, P5-D17 and P5-D18 stay `To review` until he says otherwise.
 
-The checks pass on the PC, on `49ccd98`, after which only this handover changed: both document checks with no error or warning, both plugin validations, no positional parameter, and the 74 tests from Git Bash and from PowerShell 7. Daniel's check in VS Code passed. CI's six jobs passed on the same commit; `phase-close` records CI's result on the last one.
+- **The contract** (T1): CONTRACT.md has the kit feedback file and its `KF-n` items, the `Kit feedback` line, and the user level for notes about one machine. Only filing an issue is a stop. The kit feedback file goes straight to `main`. The contract stays at version 2.
+- **The templates** (T2, T7): the `Kit feedback` line, and a project that is local for now, in the CLAUDE.md template; the brief's Repository example and Kit feedback section; the plan named as plain text in the specification; the new `templates/PHASE_KIT_FEEDBACK.md`. `tests/sample_project.py` writes the file.
+- **`check_docs.py`** (T3): the line's first word is `on` or `off`; a project without the line is valid.
+- **The skills** (T4, T5, T7): `project-init`, `plan-draft` and `phase-close`, as SPEC §4.3 says, with what the tries led to: SPEC v0.2's Q6, P5-D14, P5-D15, P5-D17 and P5-D18.
+- **The README** (T6): two install steps and the check, the questions at a project's start, and a "Kit feedback" section.
+- **The tries** (T7, T8): ten `claude -p` sessions loading this branch's kit, and Daniel's check in VS Code. The session log says what each showed.
 
 ## Next steps
 
-1. If the `pr` gate is on, Daniel reviews #5 and merges it; comments are dealt with first, on this branch. If it is off, `handover` merges once CI passes.
-2. After the merge, `phase-close` for P5. Then P6, whose dependencies, P2 and P5, are then both `Done`.
+None for P5. P6, Release 0.2.0, can start now: P2 and P5 are both `Done`.
 
 ## Tasks
 
@@ -51,7 +42,7 @@ The task IDs come from SPEC.md §7.
 | T6 | Done | The README: two install steps and the check; the round of questions in "Start a project"; a "Kit feedback" section; where feedback arrives from. |
 | T7 | Done | Six tries of `project-init`, and Daniel's check in VS Code, passed (session log). From them: SPEC v0.2 (Q6), P5-D14, P5-D15, P5-D17 and P5-D18. |
 | T8 | Done | `plan-draft`'s links, and `phase-close`'s review with kit feedback on, off and no line (session log). One issue on the try repository, closed. |
-| T9 | In review | This handover; #5 updated and marked ready. |
+| T9 | Done | This handover; #5 updated and marked ready. |
 
 ## Decisions and deviations
 
@@ -85,6 +76,12 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | P6 | Until the plugin's version is raised, `plugin.json` says 0.1.0 while CONTRACT.md §12 says contract 2 starts with 0.2.0. Nearly every session that tried the kit reported it as a problem, some as a `KF-n` item: raise the version before the whole-lifecycle run. | [Session log](#session-log), T7 |
 | Any | The sample project, `tests/sample_project.py`, gives Python as `python3` in CLAUDE.md, which fails on Daniel's PC; its plan lists a project skill `run-app` that has no folder; and its `Done` phase's handover has no closing edits. Sessions trying a skill on it note these: a whole-lifecycle run sets them right first. | [Session log](#session-log), T8 |
 | P6 | The README's version examples, such as `#v0.1.0`, the specification's §4.2 and the plan's §2.1, which don't list the kit feedback template, are left for the release. | [SPEC.md, Out of scope](SPEC.md#out-of-scope) |
+| P6 | What 0.2.0 changes for a user, from P5, for the CHANGELOG: an optional kit feedback file, on by default, which sessions add to and `phase-close` reviews, set by CLAUDE.md's `Kit feedback` line, which `check_docs.py` checks; `project-init` asks about it and, once, about the repository, never uses the kit's own, and writes a README with no status and a `.gitattributes`; `plan-draft` links the plan once it exists; notes about one machine are proposed for `~/.claude/CLAUDE.md`; the README's install check. | SPEC §2; P5-D14 to P5-D18 |
+| P6 | Not tried in P5: `project-init` creating the repository with the first commit, or pushing to one that exists; its path with the `spec` gate off; `phase-close`'s kit feedback step right after a real close, and filing on the kit's own repository; a note for the user level that the user accepts. A whole-lifecycle run can cover the first three. | [Session log](#session-log), T7 and T8; [SPEC.md §4.3.8](SPEC.md#438-trying-the-skills) |
+| P6 | `FB-29` waits for Daniel's triage. If it is accepted for 0.2.0, it needs a place: P2, which owns the runner, is `Done`. | [Known issues](#known-issues); docs/FEEDBACK.md |
+| Any | Until `FB-29` is fixed, a deliberate bug caught by a `unittest` test that has a docstring shows "(no message)": read its log, `<out>/<ID>.log`, for the assertion before counting the catch. | [Known issues](#known-issues) |
+| Any | While a `claude -p` session loads the kit from this checkout, don't switch its branch or edit a skill that session uses. A change for `main` goes through a worktree on `origin/main`, as SPEC v0.2 and `FB-29` did. | [Session log](#session-log), T4 to T7 |
+| Any | To try `project-init`: a new folder with only a `BRIEF.md`, and a prompt that gives the answers and tells the session to write its round of questions down. Only a person in VS Code sees the real round: switch the folder to `phase-kit-dev` for them first. Check what each try wrote against the SPEC, line by line: three of five projects had a note in the wrong section, noticed only at Daniel's check, though try a's report had quoted it. | [Session log](#session-log), T7 and Daniel's check; P5-D18 |
 
 ## How to verify
 
@@ -94,6 +91,10 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-12 (close)
+
+- Done: pull request [#5](https://github.com/davamix/phase-kit/pull/5) merged by Daniel on 2026-12-12, as `8c63a5c`. The phase is closed on `main`: plan §5.1 `Done`, SPEC §8 ticked, this handover finished. No pending wiring came from P5 or was for it. The register already gives 0.2.0 as the Release of the six items P5 settles. The folder of Daniel's check is gone.
 
 ### 2026-12-12 (T9)
 
