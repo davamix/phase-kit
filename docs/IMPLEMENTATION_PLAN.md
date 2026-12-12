@@ -141,7 +141,7 @@ The seams the skills read, with what 0.2.0 adds:
 | P3 | Contract 2 | `docs/phases/P3-contract-2/` | 0.2.0 | P1 | Done |
 | P4 | Phases and releases | `docs/phases/P4-phases-and-releases/` | 0.2.0 | P3 | Done |
 | P5 | Starting a project, and kit feedback | `docs/phases/P5-project-start/` | 0.2.0 | P4 | Done |
-| P6 | Release 0.2.0 | `docs/phases/P6-release/` | 0.2.0 | P2, P5 | Spec draft |
+| P6 | Release 0.2.0 | `docs/phases/P6-release/` | 0.2.0 | P2, P5 | In progress |
 
 ```mermaid
 flowchart LR

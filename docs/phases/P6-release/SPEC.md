@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P6, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P2, P5 |
 | **Branch** | `phase/p6-release` |
@@ -16,12 +16,12 @@ Release 0.2.0 is published, with every requirement it adds or changes checked. B
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.10). This phase settles the feedback items `FB-29` (against `TE-6`) and `FB-30` (with `DO-11`).
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.11). This phase settles the feedback items `FB-29` (against `TE-6`) and `FB-30` (with `DO-11`).
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
 | TE-6, its part | Next to each test that caught a bug, the runner shows the first line of its failure, so a timeout stands out from a failed check. | `deliberate_bugs.py` shows it for a `unittest` test with a docstring too (`FB-29`, §4.3.1). P2 did the rest. |
-| DO-11 | The status line of a project's CLAUDE.md says which releases are out and which one is being built, and points to plan §5.1 for the phases' status. It gives no document's status or version, so only `project-init` and `release` write it. | The CLAUDE.md template, `project-init`, `plan-draft` and `release` (§4.3.2, Q3). |
+| DO-11 | The status line of a project's CLAUDE.md says which releases are out, and names the one being built when `project-init` or `release` knows it. It points to plan §5.1 for the phases' status, and for a next release planned later. It gives no document's status or version, so only `project-init` and `release` write it. | The CLAUDE.md template, `project-init`, `plan-draft` and `release` (§4.3.2, Q3). |
 | WF-8 | Phases can run in parallel: package ownership, fakes, pending wiring and worktrees keep them apart, and status changes go straight to `main`. | Tried for the first time: the gates-off run builds two phases at once, in two worktrees (§4.3.6, Q4). |
 | GT-4 | `doc-review` lists everything assumed, and applies the user's review of it like any round. | Tried for the first time, at the end of the gates-off run (§4.3.6). |
 | DS-2 | Each plugin follows semantic versioning, with its own CHANGELOG. `phase-kit`'s releases are tagged `vX.Y.Z`, and a stack kit's `<stack>-kit-vX.Y.Z`. | The plugin's version 0.2.0, its CHANGELOG entry, the tag `v0.2.0` and the GitHub release. |
@@ -71,7 +71,7 @@ From the "For later phases" sections of P1 to P5, all `Done`, plan §5.4, and wh
   - It moves with CONTRACT.md §12's steps, on a `contract-2` branch merged through a pull request (P3 handover).
   - Its kit feedback file has its own form, and `check_docs.py` doesn't check it (P5-D2).
   - **P5's handover is wrong on one point:** it says that project's CLAUDE.md has no `Kit feedback` line. It has one, written by hand: "- **Kit feedback:** this is the first project to test phase-kit, …". Run there on 2026-12-12, this checkout's `check_docs.py` gives 7 errors: the missing section in its four handovers, contract 1 in CLAUDE.md and in the plan, and "CLAUDE.md's Kit feedback line says 'this': use on or off". The move has to give that line its value (P6-D6).
-- **Parallel phases were never tried.** Plan §5.3 counts `WF-8` as tried "as P2 and P3 run in parallel", but P2 started after P3 was closed (plan v0.7, and the commits of 2026-12-11). See Q4.
+- **Parallel phases were never tried.** Until v0.10, the plan counted `WF-8` as tried by P2 and P3, but P2 started after P3 was closed (plan v0.7, and the commits of 2026-12-11). P6 tries it (Q4).
 - **Trying skills in a new session** (P2 to P5, the `try-kit` skill):
   - `claude -p "<prompt>" --plugin-dir <kit> --add-dir <kit> --permission-mode acceptEdits --allowedTools "Bash(git *)" "Bash(gh *)" "Bash(python *)" < /dev/null`, where `<kit>` is `<checkout>/plugins/phase-kit`. Run it in the background.
   - The session can't wait for an answer or leave its folder, and can't run a compound command such as `python …; echo $?`. Its prompt gives every answer and go-ahead, and says where to stop.
@@ -125,7 +125,7 @@ New, on the phase branch:
 
 Changed straight on `main`:
 
-- `docs/SPECIFICATION.md`: v0.11 (§4.3.8), and its Releases row after the release.
+- `docs/SPECIFICATION.md`: v0.12 (§4.3.8), and its Releases row after the release.
 - `docs/FEEDBACK.md`: new items, if the runs find any, and its Status row after the release.
 - `CLAUDE.md`'s status line, after the release.
 
@@ -282,7 +282,7 @@ The project follows contract 1, has four `Done` phases and release 1.0.0, and ha
 
 #### 4.3.8 The specification at 0.2.0 (`W-2`)
 
-Version v0.11, with `doc-review`'s rules, from a worktree on `origin/main`, once the runs' fixes are done. This task reads the specification itself. It changes:
+Version v0.12, with `doc-review`'s rules, from a worktree on `origin/main`, once the runs' fixes are done. This task reads the specification itself. It changes:
 
 - **§2:** "Planned for 0.2.0" becomes "In 0.2.0".
 - **§3:** the scripts' tests run on Windows and Linux in CI.
@@ -333,7 +333,7 @@ A8 and A9 come after the merge. Their subsections say so until then, and are fil
 
 - No new script, dependency or permission in the kit (plan §3).
 - **The tag and the GitHub release are public,** and wait for Daniel's go-ahead, whatever the gates (`GT-3`). The notes and ACCEPTANCE.md hold results and conditions only: no personal data, no path with a user's name, no account details.
-- **The two run repositories are private** and hold invented data. Claude creates one and a session creates the other, with the go-ahead of Q1. The sessions push, merge, tag and publish only there, and file no issue anywhere. `--allowedTools "Bash(gh *)"` would let a session reach any repository of the account, so each prompt names the only one it may change, and Claude checks afterwards that no other changed.
+- **The two run repositories are private** and hold invented data. Claude creates one and a session creates the other, with Daniel's go-ahead (Q1). The sessions push, merge, tag and publish only there, and file no issue anywhere. `--allowedTools "Bash(gh *)"` would let a session reach any repository of the account, so each prompt names the only one it may change, and Claude checks afterwards that no other changed.
 - **exam-practice-simulator is Daniel's real project,** and public. Only the `contract-2` branch is pushed there, after he has seen the rows. He merges.
 - **The user level,** `~/.claude/CLAUDE.md`, isn't written by any session of the runs.
 - Nothing is deleted on GitHub without Daniel's go-ahead.
@@ -366,7 +366,7 @@ Each is a check of ACCEPTANCE.md, with the same ID.
 - **A4 (Claude, before the pull request)** The gates-off run (§4.3.6), up to its release: each session shows what its row says, with P2 and P3 built at the same time.
 - **A5 (Claude, before the pull request)** The assumptions of that run are listed and reviewed (off-6).
 - **A6 (Claude, before the pull request)** exam-practice-simulator (§4.3.7): the offer without a go-ahead changes nothing; after the move, `check_docs.py` passes there with no error, and its CI passes on the pull request.
-- **A7 (Claude, before the pull request)** The documents: plugin.json, the CHANGELOG and the README say 0.2.0; the specification is at v0.11 with no mention of `wait_ci.sh` as current; the register gives 0.2.0 to all 30 items, and has every finding of the runs.
+- **A7 (Claude, before the pull request)** The documents: plugin.json, the CHANGELOG and the README say 0.2.0; the specification is at v0.12 with no mention of `wait_ci.sh` as current; the register gives 0.2.0 to all 30 items, and has every finding of the runs.
 - **A8 (Claude, after the merge)** `gh release view v0.2.0` shows the release published, neither a draft nor a pre-release, its tag on the merge commit, or on a later commit of `main` that passed CI.
 - **A9 (User, after the merge)** The upgrade check, in VS Code, in a folder not switched to `phase-kit-dev`: `/plugins`, refresh the `phase-kit` marketplace, update the plugin to 0.2.0, then in a new session type `/phase-kit` and see the nine skills listed. Then merge exam-practice-simulator's pull request and, in a new session there, ask "Which phases can start?" with `/phase-kit:phase-start`. Expected: no stop about the contract.
 
@@ -384,7 +384,7 @@ In order. Each task takes one working session or less. Nothing needs measuring f
 | T6 | The gates-off run, off-1 to off-3, the two parallel phases included (§4.3.6). |
 | T7 | off-4 to off-6: its release, and the review of the assumptions. |
 | T8 | exam-practice-simulator's move, up to its pull request (§4.3.7). |
-| T9 | The findings of the runs: the fixes Q6 allows, each tried again, and the rest in the feedback register. Then specification v0.11 (§4.3.8). |
+| T9 | The findings of the runs: the fixes Q6 allows, each tried again, and the rest in the feedback register. Then specification v0.12 (§4.3.8). |
 | T10 | ACCEPTANCE.md (§4.3.9), and the CHANGELOG entry's final text and date. |
 | T11 | The handover: P6's draft updated and marked ready, with one CI run on its last commit. |
 
@@ -416,20 +416,21 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | Where do the two runs live? The try repository already holds Plant Water, and `project-init` has to be tried creating a repository and pushing to an empty one. | In two new private repositories on Daniel's account, `davamix/shelf-life-on`, which `project-init` creates, and `davamix/shelf-life-off`, which Claude creates empty. Agreeing this SPEC is the go-ahead to create them, and to push, merge, tag and publish in them. They stay until Daniel deletes them. |
-| Q2 | How much of the gates-on run does Daniel drive himself? The plan says he runs the acceptance on his PC, and only a person sees the real questions and stops. | One part, A3: from P1's merge to P2's start, in VS Code, about half an hour. It has the stops no session can show: `pr`, `skills`, and `phase-spec` before and after the documents. P5's check already showed him `project-init`'s round. The other way, the whole run by hand, would take him several hours. |
-| Q3 | `DO-11` says the status line names the release being built, and that only `project-init` and `release` write it. Once 1.0.0 is out, `plan-draft` plans the next release later, so neither of those two skills can name it. What does the line say then? | It lists the releases that are out, and says that the next one, if one is being built, is in plan §5.1 (§4.2). It is never wrong, and no skill has to keep it current. The other way: `plan-draft` names the release when it adds its phases. Either answer goes into `DO-11` first, with `doc-review`. |
-| Q4 | Plan §5.3 counts `WF-8`, parallel phases, as tried by P2 and P3, but they ran one after the other. Does P6 try it? | Yes, in the gates-off run, where two small phases are built at once in two worktrees (§4.3.6). The plan is corrected first, as v0.10: §5.3's row on `WF-8`, and §2.1's list of templates, which lacks the kit feedback file's. |
-| Q5 | When is exam-practice-simulator's pull request merged? After it, that project needs kit 0.2.0: the installed 0.1.0 would stop there. | After the release, once Daniel has updated his installed kit, as part of A9. P6's own pull request needs it only open and green. P6 is closed once it is merged. |
-| Q6 | Which of the faults the runs find are fixed in 0.2.0? | Those that stop the lifecycle, give a wrong result or break a requirement of §4.2's table: fixed on P6's branch, after asking Daniel (the `deviation` gate is on), and tried again. Every other finding goes into the feedback register as the next `FB-n`, for a later release. Daniel decides each one. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | Where do the two runs live? The try repository already holds Plant Water, and `project-init` has to be tried creating a repository and pushing to an empty one. | In two new private repositories on Daniel's account, `davamix/shelf-life-on`, which `project-init` creates, and `davamix/shelf-life-off`, which Claude creates empty. Daniel gave the go-ahead in this review to create them, and to push, merge, tag and publish in them. They stay until Daniel deletes them. |
+| Q2 | How much of the gates-on run does Daniel drive himself? The plan says he runs the acceptance on his PC, and only a person sees the real questions and stops. | One part, A3: from P1's merge to P2's start, in VS Code, about half an hour. It has the stops no session can show: `pr`, `skills`, and `phase-spec` before and after the documents. P5's check already showed him `project-init`'s round. The other way, the whole run by hand, would take him several hours. |
+| Q3 | `DO-11` says the status line names the release being built, and that only `project-init` and `release` write it. Once 1.0.0 is out, `plan-draft` plans the next release later, so neither of those two skills can name it. What does the line say then? | It lists the releases that are out, and says that the next one, if one is being built, is in plan §5.1 (§4.2). It is never wrong, and no skill has to keep it current. Specification v0.11 says so in `DO-11`. |
+| Q4 | Plan §5.3 counts `WF-8`, parallel phases, as tried by P2 and P3, but they ran one after the other. Does P6 try it? | Yes, in the gates-off run, where two small phases are built at once in two worktrees (§4.3.6). Plan v0.10 says so: §5.2, §5.3's row on `WF-8` and PQ-3; its §2.1 now lists the kit feedback file's template. |
+| Q5 | When is exam-practice-simulator's pull request merged? After it, that project needs kit 0.2.0: the installed 0.1.0 would stop there. | After the release, once Daniel has updated his installed kit, as part of A9. P6's own pull request needs it only open and green. P6 is closed once it is merged. |
+| Q6 | Which of the faults the runs find are fixed in 0.2.0? | Those that stop the lifecycle, give a wrong result or break a requirement of §4.2's table: fixed on P6's branch, after asking Daniel (the `deviation` gate is on), and tried again. Every other finding goes into the feedback register as the next `FB-n`, for a later release. Daniel decides each one. |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-12 | Review: agreed, Ready. Q1 to Q6 answered as drafted, with Daniel's go-ahead for the two private repositories (Q1). Quotes specification v0.11, whose `DO-11` records Q3; plan v0.10 records Q4 and Q5. `W-2`'s specification version becomes v0.12. |
 | 0.1 | 2026-12-12 | First draft |

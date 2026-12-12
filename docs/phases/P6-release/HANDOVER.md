@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
 | **Last session** | 2026-12-12 |
 
@@ -31,12 +31,11 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-Not started. SPEC.md v0.1 is a draft, waiting for its review: six open questions, Q1 to Q6. P1 to P5 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
+Not started. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. Review SPEC.md: answer Q1 to Q6. Q3's answer goes into the specification first (`DO-11`), and Q4's into the plan (v0.10).
-2. Once SPEC.md is `Ready`, start the phase with `phase-start` in the main checkout, and run T1: `unittest_exception` in `deliberate_bugs.py`, its tests and its deliberate bugs, with the draft pull request opened first.
+1. Start the phase with `phase-start` in the main checkout, and run T1: `unittest_exception` in `deliberate_bugs.py`, its tests and its deliberate bugs, with the draft pull request opened first.
 
 ## Tasks
 
@@ -88,6 +87,10 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-12 (review)
+
+- Done: Daniel agreed the SPEC, with Q1 to Q6 answered as drafted. Specification v0.11 records Q3 in `DO-11`, and plan v0.10 records Q4 and Q5. SPEC.md v0.2 is `Ready`.
 
 ### 2026-12-12
 
