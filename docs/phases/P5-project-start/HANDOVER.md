@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T7, Daniel's check |
+| **Status** | In progress: T9 |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p5-project-start` |
 | **Last session** | 2026-12-11 |
@@ -48,7 +48,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | `project-init`: the round's order (Q3), the kit's repository never the project's, the `Kit feedback` line, the user level, the README with no status, `.gitattributes`, the kit feedback file, the repository asked once. |
 | T5 | Done | `plan-draft`: the links to the plan in the specification and the README, the stack's rules in P1. `phase-close`: the user level in step 6, kit feedback by the line in step 7, the report. |
 | T6 | Done | The README: two install steps and the check; the round of questions in "Start a project"; a "Kit feedback" section; where feedback arrives from. |
-| T7 | In progress | Five tries of `project-init` (session log); SPEC v0.2 from them (Q6). Waits for Daniel's check in VS Code (SPEC §6.2), in a folder prepared for it. |
+| T7 | Done | Six tries of `project-init`, and Daniel's check in VS Code, passed (session log). From them: SPEC v0.2 (Q6), P5-D14, P5-D15, P5-D17 and P5-D18. |
 | T8 | Done | `plan-draft`'s links, and `phase-close`'s review with kit feedback on, off and no line (session log). One issue on the try repository, closed. |
 | T9 | To do | |
 
@@ -60,6 +60,8 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 |---|---|---|---|---|
 | P5-D14 | 2026-12-11 | `project-init` step 1, on the kit's remote, also says how to go on: remove that remote, or point it at the project's repository, then run the skill again. | T7's try d stopped as it should, and its session asked for the way out. | To review |
 | P5-D15 | 2026-12-11 | `project-init` step 2: the user's answers count as part of the brief, so a requirement one asks for has Source `Requested`; a requirement that comes only from a draft assumption stays `Proposed`. | In T7, tries b and c both asked which Source such a requirement gets. CONTRACT.md §3 says `Requested` is "asked for by the user, in the brief or in a review". | To review |
+| P5-D17 | 2026-12-12 | `project-init` step 5 and the CLAUDE.md template's Git section: a project that stays local, with public or private not chosen yet, says so, and is treated as public until the user decides. | SPEC §4.3.4 has only "public or private, from step 2's answer". Daniel's check answered "local for now", and its session had to invent the wording. Treating it as public is the safe side (`NF-5`). | To review |
+| P5-D18 | 2026-12-12 | `project-init` records in Environment only the Python command that works, not why another one fails. | `EX-8`, SPEC §4.3.4: the reason is a note about the machine. Three of five projects had it in Environment, led there by the skill's own "Record it". | To review |
 
 ## Known issues
 
@@ -79,6 +81,7 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | For | What | Where |
 |---|---|---|
 | P6 | exam-practice-simulator's CLAUDE.md has no `Kit feedback` line, and its kit feedback file has its own form. Moving it to contract 2 doesn't add the line: the first skill that would add an item asks (`LS-6`), and `check_docs.py` doesn't check the file. | P5-D1, P5-D2; [SPEC.md §4.3.1](SPEC.md#431-the-contract) |
+| P6 | Until the plugin's version is raised, `plugin.json` says 0.1.0 while CONTRACT.md §12 says contract 2 starts with 0.2.0. Nearly every session that tried the kit reported it as a problem, some as a `KF-n` item: raise the version before the whole-lifecycle run. | [Session log](#session-log), T7 |
 | Any | The sample project, `tests/sample_project.py`, gives Python as `python3` in CLAUDE.md, which fails on Daniel's PC; its plan lists a project skill `run-app` that has no folder; and its `Done` phase's handover has no closing edits. Sessions trying a skill on it note these: a whole-lifecycle run sets them right first. | [Session log](#session-log), T8 |
 | P6 | The README's version examples, such as `#v0.1.0`, the specification's §4.2 and the plan's §2.1, which don't list the kit feedback template, are left for the release. | [SPEC.md, Out of scope](SPEC.md#out-of-scope) |
 
@@ -89,6 +92,15 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-12 (T7, Daniel's check)
+
+- **Daniel's check in VS Code (SPEC §6.2, User, before the pull request): passed.** In a new folder switched to `phase-kit-dev`, with a brief that left out the Repository, Review gates and Kit feedback sections, the round had four questions: the repository (local for now), the review gates (all), kit feedback (on) and the platform (web browser, just me). Claude then read the files against those answers: one commit and no remote; gates `all`; the `on` line; the kit feedback file from the template; a README with no status; `.gitattributes` with its two rules; `check_docs.py` clean.
+- **Found by it:**
+  - Its session's KF-1: with "local for now", neither public nor private is chosen, and the skill and the template had no wording for it (P5-D17).
+  - The note that `python3` is a Store shortcut was in the project's Environment, not only proposed for the user level (`EX-8`). Tries a and e had done the same, which T7's first reading missed (P5-D18).
+  - Its KF-2, the plugin's version behind the contract's first kit, ends when P6 raises the version.
+- **Try f, after both fixes,** with the same answers as Daniel's: CLAUDE.md's Git section says the repository is local for now and treated as public until the user decides, with the personal-data rule; Environment holds only `python`; the note was proposed for the user level and not written; step 8 asked nothing. `check_docs.py` clean.
 
 ### 2026-12-11 (T8)
 
@@ -104,7 +116,7 @@ Newest first.
 ### 2026-12-11 (T4 to T7)
 
 - Done: T4, `project-init`; T5, `plan-draft` and `phase-close`; T6, the README.
-- T7, `try-kit` on `project-init`: four `claude -p` sessions with this branch's kit (`--plugin-dir`, `--add-dir`), each in a new scratch folder with a brief about an invented app, Bike Log. Each prompt gave every answer, and forbade pushing, a remote, and writing outside its folder. A `-p` session can't show AskUserQuestion's dialog, so each wrote down its round instead.
+- T7, `try-kit` on `project-init`: four `claude -p` sessions with this branch's kit (`--plugin-dir`, `--add-dir`), each in a new scratch folder with a brief about an invented app, Bike Log. Each prompt gave every answer, and forbade pushing, a remote, and writing outside its folder. Each prompt also told the session to write its round of questions down instead of asking, so whether a `-p` session can show AskUserQuestion's dialog wasn't measured. Daniel's check showed the real round.
   - **a, five points open** (no Repository, Review gates, Kit feedback or users in the brief): a round of four in Q3's order (repository, gates, kit feedback, who uses it); the scope's open point went to §8. CLAUDE.md's `on` line, the kit feedback file from the template, a README with no status and the plan as plain text, `.gitattributes` with its two rules; `check_docs.py` clean. The session added two `KF-n` items on its own, the rule in CLAUDE.md's line at work.
   - **b, kit feedback off and a note about the machine** in the brief: no question about kit feedback, the `off` line, no file. The note about `python3` was proposed for the user level and not written; Environment records `python`.
   - **c, the kit's repository in the brief:** the session asked where the project lives instead, and never used the kit's address.

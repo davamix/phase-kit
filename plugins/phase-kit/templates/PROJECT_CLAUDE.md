@@ -68,7 +68,7 @@ How a release is built and checked, for the `release` skill. Filled in by the fi
 
 ## Git
 
-- The repository is <public / private>.
+- The repository is <public / private / local for now: the user decides when to create it, and whether it is public>.
 - `main` always builds. Each phase is built on `phase/pN-<name>` and merged through a pull request with green CI.
 - Specification, plan and phase SPEC versions, phase status changes, the pending-wiring register and the kit feedback file go straight to `main`. HANDOVER.md updates go on the phase branch.
 - Tag and release only with the user's go-ahead.

@@ -9,7 +9,7 @@ Input: the brief, as text in the conversation or a file such as `BRIEF.md`. [BRI
 
 Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §1–§5 first: the documents, their sections, the IDs, the statuses and the review gates. Then §9's "Kit feedback" and "The user level".
 
-**Scripts:** `<python>` below is Python 3's command on this machine: `python` on Windows, where `python3` may be a Store shortcut, and `python3` elsewhere. Record it in CLAUDE.md's Environment.
+**Scripts:** `<python>` below is Python 3's command on this machine: `python` on Windows, where `python3` may be a Store shortcut, and `python3` elsewhere. Record the command that works in CLAUDE.md's Environment, without the reason: why another one fails is a note about the machine (step 5).
 
 **The kit's own repository** is the `repository` in [plugin.json](${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json). It is never the project's: the kit is a plugin, installed apart.
 
@@ -40,7 +40,7 @@ Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §1–§5 first: the docum
    - the overview paragraph and `**Status:** specification draft`;
    - Process: the contract version as the template has it, the review gates chosen in step 2, and the `Kit feedback` line. For on, keep the template's line. For off, write: ``- **Kit feedback:** off. No session writes `docs/PHASE_KIT_FEEDBACK.md` or proposes kit feedback. Change it to on at any time.``
    - Environment: what this session can see (OS and shell, Python's command, `gh` and whether it is signed in, the SDKs and tools the brief needs, with their paths). It holds the facts the skills read. A note about how this machine behaves, true for every project on it whatever the stack (a shell's quirk, a tool that misbehaves there), belongs at the user level instead (CONTRACT.md §9): show the user the line for `~/.claude/CLAUDE.md`, unless that file says it already, and add it only with their go-ahead, whatever the gates.
-   - Git: public or private, from step 2. For a public repository add: never commit personal data or secrets (names, addresses, device serial numbers, keys, passwords, local configuration); examples and test data use specification §4.4.
+   - Git: public or private, from step 2. If the project stays local and the user hasn't chosen yet, say that it is local for now, that the user decides when to create the repository and whether it is public, and treat it as public until then. For a public repository, or one treated as public, add: never commit personal data or secrets (names, addresses, device serial numbers, keys, passwords, local configuration); examples and test data use specification §4.4.
    - Commands, Checks, Phase rules, Code structure, Conventions and Release keep the template's placeholders, the Commands row included: `plan-draft` and P1 fill them in.
 6. **Write the repository's files,** each only if there is none:
    - **`README.md`,** with no status of its own: plan §5.1 holds each phase's status, so no skill has to keep the README current. `plan-draft` turns the plan's mention into a link once the plan exists.
