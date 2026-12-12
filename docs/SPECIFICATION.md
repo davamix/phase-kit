@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.10, agreed |
+| **Status** | v0.11, agreed |
 | **Last updated** | 2026-12-12 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
 
@@ -270,7 +270,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | DO-8 | The specification template names the plan as plain text; `plan-draft` turns it into a link once the plan exists. | Agreed | — |
 | DO-9 | The handover's prompt describes each gate it mentions as a condition ("if the `deviation` gate is on"), never as if it were on. | Agreed | — |
 | DO-10 | `project-init` writes a `.gitattributes` that keeps line endings stable without choosing them for a stack: `* text=auto` and `*.sh text eol=lf`. P1, or a stack kit, adds the stack's rules. | Agreed | — |
-| DO-11 | The status line of a project's CLAUDE.md says which releases are out and which one is being built, and points to plan §5.1 for the phases' status. It gives no document's status or version, so only `project-init` and `release` write it. | Agreed | — |
+| DO-11 | The status line of a project's CLAUDE.md says which releases are out, and names the one being built when `project-init` or `release` knows it. It points to plan §5.1 for the phases' status, and for a next release planned later. It gives no document's status or version, so only `project-init` and `release` write it. | Agreed | — |
 
 ### 5.3 Workflow skills
 
@@ -452,6 +452,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.11 | 2026-12-12 | From the P6 spec review (P6 Q3): `DO-11` says how CLAUDE.md's status line treats a release planned after `release` last wrote it. The line points to plan §5.1 for it, so it stays true and no other skill has to write it. |
 | 0.10 | 2026-12-12 | From the work on P5, agreed, for 0.2.0: `FB-30` accepted, as `DO-11`: CLAUDE.md's status line gives no document's status, so it can't go out of date between releases. `FB-29` accepted too, with no new requirement: it is a fault against `TE-6`. |
 | 0.9 | 2026-12-11 | From the P4 spec review (P4 Q1): `WF-12` says what "agreed without changes" means. Questions answered as their draft assumptions move to the SPEC's answered table, and the version stays; any other change raises it. |
 | 0.8 | 2026-12-11 | From the work on P3, agreed, for 0.2.0: `FB-28` accepted, as `TE-13`: a blank line that ends a bugs file's block isn't part of the bug's text. |
