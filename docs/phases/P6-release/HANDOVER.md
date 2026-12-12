@@ -31,12 +31,11 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-In progress: T1 to T4 are done, and Daniel's part of the gates-on run, A3, comes next. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
+In progress: T1 to T4 are done, and Daniel's part of the gates-on run, A3, passed. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. Daniel's A3 (SPEC §6.2), in VS Code, in `F:\Development\shelf-life-on`: ask for its result if it isn't in the session log.
-2. T5: on-5, Shelf Life's P2 to its pull request, then on-6, its release and close (SPEC §4.3.5).
+1. T5: on-5, Shelf Life's P2 to its pull request, then on-6, its release and close (SPEC §4.3.5).
 
 ## Tasks
 
@@ -47,8 +46,8 @@ The task IDs come from SPEC.md §7.
 | T1 | Done | `unittest_exception` finds the traceback after a test's description; two new tests; 6 deliberate bugs, all caught (session log). Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) opened by `phase-start`. |
 | T2 | Done | The status line names releases only: the template, `project-init` step 5, `plan-draft` step 13, `release` step 8, and the sample project. The runs (T4 to T7) try the three skills. |
 | T3 | Done | Version 0.2.0; the CHANGELOG entry, marked "not released yet" until T10; the README's tag example and "Update it". |
-| T4 | Done | The gates-on run, on-1 to on-4 (session log). Shelf Life's P1 is built; its pull request [#1](https://github.com/davamix/shelf-life-on/pull/1) waits for Daniel's A3. |
-| T5 | To do | Needs Daniel's A3 first. `../shelf-life-on` is switched to `phase-kit-dev` for it. |
+| T4 | Done | The gates-on run, on-1 to on-4 (session log). Shelf Life's P1 is built; its pull request [#1](https://github.com/davamix/shelf-life-on/pull/1) was merged by Daniel in A3. |
+| T5 | In progress | Daniel's A3 passed (session log). on-5 is Shelf Life's P2; its check A4, the names in a Windows Terminal window, is Daniel's own (that SPEC's Q2). |
 | T6 | To do | |
 | T7 | To do | |
 | T8 | To do | Daniel sees the rows before the commit |
@@ -85,6 +84,11 @@ Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item 
 | F14 | on-4 KF-14 | After the review, the handover on `main` still says that the SPEC waits for its review: no skill updates it there. |
 | F15 | on-4 KF-15 | The skills' compound commands (`&&`) and worktrees beside the repository don't fit a session limited to one command at a time and to its folder. It comes from how the runs are made, not from a user's session. |
 | F16 | on-4 KF-16 | `deliberate_bugs.py` prints its results only to the console, so a long run's can be cut off; the logs per bug stay. |
+| F17 | A3 KF-17 | No rule for a user's check made another way than the SPEC says, and accepted: `handover` knows only made, or not made yet. |
+| F18 | A3 KF-18 | `phase-close` doesn't update the handover's "How to verify", which can still name the phase branch or the emptied "Next steps". |
+| F19 | A3 KF-19 | `release` step 3 puts the version in the artifact's name, even when a requirement fixes that name. |
+| F20 | A3 KF-20 | A release's last phase reads only its own documents, but its acceptance record needs every requirement of the release and the earlier phases' tests. `phase-docs` doesn't say to put that list in the SPEC. Both SPECs written for a last phase so far, Shelf Life's P2 and this P6, added it by hand. |
+| F21 | A3 KF-21 | "Measure first" names one time to measure, the phase's first tasks. What takes minutes can be measured while the SPEC is written. |
 
 ## Pending wiring
 
@@ -131,6 +135,12 @@ Newest first.
     - **`handover` stopped for the user's check** before the pull request, and left it a draft. Claude made that check in Daniel's place, with the session's commands, reading captured output and not a terminal window; the session recorded it that way.
     - **The usage limit** ended the next turn in the middle of `handover`, with its edits not committed. Resumed with `-c` after the reset, it finished: the handover pushed, then #1 updated and marked ready; one CI run on its last commit, `94eaa37`, from the push; full links, checked; it stopped at `pr`.
     - Findings F13 to F16. It also proposed a note for the user level: the Edit and Write tools turn a typed `\u` escape into its character.
+- **A3, Daniel's part of the gates-on run (User, before the pull request): passed,** in VS Code, in `F:\Development\shelf-life-on`, on 2026-12-12.
+  1. The pull request's links opened the right documents, and he merged it, `05c72d9`.
+  2. "PR is merged, close P1": the phase closed on `main` (`8beb173`), seven rows in "For later phases", no new wiring. It proposed three small changes and offered the kit feedback items as issues, and waited. No document of P2 was written.
+  3. "Write P2's documents": SPEC v0.1 with two questions, then it stopped.
+  4. "Agreed, start P2. Stop after phase-start. Don't file the feedback items.": one commit on `main`, `28d2911`, holds `Ready` and `In progress`. **The SPEC went to v0.2,** where SPEC §6.2 here expected it to keep its version: Q1's answer corrected plan decision D-14 (plan v0.3), which that SPEC quotes, so `WF-12` raises it. on-4 showed the other half, a SPEC agreed with nothing to change.
+  - Claude checked the commits and files afterwards; `check_docs.py` clean; no issue was filed. Findings F17 to F21.
 - The 76 tests pass on Daniel's PC from Git Bash and from PowerShell, with Python 3.12.
 
 ### 2026-12-12 (review)
