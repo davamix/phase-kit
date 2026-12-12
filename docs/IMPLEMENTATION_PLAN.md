@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.9, agreed |
+| **Status** | v0.10, agreed |
 | **Last updated** | 2026-12-12 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.10 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.11 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -72,6 +72,7 @@ plugins/phase-kit/                  the core kit: everything a user installs
 ├── .claude-plugin/plugin.json
 ├── CONTRACT.md
 ├── templates/                      BRIEF, PROJECT_CLAUDE, SPECIFICATION, IMPLEMENTATION_PLAN,
+│   │                               PHASE_KIT_FEEDBACK
 │   └── phase/                      SPEC, HANDOVER, ACCEPTANCE
 ├── skills/<name>/SKILL.md          nine skills
 └── scripts/                        check_docs.py, deliberate_bugs.py, wait_ci.py (from P2)
@@ -233,8 +234,8 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 - **Covers:** `KD-2`, `KD-3`, `DS-2`, `WF-8` and `GT-4` as tried, `DO-11`, part of `TE-6`, and the acceptance of every requirement 0.2.0 adds or changes. Settles `FB-29` and `FB-30`.
 - **Scope:**
   - First, the two fixes from P5, before the lifecycle is tried: `deliberate_bugs.py` shows the first line of a `unittest` failure when the test has a docstring (`FB-29`), with its test; the CLAUDE.md template, `project-init`, `plan-draft` and `release` follow `DO-11` (`FB-30`).
-  - The whole lifecycle on a scratch project with the kit being built, on Daniel's PC, with the gates on and then off, and the assumptions listed (`GT-4`).
-  - exam-practice-simulator moved to contract 2 (PQ-1).
+  - The whole lifecycle on a scratch project with the kit being built, on Daniel's PC, with the gates on and then off, and the assumptions listed (`GT-4`). The run with the gates off builds two phases in parallel, the first try of `WF-8` (P6 Q4).
+  - exam-practice-simulator moved to contract 2 (PQ-1). Its pull request is merged after the release, once 0.2.0 is installed on Daniel's PC (P6 Q5).
   - `ACCEPTANCE.md`; the plugin's version 0.2.0 and CHANGELOG; the register's Release column; the README.
   - The release, in the order `RL-4` sets: pull request, merge, `release`, then `phase-close`.
 - **Done when:** `v0.2.0` is tagged and published, the upgrade check passes in VS Code (User), and the phase is closed.
@@ -256,7 +257,7 @@ Every requirement in the specification is assigned to a phase, to release 0.1.0,
 | `DO-4` | P4 (`DO-9`), P5 (`DO-8`) |
 | `WF-1`, `WF-13`, `DO-7`, `DO-8`, `DO-10`, `DS-1`, `DS-3`, `LS-4`–`LS-6`, `EX-8` | P5 |
 | `DO-11` | P6 |
-| `KD-2`, `KD-3`, `DS-2`, `WF-8`, `GT-4` | P6: the release and the register; `WF-8` as P2 and P3 run in parallel; `GT-4` in the acceptance |
+| `KD-2`, `KD-3`, `DS-2`, `WF-8`, `GT-4` | P6: the release and the register; `WF-8` and `GT-4` in the lifecycle run with the gates off |
 | `RL-3` | No phase: tried when a project plans its second release |
 | `EX-3`–`EX-7` | No phase yet: the first stack kit, when the next Android project starts (Q3) |
 
@@ -299,12 +300,13 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 |---|---|---|
 | PQ-1 | Whether P6 moves exam-practice-simulator to contract 2 | Yes, with Daniel's go-ahead, on a branch of that repository, merged through a pull request there: the first real use of `CT-9`. |
 | PQ-2 | Whether 0.2.0 still supports Python 3.9, past its end of life | Yes: `NF-2` stays, and CI tests 3.9 and the latest. |
-| PQ-3 | Whether P2 and P3 run in parallel | Yes, as the kit's first try of `WF-8`: two sessions, each in its own worktree; P2 merges `main` into its branch once P3 is merged. |
+| PQ-3 | Whether P2 and P3 run in parallel | Yes, as the kit's first try of `WF-8`: two sessions, each in its own worktree; P2 merges `main` into its branch once P3 is merged. As it turned out, P2 started after P3 was closed (v0.7), so P6 makes that first try (P6 Q4). |
 
 ## 9. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.10 | 2026-12-12 | From the P6 spec review (P6 Q3 to Q5), based on specification v0.11: P2 and P3 never ran in parallel, so P6 tries `WF-8`, in the lifecycle run with the gates off (§5.2, §5.3, PQ-3). exam-practice-simulator's pull request is merged after the release. §2.1 lists the kit feedback file's template. |
 | 0.9 | 2026-12-12 | Based on specification v0.10: P6 also covers `DO-11` and part of `TE-6`, and settles `FB-29` and `FB-30`, found in P5, as its first tasks. |
 | 0.8 | 2026-12-11 | Based on specification v0.8: P2 also covers `TE-13` and settles `FB-28`, found in P3's deliberate bugs. |
 | 0.7 | 2026-12-11 | After P3's close, Daniel's decision: P2 starts now, built in the main checkout like P3, and P4 waits for P2 to be done (§5.1, §6.1). P2's branch starts from `main` on contract 2. |
