@@ -31,11 +31,11 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-In progress, no task done yet. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
+In progress: T1 is done. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. Start the phase with `phase-start` in the main checkout, and run T1: `unittest_exception` in `deliberate_bugs.py`, its tests and its deliberate bugs, with the draft pull request opened first.
+1. T2: the status line (`DO-11`) in the CLAUDE.md template, `project-init`, `plan-draft`, `release` and `tests/sample_project.py` (SPEC §4.3.2).
 
 ## Tasks
 
@@ -43,7 +43,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | `unittest_exception` finds the traceback after a test's description; two new tests; 6 deliberate bugs, all caught (session log). Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) opened by `phase-start`. |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |
@@ -87,6 +87,23 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-12 (implementation)
+
+- Done: `phase-start` (P6 `In progress` on `main`, the branch, draft [#6](https://github.com/davamix/phase-kit/pull/6)); T1, `FB-29`.
+- T1's tests, in `ReadingFailures`: `test_unittest_tests_with_a_description` failed before the fix, with "(no message)" for each test. `test_a_unittest_failure_without_its_traceback_takes_no_other_ones` passed already: it keeps the fix from reading on into the next failure.
+- T1's deliberate bugs, with `kit-bugs`: this checkout's runner, `unittest` on `test_deliberate_bugs.py` filtered with `-k unittest`. Caught 6 of 6, exit 0, the script restored.
+
+  | Bug | What it breaks | Caught by |
+  |---|---|---|
+  | B1-old-code | the code before the fix | `test_unittest_tests_with_a_description` |
+  | B2-one-line-only | a description of two lines | `test_unittest_tests_with_a_description` (`LongDescriptionTest`) |
+  | B3-takes-the-next-failures | a failure with no traceback takes the next one's | `test_a_unittest_failure_without_its_traceback_takes_no_other_ones` |
+  | B4-no-end-check | a log that ends after the description | the same (`IndexError`) |
+  | B5-separator-kept | the block starts at the dashed line | both new tests, `test_unittest_for_real` |
+  | B6-always-none | the wrong separator gives up | both new tests, `test_unittest_for_real` |
+
+- The 76 tests pass on Daniel's PC from Git Bash and from PowerShell, with Python 3.12.
 
 ### 2026-12-12 (review)
 

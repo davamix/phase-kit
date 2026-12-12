@@ -262,9 +262,15 @@ def report_failures(paths):
 
 
 def unittest_exception(lines, start):
-    """The exception line that ends the traceback of a unittest failure, whose block starts at lines[start]."""
-    if start < len(lines) and UNITTEST_SEPARATOR.match(lines[start]):
+    """The exception line that ends the traceback of a unittest failure, whose "FAIL:" or "ERROR:" line comes just
+    before lines[start]."""
+    # A dashed line starts the traceback. The test's description, such as its docstring's first line, can come before
+    # it (FB-29). A line of equals signs first is the next failure's: this one has no traceback.
+    while start < len(lines) and not UNITTEST_SEPARATOR.match(lines[start]):
         start += 1
+    if start == len(lines) or lines[start].startswith("="):
+        return None
+    start += 1
     block = []
     for line in lines[start:]:
         if UNITTEST_SEPARATOR.match(line):
