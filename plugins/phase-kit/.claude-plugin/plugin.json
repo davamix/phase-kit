@@ -1,7 +1,7 @@
 {
   "name": "phase-kit",
   "displayName": "Phase Kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Build a project with Claude in reviewed phases: a specification, an implementation plan, one SPEC and HANDOVER per phase, review gates you can turn off, and the skills that run it all from the first brief to the release.",
   "author": {
     "name": "davamix",
