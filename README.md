@@ -37,7 +37,7 @@ The repository is a plugin marketplace. Installing the kit takes two steps: add 
 
 In VS Code you can also type `/plugins`, add `davamix/phase-kit` on the **Marketplaces** tab, then install **phase-kit** from the **Plugins** tab. Choose a scope:
 
-- **Install for you**: in every project on this machine. Projects that have their own copies of these skills (workout-timer, pills-reminder) should turn it off for themselves: `claude plugin disable phase-kit@phase-kit --scope local` in each.
+- **Install for you**: in every project on this machine. Projects that have their own copies of these skills should turn it off for themselves: `claude plugin disable phase-kit@phase-kit --scope local` in each.
 - **Install for this project**: recorded in the project's `.claude/settings.json`, so the repository says it uses the kit.
 
 To stay on one version, add the marketplace with a tag: `/plugin marketplace add davamix/phase-kit#v0.1.0`.
