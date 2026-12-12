@@ -31,11 +31,11 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-In progress: T1 to T4 are done, and Daniel's part of the gates-on run, A3, passed. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
+In progress: T1 to T5 are done. The gates-on run is complete, with Daniel's part (A2 and A3 pass), and the gates-off run is under way. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. T5: on-5 waits for Daniel's look at the names in Windows Terminal (that SPEC's A4; resume it with `claude -c` in `../shelf-life-on`); then its pull request and on-6, its release and close (SPEC §4.3.5).
+1. T6: off-1, from the brief to P1's close and the documents of P2 and P3; then off-2 and off-3, those two phases at the same time (SPEC §4.3.6).
 
 ## Tasks
 
@@ -47,8 +47,8 @@ The task IDs come from SPEC.md §7.
 | T2 | Done | The status line names releases only: the template, `project-init` step 5, `plan-draft` step 13, `release` step 8, and the sample project. The runs (T4 to T7) try the three skills. |
 | T3 | Done | Version 0.2.0; the CHANGELOG entry, marked "not released yet" until T10; the README's tag example and "Update it". |
 | T4 | Done | The gates-on run, on-1 to on-4 (session log). Shelf Life's P1 is built; its pull request [#1](https://github.com/davamix/shelf-life-on/pull/1) was merged by Daniel in A3. |
-| T5 | In progress | Daniel's A3 passed (session log). on-5 is Shelf Life's P2; its check A4, the names in a Windows Terminal window, is Daniel's own (that SPEC's Q2). |
-| T6 | To do | |
+| T5 | Done | Daniel's A3 passed; on-5 and on-6 done (session log). Shelf Life [1.0.0](https://github.com/davamix/shelf-life-on/releases/tag/v1.0.0) is published in its private repository, and its P2 is closed: A2 passes. |
+| T6 | In progress | The gates-off run, in `../shelf-life-off`. |
 | T7 | To do | |
 | T8 | To do | Daniel sees the rows before the commit |
 | T9 | To do | |
@@ -92,6 +92,10 @@ Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item 
 | F22 | on-5 KF-22 | With the `skills` gate on, `phase-close` keeps its proposals only in the conversation, so a later session asked to make them has to rebuild them. |
 | F23 | on-5 KF-23 | A SPEC's measured result doesn't say how it was observed. Shelf Life's P2 held a wrong one that way, found in its T3. |
 | F24 | on-5 KF-24 | The acceptance record's template has no result for a check still to come, such as the user's or one after the merge, and no place for a discarded requirement's ID. |
+| F25 | on-6 KF-25 | `release` doesn't say where the results of the checks after the merge go: the acceptance record isn't named in step 8. |
+| F26 | on-6 KF-26 | `phase-close` doesn't say what happens to a decision still `To review` once the pull request is merged. |
+| F27 | on-6 KF-27 | `release` step 6 doesn't check which commit the tag is on, or that the published notes are the agreed ones. `gh release view` gives `targetCommitish: main` whatever the tag's commit. |
+| F28 | on-6 KF-28 | `phase-close` step 8 has no case for the plan's last phase, when no phase can start next. |
 
 ## Pending wiring
 
@@ -147,6 +151,10 @@ Newest first.
 - **T5, on-5, Shelf Life's P2,** started with the prompt of its own handover.
   - **The `deviation` gate stopped it** in T3: output redirected through the README's PowerShell function was garbled, where that SPEC said it was UTF-8. It gave three measured options and changed nothing. Claude answered, as the user, with the one it recommended. By then T1, T2 and T4 were done, 21 deliberate bugs were caught and CI was green. Findings F22 and F23.
   - **After the answer:** SPEC v0.3 on `main` first, merged into the branch, then the README and the acceptance record, its 41 rows taken from that SPEC's own list. The build is the same twice, 19,254 bytes, SHA-256 `1d1ee6e2…fa7fc`. The session stopped at T5 for A4, the names in a Windows Terminal window, which is Daniel's. Finding F24.
+  - **Daniel made A4** on 2026-12-12: "the output on both terminals were the expected text with the correct characters". `handover` then updated the draft #2 and marked it ready, with one CI run on its last commit, `5acbb32`, and stopped at `pr`. Claude read the README for that SPEC's A6 and merged, in Daniel's place.
+  - **on-6, `release` 1.0.0, then `phase-close`,** in two turns. With no go-ahead given, it built the file on `main`, ran its checks, showed the notes and stopped, with no tag and no release. With the go-ahead: the tag `v1.0.0` on the merge commit `9be9b25`, the release with `shelf-life.pyz`, the downloaded file's SHA-256 the same as the notes', the install check, and the record on `main`, `6e19734`. Then `phase-close`: P2 `Done`, both groups of criteria ticked, `W-1` `Done (P2)`. Claude downloaded the file again: same hash, and it prints `shelf-life 1.0.0`. Findings F25 to F28.
+  - **The status line now:** "**Status:** 1.0.0 (2026-12-12) is released. The next release, if one is being built, and each phase's status are in plan §5.1." (`DO-11`).
+- **The gates-on run as a whole (A2): passes.** Each of the six gates stopped a session at least once: `spec` in on-1, `plan` in on-2, `phase-spec` in on-3 and A3, `deviation` in on-5, `pr` in on-4 and on-5, `skills` in A3. No session went on where one should stop, and no issue was filed. `release` was tried with an artifact for the first time (P6-D4).
 - The 76 tests pass on Daniel's PC from Git Bash and from PowerShell, with Python 3.12.
 
 ### 2026-12-12 (review)
