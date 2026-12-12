@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.8, agreed |
-| **Last updated** | 2026-12-11 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.8 |
+| **Status** | v0.9, agreed |
+| **Last updated** | 2026-12-12 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.10 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -230,8 +230,9 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 #### P6 — Release 0.2.0
 
 - **Goal:** 0.2.0 is released, tried end to end on Windows, and the first project built with the kit moves to contract 2.
-- **Covers:** `KD-2`, `KD-3`, `DS-2`, `WF-8` and `GT-4` as tried, and the acceptance of every requirement 0.2.0 adds or changes.
+- **Covers:** `KD-2`, `KD-3`, `DS-2`, `WF-8` and `GT-4` as tried, `DO-11`, part of `TE-6`, and the acceptance of every requirement 0.2.0 adds or changes. Settles `FB-29` and `FB-30`.
 - **Scope:**
+  - First, the two fixes from P5, before the lifecycle is tried: `deliberate_bugs.py` shows the first line of a `unittest` failure when the test has a docstring (`FB-29`), with its test; the CLAUDE.md template, `project-init`, `plan-draft` and `release` follow `DO-11` (`FB-30`).
   - The whole lifecycle on a scratch project with the kit being built, on Daniel's PC, with the gates on and then off, and the assumptions listed (`GT-4`).
   - exam-practice-simulator moved to contract 2 (PQ-1).
   - `ACCEPTANCE.md`; the plugin's version 0.2.0 and CHANGELOG; the register's Release column; the README.
@@ -246,7 +247,7 @@ Every requirement in the specification is assigned to a phase, to release 0.1.0,
 |---|---|
 | `CT-1`–`CT-7`, `DO-1`, `DO-3`, `DO-5`, `DO-6`, `WF-2`, `WF-3`, `WF-5`, `GT-2`, `GT-3`, `TE-1`, `RL-1`, `LS-1`, `LS-3`, `EX-1`, `EX-2`, `NF-2`, `NF-3`, `NF-5`–`NF-7` | 0.1.0, built before this plan. P1's tests cover the scripts' part of them. |
 | `NF-4`, `NF-8`, `KD-1` | P1 |
-| `TE-2`–`TE-13`, `NF-1` | P2 |
+| `TE-2`–`TE-13`, `NF-1` | P2; `TE-6` also P6 (`FB-29`) |
 | `CT-8`, `CT-9`, `WF-11`, `WF-16`, `DO-2`, `LS-2` | P3 |
 | `WF-4` | P3 (`WF-16`), P4 (`WF-12`, `RL-5`) |
 | `WF-6` | P2 (the CI wait), P4 (links, manual checks, one CI run) |
@@ -254,6 +255,7 @@ Every requirement in the specification is assigned to a phase, to release 0.1.0,
 | `WF-9`, `WF-10`, `WF-12`, `WF-14`, `WF-15`, `WF-17`, `RL-2`, `RL-4`–`RL-6`, `GT-1`, `GT-5`, `DO-9` | P4 |
 | `DO-4` | P4 (`DO-9`), P5 (`DO-8`) |
 | `WF-1`, `WF-13`, `DO-7`, `DO-8`, `DO-10`, `DS-1`, `DS-3`, `LS-4`–`LS-6`, `EX-8` | P5 |
+| `DO-11` | P6 |
 | `KD-2`, `KD-3`, `DS-2`, `WF-8`, `GT-4` | P6: the release and the register; `WF-8` as P2 and P3 run in parallel; `GT-4` in the acceptance |
 | `RL-3` | No phase: tried when a project plans its second release |
 | `EX-3`–`EX-7` | No phase yet: the first stack kit, when the next Android project starts (Q3) |
@@ -303,6 +305,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.9 | 2026-12-12 | Based on specification v0.10: P6 also covers `DO-11` and part of `TE-6`, and settles `FB-29` and `FB-30`, found in P5, as its first tasks. |
 | 0.8 | 2026-12-11 | Based on specification v0.8: P2 also covers `TE-13` and settles `FB-28`, found in P3's deliberate bugs. |
 | 0.7 | 2026-12-11 | After P3's close, Daniel's decision: P2 starts now, built in the main checkout like P3, and P4 waits for P2 to be done (§5.1, §6.1). P2's branch starts from `main` on contract 2. |
 | 0.6 | 2026-12-11 | From the P3 spec review (P3 Q1 to Q3): a project's move to contract 2 is one commit on a `contract-2` branch, merged through a pull request (§2.3); the contract check, in the six skills that change a project's documents, offers the move (P3's scope); P3 is built in the main checkout, which the `phase-kit-dev` junction serves, and P2 in its own worktree (§6.1). |
