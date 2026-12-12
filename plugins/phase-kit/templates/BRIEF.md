@@ -32,8 +32,12 @@ How you'll judge the first release: a scenario you'll try from start to end.
 
 ## Repository
 
-Its name, and whether it is public. Earlier projects to borrow from.
+Where the project will live, and whether it is public: for example, "`my-project` on GitHub, private, to be created with the first commit". Not phase-kit's own repository: the kit is a plugin, installed apart. Earlier projects to borrow from.
 
 ## Review gates
 
 How much you want to review before Claude goes on: every gate (the specification, the plan, each phase's spec, deviations, each pull request, each skills review), or fewer.
+
+## Kit feedback
+
+Whether this project keeps a file of what it finds wrong with phase-kit itself, `docs/PHASE_KIT_FEEDBACK.md`, so the kit can be fixed. On unless you say no.

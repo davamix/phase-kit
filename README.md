@@ -28,7 +28,7 @@ flowchart LR
 
 ## Install
 
-The repository is a plugin marketplace. In Claude Code, in VS Code or the terminal:
+The repository is a plugin marketplace. Installing the kit takes two steps: add the marketplace, then install the plugin from it. In Claude Code, in VS Code or the terminal:
 
 ```text
 /plugin marketplace add davamix/phase-kit
@@ -44,13 +44,15 @@ To stay on one version, add the marketplace with a tag: `/plugin marketplace add
 
 The kit's scripts need Python 3.9 or later and, for pull requests and CI, the GitHub CLI (`gh`) signed in.
 
+**Check it.** Adding the marketplace doesn't install the kit: install **phase-kit** from it too. Then start a new session, type `/phase-kit`, and see the kit's skills listed, such as `/phase-kit:project-init`. In VS Code, if none is listed, restart VS Code.
+
 ## Start a project
 
 1. Create an empty folder or repository, and open it in Claude Code.
 2. Write a brief: paste it in the chat, or save it as `BRIEF.md` from [the brief template](plugins/phase-kit/templates/BRIEF.md). A few paragraphs are enough: what it is, who uses it and where, what the first release must have, and any constraints.
 3. Ask: *"Start a new project with phase-kit from BRIEF.md"*, or run `/phase-kit:project-init`.
 
-Claude asks a few questions, including which review gates you want, then writes specification v0.1 and CLAUDE.md and lists the open questions. Answer them in one message, for example *"Q1: yes. Q3: 10 minutes. XX-7: discard."*. From there:
+Claude asks what the brief leaves open, in one round: where the repository lives, which review gates you want, whether to keep a kit feedback file, and what most changes the scope. Then it writes specification v0.1, CLAUDE.md, a README and a `.gitattributes`, and lists the open questions. Answer them in one message, for example *"Q1: yes. Q3: 10 minutes. XX-7: discard."*. From there:
 
 | When | Say, or run | Skill |
 |---|---|---|
@@ -87,6 +89,10 @@ Some things always stop, whatever the gates: tagging or publishing a release, an
 
 A session's prompt can change the gates for that session only: *"gates for this session: pr"*.
 
+## Kit feedback
+
+A project can keep a file of what it finds wrong with the kit, `docs/PHASE_KIT_FEEDBACK.md`. It is on by default: `project-init` asks, and CLAUDE.md's Process section records your answer as `- **Kit feedback:** on` or `off`. Change that line at any time. With it on, a session adds a problem to the file as soon as it finds it, and `phase-close` offers to file the new items as issues on this repository, only with your go-ahead. With it off, nothing is written or proposed.
+
 ## Check the documents
 
 ```bash
@@ -112,4 +118,4 @@ Load it from a checkout for one session, without installing it:
 claude --plugin-dir ./plugins/phase-kit
 ```
 
-Keep CONTRACT.md, the templates, the skills and `check_docs.py` in step: `check_docs.py --templates` must pass, and `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit` too. Feedback from projects arrives as issues, filed by `phase-close` with your go-ahead.
+Keep CONTRACT.md, the templates, the skills and `check_docs.py` in step: `check_docs.py --templates` must pass, and `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit` too. Feedback from projects arrives from their kit feedback files, and as issues filed by `phase-close` with the user's go-ahead.
