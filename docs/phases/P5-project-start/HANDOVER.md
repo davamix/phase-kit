@@ -15,7 +15,7 @@ Phase done: no prompt needed.
 
 ## Current state
 
-Merged into `main` in pull request [#5](https://github.com/davamix/phase-kit/pull/5) on 2026-12-12, as `8c63a5c`. SPEC.md v0.2; all done criteria pass. The pull request was a draft from T1, which `handover` updated and marked ready (P5-D11). CI's six jobs passed on its last commit, `4c3cf99`, in one run, [48927836045](https://github.com/davamix/phase-kit/actions/runs/48927836045). Daniel merged it with no review comments; his merge is taken as the result of the one check left for the reviewer, the README's Install section. P5-D14, P5-D15, P5-D17 and P5-D18 stay `To review` until he says otherwise.
+Merged into `main` in pull request [#5](https://github.com/davamix/phase-kit/pull/5) on 2026-12-12, as `8c63a5c`. SPEC.md v0.2; all done criteria pass. The pull request was a draft from T1, which `handover` updated and marked ready (P5-D11). CI's six jobs passed on its last commit, `4c3cf99`, in one run, [48927836045](https://github.com/davamix/phase-kit/actions/runs/48927836045). Daniel merged it with no review comments; his merge is taken as the result of the one check left for the reviewer, the README's Install section. He agreed P5-D14, P5-D15, P5-D17 and P5-D18 at the close.
 
 - **The contract** (T1): CONTRACT.md has the kit feedback file and its `KF-n` items, the `Kit feedback` line, and the user level for notes about one machine. Only filing an issue is a stop. The kit feedback file goes straight to `main`. The contract stays at version 2.
 - **The templates** (T2, T7): the `Kit feedback` line, and a project that is local for now, in the CLAUDE.md template; the brief's Repository example and Kit feedback section; the plan named as plain text in the specification; the new `templates/PHASE_KIT_FEEDBACK.md`. `tests/sample_project.py` writes the file.
@@ -50,14 +50,14 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
-| P5-D14 | 2026-12-11 | `project-init` step 1, on the kit's remote, also says how to go on: remove that remote, or point it at the project's repository, then run the skill again. | T7's try d stopped as it should, and its session asked for the way out. | To review |
-| P5-D15 | 2026-12-11 | `project-init` step 2: the user's answers count as part of the brief, so a requirement one asks for has Source `Requested`; a requirement that comes only from a draft assumption stays `Proposed`. | In T7, tries b and c both asked which Source such a requirement gets. CONTRACT.md §3 says `Requested` is "asked for by the user, in the brief or in a review". | To review |
-| P5-D17 | 2026-12-12 | `project-init` step 5 and the CLAUDE.md template's Git section: a project that stays local, with public or private not chosen yet, says so, and is treated as public until the user decides. | SPEC §4.3.4 has only "public or private, from step 2's answer". Daniel's check answered "local for now", and its session had to invent the wording. Treating it as public is the safe side (`NF-5`). | To review |
-| P5-D18 | 2026-12-12 | `project-init` records in Environment only the Python command that works, not why another one fails. | `EX-8`, SPEC §4.3.4: the reason is a note about the machine. Three of five projects had it in Environment, led there by the skill's own "Record it". | To review |
+| P5-D14 | 2026-12-11 | `project-init` step 1, on the kit's remote, also says how to go on: remove that remote, or point it at the project's repository, then run the skill again. | T7's try d stopped as it should, and its session asked for the way out. | Agreed |
+| P5-D15 | 2026-12-11 | `project-init` step 2: the user's answers count as part of the brief, so a requirement one asks for has Source `Requested`; a requirement that comes only from a draft assumption stays `Proposed`. | In T7, tries b and c both asked which Source such a requirement gets. CONTRACT.md §3 says `Requested` is "asked for by the user, in the brief or in a review". | Agreed |
+| P5-D17 | 2026-12-12 | `project-init` step 5 and the CLAUDE.md template's Git section: a project that stays local, with public or private not chosen yet, says so, and is treated as public until the user decides. | SPEC §4.3.4 has only "public or private, from step 2's answer". Daniel's check answered "local for now", and its session had to invent the wording. Treating it as public is the safe side (`NF-5`). | Agreed |
+| P5-D18 | 2026-12-12 | `project-init` records in Environment only the Python command that works, not why another one fails. | `EX-8`, SPEC §4.3.4: the reason is a note about the machine. Three of five projects had it in Environment, led there by the skill's own "Record it". | Agreed |
 
 ## Known issues
 
-- `FB-29`, to triage, on `main` in docs/FEEDBACK.md: `deliberate_bugs.py` shows "(no message)" for a `unittest` test with a docstring, instead of its failure's first line. The catch still counts; read the bug's log for the assertion. Not P5's to fix: the runner is P2's.
+- `FB-29`, in docs/FEEDBACK.md, accepted at the close for 0.2.0, in P6: `deliberate_bugs.py` shows "(no message)" for a `unittest` test with a docstring, instead of its failure's first line. The catch still counts; read the bug's log for the assertion. Not P5's to fix: the runner is P2's.
 
 ## Pending wiring
 
@@ -78,7 +78,7 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | P6 | The README's version examples, such as `#v0.1.0`, the specification's §4.2 and the plan's §2.1, which don't list the kit feedback template, are left for the release. | [SPEC.md, Out of scope](SPEC.md#out-of-scope) |
 | P6 | What 0.2.0 changes for a user, from P5, for the CHANGELOG: an optional kit feedback file, on by default, which sessions add to and `phase-close` reviews, set by CLAUDE.md's `Kit feedback` line, which `check_docs.py` checks; `project-init` asks about it and, once, about the repository, never uses the kit's own, and writes a README with no status and a `.gitattributes`; `plan-draft` links the plan once it exists; notes about one machine are proposed for `~/.claude/CLAUDE.md`; the README's install check. | SPEC §2; P5-D14 to P5-D18 |
 | P6 | Not tried in P5: `project-init` creating the repository with the first commit, or pushing to one that exists; its path with the `spec` gate off; `phase-close`'s kit feedback step right after a real close, and filing on the kit's own repository; a note for the user level that the user accepts. A whole-lifecycle run can cover the first three. | [Session log](#session-log), T7 and T8; [SPEC.md §4.3.8](SPEC.md#438-trying-the-skills) |
-| P6 | `FB-29` waits for Daniel's triage. If it is accepted for 0.2.0, it needs a place: P2, which owns the runner, is `Done`. | [Known issues](#known-issues); docs/FEEDBACK.md |
+| P6 | Daniel accepted `FB-29` (the runner's "(no message)") and `FB-30` (CLAUDE.md's status line goes out of date) for 0.2.0, as P6's first tasks, before the whole-lifecycle run. In `deliberate_bugs.py`, `unittest_exception` stops at the dashed line after a docstring, before the traceback. When it is fixed, the line about it in the `kit-bugs` skill goes. | docs/FEEDBACK.md; [Known issues](#known-issues) |
 | Any | Until `FB-29` is fixed, a deliberate bug caught by a `unittest` test that has a docstring shows "(no message)": read its log, `<out>/<ID>.log`, for the assertion before counting the catch. | [Known issues](#known-issues) |
 | Any | While a `claude -p` session loads the kit from this checkout, don't switch its branch or edit a skill that session uses. A change for `main` goes through a worktree on `origin/main`, as SPEC v0.2 and `FB-29` did. | [Session log](#session-log), T4 to T7 |
 | Any | To try `project-init`: a new folder with only a `BRIEF.md`, and a prompt that gives the answers and tells the session to write its round of questions down. Only a person in VS Code sees the real round: switch the folder to `phase-kit-dev` for them first. Check what each try wrote against the SPEC, line by line: three of five projects had a note in the wrong section, noticed only at Daniel's check, though try a's report had quoted it. | [Session log](#session-log), T7 and Daniel's check; P5-D18 |
@@ -95,6 +95,8 @@ Newest first.
 ### 2026-12-12 (close)
 
 - Done: pull request [#5](https://github.com/davamix/phase-kit/pull/5) merged by Daniel on 2026-12-12, as `8c63a5c`. The phase is closed on `main`: plan §5.1 `Done`, SPEC §8 ticked, this handover finished. No pending wiring came from P5 or was for it. The register already gives 0.2.0 as the Release of the six items P5 settles. The folder of Daniel's check is gone.
+- Daniel agreed P5-D14, P5-D15, P5-D17 and P5-D18, and accepted `FB-29` and `FB-30` for 0.2.0. `FB-30` was found by T8's `plan-draft` session, and recorded at the close.
+- Skills review, as Daniel picked: `try-kit` (`SK-1`) says how to try `project-init` and a skill from one of its steps, to read the files and not only the report, and to leave the checkout alone while a session runs. `kit-bugs` (`SK-2`) says to read the log for a "(no message)" catch. CLAUDE.md's status line no longer names the plan's version. At the user level, two notes: `python` rather than `python3`, and line endings from Python on Windows.
 
 ### 2026-12-12 (T9)
 

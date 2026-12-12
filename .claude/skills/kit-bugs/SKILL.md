@@ -20,5 +20,6 @@ The runner is this checkout's `plugins/phase-kit/scripts/deliberate_bugs.py`, us
    - The exit code is 0, and `git status` shows the target as it was.
    - Every test of the new test file is named in at least one "caught by" line.
    - Each catching test's first line fits its bug. A bug caught by every test, or by tests that have nothing to do with it, most likely breaks the file's syntax: read its log, `<scratch>/out/<ID>.log`, before counting it.
+   - Until `FB-29` is fixed, a catching test that has a docstring shows "(no message)": read its assertion in the bug's log.
    - A bug `NOT CAUGHT` means a missing test, or a bug that changes nothing: fix one or the other, and run again.
 5. **Record it** in the handover's session log: each bug, what it breaks, and the tests that caught it, as P1's handover does.
