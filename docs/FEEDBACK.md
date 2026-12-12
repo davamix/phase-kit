@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Round R1 and FB-25 to FB-28 triaged and agreed; FB-29 to triage |
-| **Last updated** | 2026-12-11 |
+| **Status** | Round R1 and FB-25 to FB-28 triaged and agreed; FB-29 and FB-30 to triage |
+| **Last updated** | 2026-12-12 |
 | **Rounds** | R1 |
 
 This register takes every problem that projects find in the kit ([specification](SPECIFICATION.md) `KD-2`). Items arrive from projects' kit feedback files (`LS-5`), from issues on this repository, or from work on the kit itself. Each gets an ID, `FB-n`, which is never reused, and is triaged here: its group, the decision, the requirements it becomes, and the release that delivers it. Accepted items become requirements in the specification through `doc-review`, and the plan's phases cover them (`KD-3`).
@@ -58,6 +58,7 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-27 | phase-kit, P1 close | The `handover` skill always creates the pull request, but a phase may open it earlier as a draft, so that CI runs while it works: CI runs only on pull requests and on `main` (`WF-6`), as P1's T5 did. The skill should then find that pull request, update its description, and mark it ready for review. | Process gap | Accept: the contract says a phase may open its pull request early as a draft, and `handover` then updates that one and marks it ready, instead of creating another. Marking it ready starts no CI run, so `WF-15`'s one run holds. | `WF-17` | 0.2.0 |
 | FB-28 | phase-kit, P3 T7 | `deliberate_bugs.py` keeps a blank line that follows a `--- new` block as part of the new text. The `deliberate-bugs` skill says blank lines between blocks are ignored, but the code ignores them only outside a block. A bug that replaces part of a line then splits the line in two, and the run counts the syntax error that follows as a catch. In P3's T7, one bug of 14 was "caught" by all 29 tests that way. The bugs file was rewritten without blank lines, and that bug was then caught by the one test meant for it. | Core fault | Accept: a block's text ends at its last line that isn't blank; blank lines inside a block are kept. The skill's comment on blank lines then holds. | `TE-13` | 0.2.0 |
 | FB-29 | phase-kit, P5 T3 | `deliberate_bugs.py` shows "(no message)" instead of the first line of a `unittest` failure when the test has a docstring. `unittest` then prints the docstring's first line between the `FAIL:` line and the dashed line that starts the traceback, and `unittest_exception` stops at that dashed line before it reaches the traceback. The bug still counts as caught, but `TE-6`'s first line, which tells a failed check from a timeout, is missing. In P5's T3, 7 of 9 bugs showed it, all caught by the two new tests with docstrings; their logs held the `AssertionError` lines. | Stack | To triage | — | — |
+| FB-30 | phase-kit, P5 T8 | CLAUDE.md's status line goes out of date. `project-init` writes "specification draft", `plan-draft` "plan draft", and `release` the release; no skill changes it when the specification or the plan is agreed, or while the phases are built. A project's CLAUDE.md, loaded in every session, then says "plan draft" until its first release. It is what `FB-8` was for the README. Found by a session that tried `plan-draft`; this repository's own line still says "plan v0.2, agreed" with the plan at v0.8. | Process gap | To triage | — | — |
 
 ## 3. Outside the kit
 
