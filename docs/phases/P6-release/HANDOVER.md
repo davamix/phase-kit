@@ -5,7 +5,7 @@
 | **Status** | In progress |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
-| **Last session** | 2026-12-12 |
+| **Last session** | 2026-12-13 |
 
 This document tracks the phase as it's built. Update it at the end of every session, so the next one can continue from here.
 
@@ -75,7 +75,7 @@ Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item 
 | F5 | on-2 KF-5 | `doc-review` has no rule for a confirmed draft assumption that holds a behaviour no requirement has. The session added a requirement, `NF-13`, as `Agreed`, and said so in its report. |
 | F6 | on-2 KF-6 | `doc-review` doesn't say whether the worked example's data may change when an answer moves a limit the example shows. |
 | F7 | on-2 KF-7 | `plan-draft` doesn't say what to do when the specification fixes the phases. The plan template's rules for parallel work name "the dependency container, navigation, the manifest", which are an app's. |
-| F8 | on-3 KF-8 | A plan decision, `D-n`, has no place for `Agreed` or `Assumed`. With the `plan` gate off, `--list-assumed` can't list the decisions taken without review, though CONTRACT.md §5 says they are findable. The gates-off run shows whether it matters (`GT-4`). |
+| F8 | on-3 KF-8, off-1 | A plan decision, `D-n`, has no place for `Agreed` or `Assumed`. **Confirmed by off-1:** with the `plan` gate off, its plan's D-1 to D-13 were taken without review, nothing marks them, and `--list-assumed` lists only PQ-1 and PQ-2 from the plan. CONTRACT.md §5 says what is taken without review is findable, and `GT-4` that `doc-review` lists everything assumed. |
 | F9 | on-3 KF-9 | `doc-review` step 3 names only some of the plan's sections, and doesn't say to search the plan for each answered ID, as it does for the specification. |
 | F10 | on-3 KF-10 | `phase-docs` puts an assumption that a measurement will settle into §9 with the review questions, so the review marks it answered before it is measured. |
 | F11 | on-3 KF-11 | `phase-docs` has no rule for a wiring item the plan registered from the start, with this phase as its source: the handover template expects `—` as its ID. |
@@ -118,6 +118,12 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-13 (the gates-off run)
+
+- **off-1, from the brief,** in `../shelf-life-off`, with every gate off and the folder's remote an empty private repository that Claude made.
+  - **Before the usage limit** (2026-12-12, 11:20 to the limit): `project-init` asked nothing and pushed the first commit to the existing repository; specification v0.2 and plan v0.2 "agreed with assumptions", the gate-off marks in both; P1's SPEC committed once, as `Ready v0.1`, its answers `Assumed:`; P1 started, with a draft pull request. No stop. The `Kit feedback` line says `off`, and there is no feedback file. `--list-assumed` gave 37 items, but not the plan's decisions (F8).
+  - **The limit** stopped it in the middle of P1's tasks. Resumed with `-c` on 2026-12-13.
 
 ### 2026-12-12 (implementation)
 
