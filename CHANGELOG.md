@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0 — not released yet
+
+The first feedback round: the 24 problems that the first project built with the kit found, and 6 more found while building this release. Contract version 2.
+
+- **Contract 2:** each HANDOVER.md has a "For later phases" section, which `handover` and `phase-close` fill and `phase-docs` reads. A project on contract 1 is offered the move, as CONTRACT.md §12 says, and moved only with your go-ahead.
+- **Deliberate bugs on Windows, with results to trust:** the runner finds Git Bash (or the Bash that `PHASE_KIT_BASH` names), runs the command once before any bug, counts only the reports of each bug's own run, shows the first line of each failure, tells a file that didn't load from a failing test, reads `unittest`, and exits 0 only if every bug was caught. `--by-exit-code` is for checks without tests, such as a type check.
+- **`wait_ci.py`** replaces `wait_ci.sh`: no shell needed, with `--interval` and `--timeout`.
+- **`check_docs.py`** warns about a question left open in a `Done` phase, names the way to move an older project, and checks CLAUDE.md's `Kit feedback` line.
+- **Phases:** each manual check says who makes it and when, and `handover` waits for yours. Pull requests have full links and one CI run, and can open early as a draft. A SPEC agreed without changes keeps its version, and "agreed, start it" is one commit.
+- **Review gates:** CONTRACT.md §5 and the README list every stop of each gate, the one before the next phase's documents included.
+- **Releases:** a release's last phase ends with its merge, then `release`, then `phase-close`. `release` handles a project with no build, and a change you ask for on seeing the notes.
+- **Starting a project:** one question about the repository, never the kit's own; a README with no status to go out of date; a `.gitattributes`; a status line in CLAUDE.md that names releases, not documents. Notes about one machine are proposed for `~/.claude/CLAUDE.md`.
+- **Kit feedback:** a project can keep a file of what it finds wrong with the kit, on by default. `phase-close` offers to file its items as issues, only with your go-ahead.
+- **The kit's repository** is built with the kit: a specification, a plan, a feedback register, and tests run in CI on Linux and Windows.
+
 ## 0.1.0 — 2026-12-07
 
 First version, for testing on a new project. Contract version 1.

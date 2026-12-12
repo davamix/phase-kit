@@ -38,7 +38,12 @@ Work in a scratch folder outside the repository for everything that isn't in it:
 
 6. **Check what was published:** download the assets into `<scratch>/release/download` (`gh release download vX.Y.Z -D <folder> --clobber`) and compare their SHA-256 with the notes. `gh release view vX.Y.Z --json isDraft,isPrerelease,assets` must show the release published, not a pre-release unless asked, with every asset.
 7. **Try it over the previous release,** as CLAUDE.md's install or upgrade check says: install or deploy the downloaded artifact where the previous version runs, and check the version, that the user's data is kept, and anything the release notes promise.
-8. **Record it,** straight on `main`, with no new version of any document (CONTRACT.md §1, §6): CLAUDE.md's status line, the specification's header row **Releases**, where the new release goes after those before it as `X.Y.Z (<date>, tag vX.Y.Z, commit <short sha>)`, and whatever document asked for the release. Commit with `Record release X.Y.Z`, and push. Then `phase-close` closes the release's last phase: it checks the release is published, and ticks its done criteria after the merge.
+8. **Record it,** straight on `main`, with no new version of any document (CONTRACT.md §1, §6):
+   - **CLAUDE.md's status line,** rewritten whatever it said: the releases that are out, each with its date, then where the next one is. `**Status:** 1.0.0 (2026-03-14) is released. The next release, if one is being built, and each phase's status are in plan §5.1.` If plan §5.1 already holds a later release's phases, name that release: `1.0.0 (2026-03-14) is released, and 1.1.0 is being built. The phases' status is in plan §5.1.` The line gives no document's status or version.
+   - **The specification's header row Releases,** where the new release goes after those before it as `X.Y.Z (<date>, tag vX.Y.Z, commit <short sha>)`.
+   - **Whatever document asked for the release.**
+
+   Commit with `Record release X.Y.Z`, and push. Then `phase-close` closes the release's last phase: it checks the release is published, and ticks its done criteria after the merge.
 
 ## Release notes template
 

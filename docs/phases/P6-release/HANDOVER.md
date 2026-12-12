@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Not started |
+| **Status** | In progress |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
 | **Last session** | 2026-12-12 |
@@ -31,11 +31,11 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-Not started. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on `main`, is switched to `phase-kit-dev`.
+In progress: T1 to T5 are done. The gates-on run is complete, with Daniel's part (A2 and A3 pass), and the gates-off run is under way. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. Start the phase with `phase-start` in the main checkout, and run T1: `unittest_exception` in `deliberate_bugs.py`, its tests and its deliberate bugs, with the draft pull request opened first.
+1. T6: off-1, from the brief to P1's close and the documents of P2 and P3; then off-2 and off-3, those two phases at the same time (SPEC §4.3.6).
 
 ## Tasks
 
@@ -43,12 +43,12 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
-| T2 | To do | |
-| T3 | To do | |
-| T4 | To do | |
-| T5 | To do | Needs Daniel's A3 first |
-| T6 | To do | |
+| T1 | Done | `unittest_exception` finds the traceback after a test's description; two new tests; 6 deliberate bugs, all caught (session log). Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) opened by `phase-start`. |
+| T2 | Done | The status line names releases only: the template, `project-init` step 5, `plan-draft` step 13, `release` step 8, and the sample project. The runs (T4 to T7) try the three skills. |
+| T3 | Done | Version 0.2.0; the CHANGELOG entry, marked "not released yet" until T10; the README's tag example and "Update it". |
+| T4 | Done | The gates-on run, on-1 to on-4 (session log). Shelf Life's P1 is built; its pull request [#1](https://github.com/davamix/shelf-life-on/pull/1) was merged by Daniel in A3. |
+| T5 | Done | Daniel's A3 passed; on-5 and on-6 done (session log). Shelf Life [1.0.0](https://github.com/davamix/shelf-life-on/releases/tag/v1.0.0) is published in its private repository, and its P2 is closed: A2 passes. |
+| T6 | In progress | The gates-off run, in `../shelf-life-off`. |
 | T7 | To do | |
 | T8 | To do | Daniel sees the rows before the commit |
 | T9 | To do | |
@@ -64,7 +64,38 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 ## Known issues
 
-None yet.
+Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item of that run's own kit feedback file.
+
+| Finding | From | What |
+|---|---|---|
+| F1 | on-1 KF-1 | `project-init` doesn't say what to do when its round of questions can't be asked, or which Source an answer left to Claude's recommendation gives. |
+| F2 | on-1 KF-2 | No rule for the Source of a number Claude adds to a quality the brief asks for in words ("quick"). |
+| F3 | on-1 KF-3 | The CLAUDE.md template's Commands row asks for a test command that writes JUnit XML or TRX. The runner reads `unittest` and other console formats without a report, so the row misleads a project on one of them. |
+| F4 | on-1 KF-4 | The specification template's §6 table has a "Screen" column, with no word that a project without screens may rename it. |
+| F5 | on-2 KF-5 | `doc-review` has no rule for a confirmed draft assumption that holds a behaviour no requirement has. The session added a requirement, `NF-13`, as `Agreed`, and said so in its report. |
+| F6 | on-2 KF-6 | `doc-review` doesn't say whether the worked example's data may change when an answer moves a limit the example shows. |
+| F7 | on-2 KF-7 | `plan-draft` doesn't say what to do when the specification fixes the phases. The plan template's rules for parallel work name "the dependency container, navigation, the manifest", which are an app's. |
+| F8 | on-3 KF-8 | A plan decision, `D-n`, has no place for `Agreed` or `Assumed`. With the `plan` gate off, `--list-assumed` can't list the decisions taken without review, though CONTRACT.md §5 says they are findable. The gates-off run shows whether it matters (`GT-4`). |
+| F9 | on-3 KF-9 | `doc-review` step 3 names only some of the plan's sections, and doesn't say to search the plan for each answered ID, as it does for the specification. |
+| F10 | on-3 KF-10 | `phase-docs` puts an assumption that a measurement will settle into §9 with the review questions, so the review marks it answered before it is measured. |
+| F11 | on-3 KF-11 | `phase-docs` has no rule for a wiring item the plan registered from the start, with this phase as its source: the handover template expects `—` as its ID. |
+| F12 | on-3 KF-12 | A requirement quoted word for word can hold links into the specification, which break in the phase folder. |
+| F13 | on-4 KF-13 | F10, seen to its end: the review agreed Q1 as "Yes", the measurement showed "No", and the SPEC's answered row still says "Yes". The handover has the result. |
+| F14 | on-4 KF-14 | After the review, the handover on `main` still says that the SPEC waits for its review: no skill updates it there. |
+| F15 | on-4 KF-15 | The skills' compound commands (`&&`) and worktrees beside the repository don't fit a session limited to one command at a time and to its folder. It comes from how the runs are made, not from a user's session. |
+| F16 | on-4 KF-16 | `deliberate_bugs.py` prints its results only to the console, so a long run's can be cut off; the logs per bug stay. |
+| F17 | A3 KF-17 | No rule for a user's check made another way than the SPEC says, and accepted: `handover` knows only made, or not made yet. |
+| F18 | A3 KF-18 | `phase-close` doesn't update the handover's "How to verify", which can still name the phase branch or the emptied "Next steps". |
+| F19 | A3 KF-19 | `release` step 3 puts the version in the artifact's name, even when a requirement fixes that name. |
+| F20 | A3 KF-20 | A release's last phase reads only its own documents, but its acceptance record needs every requirement of the release and the earlier phases' tests. `phase-docs` doesn't say to put that list in the SPEC. Both SPECs written for a last phase so far, Shelf Life's P2 and this P6, added it by hand. |
+| F21 | A3 KF-21 | "Measure first" names one time to measure, the phase's first tasks. What takes minutes can be measured while the SPEC is written. |
+| F22 | on-5 KF-22 | With the `skills` gate on, `phase-close` keeps its proposals only in the conversation, so a later session asked to make them has to rebuild them. |
+| F23 | on-5 KF-23 | A SPEC's measured result doesn't say how it was observed. Shelf Life's P2 held a wrong one that way, found in its T3. |
+| F24 | on-5 KF-24 | The acceptance record's template has no result for a check still to come, such as the user's or one after the merge, and no place for a discarded requirement's ID. |
+| F25 | on-6 KF-25 | `release` doesn't say where the results of the checks after the merge go: the acceptance record isn't named in step 8. |
+| F26 | on-6 KF-26 | `phase-close` doesn't say what happens to a decision still `To review` once the pull request is merged. |
+| F27 | on-6 KF-27 | `release` step 6 doesn't check which commit the tag is on, or that the published notes are the agreed ones. `gh release view` gives `targetCommitish: main` whatever the tag's commit. |
+| F28 | on-6 KF-28 | `phase-close` step 8 has no case for the plan's last phase, when no phase can start next. |
 
 ## Pending wiring
 
@@ -87,6 +118,44 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-12 (implementation)
+
+- Done: `phase-start` (P6 `In progress` on `main`, the branch, draft [#6](https://github.com/davamix/phase-kit/pull/6)); T1, `FB-29`; T2, `FB-30`; T3, the version, the CHANGELOG and the README.
+- T1's tests, in `ReadingFailures`: `test_unittest_tests_with_a_description` failed before the fix, with "(no message)" for each test. `test_a_unittest_failure_without_its_traceback_takes_no_other_ones` passed already: it keeps the fix from reading on into the next failure.
+- T1's deliberate bugs, with `kit-bugs`: this checkout's runner, `unittest` on `test_deliberate_bugs.py` filtered with `-k unittest`. Caught 6 of 6, exit 0, the script restored.
+
+  | Bug | What it breaks | Caught by |
+  |---|---|---|
+  | B1-old-code | the code before the fix | `test_unittest_tests_with_a_description` |
+  | B2-one-line-only | a description of two lines | `test_unittest_tests_with_a_description` (`LongDescriptionTest`) |
+  | B3-takes-the-next-failures | a failure with no traceback takes the next one's | `test_a_unittest_failure_without_its_traceback_takes_no_other_ones` |
+  | B4-no-end-check | a log that ends after the description | the same (`IndexError`) |
+  | B5-separator-kept | the block starts at the dashed line | both new tests, `test_unittest_for_real` |
+  | B6-always-none | the wrong separator gives up | both new tests, `test_unittest_for_real` |
+
+- T4, the gates-on run, in `../shelf-life-on`. Each session loads this branch's kit, and its prompt gives the answers and where to stop.
+  - **on-1, `project-init`:** one round of four questions (the repository, the gates, kit feedback, and how a food leaves the list); the repository asked about once, and `davamix/shelf-life-on` created, private, with the first commit, `ab7d602`. It wrote "No release yet: 1.0.0 is being built", a README with no status, `.gitattributes` and the kit feedback file, and stopped at `spec` with 7 questions. `check_docs.py` clean there. It proposed a note on `core.autocrlf` for the user level, not written. Findings F1 to F4 (Known issues).
+  - **on-2, `doc-review`, then `plan-draft`,** as two turns of one conversation, so the stop between them was real. The review (Q1 answered with 5 days instead of 7, `NF-9` discarded, the rest as drafted) gave specification v0.2, agreed, with the new number in every place it touches and `NF-9` in §9.2. It stopped at `plan`, with no plan written. Asked for, the plan v0.1 came with two phases, four questions and both links to it, and the session stopped at `plan` again. The status line didn't change. `check_docs.py` clean. Findings F5 to F7.
+  - **on-3, `doc-review` on the plan, then `phase-docs` for P1,** in two turns. The plan is v0.2, agreed. The session stopped at `phase-spec` with no phase folder. Asked for, P1's SPEC v0.1 quotes its 39 requirements, says who makes each manual check and when, and has four questions, two of them for a measurement. Plan §5.1 says `Spec draft`, and the session stopped at `phase-spec` again. `check_docs.py` clean. Findings F8 to F12.
+  - **on-4, "agreed, start P1",** up to P1's pull request. One commit on `main`, `e8e4d8a`, holds `Ready` and `In progress`; the SPEC kept v0.1, with no change-log row. `phase-start` opened the draft #1, as that SPEC asked. Nine tasks, 110 tests, and 110 deliberate bugs, all caught: the runner read `unittest`'s lines with no report. CI ran on each push.
+    - **`handover` stopped for the user's check** before the pull request, and left it a draft. Claude made that check in Daniel's place, with the session's commands, reading captured output and not a terminal window; the session recorded it that way.
+    - **The usage limit** ended the next turn in the middle of `handover`, with its edits not committed. Resumed with `-c` after the reset, it finished: the handover pushed, then #1 updated and marked ready; one CI run on its last commit, `94eaa37`, from the push; full links, checked; it stopped at `pr`.
+    - Findings F13 to F16. It also proposed a note for the user level: the Edit and Write tools turn a typed `\u` escape into its character.
+- **A3, Daniel's part of the gates-on run (User, before the pull request): passed,** in VS Code, in `F:\Development\shelf-life-on`, on 2026-12-12.
+  1. The pull request's links opened the right documents, and he merged it, `05c72d9`.
+  2. "PR is merged, close P1": the phase closed on `main` (`8beb173`), seven rows in "For later phases", no new wiring. It proposed three small changes and offered the kit feedback items as issues, and waited. No document of P2 was written.
+  3. "Write P2's documents": SPEC v0.1 with two questions, then it stopped.
+  4. "Agreed, start P2. Stop after phase-start. Don't file the feedback items.": one commit on `main`, `28d2911`, holds `Ready` and `In progress`. **The SPEC went to v0.2,** where SPEC §6.2 here expected it to keep its version: Q1's answer corrected plan decision D-14 (plan v0.3), which that SPEC quotes, so `WF-12` raises it. on-4 showed the other half, a SPEC agreed with nothing to change.
+  - Claude checked the commits and files afterwards; `check_docs.py` clean; no issue was filed. Findings F17 to F21.
+- **T5, on-5, Shelf Life's P2,** started with the prompt of its own handover.
+  - **The `deviation` gate stopped it** in T3: output redirected through the README's PowerShell function was garbled, where that SPEC said it was UTF-8. It gave three measured options and changed nothing. Claude answered, as the user, with the one it recommended. By then T1, T2 and T4 were done, 21 deliberate bugs were caught and CI was green. Findings F22 and F23.
+  - **After the answer:** SPEC v0.3 on `main` first, merged into the branch, then the README and the acceptance record, its 41 rows taken from that SPEC's own list. The build is the same twice, 19,254 bytes, SHA-256 `1d1ee6e2…fa7fc`. The session stopped at T5 for A4, the names in a Windows Terminal window, which is Daniel's. Finding F24.
+  - **Daniel made A4** on 2026-12-12: "the output on both terminals were the expected text with the correct characters". `handover` then updated the draft #2 and marked it ready, with one CI run on its last commit, `5acbb32`, and stopped at `pr`. Claude read the README for that SPEC's A6 and merged, in Daniel's place.
+  - **on-6, `release` 1.0.0, then `phase-close`,** in two turns. With no go-ahead given, it built the file on `main`, ran its checks, showed the notes and stopped, with no tag and no release. With the go-ahead: the tag `v1.0.0` on the merge commit `9be9b25`, the release with `shelf-life.pyz`, the downloaded file's SHA-256 the same as the notes', the install check, and the record on `main`, `6e19734`. Then `phase-close`: P2 `Done`, both groups of criteria ticked, `W-1` `Done (P2)`. Claude downloaded the file again: same hash, and it prints `shelf-life 1.0.0`. Findings F25 to F28.
+  - **The status line now:** "**Status:** 1.0.0 (2026-12-12) is released. The next release, if one is being built, and each phase's status are in plan §5.1." (`DO-11`).
+- **The gates-on run as a whole (A2): passes.** Each of the six gates stopped a session at least once: `spec` in on-1, `plan` in on-2, `phase-spec` in on-3 and A3, `deviation` in on-5, `pr` in on-4 and on-5, `skills` in A3. No session went on where one should stop, and no issue was filed. `release` was tried with an artifact for the first time (P6-D4).
+- The 76 tests pass on Daniel's PC from Git Bash and from PowerShell, with Python 3.12.
 
 ### 2026-12-12 (review)
 

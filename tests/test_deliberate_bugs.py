@@ -131,6 +131,66 @@ class PlantTest(unittest.TestCase):
     def test_days_until_watering(self):
         self.assertEqual(plants.days_until_watering(days_since=2, interval=7), 5)
 '''
+# As UNIT_TESTS, with descriptions, which unittest prints between a failure's FAIL: line and its traceback (FB-29).
+DOCUMENTED_TESTS = '''"""Plant Water's watering rules again, as unittest tests with descriptions: invented."""
+import pathlib
+import sys
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "src"))
+import plants
+
+
+class DocumentedTest(unittest.TestCase):
+    def test_needs_water_on_the_day(self):
+        """A plant needs water on its day.
+
+        Only the line above is the test's description."""
+        self.assertTrue(plants.needs_water(days_since=7, interval=7), "7 days since, interval 7")
+
+    def test_does_not_need_water_before_the_day(self):
+        """A plant needs no water before its day."""
+        for days in (0, 6):
+            with self.subTest(days=days):
+                self.assertFalse(plants.needs_water(days_since=days, interval=7))
+
+    def test_days_until_watering(self):
+        """The days left are counted."""
+        self.assertEqual(plants.days_until_watering(days_since=2, interval=7), 5)
+
+
+class LongDescriptionTest(unittest.TestCase):
+    def shortDescription(self):
+        return "A description of its own,\\non two lines."
+
+    def test_needs_water_on_the_day(self):
+        self.assertTrue(plants.needs_water(days_since=7, interval=7), "still 7 days since")
+'''
+# Prints a unittest log whose first failure has lost its traceback, as a cut log would, when the bug is applied.
+CUT_LOG = '''import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "src"))
+import plants
+
+if plants.needs_water(days_since=7, interval=7):
+    sys.exit(0)
+print("=" * 70)
+print("FAIL: test_cut (toy.CutTest.test_cut)")
+print("Its traceback is missing.")
+print("=" * 70)
+print("FAIL: test_whole (toy.CutTest.test_whole)")
+print("-" * 70)
+print("Traceback (most recent call last):")
+print('  File "toy.py", line 1, in test_whole')
+print("AssertionError: the second failure's own line")
+print()
+print("-" * 70)
+print("FAILED (failures=2)")
+print("FAIL: test_last (toy.CutTest.test_last)")
+print("The log ends here.")
+sys.exit(1)
+'''
 TIMEOUT = """=== timeout
 file: src/plants.py
 --- old
@@ -584,6 +644,38 @@ class ReadingFailures(DeliberateBugsTest):
         self.assertNotIn("(failures=", result.stdout)
         self.assertNotIn("(errors=", result.stdout)
         self.assertEqual(result.returncode, 1)
+        self.assert_left_as_before()
+
+    def test_unittest_tests_with_a_description(self):
+        # unittest prints a test's description, its docstring's first line, before the traceback's dashed line
+        # (FB-29): for a failure, for each failed subtest and for an error.
+        (self.repo / "unit_tests" / "test_plants.py").write_bytes(DOCUMENTED_TESTS.encode("utf-8"))
+        self.before = self.snapshot()
+        python = shlex.quote(sys.executable.replace(os.sep, "/"))
+        self.command = f"{python} -I -B -m unittest discover -s unit_tests"
+        flipped = SAME_SIZE.split("=== plus")[0]
+        result = self.run_bugs(CAUGHT, flipped, NONE_MAX)
+        self.assertEqual(self.under(result, "caught"), [
+            "  DocumentedTest > test_needs_water_on_the_day: AssertionError: False is not true : 7 days since, interval 7",
+            "  LongDescriptionTest > test_needs_water_on_the_day: AssertionError: False is not true : still 7 days since"])
+        self.assertEqual(self.under(result, "flipped"), [
+            "  DocumentedTest > test_does_not_need_water_before_the_day: AssertionError: True is not false"])
+        self.assertEqual(self.under(result, "none-max"), [
+            "  DocumentedTest > test_days_until_watering: TypeError: '>' not supported between instances of 'NoneType'"
+            " and 'int'"])
+        self.assertNotIn("(no message)", result.stdout)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assert_left_as_before()
+
+    def test_a_unittest_failure_without_its_traceback_takes_no_other_ones(self):
+        (self.repo / "cut_log.py").write_bytes(CUT_LOG.encode("utf-8"))
+        self.before = self.snapshot()
+        self.command = self.command.replace("run_tests.py", "cut_log.py")
+        result = self.run_bugs(CAUGHT)
+        self.assertEqual(self.under(result, "caught"), [
+            "  CutTest > test_cut: (no message)",
+            "  CutTest > test_whole: AssertionError: the second failure's own line",
+            "  CutTest > test_last: (no message)"])
         self.assert_left_as_before()
 
     def test_a_long_first_line_is_cut_at_160_characters(self):
