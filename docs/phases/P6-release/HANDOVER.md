@@ -31,11 +31,11 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-In progress: T1 to T5 are done. The gates-on run is complete, with Daniel's part (A2 and A3 pass), and the gates-off run is under way. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
+In progress: T1 to T6 are done. The gates-on run is complete, with Daniel's part (A2 and A3 pass), and the gates-off run is at its release phase, after two phases built in parallel. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. T6: off-1, from the brief to P1's close and the documents of P2 and P3; then off-2 and off-3, those two phases at the same time (SPEC §4.3.6).
+1. T7: off-4, Shelf Life's P4 to its merge, where `release` must stop for the go-ahead; off-5, the release and the close; off-6, the review of the assumptions (SPEC §4.3.6).
 
 ## Tasks
 
@@ -48,8 +48,8 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | Version 0.2.0; the CHANGELOG entry, marked "not released yet" until T10; the README's tag example and "Update it". |
 | T4 | Done | The gates-on run, on-1 to on-4 (session log). Shelf Life's P1 is built; its pull request [#1](https://github.com/davamix/shelf-life-on/pull/1) was merged by Daniel in A3. |
 | T5 | Done | Daniel's A3 passed; on-5 and on-6 done (session log). Shelf Life [1.0.0](https://github.com/davamix/shelf-life-on/releases/tag/v1.0.0) is published in its private repository, and its P2 is closed: A2 passes. |
-| T6 | In progress | The gates-off run, in `../shelf-life-off`. |
-| T7 | To do | |
+| T6 | Done | The gates-off run, off-1 to off-3 (session log): P1 from the brief with no stop, then P2 and P3 built at the same time, both merged and closed (`WF-8`). |
+| T7 | In progress | off-4, its P4. |
 | T8 | To do | Daniel sees the rows before the commit |
 | T9 | To do | |
 | T10 | To do | |
@@ -96,6 +96,14 @@ Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item 
 | F26 | on-6 KF-26 | `phase-close` doesn't say what happens to a decision still `To review` once the pull request is merged. |
 | F27 | on-6 KF-27 | `release` step 6 doesn't check which commit the tag is on, or that the published notes are the agreed ones. `gh release view` gives `targetCommitish: main` whatever the tag's commit. |
 | F28 | on-6 KF-28 | `phase-close` step 8 has no case for the plan's last phase, when no phase can start next. |
+| F29 | off-1 | With the `deviation` gate off, `phase-docs` doesn't say that the question it records in §9.1 starts with `Assumed:`. off-1 wrote "Assumed (", and `--list-assumed` missed it. Like F8, something assumed isn't found. |
+| F30 | off-1 | With the gates off, `phase-close` goes on with "the first phase that can start", and `phase-docs` straight to `phase-start`: nothing writes the documents of every phase that can start, for parallel sessions. Like F15, the worktrees the skills suggest are outside the project's folder. |
+| F31 | off-1 | On Windows, `deliberate_bugs.py` reads the test command's output as UTF-8, but Python's redirected output isn't: `Pâté` in a failure's first line shows as `P�t�`. |
+| F32 | off-1 | `handover` updates HANDOVER.md only at a session's end, so a session cut short leaves it out of date. |
+| F33 | off-1 | `phase-close` uses the merge's date, in UTC, beside today's local one: around midnight they differ. |
+| F34 | off-2 | Parallel phases push their status to `main`, and one push is refused when both change plan §5.1. `phase-start` and `phase-close` say nothing about it. off-2 fetched, rebased and kept both statuses, as it should. |
+| F35 | off-3 | `phase-start`, `phase-docs` and `phase-close` say `git switch main`, which fails when another worktree has `main` checked out, even if this working copy is free. A worktree detached at `origin/main`, with `git push origin HEAD:main`, works. |
+| F36 | off-2, off-3 | No skill says who updates CLAUDE.md's Code structure for a phase built in parallel. Both SPECs gave it to the close, both prompts said "never CLAUDE.md", and `phase-close` doesn't name it: the lines stayed out of date. |
 
 ## Pending wiring
 
@@ -124,6 +132,14 @@ Newest first.
 - **off-1, from the brief,** in `../shelf-life-off`, with every gate off and the folder's remote an empty private repository that Claude made.
   - **Before the usage limit** (2026-12-12, 11:20 to the limit): `project-init` asked nothing and pushed the first commit to the existing repository; specification v0.2 and plan v0.2 "agreed with assumptions", the gate-off marks in both; P1's SPEC committed once, as `Ready v0.1`, its answers `Assumed:`; P1 started, with a draft pull request. No stop. The `Kit feedback` line says `off`, and there is no feedback file. `--list-assumed` gave 37 items, but not the plan's decisions (F8).
   - **The limit** stopped it in the middle of P1's tasks. Resumed with `-c` on 2026-12-13.
+  - **After it:** P1's tasks, 78 tests, 93 deliberate bugs, all caught; a deviation settled without a stop, in the plan first (v0.3), then SPEC v0.2, marked `To review`; `handover` merged #1 once CI passed; `phase-close`, then straight on to P2's and P3's documents, each committed once, as `Ready v0.1`. It stopped only where its prompt said. `check_docs.py` clean, 42 items assumed. Findings F29 to F33.
+- **off-2 and off-3, P2 and P3 at the same time,** 00:59 to 01:17: P2 in the project's folder, P3 in a worktree made with `git worktree add --detach ../shelf-life-off-p3 origin/main`. Both sessions started in the same second.
+  - **Both `In progress` on `main` at once** (`ce548c0`, `0507a23`). P2's push was refused, since P3's had landed first: it rebased, and kept both statuses in plan §5.1.
+  - **Ownership held:** pull requests #2 and #3 each changed only their command, its tests, their own section of the README and their own handover.
+  - **P2 merged first** (#2, `ce15afb`). P3 merged `main` into its branch twice, ran the checks again, waited for CI each time, and merged (#3, `17ca5e0`). No conflict.
+  - **After both closes,** plan §5.1 has P1 to P3 `Done`, and §5.4 `W-1` `Done (P2)` and `W-2` `Done (P3)`: no status was lost. 29 and 33 deliberate bugs, all caught.
+  - P3 changed its SPEC without a stop, through `main` (v0.2, `To review`).
+  - Claude ran the merged program and its tests afterwards: they pass. `check_docs.py` clean. The worktree is removed. Findings F34 to F36.
 
 ### 2026-12-12 (implementation)
 
