@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress |
+| **Status** | In progress: T1 to T6 done, T7 half done. Paused on 2026-12-13 until the account's weekly usage limit resets |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
 | **Last session** | 2026-12-13 |
@@ -24,18 +24,28 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
    - The pull request is a draft from T1 (P6-D1). At the end, the handover skill updates it and marks it ready.
    - T1 adds tests: show they can fail with the kit-bugs skill before T1's commit, and never run the tests while a bug run changes deliberate_bugs.py.
    - T4 to T8 use claude -p sessions, as the try-kit skill and SPEC §4.3.4 say. Each prompt gives every answer and go-ahead, names the one repository the session may change, and says where to stop. While one runs, don't edit the kit or switch this checkout's branch. Watch the account's 5-hour usage limit: run them one at a time, apart from the two parallel phases.
-   - After T4, ask me for my part of the gates-on run in VS Code (SPEC §6.2, A3), and wait for its result. In T8, show me the "For later phases" rows before the commit.
+   - Before starting a claude -p session, ask me whether the account's weekly usage limit has reset. My part of the gates-on run, A3, is done.
+   - In T8, show me the "For later phases" rows before the commit.
    - Nothing is tagged or published on this repository without my go-ahead, and nothing is deleted on GitHub.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
 ```
 
 ## Current state
 
-In progress: T1 to T6 are done. The gates-on run is complete, with Daniel's part (A2 and A3 pass), and the gates-off run is at its release phase, after two phases built in parallel. SPEC.md v0.2 is `Ready`: Daniel answered Q1 to Q6 as drafted, with his go-ahead to create the two private repositories of the runs (Q1). P1 to P5 are `Done`, and the main checkout, on this branch, is switched to `phase-kit-dev`.
+T1 to T6 are done, and T7 is half done. The work stopped at the account's weekly usage limit, not at a problem.
+
+- **The kit:** `FB-29` and `FB-30` are fixed, and the version is 0.2.0, with its CHANGELOG entry still "not released yet". Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) is open. Nothing under `plugins/` or `tests/` has changed since T3 (`fd7e968`).
+- **The gates-on run is complete:** A2 and Daniel's A3 pass. Shelf Life 1.0.0 is published in `davamix/shelf-life-on`.
+- **The gates-off run** is done up to its release: P1 with no stop, P2 and P3 in parallel, and P4 merged (`f752714`). Its 1.0.0 is **neither tagged nor published** in `davamix/shelf-life-off`, and its assumptions aren't reviewed: the usage limit stopped off-5 and off-6 before their first step.
+- **Findings:** 37, under Known issues, with a recommendation for each group. Daniel decides them in T9.
+- Both run folders are clean and pushed. The main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. T7: off-4, Shelf Life's P4 to its merge, where `release` must stop for the go-ahead; off-5, the release and the close; off-6, the review of the assumptions (SPEC §4.3.6).
+1. **T7, off-5:** in `../shelf-life-off`, a session that runs `release` 1.0.0 with the go-ahead to tag `f752714` and publish there (Q1), then `phase-close` for P4. Start a new session rather than `claude -c`, which would resume the failed off-6; it writes the notes again, so read them first. Claude had read off-4's notes and agreed to them: no build, no file attached, 145 tests.
+2. **T7, off-6:** in a new session there, "What did you assume?", changing nothing. Then a review in a second turn, with `-c`: confirm most items, change one requirement and leave one for later (`GT-4`, A5).
+3. **T8:** exam-practice-simulator's move, up to its pull request (SPEC §4.3.7). Daniel sees the "For later phases" rows before the commit.
+4. **T9:** show Daniel the findings, with the recommendation under Known issues.
 
 ## Tasks
 
@@ -49,7 +59,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | The gates-on run, on-1 to on-4 (session log). Shelf Life's P1 is built; its pull request [#1](https://github.com/davamix/shelf-life-on/pull/1) was merged by Daniel in A3. |
 | T5 | Done | Daniel's A3 passed; on-5 and on-6 done (session log). Shelf Life [1.0.0](https://github.com/davamix/shelf-life-on/releases/tag/v1.0.0) is published in its private repository, and its P2 is closed: A2 passes. |
 | T6 | Done | The gates-off run, off-1 to off-3 (session log): P1 from the brief with no stop, then P2 and P3 built at the same time, both merged and closed (`WF-8`). |
-| T7 | In progress | off-4, its P4. |
+| T7 | In progress | off-4 done: P4 merged, and `release` stopped for the go-ahead. off-5 and off-6 still to run. |
 | T8 | To do | Daniel sees the rows before the commit |
 | T9 | To do | |
 | T10 | To do | |
@@ -63,6 +73,15 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 |---|---|---|---|---|
 
 ## Known issues
+
+**Claude's recommendation on the findings below, for T9.** By Q6's rule, these are worth fixing in 0.2.0:
+
+- **F8 and F29, together:** something taken without review isn't found by `--list-assumed`, which breaks `GT-4`. For example, a plan decision taken with the gate off starts with `Assumed:`, as an answer does, and `check_docs.py` lists it; `phase-docs` says the same for a deviation's question.
+- **F20:** `phase-docs` puts into a release's last SPEC every requirement of the release, with the tests and checks that show it. All three last phases written so far missed it or added it by hand (`DO-2`, `RL-1`).
+- **F34 and F35:** one sentence each in the skills that push to `main`: what to do when the push is refused, and when another worktree has `main` (`WF-8`).
+- **F3, F19, F25 and F31,** if they stay small: a template row that misleads, an artifact's name against a requirement, where the results after the merge go, and garbled names on Windows.
+
+The rest are wording, or ideas for a later release: to the feedback register as `FB-31` and on.
 
 Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item of that run's own kit feedback file.
 
@@ -104,6 +123,7 @@ Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item 
 | F34 | off-2 | Parallel phases push their status to `main`, and one push is refused when both change plan §5.1. `phase-start` and `phase-close` say nothing about it. off-2 fetched, rebased and kept both statuses, as it should. |
 | F35 | off-3 | `phase-start`, `phase-docs` and `phase-close` say `git switch main`, which fails when another worktree has `main` checked out, even if this working copy is free. A worktree detached at `origin/main`, with `git push origin HEAD:main`, works. |
 | F36 | off-2, off-3 | No skill says who updates CLAUDE.md's Code structure for a phase built in parallel. Both SPECs gave it to the close, both prompts said "never CLAUDE.md", and `phase-close` doesn't name it: the lines stayed out of date. |
+| F37 | off-4 | `release` says "only with the user's go-ahead", and doesn't say that steps 1 to 4, the build, the checks and the notes, may run before it. |
 
 ## Pending wiring
 
@@ -140,6 +160,9 @@ Newest first.
   - **After both closes,** plan §5.1 has P1 to P3 `Done`, and §5.4 `W-1` `Done (P2)` and `W-2` `Done (P3)`: no status was lost. 29 and 33 deliberate bugs, all caught.
   - P3 changed its SPEC without a stop, through `main` (v0.2, `To review`).
   - Claude ran the merged program and its tests afterwards: they pass. `check_docs.py` clean. The worktree is removed. Findings F34 to F36.
+- **off-4, P4, the release's last phase,** from "Start P4": `phase-start` handed over to `phase-docs`, which wrote a last phase's SPEC with both groups of criteria and the acceptance record's template named; 145 tests, 17 deliberate bugs, all caught; 40 requirements accepted; `handover` marked #4 ready and merged it once CI passed (`f752714`). **`release` then stopped** after the notes, with no tag and no release: publishing waits for the user whatever the gates. It met F20 again: the tests behind each requirement had to be looked up in other phases' documents. Finding F37.
+- **off-5 and off-6 didn't start:** the 5-hour limit refused both sessions at their first message. Checked afterwards: no tag, no release, nothing changed. With the weekly limit at 96%, Daniel stopped the work here until it resets.
+- Checks at the end of this session: `check_docs.py` and its `--templates` pass. The tests weren't run again: only this handover changed since T3 (`fd7e968`), where CI's six jobs passed. All 76 last passed on the PC at T2 in Git Bash, and at T1 in PowerShell; no script has changed since T1.
 
 ### 2026-12-12 (implementation)
 
