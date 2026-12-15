@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 to T6 done, T7 half done. Paused on 2026-12-13 until the account's weekly usage limit resets |
+| **Status** | In progress: T1 to T7 done |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
-| **Last session** | 2026-12-13 |
+| **Last session** | 2026-12-15 |
 
 This document tracks the phase as it's built. Update it at the end of every session, so the next one can continue from here.
 
@@ -32,20 +32,17 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-T1 to T6 are done, and T7 is half done. The work stopped at the account's weekly usage limit, not at a problem.
+T1 to T7 are done.
 
 - **The kit:** `FB-29` and `FB-30` are fixed, and the version is 0.2.0, with its CHANGELOG entry still "not released yet". Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) is open. Nothing under `plugins/` or `tests/` has changed since T3 (`fd7e968`).
-- **The gates-on run is complete:** A2 and Daniel's A3 pass. Shelf Life 1.0.0 is published in `davamix/shelf-life-on`.
-- **The gates-off run** is done up to its release: P1 with no stop, P2 and P3 in parallel, and P4 merged (`f752714`). Its 1.0.0 is **neither tagged nor published** in `davamix/shelf-life-off`, and its assumptions aren't reviewed: the usage limit stopped off-5 and off-6 before their first step.
-- **Findings:** 37, under Known issues, with a recommendation for each group. Daniel decides them in T9.
+- **Both runs are complete.** Shelf Life 1.0.0 is published in `davamix/shelf-life-on` and in `davamix/shelf-life-off`, and each run's last phase is closed. A2, Daniel's A3, A4 and A5 pass.
+- **Findings:** 48, under Known issues, with a recommendation. One is a fault in `check_docs.py` that gives a wrong result (F41). Daniel decides them in T9.
 - Both run folders are clean and pushed. The main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. **T7, off-5:** in `../shelf-life-off`, a session that runs `release` 1.0.0 with the go-ahead to tag `f752714` and publish there (Q1), then `phase-close` for P4. Start a new session rather than `claude -c`, which would resume the failed off-6; it writes the notes again, so read them first. Claude had read off-4's notes and agreed to them: no build, no file attached, 145 tests.
-2. **T7, off-6:** in a new session there, "What did you assume?", changing nothing. Then a review in a second turn, with `-c`: confirm most items, change one requirement and leave one for later (`GT-4`, A5).
-3. **T8:** exam-practice-simulator's move, up to its pull request (SPEC §4.3.7). Daniel sees the "For later phases" rows before the commit.
-4. **T9:** show Daniel the findings, with the recommendation under Known issues.
+1. **T8:** exam-practice-simulator's move, up to its pull request (SPEC §4.3.7). Daniel sees the "For later phases" rows before the commit.
+2. **T9:** show Daniel the findings, with the recommendation under Known issues.
 
 ## Tasks
 
@@ -59,7 +56,7 @@ The task IDs come from SPEC.md §7.
 | T4 | Done | The gates-on run, on-1 to on-4 (session log). Shelf Life's P1 is built; its pull request [#1](https://github.com/davamix/shelf-life-on/pull/1) was merged by Daniel in A3. |
 | T5 | Done | Daniel's A3 passed; on-5 and on-6 done (session log). Shelf Life [1.0.0](https://github.com/davamix/shelf-life-on/releases/tag/v1.0.0) is published in its private repository, and its P2 is closed: A2 passes. |
 | T6 | Done | The gates-off run, off-1 to off-3 (session log): P1 from the brief with no stop, then P2 and P3 built at the same time, both merged and closed (`WF-8`). |
-| T7 | In progress | off-4 done: P4 merged, and `release` stopped for the go-ahead. off-5 and off-6 still to run. |
+| T7 | Done | off-4 to off-6 (session log): P4 merged; Shelf Life [1.0.0](https://github.com/davamix/shelf-life-off/releases/tag/v1.0.0) published and P4 closed; the assumptions listed and reviewed (A5). |
 | T8 | To do | Daniel sees the rows before the commit |
 | T9 | To do | |
 | T10 | To do | |
@@ -71,24 +68,27 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P6-D8 | 2026-12-15 | off-5 is a new session whose prompt quotes off-4's notes, the ones agreed, and gives the go-ahead for them only: if `main` has moved or the notes it writes again differ in more than wording, it stops before the tag. | off-4's notes were in its own scratch folder, which a new session can't read, and `claude -c` would have resumed the failed off-6. `release` step 4 keeps an agreement only while the notes are unchanged. | — |
+| P6-D9 | 2026-12-15 | off-6's review changes `EX-4` (`export` refuses the pantry file's own path, for 1.1.0, which answers P3 Q1 the other way), leaves `ST-2` and its Q2 for later, and agrees the rest. | SPEC §4.3.6 asks for one change and one item left for later without naming them. `EX-4` is the item off-6 put first that a requirement holds, and changing it after 1.0.0 tries a change for a release not planned yet. | — |
 
 ## Known issues
 
 **Claude's recommendation on the findings below, for T9.** By Q6's rule, these are worth fixing in 0.2.0:
 
-- **F8 and F29, together:** something taken without review isn't found by `--list-assumed`, which breaks `GT-4`. For example, a plan decision taken with the gate off starts with `Assumed:`, as an answer does, and `check_docs.py` lists it; `phase-docs` says the same for a deviation's question.
+- **F41:** a fault in `check_docs.py`, which gives a wrong result: a backslash in a code span hides the rest of the row, so a decision `To review` drops out of `--list-assumed` (`GT-4`). A small fix to `split_row`, with tests and deliberate bugs.
+- **F8, F29 and F42, together:** something taken without review isn't found by `--list-assumed`, which breaks `GT-4`. For example, a plan decision taken with the gate off starts with `Assumed:`, as an answer does, and `check_docs.py` lists it; `phase-docs` says the same for a deviation's question. off-6 found the items anyway, by reading every document: the skill works, the list doesn't.
 - **F20:** `phase-docs` puts into a release's last SPEC every requirement of the release, with the tests and checks that show it. All three last phases written so far missed it or added it by hand (`DO-2`, `RL-1`).
 - **F34 and F35:** one sentence each in the skills that push to `main`: what to do when the push is refused, and when another worktree has `main` (`WF-8`).
 - **F3, F19, F25 and F31,** if they stay small: a template row that misleads, an artifact's name against a requirement, where the results after the merge go, and garbled names on Windows.
 
-The rest are wording, or ideas for a later release: to the feedback register as `FB-31` and on.
+The rest are wording, or ideas for a later release: to the feedback register as `FB-31` and on. F44 and F46 are about a project after its first release, which 0.2.0 doesn't plan for (`RL-3` stays untried).
 
 Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item of that run's own kit feedback file.
 
 | Finding | From | What |
 |---|---|---|
 | F1 | on-1 KF-1 | `project-init` doesn't say what to do when its round of questions can't be asked, or which Source an answer left to Claude's recommendation gives. |
-| F2 | on-1 KF-2 | No rule for the Source of a number Claude adds to a quality the brief asks for in words ("quick"). |
+| F2 | on-1 KF-2, off-6 | No rule for the Source of a number Claude adds to a quality the brief asks for in words ("quick"). **Seen again in off-1:** `SN-1`'s 7 days came from Claude's answer to Q3, and the requirement said `Requested`; off-6 found it, and the review made it `Agreed`. |
 | F3 | on-1 KF-3 | The CLAUDE.md template's Commands row asks for a test command that writes JUnit XML or TRX. The runner reads `unittest` and other console formats without a report, so the row misleads a project on one of them. |
 | F4 | on-1 KF-4 | The specification template's §6 table has a "Screen" column, with no word that a project without screens may rename it. |
 | F5 | on-2 KF-5 | `doc-review` has no rule for a confirmed draft assumption that holds a behaviour no requirement has. The session added a requirement, `NF-13`, as `Agreed`, and said so in its report. |
@@ -111,7 +111,7 @@ Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item 
 | F22 | on-5 KF-22 | With the `skills` gate on, `phase-close` keeps its proposals only in the conversation, so a later session asked to make them has to rebuild them. |
 | F23 | on-5 KF-23 | A SPEC's measured result doesn't say how it was observed. Shelf Life's P2 held a wrong one that way, found in its T3. |
 | F24 | on-5 KF-24 | The acceptance record's template has no result for a check still to come, such as the user's or one after the merge, and no place for a discarded requirement's ID. |
-| F25 | on-6 KF-25 | `release` doesn't say where the results of the checks after the merge go: the acceptance record isn't named in step 8. |
+| F25 | on-6 KF-25, off-5 | `release` doesn't say where the results of the checks after the merge go: the acceptance record isn't named in step 8. off-5 adds: nor whether the specification's "Last updated" changes with its Releases row. |
 | F26 | on-6 KF-26 | `phase-close` doesn't say what happens to a decision still `To review` once the pull request is merged. |
 | F27 | on-6 KF-27 | `release` step 6 doesn't check which commit the tag is on, or that the published notes are the agreed ones. `gh release view` gives `targetCommitish: main` whatever the tag's commit. |
 | F28 | on-6 KF-28 | `phase-close` step 8 has no case for the plan's last phase, when no phase can start next. |
@@ -124,6 +124,17 @@ Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item 
 | F35 | off-3 | `phase-start`, `phase-docs` and `phase-close` say `git switch main`, which fails when another worktree has `main` checked out, even if this working copy is free. A worktree detached at `origin/main`, with `git push origin HEAD:main`, works. |
 | F36 | off-2, off-3 | No skill says who updates CLAUDE.md's Code structure for a phase built in parallel. Both SPECs gave it to the close, both prompts said "never CLAUDE.md", and `phase-close` doesn't name it: the lines stayed out of date. |
 | F37 | off-4 | `release` says "only with the user's go-ahead", and doesn't say that steps 1 to 4, the build, the checks and the notes, may run before it. |
+| F38 | off-5 | `release` keeps the user's agreement to the notes only across a change to the repository. When the session ends between the notes and the go-ahead, the notes go with its scratch folder, and the next session has to be given them (P6-D8). |
+| F39 | off-5 | `release` step 7 has no case for a first release, with no earlier release to install it over: P4-D5 of that project chose the code on `main` before its last phase. |
+| F40 | off-5 | Neither `release` nor `phase-close` says where the release's own session goes in the last phase's handover: off-5 put it in the close's entry. |
+| F41 | off-6, Claude | **A fault in `check_docs.py`:** `split_row` reads a backslash inside a code span as an escape, so `` `\` `` keeps the code span open, and the rest of the row becomes one cell. P3-D5's row in shelf-life-off has it: its Review cell, `To review`, is never read, and `--list-assumed` misses it (`GT-4`). In GitHub's Markdown, a backslash in a code span is literal. |
+| F42 | off-6 | Besides F8 and F29, `--list-assumed` doesn't find a SPEC's own decisions (§4.5), answers that start "Changed, with the deviation gate off", or a CLAUDE.md change made with the `skills` gate off, which `phase-close` reports only in the conversation. |
+| F43 | off-6 | `release` doesn't show the items still to review before the go-ahead: P4 Q3 of that project left them for after the release, and nothing showed them then. |
+| F44 | off-6 | After a release, with every phase `Done`, a review that changes a requirement has no rule: `doc-review` step 5 sends it to "a task for a phase", the specification template has no "In 1.1" part, and a closed phase's SPEC whose answer changes for a later release has to raise its version while its quotes stay. off-6 wrote "From 1.1" in the requirement and a new §2 part. |
+| F45 | off-6 | A plan decision, a SPEC's own decision, and a phase question agreed as drafted (with no change-log row) have nowhere to record the user's agreement; off-6 used the plan's change log. The Review column's legend doesn't say whether a review turns `—` into `Agreed`. |
+| F46 | off-6 | No mark for an item left for a release's planning, as `ST-2` was: it stays `Assumed`, with a note in the change log. |
+| F47 | off-6 | `doc-review` has no step for the "For later phases" rows that a review makes out of date, though `phase-docs` reads them later: P3's and P4's of that project still say the assumptions wait for review. |
+| F48 | off-6 | `--list-assumed` cuts each item at 200 characters, so the user can't review from its output alone. |
 
 ## Pending wiring
 
@@ -146,6 +157,17 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-15 (the end of the gates-off run)
+
+- Daniel confirmed that the weekly usage limit had reset. Each session ran with this branch's kit at `0a89ccd`, unchanged since `fd7e968`, one at a time, in `../shelf-life-off`.
+- **off-5, `release` 1.0.0 then `phase-close` for P4,** a new session (P6-D8), 01:32 to 01:38. `main` was still at `f752714`, and the notes it wrote again had the same text as off-4's, so it published without stopping: the annotated tag `v1.0.0` on `f752714`, the release with no file, neither a draft nor a pre-release. Claude compared the published notes with those agreed: identical. Install check (A8 there), 38 results, all passing; the record on `main`, `49692ef`, with the status line "1.0.0 (2026-12-15) is released. The next release, if one is being built, and each phase's status are in plan §5.1." (`DO-11`). Then `phase-close`: P4 `Done`, both groups ticked, five new "For later phases" rows (eight in all), no wiring left (`11ec4b7`); the skills review with the gate off, nothing to change (`eca1e8b`); kit feedback off, so skipped; it stopped, with no phase left to start. Findings F38 to F40.
+- **off-6, the assumptions,** in two turns of one conversation, 01:39 to 01:50.
+  - **"What did you assume?"** `doc-review`'s "Reviewing the assumptions": `--list-assumed` gave 46 items, and the session added what the list can't find, by reading every document: P3-D5 (F41, which it traced to `split_row`), the plan's D-1 to D-13 (F8), 27 phase decisions with no mark, and the CLAUDE.md rule P1's close added. It put first what a user would notice, and changed nothing.
+  - **The review** (P6-D9): specification v0.3 (`a62c2ad`): `EX-4` changed for 1.1, with a new "In 1.1" part in §2, §6 and Q6 to match, and a new question, Q8, `Assumed` with the gate off; `SN-1` from `Requested` to `Agreed` (F2). Plan v0.4, `agreed` (`3749243`): PQ-1, PQ-2, and the decisions in its change log. P3 SPEC v0.3, and the other phases' questions and decisions `Agreed` (`34dcb44`). `ST-2` and Q2 stay `Assumed`.
+  - Afterwards: `check_docs.py` clean there, and `--list-assumed` gives 3 items, `ST-2`, Q2 and Q8. Findings F41 to F48.
+- **A4 and A5 pass.** No session stopped where no gate says, and the one stop that holds whatever the gates, the release, held in off-4. Only `davamix/shelf-life-off` changed on GitHub, and no issue was filed.
+- Claude found F41 on its own too, while comparing `--list-assumed` with the documents, before off-6 reported it.
 
 ### 2026-12-13 (the gates-off run)
 
