@@ -61,7 +61,7 @@ The task IDs come from SPEC.md §7.
 | T7 | Done | off-4 to off-6 (session log): P4 merged; Shelf Life [1.0.0](https://github.com/davamix/shelf-life-off/releases/tag/v1.0.0) published and P4 closed; the assumptions listed and reviewed (A5). |
 | T8 | Done | The offer stopped and changed nothing; the move on `contract-2`, its 34 rows seen and agreed by Daniel, then [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), CI green (session log). |
 | T9 | Done | Ten fixes, each tried again: 3 new tests with 7 deliberate bugs, two tries by hand and four sessions (session log). The register, and specification v0.13, are on `main`. |
-| T10 | To do | |
+| T10 | Done | [ACCEPTANCE.md](ACCEPTANCE.md): 56 requirements, A1 to A7 pass, A8 and A9 wait for the release. The CHANGELOG entry, dated 2026-12-15 (P6-D5). |
 | T11 | To do | |
 
 ## Decisions and deviations

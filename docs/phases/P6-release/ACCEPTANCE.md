@@ -4,8 +4,8 @@
 |---|---|
 | **Status** | In progress: every requirement passes, as each row of §4 says. A8 and A9 wait for the release |
 | **Version** | 0.2.0, with no build: the release is the tagged commit (CLAUDE.md's Release section) |
-| **Commit** | The kit as of `f9bacac`; later commits change documents only |
-| **Specification** | [SPECIFICATION.md](../../SPECIFICATION.md) v0.12 |
+| **Commit** | The kit as of `7747fa9`; later commits change documents only, the CHANGELOG among them |
+| **Specification** | [SPECIFICATION.md](../../SPECIFICATION.md) v0.13 |
 | **How** | [SPEC.md](SPEC.md) §6.2: checks A1–A9 |
 
 This record says how each requirement that 0.2.0 adds or changes was checked before the release: by the scripts' automated tests, by running the whole lifecycle on an invented project twice, and by moving a real project to contract 2. It holds results and conditions only.
@@ -18,7 +18,7 @@ This record says how each requirement that 0.2.0 adds or changes was checked bef
 | CI, GitHub Actions | Six jobs: Ubuntu 24.04 with Python 3.9; the latest Ubuntu with the latest Python 3; the latest Windows from Git Bash and from PowerShell, each with Python 3.9 and the latest Python 3 |
 | The runs' repositories | `davamix/shelf-life-on` and `davamix/shelf-life-off`, both private, with an invented program, Shelf Life; `davamix/phase-kit-try`, private, with an invented app, Plant Water |
 
-**Which kit the checks used.** A2 to A6 ran with the kit as of `fd7e968`, already at version 0.2.0. What they found was then fixed in `87981a9`, `6633e7d`, `122d13e` and `f9bacac` (P6-D10, P6-D11). Their results still hold: each fix adds a rule where there was none, or corrects one that a run showed to be wrong, and none takes away a step that a check relied on. Each fix was tried again by itself ("The fixes", in §5). A1 ran at `f9bacac`.
+**Which kit the checks used.** A2 to A6 ran with the kit as of `fd7e968`, already at version 0.2.0. What they found was then fixed in `87981a9`, `6633e7d`, `122d13e`, `f9bacac` and `7747fa9` (P6-D10, P6-D11). Their results still hold: each fix adds a rule where there was none, or corrects one that a run showed to be wrong, and none takes away a step that a check relied on. Each fix was tried again by itself ("The fixes", in §5). A1 ran after the last of them.
 
 ## 2. The build
 
@@ -35,7 +35,7 @@ None. The release is the commit of `main` that gets the tag `v0.2.0`, and Claude
 | `test_wait_ci.py` | 9 |
 | `test_line_endings.py` | 1 |
 
-- **On Daniel's PC:** from Git Bash and from PowerShell, at the last change of a script (`87981a9`).
+- **On Daniel's PC:** from Git Bash and from PowerShell, after the kit's last change.
 - **In CI:** the six jobs, on every push of pull request [#6](https://github.com/davamix/phase-kit/pull/6).
 - **Shown able to fail:** P6's 5 new tests caught 13 deliberate bugs out of 13 (the handover's session log). P2 to P5 did the same for theirs.
 
@@ -77,7 +77,7 @@ None. The release is the commit of `main` that gets the tag `v0.2.0`, and Claude
 
 ### A1. The scripts and the kit's own checks (2026-12-15)
 
-CLAUDE.md's Checks at `f9bacac`: `check_docs.py --templates` and `check_docs.py` give 0 errors and 0 warnings; both plugin validations pass; no skill has a positional parameter; the tests pass as §3 says. Pass.
+CLAUDE.md's Checks, after the kit's last change: `check_docs.py --templates` and `check_docs.py` give 0 errors and 0 warnings; both plugin validations pass; no skill has a positional parameter; the tests pass as §3 says. Pass.
 
 ### A2. The lifecycle with every gate on (2026-12-12)
 
@@ -128,11 +128,16 @@ Pass. Daniel merges it as part of A9. It gave findings F49 to F56.
 | F34, F35: several sessions on `main` | By hand, on a scratch repository: a refused push, and `main` in another worktree | Pass |
 | F53: the move's stop | try-c, a new session: the gates off and the commit allowed, and it still stopped to show the rows | Pass |
 | The branch of a phase in progress, after a move | By hand, on try-c's project: 4 errors on the branch before it merged `main`, none after | Pass |
+| F19, F25, F40: the artifact's name; the record after publishing | try-d, a new session: 1.0.1 of Plant Water, published in `davamix/phase-kit-try`. The file kept the name a requirement fixes, with the hash in the notes, and the results after publishing went into the acceptance record and the handover. | Pass |
 | F3: the template's deliberate-bugs row | Read. The runs' sessions had already worked that way: each recorded a `unittest` command with no report. | Pass |
 
-### A7. The documents
+### A7. The documents (2026-12-15)
 
-Not finished yet.
+- **The version:** plugin.json says 0.2.0, the CHANGELOG has the entry 0.2.0 with its date, and the README's example installs `v0.2.0`.
+- **The specification** is at v0.13: v0.12 brought it to 0.2.0, and v0.13 names `FB-83` (P6-D11). It doesn't mention `wait_ci.sh` any more, and its In column gives `0.2.0` to 54 of the 56 requirements of §4 here, and `0.1.0` to `WF-8` and `GT-4`.
+- **The feedback register** gives release 0.2.0 to each of `FB-1` to `FB-30`, and has every finding of the runs and the tries, as `FB-31` to `FB-98`.
+
+Pass.
 
 ### A8. The published release (after the merge)
 
