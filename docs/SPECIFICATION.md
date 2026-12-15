@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | v0.11, agreed |
-| **Last updated** | 2026-12-12 |
+| **Status** | v0.13, agreed |
+| **Last updated** | 2026-12-15 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
 
 This document describes *what* phase-kit is and does: its current state, its parts and their purpose, and the line between what belongs in the kit and what belongs in a stack kit, a project or one machine. Once it is agreed, it is the base for how the kit changes from one release to the next ([§4.6](#46-lifecycle-of-a-kit-change)).
@@ -60,9 +60,9 @@ The kit is the process, not the technology: it knows nothing about a language, a
 - A runner for deliberate bugs that works with any test command, and a script that waits for a commit's CI.
 - Distribution as a plugin marketplace on GitHub.
 
-### Planned for 0.2.0
+### In 0.2.0
 
-- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, `FB-25` to `FB-27` from the work on P1, `FB-28` from P3, and `FB-29` and `FB-30` from P5: the deliberate-bugs runner (`TE-3` to `TE-13`), the workflow's gaps (`WF-9` to `WF-17`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-11`), the gates' description (`GT-5`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
+- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, with `FB-25` to `FB-39` and `FB-83` found while 0.2.0 was built ([§4.7](#47-known-shortfalls-of-010)): the deliberate-bugs runner (`TE-3` to `TE-13`), the workflow's gaps (`WF-9` to `WF-17`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-11`), the gates' description (`GT-5`) and what they leave to review (`GT-4`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
 - **An optional kit feedback file** in each project, on by default (`LS-5`, `LS-6`), and notes for the user level (`EX-8`).
 - **The kit's repository on its own contract** (`KD-1` to `KD-3`), with tests for its scripts on Windows and Linux (`NF-4`) and LF line endings (`NF-8`).
 - **Contract version 2,** for one new required section, "For later phases", in each handover (Q7, `WF-16`). A project on contract 1 moves to it as `CT-9` says.
@@ -79,7 +79,7 @@ Until a release plans it here:
 ## 3. Target platform
 
 - **Claude Code** with plugin support. Used so far from the **VS Code extension** on Windows; the CLI and the desktop app load the same plugins. A cloud session on claude.ai has the plugin only when it is added to the account; not tried.
-- **Windows 11 first,** from Git Bash and from PowerShell 7, as on Daniel's PC. macOS and Linux are supported too. Kit 0.1.0's scripts were tested on Linux when they were written, and used on Windows by exam-practice-simulator (2026-12-07 to 2026-12-09), which found where they fail there (`KF-1`, `KF-10`).
+- **Windows 11 first,** from Git Bash and from PowerShell 7, as on Daniel's PC. macOS and Linux are supported too. Kit 0.1.0's scripts were tested on Linux when they were written, and used on Windows by exam-practice-simulator (2026-12-07 to 2026-12-09), which found where they fail there (`KF-1`, `KF-10`). Since 0.2.0, their tests run in CI on Linux, and on Windows from Git Bash and from PowerShell, with Python 3.9 and the latest (`NF-1`, `NF-4`).
 - **Python 3.9 or later,** standard library only, for the scripts. On Windows the command is `python`; `python3` can be a Store shortcut there.
 - **git,** and the **GitHub CLI** (`gh`) signed in, for pull requests, CI and releases. CI runs on **GitHub Actions**.
 - **Projects** of any stack. So far: two Android apps in Kotlin and Compose (before the kit) and one web app in TypeScript with Vite, Vitest and Playwright (with 0.1.0).
@@ -96,7 +96,7 @@ Until a release plans it here:
 | **Phase** | One part of a project's plan, with its own folder, SPEC.md, HANDOVER.md, branch and pull request. |
 | **Release** | A version of a project, made of one or more phases. |
 | **Review gate** | A point where Claude stops until the user has reviewed. Each of the six can be on or off. |
-| **Assumed** | An answer or proposal Claude took without review because a gate was off. The user can review it later. |
+| **Assumed** | An answer, proposal or decision Claude took without review because a gate was off. The user can review it later. |
 | **Pending wiring** | A connection between phases left for later, registered in the plan as `W-n`. |
 | **Lesson** | Something a phase taught that a later session needs. |
 | **Stack** | The language, framework, build tool, test runners, target devices and their tools that a project uses. |
@@ -129,22 +129,26 @@ User level: one machine
 └── ~/.claude/CLAUDE.md             notes about that machine, for every project on it
 ```
 
-The parts of release 0.1.0:
+The parts of release 0.2.0:
 
 | Part | Files | Purpose |
 |---|---|---|
 | Marketplace manifest | `.claude-plugin/marketplace.json` | Makes this repository a marketplace that Claude Code can add and install from. |
 | Plugin manifest | `plugins/phase-kit/.claude-plugin/plugin.json` | The plugin's name, version and repository. `phase-close` reads the repository to file kit feedback. |
-| Contract | `CONTRACT.md`, 358 lines | The single definition of the documents, their required sections (as blocks the checker reads), IDs, statuses, review gates, git rules, lifecycle, pending wiring, lessons and releases. |
+| Contract | `CONTRACT.md` | The single definition of the documents, their required sections (as blocks the checker reads), IDs, statuses, review gates, git rules, lifecycle, pending wiring, lessons and releases, and how a project on an older contract moves to the current one (its §12). |
 | Brief template | `templates/BRIEF.md` | What a good brief says, for `project-init`. |
-| CLAUDE.md template | `templates/PROJECT_CLAUDE.md` | A project's CLAUDE.md, with the sections the skills read: Process (contract version, gates, budget), Commands, Checks, Phase rules, Release, Environment. Not named CLAUDE.md, so Claude Code doesn't load it as instructions in this repository. |
+| CLAUDE.md template | `templates/PROJECT_CLAUDE.md` | A project's CLAUDE.md, with the sections the skills read: Process (contract version, gates, kit feedback, budget), Commands, Checks, Phase rules, Release, Environment. Not named CLAUDE.md, so Claude Code doesn't load it as instructions in this repository. |
 | Document templates | `templates/SPECIFICATION.md`, `IMPLEMENTATION_PLAN.md` | The living specification and plan. |
 | Phase templates | `templates/phase/SPEC.md`, `HANDOVER.md`, `ACCEPTANCE.md` | One phase's specification, its progress with the prompt that continues it, and a release's acceptance record. |
-| Skills | `skills/<name>/SKILL.md`, 38 to 69 lines each | The lifecycle: [§6](#6-user-interface) lists them. |
-| Document checker | `scripts/check_docs.py`, 571 lines | Checks a project, or the kit's templates, against the contract, and lists what was assumed. |
-| Deliberate-bugs runner | `scripts/deliberate_bugs.py`, 238 lines | Applies one bug at a time, runs the tests, restores the file, and names the tests that caught it. |
-| CI wait | `scripts/wait_ci.sh`, 38 lines | Waits for every GitHub Actions run of one commit. |
-| Repository files | `README.md`, `CHANGELOG.md`, `CLAUDE.md`, `.gitignore` | Install and use; release notes; the guide for working on the kit. |
+| Kit feedback template | `templates/PHASE_KIT_FEEDBACK.md` | A project's kit feedback file, when it keeps one (`LS-5`). |
+| Skills | `skills/<name>/SKILL.md` | The lifecycle: [§6](#6-user-interface) lists them. |
+| Document checker | `scripts/check_docs.py` | Checks a project, or the kit's templates, against the contract, and lists what was assumed. |
+| Deliberate-bugs runner | `scripts/deliberate_bugs.py` | Applies one bug at a time, runs the tests, restores the file, and names the tests that caught it, with the first line of each failure. |
+| CI wait | `scripts/wait_ci.py` | Waits for every GitHub Actions run of one commit. |
+| Repository files | `README.md`, `CHANGELOG.md`, `CLAUDE.md`, `.gitignore`, `.gitattributes` | Install and use; release notes; the guide for working on the kit; LF line endings in every checkout (`NF-8`). |
+| The kit's documents | `docs/` | This specification, the plan, the feedback register and one folder per phase (`KD-1`, `KD-2`). |
+| Tests | `tests/` | The scripts' tests, run as users run the scripts, and the sample project they check. Outside the plugin, so installs don't carry them. |
+| CI | `.github/workflows/ci.yml` | The tests on Linux, and on Windows from Git Bash and from PowerShell, with Python 3.9 and the latest (`NF-1`, `NF-4`). |
 
 ### 4.3 Rules
 
@@ -225,6 +229,10 @@ Two more came from P5:
 - `FB-29`, from its deliberate bugs, an assumption `unittest` exposed: when a test has a docstring, the runner shows "(no message)" instead of the first line of its failure (`TE-6`).
 - `FB-30`, from its tries, a process gap: CLAUDE.md's status line says "plan draft" until the first release, since no skill changes it in between (`DO-11`).
 
+Nine more came from P6, which ran the whole lifecycle on two invented projects before the release: `FB-31` to `FB-39`. The checker misread a table row with a backslash in code, and couldn't find every item taken with a gate off (`GT-4`); a release's last SPEC didn't list the release's requirements with their tests (`RL-1`); phases in parallel had no rule for a refused push to `main` (`WF-8`); the runner misread Windows output (`TE-6`); and four smaller ones, about releases, a template and the move to contract 2. Trying those fixes gave one more, `FB-83`, a process gap: after a project's move to a newer contract, the branch of a phase in progress stays on the older one, and the skills stop there (`CT-9`).
+
+Release 0.2.0 settles every item listed here.
+
 ## 5. Functional requirements
 
 Requirements are grouped by area. Each area has its own ID prefix:
@@ -253,96 +261,96 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | CT-5 | `check_docs.py` checks a project's structure, IDs, phase folders and statuses, dependencies, requirement coverage, pending-wiring register, contract version, review gates and CLAUDE.md budget. It exits 1 on an error. | Agreed | 0.1.0 |
 | CT-6 | `check_docs.py --templates` checks the kit's own templates against the contract, and `--list-assumed` lists what was taken without review. | Agreed | 0.1.0 |
 | CT-7 | Every skill that changes a document runs `check_docs.py` and fixes every error before committing. | Agreed | 0.1.0 |
-| CT-8 | `check_docs.py` warns about a question still open in the SPEC of a `Done` phase. | Agreed | — |
-| CT-9 | When a project follows an older contract than the installed kit's, the skills stop and offer to move it to the current one, and do so only with the user's go-ahead. CONTRACT.md lists what each contract version changed and how a project moves to it. For contract 2, each HANDOVER.md gets its "For later phases" section, filled for `Done` phases from what their documents leave for later. | Agreed | — |
+| CT-8 | `check_docs.py` warns about a question still open in the SPEC of a `Done` phase. | Agreed | 0.2.0 |
+| CT-9 | When a project follows an older contract than the installed kit's, the skills stop and offer to move it to the current one, and do so only with the user's go-ahead. CONTRACT.md lists what each contract version changed and how a project moves to it. For contract 2, each HANDOVER.md gets its "For later phases" section, filled for `Done` phases from what their documents leave for later. | Agreed | 0.2.0 |
 
 ### 5.2 Documents and templates
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
 | DO-1 | A project has one living specification and one living plan for every release, and one folder per phase with its SPEC.md and HANDOVER.md. | Requested | 0.1.0 |
-| DO-2 | A phase's SPEC.md quotes the requirement text, plan decisions and earlier phases' lessons it needs, so a session reads only CLAUDE.md and that phase's two documents. | Requested | 0.1.0, partly |
+| DO-2 | A phase's SPEC.md quotes the requirement text, plan decisions and earlier phases' lessons it needs, so a session reads only CLAUDE.md and that phase's two documents. | Requested | 0.2.0 |
 | DO-3 | Each HANDOVER.md starts with a prompt that starts or continues its phase in a new session. | Requested | 0.1.0 |
-| DO-4 | The templates live in the kit, and projects don't copy them. | Agreed | 0.1.0, partly |
+| DO-4 | The templates live in the kit, and projects don't copy them. | Agreed | 0.2.0 |
 | DO-5 | The specification comes before the plan, and the plan before a phase SPEC. A change is made in the highest document it touches, then flows down. | Requested | 0.1.0 |
 | DO-6 | Each document counts its own versions, v0.1, v0.2, …, across releases. Status changes, ticked criteria and register updates need no new version. | Agreed | 0.1.0 |
-| DO-7 | A project's README has no status of its own. It links to plan §5.1, so no skill has to keep it current. | Agreed | — |
-| DO-8 | The specification template names the plan as plain text; `plan-draft` turns it into a link once the plan exists. | Agreed | — |
-| DO-9 | The handover's prompt describes each gate it mentions as a condition ("if the `deviation` gate is on"), never as if it were on. | Agreed | — |
-| DO-10 | `project-init` writes a `.gitattributes` that keeps line endings stable without choosing them for a stack: `* text=auto` and `*.sh text eol=lf`. P1, or a stack kit, adds the stack's rules. | Agreed | — |
-| DO-11 | The status line of a project's CLAUDE.md says which releases are out, and names the one being built when `project-init` or `release` knows it. It points to plan §5.1 for the phases' status, and for a next release planned later. It gives no document's status or version, so only `project-init` and `release` write it. | Agreed | — |
+| DO-7 | A project's README has no status of its own. It links to plan §5.1, so no skill has to keep it current. | Agreed | 0.2.0 |
+| DO-8 | The specification template names the plan as plain text; `plan-draft` turns it into a link once the plan exists. | Agreed | 0.2.0 |
+| DO-9 | The handover's prompt describes each gate it mentions as a condition ("if the `deviation` gate is on"), never as if it were on. | Agreed | 0.2.0 |
+| DO-10 | `project-init` writes a `.gitattributes` that keeps line endings stable without choosing them for a stack: `* text=auto` and `*.sh text eol=lf`. P1, or a stack kit, adds the stack's rules. | Agreed | 0.2.0 |
+| DO-11 | The status line of a project's CLAUDE.md says which releases are out, and names the one being built when `project-init` or `release` knows it. It points to plan §5.1 for the phases' status, and for a next release planned later. It gives no document's status or version, so only `project-init` and `release` write it. | Agreed | 0.2.0 |
 
 ### 5.3 Workflow skills
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
-| WF-1 | `project-init` turns a brief into specification v0.1, CLAUDE.md and a README. It asks, in one round, only what the brief leaves open, and whether to keep a kit feedback file (`LS-6`). It lists the remaining open points as questions with draft assumptions. | Agreed | 0.1.0, partly |
+| WF-1 | `project-init` turns a brief into specification v0.1, CLAUDE.md and a README. It asks, in one round, only what the brief leaves open, and whether to keep a kit feedback file (`LS-6`). It lists the remaining open points as questions with draft assumptions. | Agreed | 0.2.0 |
 | WF-2 | `doc-review` applies a review round to the specification or the plan: answers, accepted, changed and discarded proposals, new requirements, a new version and change-log row, committed to `main`. | Requested | 0.1.0 |
 | WF-3 | `plan-draft` writes the plan from the agreed specification, and adds a later release's phases to it. | Agreed | 0.1.0 |
-| WF-4 | `phase-docs` writes a phase's SPEC.md and HANDOVER.md, applies their review, and changes a SPEC during implementation. | Requested | 0.1.0, partly |
+| WF-4 | `phase-docs` writes a phase's SPEC.md and HANDOVER.md, applies their review, and changes a SPEC during implementation. | Requested | 0.2.0 |
 | WF-5 | `phase-start` loads one phase, checks its dependencies and sets up its branch or worktree. | Requested | 0.1.0 |
-| WF-6 | `handover` ends a session: the checks from CLAUDE.md, the handover, commit and push. When the done criteria pass, it opens the pull request and waits for CI on its commit. | Requested | 0.1.0, partly |
-| WF-7 | `phase-close` closes a merged phase on `main`, updates the pending-wiring register, and reviews what the phase taught. | Requested | 0.1.0, partly |
-| WF-8 | Phases can run in parallel: package ownership, fakes, pending wiring and worktrees keep them apart, and status changes go straight to `main`. | Agreed | 0.1.0, untried |
-| WF-9 | Links in a pull request's description are full addresses on the code host, never relative paths. | Agreed | — |
-| WF-10 | Each manual check in a phase SPEC says who makes it, Claude or the user, and when: before the pull request, or during its review. `handover` asks for the user's checks that come before the pull request, and waits for them (Q6). | Agreed | — |
-| WF-11 | `phase-close` moves every answered question of the phase's SPEC to its answered table, without a new version. | Agreed | — |
-| WF-12 | A phase SPEC agreed without changes keeps its version: its status changes to `Ready`, and its questions answered as their draft assumptions move to its answered table. Any other change raises the version. | Agreed | — |
-| WF-13 | The brief template shows what its "Repository" section means with an example. `project-init` asks once whether the repository is public, and never takes the kit's own repository as the project's. | Agreed | — |
-| WF-14 | When the user agrees a phase SPEC and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit. | Agreed | — |
-| WF-15 | CI runs once for a phase's pull request: `handover` commits before opening it, and `phase-close` records the pull request's link on `main`. | Agreed | — |
-| WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). | Requested | — |
-| WF-17 | `handover` uses the phase's pull request when one is already open, such as a draft opened early so that CI runs while the phase is built. It updates the pull request's title and description and marks it ready for review, instead of opening another. The contract says a phase may open its pull request that way. | Agreed | — |
+| WF-6 | `handover` ends a session: the checks from CLAUDE.md, the handover, commit and push. When the done criteria pass, it opens the pull request and waits for CI on its commit. | Requested | 0.2.0 |
+| WF-7 | `phase-close` closes a merged phase on `main`, updates the pending-wiring register, and reviews what the phase taught. | Requested | 0.2.0 |
+| WF-8 | Phases can run in parallel: package ownership, fakes, pending wiring and worktrees keep them apart, and status changes go straight to `main`. | Agreed | 0.1.0 |
+| WF-9 | Links in a pull request's description are full addresses on the code host, never relative paths. | Agreed | 0.2.0 |
+| WF-10 | Each manual check in a phase SPEC says who makes it, Claude or the user, and when: before the pull request, or during its review. `handover` asks for the user's checks that come before the pull request, and waits for them (Q6). | Agreed | 0.2.0 |
+| WF-11 | `phase-close` moves every answered question of the phase's SPEC to its answered table, without a new version. | Agreed | 0.2.0 |
+| WF-12 | A phase SPEC agreed without changes keeps its version: its status changes to `Ready`, and its questions answered as their draft assumptions move to its answered table. Any other change raises the version. | Agreed | 0.2.0 |
+| WF-13 | The brief template shows what its "Repository" section means with an example. `project-init` asks once whether the repository is public, and never takes the kit's own repository as the project's. | Agreed | 0.2.0 |
+| WF-14 | When the user agrees a phase SPEC and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit. | Agreed | 0.2.0 |
+| WF-15 | CI runs once for a phase's pull request: `handover` commits before opening it, and `phase-close` records the pull request's link on `main`. | Agreed | 0.2.0 |
+| WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). | Requested | 0.2.0 |
+| WF-17 | `handover` uses the phase's pull request when one is already open, such as a draft opened early so that CI runs while the phase is built. It updates the pull request's title and description and marks it ready for review, instead of opening another. The contract says a phase may open its pull request that way. | Agreed | 0.2.0 |
 
 ### 5.4 Review gates
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
-| GT-1 | Six review gates (`spec`, `plan`, `phase-spec`, `deviation`, `pr`, `skills`) are set in one line of CLAUDE.md, as `all`, `none` or a list. A session's prompt can change them for that session. | Requested | 0.1.0, partly |
+| GT-1 | Six review gates (`spec`, `plan`, `phase-spec`, `deviation`, `pr`, `skills`) are set in one line of CLAUDE.md, as `all`, `none` or a list. A session's prompt can change them for that session. | Requested | 0.2.0 |
 | GT-2 | With a gate off, Claude takes its draft assumption or the smallest change, marks it `Assumed` or `To review`, and goes on. | Requested | 0.1.0 |
 | GT-3 | Some stops hold whatever the gates: a release, anything that can't be undone, dropping a requirement, a security or privacy change, spending money, filing kit feedback. | Agreed | 0.1.0 |
-| GT-4 | `doc-review` lists everything assumed, and applies the user's review of it like any round. | Agreed | 0.1.0, untried |
-| GT-5 | The README and the contract describe every stop a gate makes. `phase-spec` also stops before the next phase's documents are written. | Agreed | — |
+| GT-4 | `doc-review` lists everything assumed, and applies the user's review of it like any round. | Agreed | 0.1.0 |
+| GT-5 | The README and the contract describe every stop a gate makes. `phase-spec` also stops before the next phase's documents are written. | Agreed | 0.2.0 |
 
 ### 5.5 Test evidence
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
 | TE-1 | A new test that passes on its first run is shown able to fail with deliberate bugs, one at a time, each file restored byte for byte, and the handover records which tests caught each bug. | Requested | 0.1.0 |
-| TE-2 | The runner works with any test command that exits non-zero when a test fails. It names the failing tests from JUnit XML or TRX reports, or from common console formats. | Agreed | 0.1.0, partly |
-| TE-3 | The runner first runs the command without any bug, and stops if it fails. | Agreed | — |
-| TE-4 | A bug is credited only with test reports written or changed during its own run. | Agreed | — |
-| TE-5 | The runner exits non-zero unless every bug was applied and caught. | Agreed | — |
-| TE-6 | Next to each test that caught a bug, the runner shows the first line of its failure, so a timeout stands out from a failed check. | Agreed | — |
-| TE-7 | A failed report case whose name is its class name, or a file path, is a file that didn't load, not a test: the bug counts as "failed with no failing test found". | Agreed | — |
-| TE-8 | When a report's class name is a file path, the test's name keeps the file's name. | Agreed | — |
-| TE-9 | A mode for commands that check without tests, such as a type check, where a failing command alone counts as a caught bug. It needs the first run of `TE-3`. | Agreed | — |
-| TE-10 | The `deliberate-bugs` skill says to check that each catching test fits its bug, to build a test's state inside the test, and to record in CLAUDE.md's Commands the test command that writes a report. | Agreed | — |
-| TE-11 | Each write of a bug's file, the bug and the restore, lands in a later whole second than the file's previous write, the runner waiting if needed. So a cache that checks a file's modification time, such as Python's `__pycache__`, never serves the bug's code once the file is restored. The file's original modification time isn't put back: tools that rebuild only what is newer than its output, such as `make`, would then keep the bug's build. | Agreed | — |
-| TE-12 | The runner reads a console line as a failing test only when the line names one: a summary line such as `FAILED (failures=1)` never does. Its common console formats (`TE-2`) include Python's `unittest`, whose `FAIL:` and `ERROR:` lines name each failing test. A test module that didn't load counts as a file, as `TE-7` says. | Agreed | — |
-| TE-13 | A blank line at the end of a bugs file's `old` or `new` block isn't part of its text: a block's text ends at its last line that isn't blank. Blank lines inside a block are kept. | Agreed | — |
+| TE-2 | The runner works with any test command that exits non-zero when a test fails. It names the failing tests from JUnit XML or TRX reports, or from common console formats. | Agreed | 0.2.0 |
+| TE-3 | The runner first runs the command without any bug, and stops if it fails. | Agreed | 0.2.0 |
+| TE-4 | A bug is credited only with test reports written or changed during its own run. | Agreed | 0.2.0 |
+| TE-5 | The runner exits non-zero unless every bug was applied and caught. | Agreed | 0.2.0 |
+| TE-6 | Next to each test that caught a bug, the runner shows the first line of its failure, so a timeout stands out from a failed check. | Agreed | 0.2.0 |
+| TE-7 | A failed report case whose name is its class name, or a file path, is a file that didn't load, not a test: the bug counts as "failed with no failing test found". | Agreed | 0.2.0 |
+| TE-8 | When a report's class name is a file path, the test's name keeps the file's name. | Agreed | 0.2.0 |
+| TE-9 | A mode for commands that check without tests, such as a type check, where a failing command alone counts as a caught bug. It needs the first run of `TE-3`. | Agreed | 0.2.0 |
+| TE-10 | The `deliberate-bugs` skill says to check that each catching test fits its bug, to build a test's state inside the test, and to record in CLAUDE.md's Commands the test command that writes a report. | Agreed | 0.2.0 |
+| TE-11 | Each write of a bug's file, the bug and the restore, lands in a later whole second than the file's previous write, the runner waiting if needed. So a cache that checks a file's modification time, such as Python's `__pycache__`, never serves the bug's code once the file is restored. The file's original modification time isn't put back: tools that rebuild only what is newer than its output, such as `make`, would then keep the bug's build. | Agreed | 0.2.0 |
+| TE-12 | The runner reads a console line as a failing test only when the line names one: a summary line such as `FAILED (failures=1)` never does. Its common console formats (`TE-2`) include Python's `unittest`, whose `FAIL:` and `ERROR:` lines name each failing test. A test module that didn't load counts as a file, as `TE-7` says. | Agreed | 0.2.0 |
+| TE-13 | A blank line at the end of a bugs file's `old` or `new` block isn't part of its text: a block's text ends at its last line that isn't blank. Blank lines inside a block are kept. | Agreed | 0.2.0 |
 
 ### 5.6 Releases
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
 | RL-1 | A release's last phase records how each requirement the release adds or changes was checked, in its ACCEPTANCE.md. | Requested | 0.1.0 |
-| RL-2 | `release` builds and checks the artifact as CLAUDE.md's Release section says, takes its hashes, shows the notes before publishing, tags and publishes only with the user's go-ahead, then checks what was published. | Agreed | 0.1.0, partly |
+| RL-2 | `release` builds and checks the artifact as CLAUDE.md's Release section says, takes its hashes, shows the notes before publishing, tags and publishes only with the user's go-ahead, then checks what was published. | Agreed | 0.2.0 |
 | RL-3 | A later release reuses the living documents: ideas from the backlog become requirements, then phases numbered on from the last one. | Agreed | 0.1.0, untried |
-| RL-4 | A release's last phase ends in this order: pull request, merge, `release`, then `phase-close`. Its SPEC's done criteria come in two groups, before and after the merge, and `phase-close` checks that the release is published before marking the phase `Done`. | Agreed | — |
-| RL-5 | `phase-docs` names the acceptance record's template in the SPEC of a release's last phase. | Agreed | — |
-| RL-6 | When the user asks for a change to the repository on seeing the release notes, it goes through a pull request, and `release` starts again from its first step on the new commit. The user's agreement to the notes still counts if the notes and the artifact's hash are unchanged. | Agreed | — |
+| RL-4 | A release's last phase ends in this order: pull request, merge, `release`, then `phase-close`. Its SPEC's done criteria come in two groups, before and after the merge, and `phase-close` checks that the release is published before marking the phase `Done`. | Agreed | 0.2.0 |
+| RL-5 | `phase-docs` names the acceptance record's template in the SPEC of a release's last phase. | Agreed | 0.2.0 |
+| RL-6 | When the user asks for a change to the repository on seeing the release notes, it goes through a pull request, and `release` starts again from its first step on the new commit. The user's agreement to the notes still counts if the notes and the artifact's hash are unchanged. | Agreed | 0.2.0 |
 
 ### 5.7 Lessons and context
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
 | LS-1 | CLAUDE.md holds only what every session needs, within a 12 KB budget, and `check_docs.py` warns above it. | Requested | 0.1.0 |
-| LS-2 | After each phase, `phase-close` sorts each lesson by who needs it: CLAUDE.md, a project skill, the phase rules, one phase, a later phase (its handover's "For later phases"), a stack candidate, or the kit. | Requested | 0.1.0, partly |
+| LS-2 | After each phase, `phase-close` sorts each lesson by who needs it: CLAUDE.md, a project skill, the phase rules, one phase, a later phase (its handover's "For later phases"), a stack candidate, or the kit. | Requested | 0.2.0 |
 | LS-3 | Plan §5.4 is the one register of pending wiring: `phase-close` keeps it, and `phase-docs` reads it instead of every handover. | Requested | 0.1.0 |
-| LS-4 | Kit feedback is filed as an issue on the kit's repository only with the user's go-ahead. | Agreed | 0.1.0, partly |
-| LS-5 | A project can keep a kit feedback file, `docs/PHASE_KIT_FEEDBACK.md`. Any skill adds an item to it as soon as it finds the kit wrong, unclear or missing something, with the next `KF-n`: what happened, the cause and a suggested change. `phase-close` reviews the file, and offers to file its new items as issues. | Requested | — |
-| LS-6 | The kit feedback file is optional, and on by default. `project-init` asks whether to keep it, and CLAUDE.md's Process section records the answer, `Kit feedback: on` or `off`. The user can change it at any time. With it off, no skill writes the file or proposes kit feedback. In a project whose CLAUDE.md doesn't say, such as one started with 0.1.0, the first skill that would add an item asks, and records the answer; until then, nothing is written. | Requested | — |
+| LS-4 | Kit feedback is filed as an issue on the kit's repository only with the user's go-ahead. | Agreed | 0.2.0 |
+| LS-5 | A project can keep a kit feedback file, `docs/PHASE_KIT_FEEDBACK.md`. Any skill adds an item to it as soon as it finds the kit wrong, unclear or missing something, with the next `KF-n`: what happened, the cause and a suggested change. `phase-close` reviews the file, and offers to file its new items as issues. | Requested | 0.2.0 |
+| LS-6 | The kit feedback file is optional, and on by default. `project-init` asks whether to keep it, and CLAUDE.md's Process section records the answer, `Kit feedback: on` or `off`. The user can change it at any time. With it off, no skill writes the file or proposes kit feedback. In a project whose CLAUDE.md doesn't say, such as one started with 0.1.0, the first skill that would add an item asks, and records the answer; until then, nothing is written. | Requested | 0.2.0 |
 
 ### 5.8 Layers and stack kits
 
@@ -355,23 +363,23 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | EX-5 | A stack kit can offer a `foundation` skill for P1 (the skeleton, CI, ignore and line-ending rules, and CLAUDE.md's Commands, Checks and Conventions), knowledge skills (a test framework's pitfalls, the report options for deliberate bugs), procedure skills (a device or environment driver, screen capture, the release build and signing), and default phase rules. | Agreed | — |
 | EX-6 | Each stack kit has a `foundation` skill. `plan-draft` uses the one whose description matches the project's stack, `phase-docs` uses the stack kit's other skills where they apply, and both work as they do now without one. CLAUDE.md's Process section records the stack kits, with their versions, that the project uses. | Agreed | — |
 | EX-7 | A stack kit is written from a real project's skills, when the next project on that stack starts. It is never written ahead of one. | Agreed | — |
-| EX-8 | Notes about one machine go to the user level, `~/.claude/CLAUDE.md`. `project-init` and `phase-close` say so when they meet one. | Agreed | — |
+| EX-8 | Notes about one machine go to the user level, `~/.claude/CLAUDE.md`. `project-init` and `phase-close` say so when they meet one. | Agreed | 0.2.0 |
 
 ### 5.9 Distribution and versions
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
-| DS-1 | This repository is a Claude Code plugin marketplace. `phase-kit` installs from it in the VS Code extension or the CLI, for one user or for one project. | Agreed | 0.1.0, partly |
-| DS-2 | Each plugin follows semantic versioning, with its own CHANGELOG. `phase-kit`'s releases are tagged `vX.Y.Z`, and a stack kit's `<stack>-kit-vX.Y.Z`. | Agreed | 0.1.0, partly |
-| DS-3 | The README's install section ends with a check: in a new session, type `/phase-kit` and see the skills listed. | Agreed | — |
+| DS-1 | This repository is a Claude Code plugin marketplace. `phase-kit` installs from it in the VS Code extension or the CLI, for one user or for one project. | Agreed | 0.2.0 |
+| DS-2 | Each plugin follows semantic versioning, with its own CHANGELOG. `phase-kit`'s releases are tagged `vX.Y.Z`, and a stack kit's `<stack>-kit-vX.Y.Z`. | Agreed | 0.2.0 |
+| DS-3 | The README's install section ends with a check: in a new session, type `/phase-kit` and see the skills listed. | Agreed | 0.2.0 |
 
 ### 5.10 Developing the kit
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
-| KD-1 | The kit's repository follows its own contract: this specification, a plan, phase folders in `docs/phases/`, and a CLAUDE.md in the template's form, all checked by `check_docs.py`. | Agreed | — |
-| KD-2 | One feedback register, `docs/FEEDBACK.md`, takes every item of every feedback round, with its source project and ID, its group as in [§4.7](#47-known-shortfalls-of-010), the decision (accept, reject, defer, not the kit) and the requirements it becomes. | Agreed | — |
-| KD-3 | Each feedback round becomes a release of the kit. Its accepted items become requirements in this specification, through `doc-review`, and `plan-draft` adds the release's phases to the plan. | Agreed | — |
+| KD-1 | The kit's repository follows its own contract: this specification, a plan, phase folders in `docs/phases/`, and a CLAUDE.md in the template's form, all checked by `check_docs.py`. | Agreed | 0.2.0 |
+| KD-2 | One feedback register, `docs/FEEDBACK.md`, takes every item of every feedback round, with its source project and ID, its group as in [§4.7](#47-known-shortfalls-of-010), the decision (accept, reject, defer, not the kit) and the requirements it becomes. | Agreed | 0.2.0 |
+| KD-3 | Each feedback round becomes a release of the kit. Its accepted items become requirements in this specification, through `doc-review`, and `plan-draft` adds the release's phases to the plan. | Agreed | 0.2.0 |
 
 ## 6. User interface
 
@@ -379,7 +387,7 @@ The kit has no screens. The user works with it through skills, invoked by asking
 
 | Skill | Purpose | Used when |
 |---|---|---|
-| `project-init` | A brief becomes specification v0.1, CLAUDE.md and a README. | A new, empty repository. |
+| `project-init` | A brief becomes specification v0.1, CLAUDE.md, a README, a `.gitattributes`, and the kit feedback file if the project keeps one. | A new, empty repository. |
 | `doc-review` | Applies a review round to the specification or the plan; lists what was assumed. | The user answers questions or asks for a change. |
 | `plan-draft` | Writes the plan, or a later release's phases. | The specification is agreed. |
 | `phase-docs` | Writes a phase's SPEC.md and HANDOVER.md, applies their review, changes a SPEC during implementation. | A phase can start, or its SPEC is wrong. |
@@ -394,8 +402,8 @@ The kit has no screens. The user works with it through skills, invoked by asking
 | `python -I <kit>/scripts/check_docs.py` | Check a project's documents, from its root. |
 | `python -I <kit>/scripts/check_docs.py --list-assumed` | List what was taken without review. |
 | `python -I <kit>/scripts/check_docs.py --templates` | Check the kit's templates. |
-| `python -I <kit>/scripts/deliberate_bugs.py run <bugs> <out> '<command>'` | Run deliberate bugs. |
-| `bash <kit>/scripts/wait_ci.sh [<commit>]` | Wait for a commit's CI. |
+| `python -I <kit>/scripts/deliberate_bugs.py run <bugs> <out> '<command>'` | Run deliberate bugs. With `--by-exit-code`, for a check without tests, a failing command counts as a caught bug. |
+| `python -I <kit>/scripts/wait_ci.py [<commit>]` | Wait for a commit's CI. |
 
 The files the user writes: the brief, the review answers ("Q1: yes. XX-7: discard."), and CLAUDE.md's `Review gates` and `Kit feedback` lines.
 
@@ -403,14 +411,14 @@ The files the user writes: the brief, the review answers ("Q1: yes. XX-7: discar
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
-| NF-1 | Windows first: every script and skill works on Windows 11 from Git Bash and from PowerShell, as well as on macOS and Linux. A script that runs a project's command finds its shell explicitly, never by a bare name the system may resolve to another program. | Requested | 0.1.0, partly |
+| NF-1 | Windows first: every script and skill works on Windows 11 from Git Bash and from PowerShell, as well as on macOS and Linux. A script that runs a project's command finds its shell explicitly, never by a bare name the system may resolve to another program. | Requested | 0.2.0 |
 | NF-2 | The scripts need only Python 3.9 or later with its standard library, git, and the GitHub CLI for pull requests, CI and releases. | Agreed | 0.1.0 |
 | NF-3 | GitHub is the code host: pull requests, GitHub Actions, releases and issues, through `gh`. | Agreed | 0.1.0 |
-| NF-4 | The kit's scripts have automated tests, run in CI on Windows and on Linux before each release. | Agreed | — |
+| NF-4 | The kit's scripts have automated tests, run in CI on Windows and on Linux before each release. | Agreed | 0.2.0 |
 | NF-5 | A public project gets no personal data or secrets. Examples and test data use its specification's example. | Agreed | 0.1.0 |
 | NF-6 | The kit's documents, and the documents it produces, use plain, short sentences in British English. | Agreed | 0.1.0 |
 | NF-7 | Skills cite the kit's files through `${CLAUDE_PLUGIN_ROOT}`, keep shell code in scripts, and contain no positional parameter such as a dollar sign followed by a digit. | Agreed | 0.1.0 |
-| NF-8 | The kit's own scripts and text files keep LF line endings in every checkout, Windows included. | Agreed | — |
+| NF-8 | The kit's own scripts and text files keep LF line endings in every checkout, Windows included. | Agreed | 0.2.0 |
 
 ## 8. Open questions
 
@@ -452,6 +460,8 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.13 | 2026-12-15 | From P6's tries, with Daniel's go-ahead: `FB-83` accepted for 0.2.0, against `CT-9`, with no new requirement. §2 and §4.7 name it. |
+| 0.12 | 2026-12-15 | Release 0.2.0's specification (P6, `W-2`): §2's "Planned for 0.2.0" becomes "In 0.2.0", with `FB-31` to `FB-39` from P6's runs, which §4.7 adds; §3 says the scripts' tests run in CI on Linux and Windows; §4.2 lists 0.2.0's parts, with no line counts; §6 gives `wait_ci.py` and `--by-exit-code`, and all that `project-init` writes. The In column gives `0.2.0` to what 0.2.0 adds and to what 0.1.0 delivered partly, and `0.1.0` to `WF-8` and `GT-4`, which P6 tried (P6-D7). The glossary's Assumed covers decisions too (`FB-32`). |
 | 0.11 | 2026-12-12 | From the P6 spec review (P6 Q3): `DO-11` says how CLAUDE.md's status line treats a release planned after `release` last wrote it. The line points to plan §5.1 for it, so it stays true and no other skill has to write it. |
 | 0.10 | 2026-12-12 | From the work on P5, agreed, for 0.2.0: `FB-30` accepted, as `DO-11`: CLAUDE.md's status line gives no document's status, so it can't go out of date between releases. `FB-29` accepted too, with no new requirement: it is a fault against `TE-6`. |
 | 0.9 | 2026-12-11 | From the P4 spec review (P4 Q1): `WF-12` says what "agreed without changes" means. Questions answered as their draft assumptions move to the SPEC's answered table, and the version stays; any other change raises it. |
