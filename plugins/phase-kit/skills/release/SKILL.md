@@ -41,7 +41,7 @@ Work in a scratch folder outside the repository for everything that isn't in it:
 8. **Record it,** straight on `main`, with no new version of any document, and no new "Last updated" (CONTRACT.md §1, §6):
    - **CLAUDE.md's status line,** rewritten whatever it said: the releases that are out, each with its date, then where the next one is. `**Status:** 1.0.0 (2026-03-14) is released. The next release, if one is being built, and each phase's status are in plan §5.1.` If plan §5.1 already holds a later release's phases, name that release: `1.0.0 (2026-03-14) is released, and 1.1.0 is being built. The phases' status is in plan §5.1.` The line gives no document's status or version.
    - **The specification's header row Releases,** where the new release goes after those before it as `X.Y.Z (<date>, tag vX.Y.Z, commit <short sha>)`.
-   - **The acceptance record,** `ACCEPTANCE.md` in the release's last phase: the result of each check made after the merge, such as the install or upgrade check, in that check's own part.
+   - **The acceptance record,** `ACCEPTANCE.md` in the release's last phase: the result of each check made after the merge, such as the install or upgrade check, in that check's own part, then in the record's Status and in the rows that waited for it.
    - **The last phase's HANDOVER.md:** a session-log entry for the release, with the commit, the tag, and each check and its result. `phase-close` adds its own entry after it.
 
    Commit with `Record release X.Y.Z`, and push. Then `phase-close` closes the release's last phase: it checks the release is published, and ticks its done criteria after the merge.
