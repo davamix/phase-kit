@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#6](https://github.com/davamix/phase-kit/pull/6) |
+| **Status** | Done. Merged in pull request [#6](https://github.com/davamix/phase-kit/pull/6) on 2026-12-15. Released as v0.2.0 on 2026-12-15 |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
 | **Last session** | 2026-12-15 |
@@ -11,41 +11,21 @@ This document tracks the phase as it's built. Update it at the end of every sess
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P6 (Release 0.2.0) of phase-kit.
-
-1. Use the phase-kit:phase-start skill for P6. Read only docs/phases/P6-release/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Every task is done; what is left is pull request #6, the release and the close (SPEC.md §4.3.10).
-3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Notes for this phase:
-   - Check first whether I have merged pull request #6, or left comments on it.
-   - The CHANGELOG entry is dated 2026-12-15. If #6 isn't merged yet and today is later, change the date on the branch before I merge (P6-D5).
-   - The release is tagged from this PC, in the main checkout, with no build. Its notes are the CHANGELOG entry: show them to me first. Nothing is tagged or published without my go-ahead, and nothing is deleted on GitHub.
-   - After the release, I make A9: the upgrade in VS Code, then I merge exam-practice-simulator's pull request #6 and try 0.2.0 there.
-   - Then record A8 and A9 on main, with the release.
-5. Before the session ends, use the phase-kit:handover skill. If the pr gate is on, wait for me to merge the pull request; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-Every task is done, and every done criterion before the merge passes. Pull request [#6](https://github.com/davamix/phase-kit/pull/6) waits for Daniel's review.
+Merged into `main`, and released: [v0.2.0](https://github.com/davamix/phase-kit/releases/tag/v0.2.0), published on 2026-12-15 from `955df78`. Pull request [#6](https://github.com/davamix/phase-kit/pull/6) passed CI's six jobs on its last commit, `67a2ccf`.
 
-- **The kit is 0.2.0.** `FB-29` and `FB-30` are fixed, and so are ten more problems that the runs and the tries found (P6-D10, P6-D11), each tried again. Its last commit is `7747fa9`; later ones change documents only.
-- **The checks,** after that commit: `check_docs.py` and its `--templates` give 0 errors, both validations pass, no skill has a positional parameter, and the 79 tests pass on Daniel's PC from Git Bash and from PowerShell.
-- **The acceptance record,** [ACCEPTANCE.md](ACCEPTANCE.md): 56 requirements pass, and so do A1 to A7. A8 and A9 wait for the release.
-- **On `main` already:** specification v0.13 (`W-2`), and the feedback register with `FB-31` to `FB-98`. `FB-40` to `FB-98`, apart from `FB-76` and `FB-83`, wait for a triage before the next release.
-- **exam-practice-simulator's** pull request [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6) is open, with CI green. Daniel merges it once 0.2.0 is installed (A9): until then his installed 0.1.0 would stop on contract 2.
-- **The run folders are deleted.** The private repositories `shelf-life-on`, `shelf-life-off` and `phase-kit-try` stay until Daniel deletes them.
+- **The kit is 0.2.0.** `FB-29` and `FB-30` are fixed, and so are ten more problems that the runs and the tries found (P6-D10, P6-D11), each tried again.
+- **The acceptance record,** [ACCEPTANCE.md](ACCEPTANCE.md): 56 requirements pass, and so do A1 to A9.
+- **The feedback register** has every finding. `FB-40` to `FB-98`, apart from `FB-76` and `FB-83`, wait for a triage before the next release.
+- **exam-practice-simulator** follows contract 2, and Daniel's PC has 0.2.0 installed.
+- **The private repositories** `shelf-life-on`, `shelf-life-off` and `phase-kit-try` stay until Daniel deletes them.
 
 ## Next steps
 
-1. **Daniel reviews and merges #6,** since the `pr` gate is on. Comments are dealt with first. If the merge comes after 2026-12-15, the CHANGELOG's date changes on the branch before it (P6-D5).
-2. **`release` 0.2.0** on this PC: every check on `main`, the notes shown to Daniel, then, with his go-ahead, the tag `v0.2.0` and the repository's first GitHub release (A8).
-3. **A9, Daniel:** the upgrade in VS Code, in a folder not switched to `phase-kit-dev`; then he merges exam-practice-simulator's #6 and tries 0.2.0 there.
-4. **The records** on `main` (SPEC §4.3.10): CLAUDE.md's status line, the specification's Releases row, the register's Status, and A8 and A9 in ACCEPTANCE.md.
-5. **`phase-close`,** which marks `W-2` `Done (P6)`.
+None for P6. No phase can start now: every phase in plan §5.1 is `Done`, and no later release has phases yet. The next release starts with the triage of the register's items, through `doc-review`; then `plan-draft` adds its phases.
 
 ## Tasks
 
@@ -63,7 +43,7 @@ The task IDs come from SPEC.md §7.
 | T8 | Done | The offer stopped and changed nothing; the move on `contract-2`, its 34 rows seen and agreed by Daniel, then [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), CI green (session log). |
 | T9 | Done | Ten fixes, each tried again: 3 new tests with 7 deliberate bugs, two tries by hand and four sessions (session log). The register, and specification v0.13, are on `main`. |
 | T10 | Done | [ACCEPTANCE.md](ACCEPTANCE.md): 56 requirements, A1 to A7 pass, A8 and A9 wait for the release. The CHANGELOG entry, dated 2026-12-15 (P6-D5). |
-| T11 | In review | This handover; the draft [#6](https://github.com/davamix/phase-kit/pull/6) updated and marked ready |
+| T11 | Done | The handover; pull request [#6](https://github.com/davamix/phase-kit/pull/6), merged by Daniel |
 
 ## Decisions and deviations
 
@@ -173,6 +153,11 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | Any | A `claude -p` session started in the background ends with the session that started it, and leaves no report. Its commits stay, and `claude -c -p` in its folder carries on from there. | Session log, try-a |
 | Any | Trying each fix again found a fault in three of the ten: wording that seemed complete left out a case. A changed skill needs a session that reads it fresh. | Session log, "The fixes": `122d13e`, `6633e7d`, `7747fa9` |
 | Any | `davamix/phase-kit-try` holds Plant Water at 1.0.1. Its P4, set up by hand, is released and still `In progress`: a try of `phase-close` on a release's last phase can start there. | Session log, try-d |
+| Any | P6's two runs are the model for a release's acceptance: an invented program small enough that the sessions spend their time on the process, one run with every gate on and one with them off. They took about 12 sessions over four days, with the account's usage limits. | SPEC.md §4.3.4 to §4.3.6, P6-D3, P6-D4; ACCEPTANCE.md |
+| Any | Findings left for the end pile up: 73 came from the runs and the tries, and ten had to be fixed and tried again in the release's last phase. A skill tried on a whole lifecycle earlier leaves less for it. | Session log, "The fixes" |
+| Any | The CHANGELOG entry's date is the release's day. It is set on the last phase's branch, and changed there if the merge comes later, since a change after the merge needs another pull request. | P6-D5 |
+| Any | When a release raises the contract, a project's move is merged only once the new kit is installed on the PC, or the installed one stops on it. | SPEC.md §9.1, Q5; `FB-81` |
+| Any | No check reads CLAUDE.md's status line: `release` writes it, and `DO-11` asks for no more. workout-timer and pills-reminder stay outside the kit. | SPEC.md §3, Out of scope |
 
 ## How to verify
 
@@ -183,6 +168,10 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-15 (close)
+
+- Pull request #6 is merged, 0.2.0 is released, and the phase is closed. `W-2` is `Done (P6)`, and plan §5.4 has no `Open` item.
 
 ### 2026-12-15 (release 0.2.0)
 

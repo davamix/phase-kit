@@ -392,25 +392,25 @@ In order. Each task takes one working session or less. Nothing needs measuring f
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] The checks in CLAUDE.md pass locally, in both Windows shells, and CI's six jobs pass on the pull request
-- [ ] The new tests are shown able to fail with deliberate bugs, and the handover records which tests caught each bug
-- [ ] A1 to A7 pass, Daniel's A3 included
-- [ ] ACCEPTANCE.md gives every requirement of §4.2's table a result, with A8 and A9 waiting for the release
-- [ ] Every finding of the runs is fixed and tried again, or in the feedback register with Daniel's decision
-- [ ] exam-practice-simulator's pull request is open, with its CI green and its rows seen by Daniel
-- [ ] The specification is at 0.2.0 (`W-2`)
-- [ ] The two run folders are deleted, once everything in them is pushed, with any memory notes their sessions saved
-- [ ] CLAUDE.md is within its budget
-- [ ] HANDOVER.md is up to date, with every decision and the "For later phases" items
+- [x] All tasks done
+- [x] The checks in CLAUDE.md pass locally, in both Windows shells, and CI's six jobs pass on the pull request
+- [x] The new tests are shown able to fail with deliberate bugs, and the handover records which tests caught each bug
+- [x] A1 to A7 pass, Daniel's A3 included
+- [x] ACCEPTANCE.md gives every requirement of §4.2's table a result, with A8 and A9 waiting for the release
+- [x] Every finding of the runs is fixed and tried again, or in the feedback register with Daniel's decision
+- [x] exam-practice-simulator's pull request is open, with its CI green and its rows seen by Daniel
+- [x] The specification is at 0.2.0 (`W-2`)
+- [x] The two run folders are deleted, once everything in them is pushed, with any memory notes their sessions saved
+- [x] CLAUDE.md is within its budget
+- [x] HANDOVER.md is up to date, with every decision and the "For later phases" items
 
 **After the merge** (`phase-close` checks them before it marks the phase `Done`):
 
-- [ ] `release` published `v0.2.0`, and checked what was published (A8)
-- [ ] The upgrade check in CLAUDE.md's Release section passes (A9)
-- [ ] exam-practice-simulator's pull request is merged, and 0.2.0 works there (A9)
-- [ ] CLAUDE.md, the specification, the register and ACCEPTANCE.md record the release
-- [ ] Plan §5.4 has no `Open` item
+- [x] `release` published `v0.2.0`, and checked what was published (A8)
+- [x] The upgrade check in CLAUDE.md's Release section passes (A9)
+- [x] exam-practice-simulator's pull request is merged, and 0.2.0 works there (A9)
+- [x] CLAUDE.md, the specification, the register and ACCEPTANCE.md record the release
+- [x] Plan §5.4 has no `Open` item
 
 ## 9. Open questions
 
