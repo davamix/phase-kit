@@ -28,7 +28,7 @@ Filled in by P1.
 
 | Task | Command |
 |---|---|
-| Run the tests with a report, for deliberate bugs | <the test command, filtered to one module or class, that writes JUnit XML or TRX>, with `--results '<where the reports go>'` |
+| Run the tests for deliberate bugs | <the test command, filtered to one module or class; for a runner whose console `deliberate_bugs.py` doesn't read, such as Gradle's, the option that writes JUnit XML or TRX, with `--results '<where the reports go>'`> |
 
 ## Checks
 

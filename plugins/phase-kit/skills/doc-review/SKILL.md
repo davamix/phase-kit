@@ -43,8 +43,9 @@ When the `spec` or `plan` gate is off, or the user says "take your assumptions",
 
 - an answered question's decision starts with `Assumed:`;
 - an accepted proposal's Source is `Assumed`, not `Agreed`;
+- in a plan round, each decision `D-n` that the round adds or changes in §1.1 starts with `Assumed:` too: nobody has reviewed it (CONTRACT.md §5);
 - the change-log row says "Gate off: Q3–Q7 taken as their draft assumptions; XX-4, XX-9 assumed".
 
 ## Reviewing the assumptions
 
-When the user asks what was assumed, or to review it: run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py" --list-assumed`. It lists every `Assumed` requirement and answer, and every handover decision marked `To review`, in every document. Show them grouped by document, then apply the user's answers as an ordinary round: a confirmed item becomes `Agreed` (its decision loses the `Assumed:` prefix); a changed one is rewritten and flows down as in step 5. A handover decision the user confirms becomes `Agreed` in its Review column, on the phase branch if the phase isn't merged.
+When the user asks what was assumed, or to review it: run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py" --list-assumed`. It lists every `Assumed` requirement, answer and decision, and every handover decision marked `To review`, in every document. A row longer than its line is cut: read the item in its document. Show them grouped by document, then apply the user's answers as an ordinary round: a confirmed item becomes `Agreed` (its decision loses the `Assumed:` prefix); a changed one is rewritten and flows down as in step 5. A handover decision the user confirms becomes `Agreed` in its Review column, on the phase branch if the phase isn't merged.

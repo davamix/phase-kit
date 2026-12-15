@@ -69,6 +69,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
 | P6-D8 | 2026-12-15 | off-5 is a new session whose prompt quotes off-4's notes, the ones agreed, and gives the go-ahead for them only: if `main` has moved or the notes it writes again differ in more than wording, it stops before the tag. | off-4's notes were in its own scratch folder, which a new session can't read, and `claude -c` would have resumed the failed off-6. `release` step 4 keeps an agreement only while the notes are unchanged. | — |
+| P6-D10 | 2026-12-15 | Of the runs' findings, 0.2.0 fixes F41, F31, F8 with F29 and F42, F20, F34 with F35, F3 with F19, F25 with F40, and F53. The rest go into the feedback register as `FB-31` and on, their decisions left for a triage before the next release. | Daniel's choice in T9 (Q6): all four groups Claude recommended, and the four small ones. | Agreed |
 | P6-D9 | 2026-12-15 | off-6's review changes `EX-4` (`export` refuses the pantry file's own path, for 1.1.0, which answers P3 Q1 the other way), leaves `ST-2` and its Q2 for later, and agrees the rest. | SPEC §4.3.6 asks for one change and one item left for later without naming them. `EX-4` is the item off-6 put first that a requirement holds, and changing it after 1.0.0 tries a change for a release not planned yet. | — |
 
 ## Known issues

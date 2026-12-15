@@ -28,7 +28,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
    - **UI text is a suggestion:** list a screen's main texts so the review can see them, and say they are suggestions. The project's resource files hold the final wording; changing it needs no new SPEC version. Only text quoted from the specification is fixed.
    - **Coverage:** every covered requirement has a test or a manual check in §6.
    - **Manual checks:** each starts with who makes it and when, as the template's §6.2 says: `(User, before the pull request)`. `handover` waits for the user's checks before the pull request, and lists those for the review in the pull request.
-   - **A release's last phase:** the last phase of its release in plan §5.1, on which no other phase of that release depends. Its §8 keeps the template's group "After the merge"; every other phase leaves it out. Its §4.1 names the acceptance record, `ACCEPTANCE.md`, written from phase-kit's template `templates/phase/ACCEPTANCE.md`, and a task writes it; `phase-start` gives the template's path. Its manual checks include the acceptance checks, `A1`, …, that the record holds.
+   - **A release's last phase:** the last phase of its release in plan §5.1, on which no other phase of that release depends. Its §8 keeps the template's group "After the merge"; every other phase leaves it out. Its §4.1 names the acceptance record, `ACCEPTANCE.md`, written from phase-kit's template `templates/phase/ACCEPTANCE.md`, and a task writes it; `phase-start` gives the template's path. Its manual checks include the acceptance checks, `A1`, …, that the record holds. Its §2 lists every requirement that the release adds or changes, not only the phase's own, each with what shows it: the tests by file and class, with the phase that wrote them, and the manual checks, from the earlier phases' SPECs and handovers. The acceptance record is written from that list, so the phase never opens another phase's documents.
    - **Open points** go into §9 as questions, each with the assumption the draft uses.
    - **Status:** `Draft v0.1`.
 6. **Write HANDOVER.md** from [the template](${CLAUDE_PLUGIN_ROOT}/templates/phase/HANDOVER.md):
@@ -37,7 +37,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
    - **Pending wiring:** the items from step 4 that this phase will leave for later, if already known.
    - **For later phases:** the template's empty table, or rows for what the phase already knows it leaves for a later one, such as its SPEC's "Out of scope".
 7. **Update the plan:** the phase's status in §5.1 becomes `Spec draft`. Status changes need no new plan version.
-   - **With the `phase-spec` gate off,** take the SPEC's draft assumptions before the commit: move each question to §9.1, its assumption as the decision, starting `Assumed:`. The SPEC becomes `Ready v0.1`, since taking its assumptions changes nothing else (CONTRACT.md §1), and the plan's status `Ready`.
+   - **With the `phase-spec` gate off,** take the SPEC's draft assumptions before the commit: move each question to §9.1, its assumption as the decision, starting `Assumed:`. Each decision in §4.5 starts with `Assumed:` too: nobody has reviewed it (CONTRACT.md §5). The SPEC becomes `Ready v0.1`, since taking its assumptions changes nothing else (CONTRACT.md §1), and the plan's status `Ready`.
 8. **Check, commit, push:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"` with Python's command from CLAUDE.md's Environment, and fix every error. Commit to `main` with `PN spec v0.1: <phase name>`, or `PN spec v0.1: <phase name>, ready with assumptions` with the gate off, and push. If this working copy is on another phase's branch, commit from a worktree on `origin/main` instead.
 9. **Next, by the `phase-spec` gate:**
    - **On:** summarise the SPEC and list its open questions, each with its draft assumption, for review. Stop here.
@@ -62,12 +62,12 @@ When something found while building a phase contradicts its SPEC.md (a measureme
    - **Off:** choose the smallest change that keeps every requirement, and go on below. Record it in the handover's "Decisions and deviations" with Review `To review`. A change that would drop or weaken a requirement, or touch plan §3, stops for the user whatever the gate.
 2. **Commit pending work on the phase branch,** so `git status` is clean before switching.
 3. **Higher documents first,** as in "After the review".
-4. **Edit SPEC.md on `main`:** `git switch main && git pull --ff-only`, or a worktree if this working copy is busy.
+4. **Edit SPEC.md on `main`:** `git switch main && git pull --ff-only`, or a worktree on `origin/main` if this working copy is busy or another worktree has `main` (CONTRACT.md §6, "Several sessions on `main`").
    - Raise the version in the header.
    - Apply the change everywhere it shows: scope (§3), files (§4.1), interfaces (§4.2), behaviour (§4.3), decisions (§4.5, moving there the handover decisions it now describes), security (§5), tests (§6), tasks (§7), done criteria (§8).
-   - Record it in §9.1 as the next question number: the problem, and what was decided.
+   - Record it in §9.1 as the next question number: the problem, and what was decided. With the `deviation` gate off, the decision starts with `Assumed:`, so that `--list-assumed` finds it (CONTRACT.md §5).
    - Add a change-log row.
    - New work gets the next free task ID; renumber only tasks that haven't started.
-5. **Check, commit and push to `main`:** `PN spec vX.Y: <what changed>`.
+5. **Check, commit and push to `main`:** `PN spec vX.Y: <what changed>`. If the push is refused because another session pushed first, follow CONTRACT.md §6.
 6. **Merge it into the phase branch:** `git switch phase/pN-<name> && git merge --no-edit main && git push`.
 7. **Update HANDOVER.md** on the branch: the SPEC version in its header, the tasks table, and "Known issues" if the change resolves one. Commit it with the next task, or on its own.

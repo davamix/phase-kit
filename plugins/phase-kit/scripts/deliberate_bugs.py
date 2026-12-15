@@ -28,6 +28,7 @@ with no failing test found", and the line names the files.
 """
 import argparse
 import collections
+import locale
 import os
 import pathlib
 import re
@@ -321,6 +322,16 @@ def run_command(bash, command, log_path):
                               stderr=subprocess.STDOUT).returncode
 
 
+def read_log(log_path):
+    """The test command's output, as the command wrote it: UTF-8 if it is, otherwise the system's own encoding. On
+    Windows, Python writes its output to a file in the ANSI code page, such as cp1252 (F31)."""
+    data = log_path.read_bytes()
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode(locale.getpreferredencoding(False), errors="replace")
+
+
 def run(args):
     """Runs every bug; returns the exit code: 0 only if every bug was applied and caught (TE-5)."""
     root = pathlib.Path.cwd()
@@ -382,7 +393,7 @@ def run(args):
         code = run_command(bash, args.command, log_path)
         reports = written(seen, report_files(root, args.results))
         state = restore()
-        text = log_path.read_text(encoding="utf-8", errors="replace")
+        text = read_log(log_path)
         # The bug's own reports first; if they name no failing test, the console too.
         failures = report_failures(reports)
         if all(failure.file for failure in failures):

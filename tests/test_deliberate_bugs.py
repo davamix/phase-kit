@@ -667,6 +667,23 @@ class ReadingFailures(DeliberateBugsTest):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assert_left_as_before()
 
+    def test_a_unittest_failure_in_the_systems_own_encoding(self):
+        # F31: on Windows, Python writes its output to a file in the ANSI code page, such as cp1252, and -I ignores
+        # PYTHONIOENCODING. A failure's first line keeps its letters wherever the tests run, and in UTF-8 too.
+        python = shlex.quote(sys.executable.replace(os.sep, "/"))
+        bug = CAUGHT.replace("    return days_since > interval",
+                             '    raise AssertionError("Pâté and jalapeños: 7 days")')
+        for number, option in enumerate(("", "-X utf8 ")):
+            with self.subTest(option=option):
+                self.out = self.out.with_name(f"out-{number}")
+                self.command = f"{python} -I -B {option}-m unittest discover -s unit_tests"
+                result = self.run_bugs(bug)
+                self.assertEqual(self.under(result, "caught"), [
+                    "  PlantTest > test_does_not_need_water_before_the_day: AssertionError: Pâté and jalapeños: 7 days",
+                    "  PlantTest > test_needs_water_on_the_day: AssertionError: Pâté and jalapeños: 7 days"])
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assert_left_as_before()
+
     def test_a_unittest_failure_without_its_traceback_takes_no_other_ones(self):
         (self.repo / "cut_log.py").write_bytes(CUT_LOG.encode("utf-8"))
         self.before = self.snapshot()

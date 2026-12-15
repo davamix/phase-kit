@@ -284,7 +284,7 @@ A stop before a step ends when the user asks for that step, which they can do in
 
 **Always a stop, whatever the gates.** Tagging or publishing a release. Anything that can't be undone: force-pushing, rewriting `main`'s history, deleting branches, tags, repositories or the user's data on a device. Dropping or weakening a requirement. A change to security and privacy (plan §3): a new permission, network access, a secret, or a dependency outside the plan's list. Spending money or creating accounts. Filing kit feedback as an issue on the kit's repository (§9); adding an item to the project's kit feedback file needs no stop.
 
-**Assumed answers are findable.** An answer taken with a gate off starts with `Assumed:` in its answered table; a requirement accepted that way has Source `Assumed`; a decision taken that way has `To review` in the handover's Review column, and the pull request lists it. The user can review them all later: the `doc-review` skill lists every `Assumed` item and applies the answers like any review.
+**Assumed answers are findable.** An answer taken with a gate off starts with `Assumed:` in its answered table, a deviation's answer in a SPEC's §9.1 included; a requirement accepted that way has Source `Assumed`; a decision of the plan (§1.1) or of a phase SPEC (§4.5) taken that way starts with `Assumed:` too; a decision in a handover has `To review` in its Review column, and the pull request lists it. A change that the skills review makes to CLAUDE.md or a project skill with the `skills` gate off is a decision of the phase, `To review`. The user can review them all later: `check_docs.py --list-assumed` lists them, and the `doc-review` skill applies the answers like any review.
 
 **Running end to end.** With the gates off, a session carries on from one step to the next: specification, plan, then each phase's documents, implementation and close. A long plan still works best with one session per phase: each handover starts with a prompt for that.
 
@@ -293,6 +293,9 @@ A stop before a step ends when the user asks for that step, which they can do in
 - `main` always builds and passes CI.
 - Each phase is built on its own branch, `phase/pN-<name>`, where `<name>` is the phase folder's name without its `PN-` prefix. The branch is created from `main` with `--no-track` and pushed with `-u`, so a plain `git push` never pushes to `main`. Phases running in parallel use separate git worktrees.
 - **Straight to `main`:** every version of the specification, the plan and a phase SPEC (one made during implementation too, then merged into the phase branch); phase status changes; the pending-wiring register; the kit feedback file (§9); a release's record, once it is published; the closing edits after a phase is merged.
+- **Several sessions on `main`,** as with phases in parallel:
+  - **A push to `main` refused** because another session pushed first: `git fetch`, then `git rebase origin/main`, keeping both changes (in plan §5.1, both phases' statuses), run `check_docs.py`, and push again.
+  - **`main` checked out in another worktree,** so `git switch main` fails: work in a worktree detached at `origin/main` (`git worktree add --detach <folder> origin/main`), commit there, push with `git push origin HEAD:main`, and remove the worktree afterwards.
 - **On the phase branch:** the code, the tests and every HANDOVER.md update until the merge.
 - A phase is merged through a pull request with green CI, as a merge commit (`gh pr merge --merge`). The `pr` gate decides who merges.
 - CI runs on pull requests and on pushes to `main`. A push to a phase branch that has no pull request yet starts no run.
@@ -392,10 +395,11 @@ The contract's version changes only when existing projects' documents would have
 
 **Moving from 1 to 2:**
 
-1. **A branch:** `contract-2`, from an up-to-date `main`. The move is one commit there, merged through a pull request like a small fix (§6).
+1. **A branch:** `contract-2`, from an up-to-date `main`. The move is one commit there, merged through a pull request like a small fix (§6), but with no issue.
 2. **Each HANDOVER.md on `main`** gets the section "For later phases", after "Pending wiring", with the template's text and table:
-   - **A `Done` phase:** fill it from what the phase's documents leave for later. Start with its SPEC's "Out of scope" and §4.5, and its handover's decisions and known issues, then anything else in them that a later phase needs. Each row names the phase it is for, or `Any`, and where it is said. Show the rows to the user before committing.
+   - **A `Done` phase:** fill it from what the phase's documents leave for later. Start with its SPEC's "Out of scope" and §4.5, and its handover's decisions and known issues, then anything else in them that a later phase needs. Each row names the phase it is for, or `Any`, and where it is said.
    - **Every other phase:** the empty table. Its handover is on `main` from the time `phase-docs` wrote it, so `main` needs the section too.
    - **A phase in progress on its own branch** takes the section into the branch when it next merges `main`, and adds its rows there.
 3. **The version:** CLAUDE.md's Process line and the plan's Kit row say `contract 2`, as does any other place in the plan that names the contract's number. Like a status change, this needs no new plan version.
-4. **The check:** `check_docs.py` passes. Then commit, push the branch, and open the pull request.
+4. **The check:** `check_docs.py` passes.
+5. **Stop before the commit,** whatever the gates: show the user the rows of every `Done` phase, and change them as the user says. Then commit, push the branch, and open the pull request.

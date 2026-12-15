@@ -10,7 +10,7 @@ A test that passes on its first run may be testing nothing. Show it can fail: on
 ## Steps
 
 1. **Check that each test builds its own state,** inside the test, not in shared setup that runs once for a whole file or class. Otherwise one bug can break every test of the file at once, which then reads as a file that didn't load, not as a catch.
-2. **Find the test command:** the one CLAUDE.md's Commands records for deliberate bugs, which writes a JUnit XML or TRX report. If there is none yet, find the runner's option that writes one, and add the row: `| Run the tests with a report, for deliberate bugs | <command> |`. A test runner whose failure lines `deliberate_bugs.py` reads from the console (step 5) needs no report. Filter the command to the new tests' module or class: each bug is a build and a test run.
+2. **Find the test command:** the one CLAUDE.md's Commands records for deliberate bugs. If there is none yet, add the row: `| Run the tests for deliberate bugs | <command> |`. A test runner whose failure lines `deliberate_bugs.py` reads from the console (step 5) needs no report; for any other, use the runner's option that writes a JUnit XML or TRX report. Filter the command to the new tests' module or class: each bug is a build and a test run.
 3. **Pick the bugs.** One per rule the new tests claim to check, each the smallest change that breaks that rule: a condition dropped, a comparison flipped, a value off by one, a call removed. A bug that breaks compilation proves nothing: prefer edits that still build.
 4. **Write the bugs file** outside the repository, in the session's scratch folder. One or more `old`/`new` pairs per bug:
 
