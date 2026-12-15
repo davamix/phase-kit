@@ -28,6 +28,7 @@ with no failing test found", and the line names the files.
 """
 import argparse
 import collections
+import locale
 import os
 import pathlib
 import re
@@ -262,9 +263,15 @@ def report_failures(paths):
 
 
 def unittest_exception(lines, start):
-    """The exception line that ends the traceback of a unittest failure, whose block starts at lines[start]."""
-    if start < len(lines) and UNITTEST_SEPARATOR.match(lines[start]):
+    """The exception line that ends the traceback of a unittest failure, whose "FAIL:" or "ERROR:" line comes just
+    before lines[start]."""
+    # A dashed line starts the traceback. The test's description, such as its docstring's first line, can come before
+    # it (FB-29). A line of equals signs first is the next failure's: this one has no traceback.
+    while start < len(lines) and not UNITTEST_SEPARATOR.match(lines[start]):
         start += 1
+    if start == len(lines) or lines[start].startswith("="):
+        return None
+    start += 1
     block = []
     for line in lines[start:]:
         if UNITTEST_SEPARATOR.match(line):
@@ -313,6 +320,16 @@ def run_command(bash, command, log_path):
     with open(log_path, "w", encoding="utf-8", errors="replace") as log:
         return subprocess.run([bash, "-c", command], stdin=subprocess.DEVNULL, stdout=log,
                               stderr=subprocess.STDOUT).returncode
+
+
+def read_log(log_path):
+    """The test command's output, as the command wrote it: UTF-8 if it is, otherwise the system's own encoding. On
+    Windows, Python writes its output to a file in the ANSI code page, such as cp1252 (F31)."""
+    data = log_path.read_bytes()
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode(locale.getpreferredencoding(False), errors="replace")
 
 
 def run(args):
@@ -376,7 +393,7 @@ def run(args):
         code = run_command(bash, args.command, log_path)
         reports = written(seen, report_files(root, args.results))
         state = restore()
-        text = log_path.read_text(encoding="utf-8", errors="replace")
+        text = read_log(log_path)
         # The bug's own reports first; if they name no failing test, the console too.
         failures = report_failures(reports)
         if all(failure.file for failure in failures):

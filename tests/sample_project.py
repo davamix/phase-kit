@@ -103,6 +103,8 @@ def claude_md():
     t.placeholders({"<Project>": NAME, "<project>": NAME})
     about = f"{NAME} is an invented app that reminds you to water your plants: the phase-kit tests' sample project."
     t.text = re.sub(r"^<One paragraph:.*>$", lambda _: about, t.text, flags=re.M)
+    t.sub(r"^\*\*Status:\*\* No release yet: <X\.Y\.Z> is being built\..*$",
+          "**Status:** No release yet: 1.0.0 is being built. The phases' status is in plan §5.1.")
     t.sub(r"^- \*\*Review gates:\*\*.*$", "- **Review gates:** spec, plan, pr")
     return t.text
 

@@ -60,22 +60,26 @@ def clean(cell):
 
 
 def split_row(line):
-    cells, current, escaped, in_code = [], "", False, False
-    for ch in line.strip().strip("|"):
-        if escaped:
-            current += ch
-            escaped = False
-        elif ch == "\\":
-            current += ch
-            escaped = True
-        elif ch == "`":
+    """A table row's cells. A pipe inside a code span stays in its cell, and so does `\\|` outside one. Outside a code
+    span a backslash escapes the next character; inside one it is a backslash, as in GitHub's Markdown, so `\\` ends at
+    its backtick (F41)."""
+    text = line.strip().strip("|")
+    cells, current, in_code, i = [], "", False, 0
+    while i < len(text):
+        ch = text[i]
+        if ch == "\\" and not in_code and i + 1 < len(text):
+            current += text[i:i + 2]
+            i += 2
+            continue
+        if ch == "`":
             in_code = not in_code
-            current += ch
         elif ch == "|" and not in_code:
             cells.append(current)
             current = ""
-        else:
-            current += ch
+            i += 1
+            continue
+        current += ch
+        i += 1
     cells.append(current)
     return [c.strip() for c in cells]
 

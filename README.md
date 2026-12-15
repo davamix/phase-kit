@@ -40,11 +40,13 @@ In VS Code you can also type `/plugins`, add `davamix/phase-kit` on the **Market
 - **Install for you**: in every project on this machine. Projects that have their own copies of these skills should turn it off for themselves: `claude plugin disable phase-kit@phase-kit --scope local` in each.
 - **Install for this project**: recorded in the project's `.claude/settings.json`, so the repository says it uses the kit.
 
-To stay on one version, add the marketplace with a tag: `/plugin marketplace add davamix/phase-kit#v0.1.0`.
+To stay on one version, add the marketplace with a tag: `/plugin marketplace add davamix/phase-kit#v0.2.0`.
 
 The kit's scripts need Python 3.9 or later and, for pull requests and CI, the GitHub CLI (`gh`) signed in.
 
 **Check it.** Adding the marketplace doesn't install the kit: install **phase-kit** from it too. Then start a new session, type `/phase-kit`, and see the kit's skills listed, such as `/phase-kit:project-init`. In VS Code, if none is listed, restart VS Code.
+
+**Update it.** In VS Code, type `/plugins`, refresh the **phase-kit** marketplace, then update the plugin. In the terminal, run `claude plugin marketplace update phase-kit`, then `claude plugin update phase-kit@phase-kit`. Then start a new session. A project on an older contract is offered the move ([Versions](#versions)).
 
 ## Start a project
 

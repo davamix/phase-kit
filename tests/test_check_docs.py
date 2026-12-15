@@ -111,6 +111,20 @@ class Passes(CheckDocsTest):
                             f"{item} of {document} not listed in:\n{result.stdout}")
         self.assertIn("4 item(s) taken without review", result.stdout)
 
+    def test_list_assumed_reads_a_row_with_a_backslash_in_code(self):
+        """F41: inside a code span a backslash is literal, so `\\` ends at its backtick, and the rest of the row keeps
+        its cells. A pipe stays in its cell inside a code span, and escaped as `\\|` outside one."""
+        for reason in ("on Windows every `/` is a `\\`.", "its rows look like `\\| a \\| b \\|`.", "a \\| b."):
+            with self.subTest(reason=reason):
+                root = self.project()
+                edit(root / P1_HANDOVER, "in a session. | To review |", f"in a session: {reason} | To review |")
+                result = self.check(root, "--list-assumed")
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                listed = [line for line in result.stdout.splitlines() if line.startswith(P1_HANDOVER + ":")]
+                self.assertEqual(len(listed), 1, result.stdout)
+                self.assertTrue(listed[0].endswith(f"{reason.replace('`', '')} | To review"), listed[0])
+                self.assertIn("4 item(s) taken without review", result.stdout)
+
     def test_kit_feedback_off_with_an_explanation_or_no_line_at_all(self):
         """P5-D4: only the line's first word counts. LS-6: a project with no line, such as one started with 0.1.0, is
         valid. The template's `on` line passes in test_sample_project_passes."""
@@ -218,6 +232,14 @@ class FindsInThePhases(CheckDocsTest):
         root = self.project()
         edit(root / P1_HANDOVER, "in a session. | To review |", "in a session. | Maybe |")
         self.error(root, P1_HANDOVER, "Review 'Maybe' should be —, To review or Agreed")
+
+    def test_a_review_value_after_a_backslash_in_code(self):
+        """F41: a backslash in a code span doesn't hide the cells after it from the checks."""
+        for reason in ("on Windows every `/` is a `\\`.", "its rows look like `\\| a \\| b \\|`.", "a \\| b."):
+            with self.subTest(reason=reason):
+                root = self.project()
+                edit(root / P1_HANDOVER, "in a session. | To review |", f"in a session: {reason} | Maybe |")
+                self.error(root, P1_HANDOVER, "Review 'Maybe' should be —, To review or Agreed")
 
     def test_a_repeated_task_id(self):
         root = self.project()

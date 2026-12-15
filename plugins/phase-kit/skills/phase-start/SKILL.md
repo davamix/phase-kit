@@ -22,8 +22,8 @@ Input: a phase ID, e.g. `P3`. The phases and their folders are in plan §5.1 (`d
 3. **Set up the branch,** `phase/pN-<name>`, where `<name>` is the folder's name without its `PN-` prefix. Run `git fetch origin` first.
    - **If the branch exists,** switch to it, or to its worktree, and go to step 5.
    - **Otherwise, this is the first session.** Mark the phase in progress on `main` first, so the branch starts from that commit:
-     1. Get an up-to-date `main`: `git switch main && git pull --ff-only`. If this working copy is busy with another phase, don't switch it: use a new worktree, and work there from now on: `git worktree add --detach ../<repo>-pN origin/main`.
-     2. In plan §5.1, set the phase's status to `In progress`. With the SPEC's review uncommitted (step 1), one commit holds both: `PN spec vX.Y ready; PN in progress` (CONTRACT.md §7). Otherwise commit `PN in progress`. Push with `git push origin HEAD:main`.
+     1. Get an up-to-date `main`: `git switch main && git pull --ff-only`. If this working copy is busy with another phase, or another worktree has `main`, don't switch it: use a new worktree, and work there from now on: `git worktree add --detach ../<repo>-pN origin/main`.
+     2. In plan §5.1, set the phase's status to `In progress`. With the SPEC's review uncommitted (step 1), one commit holds both: `PN spec vX.Y ready; PN in progress` (CONTRACT.md §7). Otherwise commit `PN in progress`. Push with `git push origin HEAD:main`. If the push is refused because a phase starting in parallel pushed first, fetch, rebase and keep both statuses, as CONTRACT.md §6 says.
      3. Create the branch from there: `git switch --no-track -c phase/pN-<name>`. Without `--no-track`, a branch made from `origin/main` would track `main`, and a plain `git push` would push to `main`.
      4. Push it, setting the upstream: `git push -u origin phase/pN-<name>`.
 4. **Mark it in progress in the handover** (first session only): its status becomes `In progress`. Commit it on the phase branch, and push.

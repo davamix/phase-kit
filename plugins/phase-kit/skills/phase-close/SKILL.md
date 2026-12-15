@@ -15,7 +15,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
 
 1. **Check the merge.** `gh pr view <N> --json state,mergedAt,url` must show `MERGED`. If it doesn't, stop and say so. Use the `mergedAt` date below.
    - **A release's last phase,** whose SPEC §8 has a group "After the merge": check the release too, with its version from plan §5.1's Release column: `gh release view vX.Y.Z --json tagName,isDraft,publishedAt,url`. If there is none, or it is a draft, stop: `release` comes first, with the user's go-ahead, then `phase-close` (CONTRACT.md §7). Check that group's other criteria too, such as the install or upgrade check.
-2. **Update `main`:** `git switch main && git pull --ff-only`. If this working copy is busy with another phase, don't switch it: use `git worktree add --detach ../<repo>-close origin/main`, and remove that worktree when done.
+2. **Update `main`:** `git switch main && git pull --ff-only`. If this working copy is busy with another phase, or another worktree has `main`, don't switch it: use `git worktree add --detach ../<repo>-close origin/main`, push from it with `git push origin HEAD:main`, and remove that worktree when done (CONTRACT.md §6).
 3. **Close the documents.** These edits go straight to `main`, because the phase branch is merged.
    - **Plan §5.1:** the phase's status becomes `Done`.
    - **SPEC.md §8:** tick every done criterion (`- [x]`), in both groups in a release's last phase. Ticking isn't a spec change: no new version.
@@ -33,7 +33,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
    - Each item in the handover's "Pending wiring" with ID `—` gets the next free `W-n`: a row `| W-n | PN | <For> | <What> | Open |`. Write the ID back into the handover's row.
    - Each item SPEC §2.2 says this phase completes, and that the handover doesn't list as still open, becomes `Done (PN)`.
    - An item no longer needed becomes `Dropped: <reason>`.
-5. **Check, commit and push to `main`:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"`, fix every error, then commit with `Close PN: mark done in plan, spec and handover` and push.
+5. **Check, commit and push to `main`:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"`, fix every error, then commit with `Close PN: mark done in plan, spec and handover` and push. A push refused because a phase built in parallel pushed first: fetch, rebase and keep both statuses, as CONTRACT.md §6 says.
 6. **Review what the phase taught** (CONTRACT.md §9). Each phase runs in fresh sessions, so a lesson not written down is lost to the next one.
    - **Look back** at the handover ("Decisions and deviations", "Known issues", the session log) and at what cost time in this phase's sessions: a command that had to be worked out, a platform behaviour that surprised, a step repeated by hand, a skill that was wrong or missing a case, a document that wasn't enough.
    - **Sort each lesson by who needs it:**
@@ -48,7 +48,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
    - **Propose** each change with the time or the mistake it saves. A new skill: its name, what it does, and its description. Say plainly when nothing is worth adding; never propose a skill for a one-off.
    - **By the `skills` gate:**
      - **On:** ask the user which to make, and make those.
-     - **Off:** make the project changes that clearly save time later, and list them in the report as to review. A note for the user level is listed too, not added.
+     - **Off:** make the project changes that clearly save time later, and list them in the report as to review. Record each in the handover's "Decisions and deviations" too, with the next `PN-Dn` and Review `To review`, so that `--list-assumed` finds it (CONTRACT.md §5). A note for the user level is listed too, not added.
    - A new project skill gets the next `SK-n` in plan §7, with its row; that needs no new plan version. Keep any shell script in a file next to its SKILL.md: a skill's text has its positional parameters replaced when it loads. Commit with `Skills after PN: <summary>`, and push.
    - Add a line to the closing session-log entry naming what changed, or "Skills review: nothing to change". Commit it with the skills, or on its own.
 7. **Kit feedback.** A lesson about the process itself (the contract, a template, a kit skill, a script) belongs in the kit, so every later project gets it. What happens depends on CLAUDE.md's `Kit feedback` line (CONTRACT.md §9):

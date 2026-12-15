@@ -37,7 +37,7 @@ The plan says *how* the project is built. Every phase's SPEC.md expands its summ
 11. **Questions** (§8): every open choice, as `PQ-n` with its draft assumption.
 12. **Header:** `v0.1, draft for review`, today's date, the specification version it is based on, and `phase-kit, contract N` from CONTRACT.md.
 13. **CLAUDE.md and the links to the plan:**
-    - CLAUDE.md: set the status to `plan draft`, and add the tech stack to the overview in one line.
+    - CLAUDE.md: add the tech stack to the overview in one line. Leave the status line as it is: it names releases, not documents, and only `project-init` and `release` write it.
     - The specification's introduction names the plan as plain text until now: "the implementation plan, `IMPLEMENTATION_PLAN.md`" becomes "the [implementation plan](IMPLEMENTATION_PLAN.md)".
     - The README does too: "the implementation plan's §5.1, once it is written" becomes "[the implementation plan's §5.1](docs/IMPLEMENTATION_PLAN.md#51-overview)", where each phase's status is. A README worded otherwise gets the same link where it names the plan, and a README status, if it has one, gives way to it.
     - The specification keeps its version: a link to the plan needs none (CONTRACT.md §1).
