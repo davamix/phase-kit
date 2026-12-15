@@ -2,7 +2,7 @@
 
 A Claude Code plugin for building a project with Claude in reviewed phases. You write a brief. Claude turns it into a specification, then an implementation plan cut into phases. Each phase gets its own self-contained SPEC and a HANDOVER that any new session can pick up from. Review gates decide where Claude stops for you: at every step, or only where you choose. The kit's skills run the whole cycle, from the first brief to the release.
 
-It comes from two apps built this way, [workout-timer](https://github.com/davamix/workout-timer) and [pills-reminder](https://github.com/davamix/pills-reminder). Their documents, skills and lessons are generalised here, so that every new project starts where the last one ended.
+It comes from two apps built this way, [workout-timer](https://github.com/davamix/workout-timer) and [pills-reminder](https://github.com/davamix/pills-reminder). Their documents, skills and lessons are generalised here, so that every new project starts where the last one ended. The first project built with the kit is [exam-practice-simulator](https://github.com/davamix/exam-practice-simulator), a web app: its `docs/` folder shows what a project looks like from its specification to its release.
 
 ## How it works
 
@@ -16,13 +16,14 @@ flowchart LR
     PS -->|phase-start| W[Work, task by task]
     W -->|handover| PR[Pull request]
     PR -->|phase-close| P
-    P -->|last phase| R[release]
+    PR -->|release, after the last phase| R[Published release]
+    R -->|phase-close| P
 ```
 
 - **The specification** (`docs/SPECIFICATION.md`) says *what* the project does, with an ID per requirement. **The plan** (`docs/IMPLEMENTATION_PLAN.md`) says *how*: the stack, the decisions, the architecture and the phases, with which can run in parallel. Both are living documents for every release.
 - **Each phase** has a folder, `docs/phases/PN-<name>/`. Its `SPEC.md` quotes everything the phase needs, so a session reads only that phase's two documents and CLAUDE.md. Its `HANDOVER.md` tracks progress and starts with a prompt you paste into a new session to start or continue the phase.
-- **One phase, one branch, one pull request.** Document versions and status changes go straight to `main`, so parallel phases never conflict over them.
-- **After each phase,** `phase-close` reviews what the phase taught and turns it into project skills, CLAUDE.md lines or feedback for this kit.
+- **One phase, one branch, one pull request.** Document versions and status changes go straight to `main`, where phases built in parallel see each other's at once.
+- **After each phase,** `phase-close` reviews what the phase taught and turns it into project skills, CLAUDE.md lines or feedback for this kit. What a later phase needs to know stays in the handover, under "For later phases", and goes into that phase's SPEC when it is written.
 
 [CONTRACT.md](plugins/phase-kit/CONTRACT.md) defines all of it in one place: the documents and their sections, the IDs, the statuses, the review gates, the git rules, the pending-wiring register and where lessons go.
 
@@ -42,7 +43,7 @@ In VS Code you can also type `/plugins`, add `davamix/phase-kit` on the **Market
 
 To stay on one version, add the marketplace with a tag: `/plugin marketplace add davamix/phase-kit#v0.2.0`.
 
-The kit's scripts need Python 3.9 or later and, for pull requests and CI, the GitHub CLI (`gh`) signed in.
+The kit's scripts need Python 3.9 or later and, for pull requests, CI and releases, the GitHub CLI (`gh`) signed in. They are tested on Windows, from Git Bash and from PowerShell, and on Linux.
 
 **Check it.** Adding the marketplace doesn't install the kit: install **phase-kit** from it too. Then start a new session, type `/phase-kit`, and see the kit's skills listed, such as `/phase-kit:project-init`. In VS Code, if none is listed, restart VS Code.
 
@@ -64,8 +65,8 @@ Claude asks what the brief leaves open, in one round: where the repository lives
 | A session begins on a phase | paste the handover's prompt, or "Start P1" | `phase-start` |
 | A session ends | "Hand over" | `handover` |
 | A phase's pull request is merged | "PR is merged, close P1" | `phase-close` |
+| The pull request of a release's last phase is merged | "Release 1.0.0", then "close P4" | `release`, then `phase-close` |
 | New tests passed on their first run | "Show the tests can fail" | `deliberate-bugs` |
-| A release is ready | "Release 1.0.0" | `release` |
 | You want to see what was assumed with gates off | "What did you assume?" | `doc-review` |
 
 ## Review gates
@@ -103,21 +104,27 @@ python3 -I <kit>/scripts/check_docs.py --list-assumed  # what was taken without 
 python3 -I <kit>/scripts/check_docs.py --templates     # the kit's own templates
 ```
 
-The skills run it after every document change. It checks the required headings, header rows and table columns from CONTRACT.md, the IDs, the phase folders and statuses, requirement coverage, the pending-wiring register, the contract version, and CLAUDE.md's budget. On Windows, use `python` rather than `python3`.
+The skills run it after every document change. It checks the required headings, header rows and table columns from CONTRACT.md, the IDs, the phase folders and statuses, requirement coverage, the pending-wiring register, questions left open in a finished phase, the contract version, and CLAUDE.md's review gates, kit feedback line and budget. On Windows, use `python` rather than `python3`.
 
 ## Versions
 
-- **The plugin** follows semantic versioning, tagged `vX.Y.Z`.
+- **The plugin** follows semantic versioning, tagged `vX.Y.Z`. The [changelog](CHANGELOG.md) says what each version changed, as do the [GitHub releases](https://github.com/davamix/phase-kit/releases) from 0.2.0 on.
 - **The contract** has its own version, which changes only when the documents' structure changes in a way existing projects would need to follow. A project records it in CLAUDE.md and the plan's header, and the skills stop when it differs from the kit's. When a project is older, they offer to move it, as [CONTRACT.md](plugins/phase-kit/CONTRACT.md) §12 says, and move it only with your go-ahead.
 
 ## Developing the kit
 
-The kit is built with itself. Its [specification](docs/SPECIFICATION.md) says what it does and where each piece belongs: the core kit, a stack kit, a project or one machine. Every problem a project finds in the kit goes into the [feedback register](docs/FEEDBACK.md), and each feedback round becomes a release.
+The kit is built with itself. Its [specification](docs/SPECIFICATION.md) says what it does and where each piece belongs: the core kit, a stack kit, a project or one machine. Its [plan](docs/IMPLEMENTATION_PLAN.md#51-overview) has the phases and their status. Every problem a project finds in the kit goes into the [feedback register](docs/FEEDBACK.md), and each feedback round becomes a release.
 
 Load it from a checkout for one session, without installing it:
 
 ```bash
 claude --plugin-dir ./plugins/phase-kit
+```
+
+Run the scripts' tests from the repository's root. CI runs them on Linux and on Windows:
+
+```bash
+python3 -I -m unittest discover -s tests
 ```
 
 Keep CONTRACT.md, the templates, the skills and `check_docs.py` in step: `check_docs.py --templates` must pass, and `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit` too. Feedback from projects arrives from their kit feedback files, and as issues filed by `phase-close` with the user's go-ahead.
