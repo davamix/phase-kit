@@ -184,6 +184,14 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 
 Newest first.
 
+### 2026-12-15 (release 0.2.0)
+
+- **Daniel merged #6** at `955df78`, on the day the CHANGELOG entry gives.
+- **Before publishing,** on `main` at that commit: both `check_docs.py` runs with 0 errors, both validations, no positional parameter, the 79 tests from Git Bash and from PowerShell, and CI (run 49522294804): all pass.
+- **With Daniel's go-ahead on the notes,** the tag `v0.2.0` on `955df78`, and [the release](https://github.com/davamix/phase-kit/releases/tag/v0.2.0), with no file: the repository's first GitHub release.
+- **A8 and A9 pass** (ACCEPTANCE.md §5). Daniel upgraded the kit in VS Code and saw its nine skills, then merged exam-practice-simulator's #6 and tried `phase-start` there.
+- **Recorded** in CLAUDE.md's status line, the specification's Releases row, the register's Status, and ACCEPTANCE.md.
+
 ### 2026-12-15 (the handover)
 
 - T10 and T11: the acceptance record, the CHANGELOG entry, and this handover. The specification on `main` is merged into this branch.

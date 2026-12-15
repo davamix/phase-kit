@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | v0.13, agreed |
 | **Last updated** | 2026-12-15 |
-| **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
+| **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`) |
 
 This document describes *what* phase-kit is and does: its current state, its parts and their purpose, and the line between what belongs in the kit and what belongs in a stack kit, a project or one machine. Once it is agreed, it is the base for how the kit changes from one release to the next ([§4.6](#46-lifecycle-of-a-kit-change)).
 

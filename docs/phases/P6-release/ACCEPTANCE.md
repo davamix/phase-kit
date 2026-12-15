@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | In progress: every requirement passes, as each row of §4 says. A8 and A9 wait for the release |
+| **Status** | Every requirement passes, as each row of §4 says (2026-12-15) |
 | **Version** | 0.2.0, with no build: the release is the tagged commit (CLAUDE.md's Release section) |
-| **Commit** | The kit as of `7747fa9`; later commits change documents only, the CHANGELOG among them |
+| **Commit** | The kit as of `7747fa9`; later commits change documents only, the CHANGELOG among them. Released from `955df78` |
 | **Specification** | [SPECIFICATION.md](../../SPECIFICATION.md) v0.13 |
 | **How** | [SPEC.md](SPEC.md) §6.2: checks A1–A9 |
 
@@ -67,8 +67,8 @@ None. The release is the commit of `main` that gets the tag `v0.2.0`, and Claude
 | RL-6 | P4's tries | Pass |
 | LS-4, LS-5, LS-6 | `FindsInClaudeMd`, `Passes`; P5's tries; A2 with the file on, A4 with it off | Pass |
 | EX-8 | P5's tries; A2, whose sessions proposed two such notes and wrote neither | Pass |
-| DS-1, DS-3 | P5's README; A9, once the release is out | Pass for the README; the install waits for A9 |
-| DS-2 | A7; A8, once the release is out | Pass for the version and the CHANGELOG; the tag waits for A8 |
+| DS-1, DS-3 | P5's README; A9 | Pass |
+| DS-2 | A7; A8 | Pass |
 | KD-1, KD-2, KD-3 | A1, A7 | Pass |
 | NF-1, NF-4 | A1 | Pass |
 | NF-8 | `test_line_endings.py` | Pass |
@@ -116,7 +116,7 @@ Asked what it had assumed, a new session listed all of it, and changed nothing. 
 - **With it,** a second session moved it on the branch `contract-2`. Daniel saw its 34 "For later phases" rows before the commit.
 - **Pull request [#6](https://github.com/davamix/exam-practice-simulator/pull/6)** changes documents only. `check_docs.py` gives 0 errors there, where it gave 7, and CI passes. The project's own check finds no real question content.
 
-Pass. Daniel merges it as part of A9. It gave findings F49 to F56.
+Pass. Daniel merged it as part of A9. It gave findings F49 to F56.
 
 ### The fixes, tried again (2026-12-15)
 
@@ -139,10 +139,16 @@ Pass. Daniel merges it as part of A9. It gave findings F49 to F56.
 
 Pass.
 
-### A8. The published release (after the merge)
+### A8. The published release (2026-12-15)
 
-Not made yet: it needs the release.
+[v0.2.0](https://github.com/davamix/phase-kit/releases/tag/v0.2.0): published, neither a draft nor a pre-release, with no file. The annotated tag is on `955df78`, pull request #6's merge commit, where CI passed and plugin.json says 0.2.0. The published notes are the ones Daniel agreed, and their links open files that exist. Pass.
 
-### A9. The upgrade (Daniel, after the merge)
+### A9. The upgrade (Daniel, 2026-12-15)
 
-Not made yet: it needs the release.
+In VS Code, in exam-practice-simulator's folder, with the released kit:
+
+- **The upgrade** from 0.1.0: the marketplace refreshed, then the plugin updated, with no problem. `claude plugin list` gives 0.2.0, enabled.
+- **The skills:** in a new session, `/phase-kit` lists all nine.
+- **The moved project:** Daniel merged its pull request #6 (`2749f15`), and CI passes on its `main`. Asked "Which phases can start?", `phase-start` didn't stop about the contract. It answered that none can, since P1 to P4 are `Done`, and said what a new release needs first.
+
+Pass.

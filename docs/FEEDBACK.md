@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Round R1, FB-25 to FB-39, FB-76 and FB-83 triaged and agreed; the rest of FB-40 to FB-98, from P6, to triage |
+| **Status** | Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83. FB-76 rejected; the rest of FB-40 to FB-98, from P6, to triage |
 | **Last updated** | 2026-12-15 |
 | **Rounds** | R1 |
 
