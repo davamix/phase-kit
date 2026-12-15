@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 to T8 done |
+| **Status** | In progress: T1 to T8 done, T9 in progress |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
 | **Last session** | 2026-12-15 |
@@ -32,17 +32,19 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-T1 to T8 are done.
+T1 to T8 are done, and T9 is in progress: its fixes are made, and are being tried.
 
-- **The kit:** `FB-29` and `FB-30` are fixed, and the version is 0.2.0, with its CHANGELOG entry still "not released yet". Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) is open. Nothing under `plugins/` or `tests/` has changed since T3 (`fd7e968`).
+- **The kit:** `FB-29` and `FB-30` are fixed, and so are the findings Daniel chose in T9 (P6-D10). The version is 0.2.0, with its CHANGELOG entry still "not released yet". Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) is open.
 - **Both runs are complete.** Shelf Life 1.0.0 is published in `davamix/shelf-life-on` and in `davamix/shelf-life-off`, and each run's last phase is closed. A2, Daniel's A3, A4 and A5 pass.
 - **exam-practice-simulator** has its move in pull request [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), open, with CI green and its rows seen by Daniel: A6 passes. Daniel merges it after 0.2.0 is installed (A9).
-- **Findings:** 56, under Known issues, with a recommendation. One is a fault in `check_docs.py` that gives a wrong result (F41). Daniel decides them in T9.
+- **Findings:** 56, decided by Daniel. They are in the feedback register on `main` as `FB-31` to `FB-81` (`cd8e125`): `FB-31` to `FB-39` are fixed in 0.2.0, `FB-76` is rejected, and the rest wait for a triage.
+- **The specification** is at v0.12 on `main` (`fdf979a`), which does `W-2`'s work. This branch hasn't merged it yet.
 - Both run folders are clean and pushed. The main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. **T9:** show Daniel the findings, with the recommendation under Known issues. Fix those he chooses (Q6), each tried again; the rest go into the feedback register as `FB-31` and on. Then specification v0.12 (SPEC §4.3.8).
+1. **T9, the tries** that are left (session log): try-a, then try-c, then try-b. Each runs in the scratchpad, on an invented project with no remote. Then merge `main` into this branch.
+2. **T10:** ACCEPTANCE.md, and the CHANGELOG entry's final text, with what T9 fixed.
 
 ## Tasks
 
@@ -58,7 +60,7 @@ The task IDs come from SPEC.md §7.
 | T6 | Done | The gates-off run, off-1 to off-3 (session log): P1 from the brief with no stop, then P2 and P3 built at the same time, both merged and closed (`WF-8`). |
 | T7 | Done | off-4 to off-6 (session log): P4 merged; Shelf Life [1.0.0](https://github.com/davamix/shelf-life-off/releases/tag/v1.0.0) published and P4 closed; the assumptions listed and reviewed (A5). |
 | T8 | Done | The offer stopped and changed nothing; the move on `contract-2`, its 34 rows seen and agreed by Daniel, then [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), CI green (session log). |
-| T9 | To do | |
+| T9 | In progress | The fixes are made (`87981a9`, `6633e7d`), the register and specification v0.12 are on `main`. The tries are under way. |
 | T10 | To do | |
 | T11 | To do | |
 
@@ -69,22 +71,26 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
 | P6-D8 | 2026-12-15 | off-5 is a new session whose prompt quotes off-4's notes, the ones agreed, and gives the go-ahead for them only: if `main` has moved or the notes it writes again differ in more than wording, it stops before the tag. | off-4's notes were in its own scratch folder, which a new session can't read, and `claude -c` would have resumed the failed off-6. `release` step 4 keeps an agreement only while the notes are unchanged. | — |
-| P6-D10 | 2026-12-15 | Of the runs' findings, 0.2.0 fixes F41, F31, F8 with F29 and F42, F20, F34 with F35, F3 with F19, F25 with F40, and F53. The rest go into the feedback register as `FB-31` and on, their decisions left for a triage before the next release. | Daniel's choice in T9 (Q6): all four groups Claude recommended, and the four small ones. | Agreed |
 | P6-D9 | 2026-12-15 | off-6's review changes `EX-4` (`export` refuses the pantry file's own path, for 1.1.0, which answers P3 Q1 the other way), leaves `ST-2` and its Q2 for later, and agrees the rest. | SPEC §4.3.6 asks for one change and one item left for later without naming them. `EX-4` is the item off-6 put first that a requirement holds, and changing it after 1.0.0 tries a change for a release not planned yet. | — |
+| P6-D10 | 2026-12-15 | Of the runs' findings, 0.2.0 fixes F41, F31, F8 with F29 and F42, F20, F34 with F35, F3 with F19, F25 with F40, and F53. The rest go into the feedback register as `FB-31` and on, their decisions left for a triage before the next release. | Daniel's choice in T9 (Q6): all four groups Claude recommended, and the four small ones. | Agreed |
 
 ## Known issues
 
-**Claude's recommendation on the findings below, for T9.** By Q6's rule, these are worth fixing in 0.2.0:
+**Decided in T9 (P6-D10).** Each finding is in the [feedback register](../../FEEDBACK.md), whose From column names it:
 
-- **F41:** a fault in `check_docs.py`, which gives a wrong result: a backslash in a code span hides the rest of the row, so a decision `To review` drops out of `--list-assumed` (`GT-4`). A small fix to `split_row`, with tests and deliberate bugs.
-- **F8, F29 and F42, together:** something taken without review isn't found by `--list-assumed`, which breaks `GT-4`. For example, a plan decision taken with the gate off starts with `Assumed:`, as an answer does, and `check_docs.py` lists it; `phase-docs` says the same for a deviation's question. off-6 found the items anyway, by reading every document: the skill works, the list doesn't.
-- **F20:** `phase-docs` puts into a release's last SPEC every requirement of the release, with the tests and checks that show it. All three last phases written so far missed it or added it by hand (`DO-2`, `RL-1`).
-- **F34 and F35:** one sentence each in the skills that push to `main`: what to do when the push is refused, and when another worktree has `main` (`WF-8`).
-- **F3, F19, F25 and F31,** if they stay small: a template row that misleads, an artifact's name against a requirement, where the results after the merge go, and garbled names on Windows.
+| Fixed in 0.2.0 | Register | Where |
+|---|---|---|
+| F41 | `FB-31` | `check_docs.py`, `split_row` |
+| F8, F29, F42 | `FB-32` | CONTRACT.md §5; `doc-review`, `phase-docs`, `phase-close` |
+| F20 | `FB-33` | `phase-docs` step 5 |
+| F34, F35 | `FB-34` | CONTRACT.md §6; `phase-start`, `phase-docs`, `phase-close` |
+| F31 | `FB-35` | `deliberate_bugs.py`, `read_log` |
+| F3 | `FB-36` | The CLAUDE.md template; `deliberate-bugs` step 2 |
+| F19 | `FB-37` | `release` step 3 |
+| F25, F40 | `FB-38` | `release` step 8 |
+| F53 | `FB-39` | CONTRACT.md §12 |
 
-The rest are wording, or ideas for a later release: to the feedback register as `FB-31` and on. F44 and F46 are about a project after its first release, which 0.2.0 doesn't plan for (`RL-3` stays untried).
-
-Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item of that run's own kit feedback file.
+The findings, as the runs gave them. `on-n KF-n` is an item of that run's own kit feedback file.
 
 | Finding | From | What |
 |---|---|---|
@@ -166,6 +172,33 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-15 (the fixes)
+
+- **Daniel decided the findings** (P6-D10). The fixes are in `87981a9` and `6633e7d`.
+- **F41, `split_row`:** two new tests, `test_list_assumed_reads_a_row_with_a_backslash_in_code` and `test_a_review_value_after_a_backslash_in_code`, each with three cases. 4 deliberate bugs, all caught:
+
+  | Bug | What it breaks | Caught by |
+  |---|---|---|
+  | B1-old-code | a backslash escapes inside a code span, as before the fix | both, on `` `\` `` |
+  | B2-pipe-in-code-splits | a pipe inside a code span ends the cell | both, on the pipes in code |
+  | B3-no-escape-outside-code | `\|` outside a code span ends the cell | both, on `a \| b` |
+  | B4-backslash-dropped | the cell loses its backslash | the first, on `a \| b` |
+
+- **F31, `read_log`:** one new test, `test_a_unittest_failure_in_the_systems_own_encoding`, with two cases: the system's encoding, and UTF-8. 3 deliberate bugs, all caught:
+
+  | Bug | What it breaks | Caught by |
+  |---|---|---|
+  | B1-old-code | the log is read as UTF-8 only, as before the fix | the first case: `P\ufffdt\ufffd` |
+  | B2-no-fallback | the same, inside `read_log` | the first case |
+  | B3-always-the-fallback | UTF-8 is read in the system's encoding | the second case: `PÃ¢tÃ©` |
+
+  The first case can fail only where the system's encoding isn't UTF-8, so on Windows.
+- All 79 tests pass on Daniel's PC, from Git Bash and from PowerShell, with both script fixes: the 76 before, and 3 new. (The message of `87981a9` says five new tests, by mistake.)
+- **F34 and F35 tried by Claude** on a scratch repository with a local remote. Two clones each marked a phase `In progress`: the second push was refused, and the rebase stopped on a conflict, since the rows are neighbours. CONTRACT.md §6 now says to keep both. With `main` in another worktree, `git switch main` failed, and the detached worktree with `git push origin HEAD:main` worked.
+- **On `main`,** from a worktree: the register's `FB-31` to `FB-81`, and specification v0.12.
+- **Tries in new sessions,** each in the scratchpad with no remote:
+  - **try-a** (F8, F20): an invented app, Tip Split, from its brief to both phases' documents, with every gate off. Cut off after specification v0.2, when the session that started it ended; resumed with `-c`.
 
 ### 2026-12-15 (exam-practice-simulator's move)
 
