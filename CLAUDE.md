@@ -89,8 +89,8 @@ How a release of the kit is made, for the `release` skill.
 - **Version:** `version` in `plugins/phase-kit/.claude-plugin/plugin.json`, raised on the release's last phase branch, with the release's entry in CHANGELOG.md.
 - **Build:** none: the release is the tagged commit on `main`.
 - **Checks:** every check in Checks above, on `main`.
-- **Tag:** `vX.Y.Z` on `main`, and a GitHub release whose notes are the CHANGELOG entry. Cloud sessions can't push tags: Daniel pushes the tag from his PC.
-- **Install or upgrade check:** in VS Code, `/plugins`, refresh the `phase-kit` marketplace, update the plugin, then in a new session type `/phase-kit` and see the skills listed.
+- **Tag:** `vX.Y.Z` on `main`, and a GitHub release. Its notes are the CHANGELOG entry as "What's new", then how to install and update, as the README says, and how the release was checked. Cloud sessions can't push tags: Daniel pushes the tag from his PC.
+- **Install or upgrade check:** in VS Code, in a folder not switched to `phase-kit-dev`, such as exam-practice-simulator's: `/plugins`, refresh the `phase-kit` marketplace, update the plugin, then in a new session type `/phase-kit` and see the skills listed.
 
 ## Environment
 

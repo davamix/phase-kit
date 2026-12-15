@@ -172,6 +172,7 @@ Newest first.
 ### 2026-12-15 (close)
 
 - Pull request #6 is merged, 0.2.0 is released, and the phase is closed. `W-2` is `Done (P6)`, and plan §5.4 has no `Open` item.
+- Skills review, both agreed with Daniel: three additions to `try-kit` (a background session that ends early, what a try's prompt leaves out, what the try repository holds), and CLAUDE.md's Release section corrected (the notes, and the folder for the upgrade check). Kit feedback is off here: the register has the findings.
 
 ### 2026-12-15 (release 0.2.0)
 
