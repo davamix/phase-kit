@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 to T9 done |
+| **Status** | In progress: all tasks done; pull request [#6](https://github.com/davamix/phase-kit/pull/6) |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
 | **Last session** | 2026-12-15 |
@@ -17,34 +17,35 @@ Paste this prompt into a new Claude Code session to start or continue the phase.
 Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 1. Use the phase-kit:phase-start skill for P6. Read only docs/phases/P6-release/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p6-release. Commit after each task, once the checks pass.
+2. Carry on from "Next steps" in the handover. Every task is done; what is left is pull request #6, the release and the close (SPEC.md §4.3.10).
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
 4. Notes for this phase:
-   - P6 is built in the main checkout, on its branch. The folder is switched to phase-kit-dev, so sessions there load this branch's kit. If a session lists no phase-kit skills, check the junction first.
-   - The pull request is a draft from T1 (P6-D1). At the end, the handover skill updates it and marks it ready.
-   - T1 adds tests: show they can fail with the kit-bugs skill before T1's commit, and never run the tests while a bug run changes deliberate_bugs.py.
-   - T4 to T8 use claude -p sessions, as the try-kit skill and SPEC §4.3.4 say. Each prompt gives every answer and go-ahead, names the one repository the session may change, and says where to stop. While one runs, don't edit the kit or switch this checkout's branch. Watch the account's 5-hour usage limit: run them one at a time, apart from the two parallel phases.
-   - Before starting a claude -p session, ask me whether the account's weekly usage limit has reset. My part of the gates-on run, A3, is done.
-   - In T8, show me the "For later phases" rows before the commit.
-   - Nothing is tagged or published on this repository without my go-ahead, and nothing is deleted on GitHub.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
+   - Check first whether I have merged pull request #6, or left comments on it.
+   - The CHANGELOG entry is dated 2026-12-15. If #6 isn't merged yet and today is later, change the date on the branch before I merge (P6-D5).
+   - The release is tagged from this PC, in the main checkout, with no build. Its notes are the CHANGELOG entry: show them to me first. Nothing is tagged or published without my go-ahead, and nothing is deleted on GitHub.
+   - After the release, I make A9: the upgrade in VS Code, then I merge exam-practice-simulator's pull request #6 and try 0.2.0 there.
+   - Then record A8 and A9 on main, with the release.
+5. Before the session ends, use the phase-kit:handover skill. If the pr gate is on, wait for me to merge the pull request; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
 ```
 
 ## Current state
 
-T1 to T9 are done.
+Every task is done, and every done criterion before the merge passes. Pull request [#6](https://github.com/davamix/phase-kit/pull/6) waits for Daniel's review.
 
-- **The kit:** `FB-29` and `FB-30` are fixed, and so are the findings Daniel chose in T9 (P6-D10, P6-D11), each tried again. The kit's last commit is `7747fa9`. The version is 0.2.0, with its CHANGELOG entry still "not released yet". Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) is open.
-- **Both runs are complete.** Shelf Life 1.0.0 is published in `davamix/shelf-life-on` and in `davamix/shelf-life-off`, and each run's last phase is closed. A2, Daniel's A3, A4 and A5 pass.
-- **exam-practice-simulator** has its move in pull request [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), open, with CI green and its rows seen by Daniel: A6 passes. Daniel merges it after 0.2.0 is installed (A9).
-- **Findings:** 56 from the runs and 17 from the tries. They are in the feedback register on `main`, as `FB-31` to `FB-98`: `FB-31` to `FB-39` and `FB-83` are fixed in 0.2.0, `FB-76` is rejected, and the rest wait for a triage before the next release.
-- **The specification** is at v0.13, which does `W-2`'s work (v0.12) and names `FB-83`.
-- Both run folders are clean and pushed. The main checkout, on this branch, is switched to `phase-kit-dev`.
+- **The kit is 0.2.0.** `FB-29` and `FB-30` are fixed, and so are ten more problems that the runs and the tries found (P6-D10, P6-D11), each tried again. Its last commit is `7747fa9`; later ones change documents only.
+- **The checks,** after that commit: `check_docs.py` and its `--templates` give 0 errors, both validations pass, no skill has a positional parameter, and the 79 tests pass on Daniel's PC from Git Bash and from PowerShell.
+- **The acceptance record,** [ACCEPTANCE.md](ACCEPTANCE.md): 56 requirements pass, and so do A1 to A7. A8 and A9 wait for the release.
+- **On `main` already:** specification v0.13 (`W-2`), and the feedback register with `FB-31` to `FB-98`. `FB-40` to `FB-98`, apart from `FB-76` and `FB-83`, wait for a triage before the next release.
+- **exam-practice-simulator's** pull request [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6) is open, with CI green. Daniel merges it once 0.2.0 is installed (A9): until then his installed 0.1.0 would stop on contract 2.
+- **The run folders are deleted.** The private repositories `shelf-life-on`, `shelf-life-off` and `phase-kit-try` stay until Daniel deletes them.
 
 ## Next steps
 
-1. **T10:** ACCEPTANCE.md, and the CHANGELOG entry's final text and date, with what T9 fixed.
-2. **T11:** the handover, with the draft pull request updated and marked ready.
+1. **Daniel reviews and merges #6,** since the `pr` gate is on. Comments are dealt with first. If the merge comes after 2026-12-15, the CHANGELOG's date changes on the branch before it (P6-D5).
+2. **`release` 0.2.0** on this PC: every check on `main`, the notes shown to Daniel, then, with his go-ahead, the tag `v0.2.0` and the repository's first GitHub release (A8).
+3. **A9, Daniel:** the upgrade in VS Code, in a folder not switched to `phase-kit-dev`; then he merges exam-practice-simulator's #6 and tries 0.2.0 there.
+4. **The records** on `main` (SPEC §4.3.10): CLAUDE.md's status line, the specification's Releases row, the register's Status, and A8 and A9 in ACCEPTANCE.md.
+5. **`phase-close`,** which marks `W-2` `Done (P6)`.
 
 ## Tasks
 
@@ -62,7 +63,7 @@ The task IDs come from SPEC.md §7.
 | T8 | Done | The offer stopped and changed nothing; the move on `contract-2`, its 34 rows seen and agreed by Daniel, then [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), CI green (session log). |
 | T9 | Done | Ten fixes, each tried again: 3 new tests with 7 deliberate bugs, two tries by hand and four sessions (session log). The register, and specification v0.13, are on `main`. |
 | T10 | Done | [ACCEPTANCE.md](ACCEPTANCE.md): 56 requirements, A1 to A7 pass, A8 and A9 wait for the release. The CHANGELOG entry, dated 2026-12-15 (P6-D5). |
-| T11 | To do | |
+| T11 | In review | This handover; the draft [#6](https://github.com/davamix/phase-kit/pull/6) updated and marked ready |
 
 ## Decisions and deviations
 
@@ -166,14 +167,28 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 
 | For | What | Where |
 |---|---|---|
+| Any | 57 findings of P6's runs and tries wait for a triage: `FB-40` to `FB-98`, apart from `FB-76`, and `FB-83`, which is fixed. The next release starts with it. | [FEEDBACK.md](../../FEEDBACK.md) §2 |
+| Any | The kit is still untried on a second release of a project (`RL-3`), and P6's runs showed the gaps there: changing a requirement for a release not planned yet, and an item left for its planning. | `FB-70`, `FB-72` |
+| Any | It is untried, too, on a project with no GitHub remote: most skills need pull requests and `gh`. | `FB-82` |
+| Any | A `claude -p` session started in the background ends with the session that started it, and leaves no report. Its commits stay, and `claude -c -p` in its folder carries on from there. | Session log, try-a |
+| Any | Trying each fix again found a fault in three of the ten: wording that seemed complete left out a case. A changed skill needs a session that reads it fresh. | Session log, "The fixes": `122d13e`, `6633e7d`, `7747fa9` |
+| Any | `davamix/phase-kit-try` holds Plant Water at 1.0.1. Its P4, set up by hand, is released and still `In progress`: a try of `phase-close` on a release's last phase can start there. | Session log, try-d |
 
 ## How to verify
 
-Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`, with P6 `Spec draft` in plan §5.1.
+- The checks in CLAUDE.md, on this branch or on `main` after the merge.
+- The requirements: [ACCEPTANCE.md](ACCEPTANCE.md) §4.
+- The release, once it is out: `gh release view v0.2.0`, then A9.
 
 ## Session log
 
 Newest first.
+
+### 2026-12-15 (the handover)
+
+- T10 and T11: the acceptance record, the CHANGELOG entry, and this handover. The specification on `main` is merged into this branch.
+- The two run folders are deleted, clean and fully pushed, with no memory notes to remove. So are this session's scratch projects and its worktree on `main`.
+- Daniel's check before the pull request, A3, passed on 2026-12-12. The next ones are his: the review of #6, and A9.
 
 ### 2026-12-15 (the fixes)
 
