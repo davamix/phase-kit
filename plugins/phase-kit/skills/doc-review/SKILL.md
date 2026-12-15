@@ -43,7 +43,7 @@ When the `spec` or `plan` gate is off, or the user says "take your assumptions",
 
 - an answered question's decision starts with `Assumed:`;
 - an accepted proposal's Source is `Assumed`, not `Agreed`;
-- in a plan round, each decision `D-n` that the round adds or changes in §1.1 starts with `Assumed:` too: nobody has reviewed it (CONTRACT.md §5);
+- in the plan, each decision `D-n` in §1.1 that the user hasn't reviewed starts with `Assumed:` too (CONTRACT.md §5): after the plan's first draft, all of them;
 - the change-log row says "Gate off: Q3–Q7 taken as their draft assumptions; XX-4, XX-9 assumed".
 
 ## Reviewing the assumptions
