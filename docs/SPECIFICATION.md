@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.12, agreed |
+| **Status** | v0.13, agreed |
 | **Last updated** | 2026-12-15 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`) |
 
@@ -62,7 +62,7 @@ The kit is the process, not the technology: it knows nothing about a language, a
 
 ### In 0.2.0
 
-- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, with `FB-25` to `FB-39` found while 0.2.0 was built ([§4.7](#47-known-shortfalls-of-010)): the deliberate-bugs runner (`TE-3` to `TE-13`), the workflow's gaps (`WF-9` to `WF-17`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-11`), the gates' description (`GT-5`) and what they leave to review (`GT-4`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
+- **The first feedback round,** triaged in the [feedback register](FEEDBACK.md) as `FB-1` to `FB-24`, with `FB-25` to `FB-39` and `FB-83` found while 0.2.0 was built ([§4.7](#47-known-shortfalls-of-010)): the deliberate-bugs runner (`TE-3` to `TE-13`), the workflow's gaps (`WF-9` to `WF-17`), the checker (`CT-8`, `CT-9`), the templates (`DO-7` to `DO-11`), the gates' description (`GT-5`) and what they leave to review (`GT-4`), releases (`RL-4` to `RL-6`), installing (`DS-3`), and Windows (`NF-1`).
 - **An optional kit feedback file** in each project, on by default (`LS-5`, `LS-6`), and notes for the user level (`EX-8`).
 - **The kit's repository on its own contract** (`KD-1` to `KD-3`), with tests for its scripts on Windows and Linux (`NF-4`) and LF line endings (`NF-8`).
 - **Contract version 2,** for one new required section, "For later phases", in each handover (Q7, `WF-16`). A project on contract 1 moves to it as `CT-9` says.
@@ -229,7 +229,7 @@ Two more came from P5:
 - `FB-29`, from its deliberate bugs, an assumption `unittest` exposed: when a test has a docstring, the runner shows "(no message)" instead of the first line of its failure (`TE-6`).
 - `FB-30`, from its tries, a process gap: CLAUDE.md's status line says "plan draft" until the first release, since no skill changes it in between (`DO-11`).
 
-Nine more came from P6, which ran the whole lifecycle on two invented projects before the release: `FB-31` to `FB-39`. The checker misread a table row with a backslash in code, and couldn't find every item taken with a gate off (`GT-4`); a release's last SPEC didn't list the release's requirements with their tests (`RL-1`); phases in parallel had no rule for a refused push to `main` (`WF-8`); the runner misread Windows output (`TE-6`); and four smaller ones, about releases, a template and the move to contract 2.
+Nine more came from P6, which ran the whole lifecycle on two invented projects before the release: `FB-31` to `FB-39`. The checker misread a table row with a backslash in code, and couldn't find every item taken with a gate off (`GT-4`); a release's last SPEC didn't list the release's requirements with their tests (`RL-1`); phases in parallel had no rule for a refused push to `main` (`WF-8`); the runner misread Windows output (`TE-6`); and four smaller ones, about releases, a template and the move to contract 2. Trying those fixes gave one more, `FB-83`, a process gap: after a project's move to a newer contract, the branch of a phase in progress stays on the older one, and the skills stop there (`CT-9`).
 
 Release 0.2.0 settles every item listed here.
 
@@ -460,6 +460,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.13 | 2026-12-15 | From P6's tries, with Daniel's go-ahead: `FB-83` accepted for 0.2.0, against `CT-9`, with no new requirement. §2 and §4.7 name it. |
 | 0.12 | 2026-12-15 | Release 0.2.0's specification (P6, `W-2`): §2's "Planned for 0.2.0" becomes "In 0.2.0", with `FB-31` to `FB-39` from P6's runs, which §4.7 adds; §3 says the scripts' tests run in CI on Linux and Windows; §4.2 lists 0.2.0's parts, with no line counts; §6 gives `wait_ci.py` and `--by-exit-code`, and all that `project-init` writes. The In column gives `0.2.0` to what 0.2.0 adds and to what 0.1.0 delivered partly, and `0.1.0` to `WF-8` and `GT-4`, which P6 tried (P6-D7). The glossary's Assumed covers decisions too (`FB-32`). |
 | 0.11 | 2026-12-12 | From the P6 spec review (P6 Q3): `DO-11` says how CLAUDE.md's status line treats a release planned after `release` last wrote it. The line points to plan §5.1 for it, so it stays true and no other skill has to write it. |
 | 0.10 | 2026-12-12 | From the work on P5, agreed, for 0.2.0: `FB-30` accepted, as `DO-11`: CLAUDE.md's status line gives no document's status, so it can't go out of date between releases. `FB-29` accepted too, with no new requirement: it is a fault against `TE-6`. |

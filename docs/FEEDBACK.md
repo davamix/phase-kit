@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Round R1, FB-25 to FB-39 and FB-76 triaged and agreed; the rest of FB-40 to FB-81, from P6's runs, to triage |
+| **Status** | Round R1, FB-25 to FB-39, FB-76 and FB-83 triaged and agreed; the rest of FB-40 to FB-98, from P6, to triage |
 | **Last updated** | 2026-12-15 |
 | **Rounds** | R1 |
 
@@ -110,6 +110,23 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-79 | phase-kit, P6 exam-2 (F54) | 0.2.0's kit feedback file gives each item its own Kit field; CONTRACT.md §12 doesn't say whether an existing file changes. | Wording | To triage | — | — |
 | FB-80 | phase-kit, P6 exam-3 (F55) | CONTRACT.md §6 links the plan and the specification on `main`, which doesn't fit a pull request that changes them on its branch. | Wording | To triage | — | — |
 | FB-81 | phase-kit, P6 exam-3 (F56) | CONTRACT.md §12 doesn't say whether CLAUDE.md's Checks run before the move's pull request, or that it is merged only once the newer kit is installed. | Process gap | To triage | — | — |
+| FB-82 | phase-kit, P6 try-a, try-c | No path for a project with no GitHub remote: `project-init` accepts a repository created later, but the plan's CI, the handover's prompt, `handover`, `phase-close`, `release` and CONTRACT.md §12 all need pull requests and `gh`. | Idea | To triage | — | — |
+| FB-83 | phase-kit, P6 try-c | When a project moves to a newer contract while a phase is in progress on its own branch, that branch's CLAUDE.md still names the older contract, so every skill stops there. CONTRACT.md §12 said only that the branch takes the new section "when it next merges `main`". | Process gap | Accept: §12's last step merges `main` into each such branch. | `CT-9` | 0.2.0 |
+| FB-84 | phase-kit, P6 try-c | CONTRACT.md §12 stops before the commit whatever the gates, and doesn't say whether a go-ahead that already includes the commit covers that stop. | Wording | To triage | — | — |
+| FB-85 | phase-kit, P6 try-c | A "For later phases" row for a phase whose documents are already written is never read: `phase-docs` reads the rows only when it writes them. | Process gap | To triage | — | — |
+| FB-86 | phase-kit, P6 try-a | A phase's documents can be written before the phase it depends on is done, and nothing brings them up to date once it closes: with its gate off, `phase-close` goes straight to `phase-start`. | Process gap | To triage | — | — |
+| FB-87 | phase-kit, P6 try-a | Nothing says whether the change log of a SPEC taken as ready with its assumptions mentions them. | Wording | To triage | — | — |
+| FB-88 | phase-kit, P6 try-b | For a SPEC changed during implementation, `phase-docs` moves the handover's decision into SPEC §4.5, but doesn't say whether the handover keeps its row, from which the pull request lists what is to review; and it records the decision before the SPEC's new version exists. | Process gap | To triage | — | — |
+| FB-89 | phase-kit, P6 try-b | `phase-start` step 4 gives no commit message for the handover's status. | Wording | To triage | — | — |
+| FB-90 | phase-kit, P6 try-b | `phase-close` steps 3 and 6 both add rows to "For later phases", and it isn't clear which one owns them. | Wording | To triage | — | — |
+| FB-91 | phase-kit, P6 try-b | Neither the CLAUDE.md template's Commands nor `phase-docs` asks for the folder a command runs from. | Wording | To triage | — | — |
+| FB-92 | phase-kit, P6 try-b | The commit name "Skills after PN" misleads when the review changes only CLAUDE.md. | Wording | To triage | — | — |
+| FB-93 | phase-kit, P6, trying FB-83 | `check_docs.py` passes a document that still has a merge's conflict markers. | Idea | To triage | — | — |
+| FB-94 | phase-kit, P6 try-d | `release` gives the form of one entry in the specification's Releases row, but not how to separate two, or what to do when an earlier entry has another form. | Wording | To triage | — | — |
+| FB-95 | phase-kit, P6 try-d | The release notes link the acceptance record at the tag, where a check made after publishing can only say that it waits. | Process gap | To triage | — | — |
+| FB-96 | phase-kit, P6 try-d | Between `release` and `phase-close`, the last phase's handover still gives `release` as its next step. | Process gap | To triage | — | — |
+| FB-97 | phase-kit, P6 try-d | CONTRACT.md §10 keeps a patch version for fixes, and `release` doesn't say whether to check the version asked for against it. | Wording | To triage | — | — |
+| FB-98 | phase-kit, P6 try-d | `release` step 8 doesn't run `check_docs.py` on what it records, as `CT-7` asks of every skill that changes a document. | Core fault | To triage | — | — |
 
 ## 3. Outside the kit
 
