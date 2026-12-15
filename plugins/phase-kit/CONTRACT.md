@@ -399,7 +399,8 @@ The contract's version changes only when existing projects' documents would have
 2. **Each HANDOVER.md on `main`** gets the section "For later phases", after "Pending wiring", with the template's text and table:
    - **A `Done` phase:** fill it from what the phase's documents leave for later. Start with its SPEC's "Out of scope" and §4.5, and its handover's decisions and known issues, then anything else in them that a later phase needs. Each row names the phase it is for, or `Any`, and where it is said.
    - **Every other phase:** the empty table. Its handover is on `main` from the time `phase-docs` wrote it, so `main` needs the section too.
-   - **A phase in progress on its own branch** takes the section into the branch when it next merges `main`, and adds its rows there.
+   - **A phase in progress on its own branch** takes the section from `main` in step 6, and adds its rows there.
 3. **The version:** CLAUDE.md's Process line and the plan's Kit row say `contract 2`, as does any other place in the plan that names the contract's number. Like a status change, this needs no new plan version.
 4. **The check:** `check_docs.py` passes.
 5. **Stop before the commit,** whatever the gates: show the user the rows of every `Done` phase, and change them as the user says. Then commit, push the branch, and open the pull request.
+6. **Once it is merged,** merge `main` into the branch of every phase in progress, and push. Until then that branch's CLAUDE.md names the older contract, and the skills stop there. If its HANDOVER.md conflicts, because the branch changed the lines next to the new section, keep both.
