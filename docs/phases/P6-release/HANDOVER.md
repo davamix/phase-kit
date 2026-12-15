@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 to T8 done, T9 in progress |
+| **Status** | In progress: T1 to T9 done |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
 | **Last session** | 2026-12-15 |
@@ -32,19 +32,19 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-T1 to T8 are done, and T9 is in progress: its fixes are made, and are being tried.
+T1 to T9 are done.
 
-- **The kit:** `FB-29` and `FB-30` are fixed, and so are the findings Daniel chose in T9 (P6-D10). The version is 0.2.0, with its CHANGELOG entry still "not released yet". Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) is open.
+- **The kit:** `FB-29` and `FB-30` are fixed, and so are the findings Daniel chose in T9 (P6-D10, P6-D11), each tried again. The kit's last commit is `7747fa9`. The version is 0.2.0, with its CHANGELOG entry still "not released yet". Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) is open.
 - **Both runs are complete.** Shelf Life 1.0.0 is published in `davamix/shelf-life-on` and in `davamix/shelf-life-off`, and each run's last phase is closed. A2, Daniel's A3, A4 and A5 pass.
 - **exam-practice-simulator** has its move in pull request [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), open, with CI green and its rows seen by Daniel: A6 passes. Daniel merges it after 0.2.0 is installed (A9).
-- **Findings:** 56, decided by Daniel. They are in the feedback register on `main` as `FB-31` to `FB-81` (`cd8e125`): `FB-31` to `FB-39` are fixed in 0.2.0, `FB-76` is rejected, and the rest wait for a triage.
-- **The specification** is at v0.12 on `main` (`fdf979a`), which does `W-2`'s work. This branch hasn't merged it yet.
+- **Findings:** 56 from the runs and 17 from the tries. They are in the feedback register on `main`, as `FB-31` to `FB-98`: `FB-31` to `FB-39` and `FB-83` are fixed in 0.2.0, `FB-76` is rejected, and the rest wait for a triage before the next release.
+- **The specification** is at v0.13, which does `W-2`'s work (v0.12) and names `FB-83`.
 - Both run folders are clean and pushed. The main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. **T9, the tries** that are left (session log): try-a, then try-c, then try-b. Each runs in the scratchpad, on an invented project with no remote. Then merge `main` into this branch.
-2. **T10:** ACCEPTANCE.md, and the CHANGELOG entry's final text, with what T9 fixed.
+1. **T10:** ACCEPTANCE.md, and the CHANGELOG entry's final text and date, with what T9 fixed.
+2. **T11:** the handover, with the draft pull request updated and marked ready.
 
 ## Tasks
 
@@ -60,7 +60,7 @@ The task IDs come from SPEC.md §7.
 | T6 | Done | The gates-off run, off-1 to off-3 (session log): P1 from the brief with no stop, then P2 and P3 built at the same time, both merged and closed (`WF-8`). |
 | T7 | Done | off-4 to off-6 (session log): P4 merged; Shelf Life [1.0.0](https://github.com/davamix/shelf-life-off/releases/tag/v1.0.0) published and P4 closed; the assumptions listed and reviewed (A5). |
 | T8 | Done | The offer stopped and changed nothing; the move on `contract-2`, its 34 rows seen and agreed by Daniel, then [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), CI green (session log). |
-| T9 | In progress | The fixes are made (`87981a9`, `6633e7d`), the register and specification v0.12 are on `main`. The tries are under way. |
+| T9 | Done | Ten fixes, each tried again: 3 new tests with 7 deliberate bugs, two tries by hand and four sessions (session log). The register, and specification v0.13, are on `main`. |
 | T10 | To do | |
 | T11 | To do | |
 
@@ -73,6 +73,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P6-D8 | 2026-12-15 | off-5 is a new session whose prompt quotes off-4's notes, the ones agreed, and gives the go-ahead for them only: if `main` has moved or the notes it writes again differ in more than wording, it stops before the tag. | off-4's notes were in its own scratch folder, which a new session can't read, and `claude -c` would have resumed the failed off-6. `release` step 4 keeps an agreement only while the notes are unchanged. | — |
 | P6-D9 | 2026-12-15 | off-6's review changes `EX-4` (`export` refuses the pantry file's own path, for 1.1.0, which answers P3 Q1 the other way), leaves `ST-2` and its Q2 for later, and agrees the rest. | SPEC §4.3.6 asks for one change and one item left for later without naming them. `EX-4` is the item off-6 put first that a requirement holds, and changing it after 1.0.0 tries a change for a release not planned yet. | — |
 | P6-D10 | 2026-12-15 | Of the runs' findings, 0.2.0 fixes F41, F31, F8 with F29 and F42, F20, F34 with F35, F3 with F19, F25 with F40, and F53. The rest go into the feedback register as `FB-31` and on, their decisions left for a triage before the next release. | Daniel's choice in T9 (Q6): all four groups Claude recommended, and the four small ones. | Agreed |
+| P6-D11 | 2026-12-15 | 0.2.0 also fixes `FB-83`, which try-c found: after a project's move to a newer contract, the branch of a phase in progress merges `main` (CONTRACT.md §12, step 6). The specification goes to v0.13 for it, where SPEC §6.2's A7 says v0.12. And `release`'s new wording is tried with a real release, 1.0.1 of Plant Water, in `davamix/phase-kit-try`. | Daniel's choices: every skill stopped on such a branch, so it falls under Q6; and SPEC §8 asks for each fix to be tried again. | Agreed |
 
 ## Known issues
 
@@ -89,6 +90,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | F19 | `FB-37` | `release` step 3 |
 | F25, F40 | `FB-38` | `release` step 8 |
 | F53 | `FB-39` | CONTRACT.md §12 |
+| Found by try-c | `FB-83` | CONTRACT.md §12, step 6 |
 
 The findings, as the runs gave them. `on-n KF-n` is an item of that run's own kit feedback file.
 
@@ -197,8 +199,13 @@ Newest first.
 - All 79 tests pass on Daniel's PC, from Git Bash and from PowerShell, with both script fixes: the 76 before, and 3 new. (The message of `87981a9` says five new tests, by mistake.)
 - **F34 and F35 tried by Claude** on a scratch repository with a local remote. Two clones each marked a phase `In progress`: the second push was refused, and the rebase stopped on a conflict, since the rows are neighbours. CONTRACT.md §6 now says to keep both. With `main` in another worktree, `git switch main` failed, and the detached worktree with `git push origin HEAD:main` worked.
 - **On `main`,** from a worktree: the register's `FB-31` to `FB-81`, and specification v0.12.
-- **Tries in new sessions,** each in the scratchpad with no remote:
-  - **try-a** (F8, F20): an invented app, Tip Split, from its brief to both phases' documents, with every gate off. Cut off after specification v0.2, when the session that started it ended; resumed with `-c`.
+- **Tries in new sessions,** each in the scratchpad, loading this branch's kit, one at a time. The first three had every gate off and no remote.
+  - **try-a** (F8, F20), 02:42 to 02:45 and 10:35 to 10:46: an invented app, Tip Split, from its brief to both phases' documents. It was cut off after specification v0.2, when the session that started it ended, and resumed with `-c`. Its 9 plan decisions and 10 SPEC decisions all start with `Assumed:`, and `--list-assumed` finds them. P2's SPEC, the release's last, lists the release's 22 requirements, each with a test or a check; Claude compared the list with the specification. It showed that `doc-review`'s new sentence left out the decisions of the plan's first draft: fixed in `122d13e`.
+  - **try-c** (F53), 10:47 to 10:49: Plant Water on contract 1, with the go-ahead to move and to commit. It stopped before the commit, showed the rows and committed nothing. It found `FB-83`.
+  - **try-b** (F29, F42), 10:49 to 10:55, in try-a's project: an `argparse` message that contradicts IN-4, then a lesson for CLAUDE.md. The deviation's answer and decision start with `Assumed:` in the SPEC, and both it and the CLAUDE.md change are `To review` in the handover. `--list-assumed` finds them.
+  - **try-d** (F19, F25, F40), 11:06 to 11:10, with Daniel's go-ahead: `release` 1.0.1 of Plant Water in `davamix/phase-kit-try`, set up by Claude with a file whose name a requirement fixes. The file kept its name, and its hash is the notes'. The results after publishing went into the acceptance record and the handover. The session also updated the record's Status and rows, which `release` didn't say: added in `7747fa9`.
+- **`FB-83` tried by Claude** on try-c's project: 4 errors on P2's branch before it merged the main branch, none after. The handover conflicted, since the branch had changed its "Pending wiring": CONTRACT.md §12 says to keep both (`f9bacac`).
+- Only `davamix/phase-kit-try` changed on GitHub in the tries, and no issue was filed. Nothing was deleted there.
 
 ### 2026-12-15 (exam-practice-simulator's move)
 
