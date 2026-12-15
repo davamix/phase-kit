@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 to T7 done |
+| **Status** | In progress: T1 to T8 done |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p6-release` |
 | **Last session** | 2026-12-15 |
@@ -32,17 +32,17 @@ Start or continue phase P6 (Release 0.2.0) of phase-kit.
 
 ## Current state
 
-T1 to T7 are done.
+T1 to T8 are done.
 
 - **The kit:** `FB-29` and `FB-30` are fixed, and the version is 0.2.0, with its CHANGELOG entry still "not released yet". Draft pull request [#6](https://github.com/davamix/phase-kit/pull/6) is open. Nothing under `plugins/` or `tests/` has changed since T3 (`fd7e968`).
 - **Both runs are complete.** Shelf Life 1.0.0 is published in `davamix/shelf-life-on` and in `davamix/shelf-life-off`, and each run's last phase is closed. A2, Daniel's A3, A4 and A5 pass.
-- **Findings:** 48, under Known issues, with a recommendation. One is a fault in `check_docs.py` that gives a wrong result (F41). Daniel decides them in T9.
+- **exam-practice-simulator** has its move in pull request [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), open, with CI green and its rows seen by Daniel: A6 passes. Daniel merges it after 0.2.0 is installed (A9).
+- **Findings:** 56, under Known issues, with a recommendation. One is a fault in `check_docs.py` that gives a wrong result (F41). Daniel decides them in T9.
 - Both run folders are clean and pushed. The main checkout, on this branch, is switched to `phase-kit-dev`.
 
 ## Next steps
 
-1. **T8:** exam-practice-simulator's move, up to its pull request (SPEC §4.3.7). Daniel sees the "For later phases" rows before the commit.
-2. **T9:** show Daniel the findings, with the recommendation under Known issues.
+1. **T9:** show Daniel the findings, with the recommendation under Known issues. Fix those he chooses (Q6), each tried again; the rest go into the feedback register as `FB-31` and on. Then specification v0.12 (SPEC §4.3.8).
 
 ## Tasks
 
@@ -57,7 +57,7 @@ The task IDs come from SPEC.md §7.
 | T5 | Done | Daniel's A3 passed; on-5 and on-6 done (session log). Shelf Life [1.0.0](https://github.com/davamix/shelf-life-on/releases/tag/v1.0.0) is published in its private repository, and its P2 is closed: A2 passes. |
 | T6 | Done | The gates-off run, off-1 to off-3 (session log): P1 from the brief with no stop, then P2 and P3 built at the same time, both merged and closed (`WF-8`). |
 | T7 | Done | off-4 to off-6 (session log): P4 merged; Shelf Life [1.0.0](https://github.com/davamix/shelf-life-off/releases/tag/v1.0.0) published and P4 closed; the assumptions listed and reviewed (A5). |
-| T8 | To do | Daniel sees the rows before the commit |
+| T8 | Done | The offer stopped and changed nothing; the move on `contract-2`, its 34 rows seen and agreed by Daniel, then [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), CI green (session log). |
 | T9 | To do | |
 | T10 | To do | |
 | T11 | To do | |
@@ -135,6 +135,14 @@ Findings of the runs, for T9 and Daniel's decision (Q6). `on-n KF-n` is an item 
 | F46 | off-6 | No mark for an item left for a release's planning, as `ST-2` was: it stays `Assumed`, with a note in the change log. |
 | F47 | off-6 | `doc-review` has no step for the "For later phases" rows that a review makes out of date, though `phase-docs` reads them later: P3's and P4's of that project still say the assumptions wait for review. |
 | F48 | off-6 | `--list-assumed` cuts each item at 200 characters, so the user can't review from its output alone. |
+| F49 | exam-1 | The stop for an older contract blocks every change, even one the contract's difference doesn't touch, such as an idea in the specification's §10. A session that can't push can't make the move, so it can't use `doc-review` at all. |
+| F50 | exam-1, exam-2 | §12's row for contract 2 names only "For later phases", but contract 2's `check_docs.py` also refuses a `Kit feedback` line written by hand. As P6-D6 chose, the move gave it its value, with no step in §12: only this project wrote such a line. |
+| F51 | exam-2 | No value for "keep the file, but file no issue": with `on`, `phase-close` offers to file every item, though this project's line says none is filed. |
+| F52 | exam-2 | §12 doesn't say what goes into the rows when every phase is `Done` (only `Any` is left), or whether what CLAUDE.md already says gets a row; and it names fewer sources than `phase-close`, which reads the session log too. |
+| F53 | exam-2 | §12 step 1's "like a small fix (§6)" leaves open whether the move needs an issue and a `fix/<name>` branch. The user's look at the rows is inside step 2's first bullet, where step 4 goes straight from the check to the commit: a stop before the commit would be clearer. |
+| F54 | exam-2 | 0.2.0's kit feedback file gives each item its own Kit field, where this project's file has one header line for 0.1.0. §12 doesn't say whether an existing file changes. |
+| F55 | exam-3 | CONTRACT.md §6 says a pull request links the plan and the specification on `main`. A pull request that changes them on its branch, as the move does, needs links to the branch. |
+| F56 | exam-3 | §12 doesn't say whether CLAUDE.md's Checks run before the move's pull request (the session couldn't run `npm`; Claude ran the content check), or that the move is merged only once the newer kit is installed where the project is worked on. |
 
 ## Pending wiring
 
@@ -157,6 +165,15 @@ Before T1: `python -I plugins/phase-kit/scripts/check_docs.py` passes on `main`,
 ## Session log
 
 Newest first.
+
+### 2026-12-15 (exam-practice-simulator's move)
+
+- **T8, in `F:\Development\exam-practice-simulator`,** three turns with this branch's kit (`--plugin-dir`, which P1 showed loads the checkout's kit and not the installed 0.1.0). `main` was clean at `b49cb19`, with no open pull request.
+  - **exam-1, the offer,** 01:51 to 01:52: asked to add an idea to the specification's §10 with `doc-review`, with no go-ahead to move. It stopped at the skill's first check, named contract 1 and CONTRACT.md §12, ran `check_docs.py` read only (7 errors), offered the move, and changed nothing: `main` still at `b49cb19`, no branch. Findings F49, F50.
+  - **exam-2, the move,** 01:53 to 01:58, a new session with the go-ahead: `contract-2` from an up-to-date `main`, made with `--no-track`; "For later phases" in the four handovers, 6, 8, 10 and 10 rows, all `Any`; contract 2 in CLAUDE.md and in the plan's Kit row and §6; the `Kit feedback` line starting `on.`, with its own words kept (P6-D6). `check_docs.py`: 0 errors. It stopped before the commit. Claude checked the diff, LF endings, every row's references (each decision, section, heading and file exists), and three of the rows' figures against their sources, and showed Daniel all 34 rows. Findings F51 to F54.
+  - **Daniel agreed the rows** as written.
+  - **exam-3, the pull request,** 02:09 to 02:12, with `-c`: commit `6f3154b`, six files, documents only; [#6 there](https://github.com/davamix/exam-practice-simulator/pull/6), with full links, saying that Daniel merges it after 0.2.0 is installed; one CI run, 49435791648, passed, waited for with `wait_ci.py`. Findings F55, F56.
+  - **Afterwards,** Claude ran that project's content check on the branch, which the session couldn't run: "No real question content: 76 files checked against 2169 texts of 1 question file(s)." The working copy is back on `main`. **A6 passes.**
 
 ### 2026-12-15 (the end of the gates-off run)
 
