@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.2 is agreed: Q1 and Q2 answered as drafted, and
 
 ## Next steps
 
-1. T2: the SPEC and HANDOVER templates, and the README's "Install", with the wording of SPEC §4.2.
+1. T3: the `phase-docs` skill, as SPEC §4.3.1 says.
 
 ## Tasks
 
@@ -38,7 +38,7 @@ The task IDs come from SPEC.md §7.
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | CONTRACT.md §1, §3, §6, §7 and §8, with SPEC §4.2's wording. The version stays 2. |
-| T2 | To do | |
+| T2 | Done | The SPEC template's §4.3 and §9; the HANDOVER template's introduction, prompt, "Decisions and deviations" and "Pending wiring"; the README's "Install". |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
