@@ -147,7 +147,7 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 
 | For | What | Where |
 |---|---|---|
-| Any | 57 findings of P6's runs and tries wait for a triage: `FB-40` to `FB-98`, apart from `FB-76`, and `FB-83`, which is fixed. The next release starts with it. | [FEEDBACK.md](../../FEEDBACK.md) §2 |
+| Any | The findings of P6's runs and tries are triaged (2026-12-19): what is accepted of `FB-40` to `FB-98` is 0.3.0's requirements, and the specification's §10 holds what waits for later. | [FEEDBACK.md](../../FEEDBACK.md) §2; [SPECIFICATION.md](../../SPECIFICATION.md) §2, §4.8 |
 | Any | The kit is still untried on a second release of a project (`RL-3`), and P6's runs showed the gaps there: changing a requirement for a release not planned yet, and an item left for its planning. | `FB-70`, `FB-72` |
 | Any | It is untried, too, on a project with no GitHub remote: most skills need pull requests and `gh`. | `FB-82` |
 | Any | A `claude -p` session started in the background ends with the session that started it, and leaves no report. Its commits stay, and `claude -c -p` in its folder carries on from there. | Session log, try-a |
