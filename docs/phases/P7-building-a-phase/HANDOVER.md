@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress |
+| **Status** | In progress: all tasks done; pull request [#8](https://github.com/davamix/phase-kit/pull/8) |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p7-building-a-phase` |
 | **Last session** | 2026-12-19 |
@@ -19,17 +19,27 @@ Start or continue phase P7 (Writing and building a phase) of phase-kit.
 1. Use the phase-kit:phase-start skill for P7. Read only docs/phases/P7-building-a-phase/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p7-building-a-phase. Commit after each task, once the checks pass.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P7-D8). P7 changes the skills this session uses: after T3 and T4, start a new session, or run /reload-plugins, so that the changed ones load. From T4 on, each task's commit also updates this handover's row for the task and "Next steps". T5 and T6 try the skills with the try-kit project skill; what may be done in davamix/phase-kit-try is in SPEC.md Q1.
+4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. Every task is done, and pull request #8 (https://github.com/davamix/phase-kit/pull/8) is open. Look at it first: if I've merged it, use the phase-kit:phase-close skill for P7; if it has review comments, or CI failed, deal with them on the branch first. A session started before a skill changed goes on using the old text: start a new one.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
 ```
 
 ## Current state
 
-Nothing is built yet. SPEC.md v0.2 is agreed: Q1 and Q2 answered as drafted, and the README's "Install" added to T2 (`DS-4`). What the design relies on was measured while it was written: what `gh repo view` answers with no GitHub remote or no sign-in (SPEC §4.2), and that `check_docs.py` accepts a `Ready` SPEC with a question still open (P7-D1).
+All seven tasks are done. The contract, two templates, three skills and the README say what SPEC.md v0.2 asks:
+
+- **Measuring** (`WF-24`, `WF-25`, `DO-14`, `WF-12`): what takes minutes is measured while the SPEC is written, and says how it was observed. The rest is a question that names its task, and stays open until the task answers it.
+- **The handover while a phase is built** (`WF-28`, `WF-29`, `WF-4`, `LS-7`): each task's commit updates the task's row and "Next steps"; a decision that moves into the SPEC keeps its row, naming the version; a SPEC's review reaches the handover; a wiring item from the plan keeps its `W-n`.
+- **`phase-start`** (`WF-19`, `WF-5`): it stops with no repository on GitHub, and its commit has a message.
+- **Checks and pull requests** (`WF-10`, `WF-9`, `DO-2`): a check made another way is recorded, and what it can't show is still to check. A link goes to the branch only for a file the pull request changes. A link in quoted text works from the phase's folder.
+- **The README** (`DS-4`): "Install" starts with what the kit needs: git, GitHub with `gh`, and Python.
+
+Nine try sessions, on Plant Water, showed each of them (session log). Checks on `ddb51f2`, on Windows 11: both `check_docs.py` runs with 0 errors and 0 warnings, contract 2; both plugin validations; no positional parameter; the 79 tests, from Git Bash and from Windows PowerShell 5.1 (P7-D11). Only this handover has changed since. CLAUDE.md is 10.3 KB of its 12 KB.
 
 ## Next steps
 
-1. T7: the register's findings on `main`, then the handover with the changed `handover` skill: this pull request updated and marked ready.
+1. The review of pull request [#8](https://github.com/davamix/phase-kit/pull/8), with the two checks in SPEC §6.2 that are Daniel's, and P7-D10 and P7-D11. Review comments are dealt with first. If the `pr` gate is on, Daniel merges; if it is off, `handover` merges once CI passes.
+2. Then `phase-close` for P7, on `main`.
+3. Before P8's SPEC, or with it: the triage of `FB-99` to `FB-108`. `FB-100` and `FB-103` bear on P8's comparison of how to close phases that run in parallel.
 
 ## Tasks
 
@@ -39,11 +49,11 @@ The task IDs come from SPEC.md §7.
 |---|---|---|
 | T1 | Done | CONTRACT.md §1, §3, §6, §7 and §8, with SPEC §4.2's wording. The version stays 2. |
 | T2 | Done | The SPEC template's §4.3 and §9; the HANDOVER template's introduction, prompt, "Decisions and deviations" and "Pending wiring"; the README's "Install". |
-| T3 | Done | `phase-docs`, as SPEC §4.3.1 says. Still to try in T5. |
-| T4 | Done | `phase-start` and `handover`, as SPEC §4.3.2 and §4.3.3 say. Still to try in T6. |
+| T3 | Done | `phase-docs`, as SPEC §4.3.1 says. Tried in T5 and T6. |
+| T4 | Done | `phase-start` and `handover`, as SPEC §4.3.2 and §4.3.3 say. Tried in T6. |
 | T5 | Done | Three sessions, all passing; three sentences of P7's own made clearer (session log). |
 | T6 | Done | Six sessions, all passing after two fixes of P7's own wording (session log). Pull request [#5](https://github.com/davamix/phase-kit-try/pull/5) there stays open for P8. |
-| T7 | To do | |
+| T7 | In review | This handover, by the changed `handover`. `FB-99` to `FB-108` are in the register, on `main` (`4a5ee3c`). |
 
 ## Decisions and deviations
 
@@ -52,10 +62,13 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
 | P7-D10 | 2026-12-19 | Tries that don't depend on each other run side by side, each session in its own folder: T5's first and third, and T6's third. SPEC §4.3.4 says one at a time. | They share nothing but the kit, which doesn't change while they run. It saves about 10 minutes of waiting. | To review |
+| P7-D11 | 2026-12-19 | The tests ran from Windows PowerShell 5.1 on Daniel's PC, not from PowerShell 7, as SPEC §6.2 means: all 79 passed. A check of Claude's made another way (Q2). | PowerShell 7.6.0 crashes there each time it starts (Known issues). What the check is for, that the tests pass when PowerShell starts them, is shown by this run, and by CI's two Windows jobs with PowerShell 7, which passed on `04d305d`. | To review |
 
 ## Known issues
 
-None.
+- **PowerShell 7.6.0 doesn't start on Daniel's PC** (2026-12-19): `Internal CLR error (0x80131506)`, in `EventRegister`, each time, from Claude's tool and from Git Bash. Windows PowerShell 5.1 starts. It isn't the kit's: no script of the kit ran. The sessions of T5 and T6 met it too, and used Git Bash.
+- **A skill changed during a session isn't reloaded** by invoking it again: at T7, this session got `handover`'s text from before T4, and followed the checkout's SKILL.md instead (P3-D7).
+- **Not tried:** a measurement that agrees with its assumption (P7-D2), and a deviation that the user chooses with the gate on (Review `Agreed`).
 
 ## Pending wiring
 
@@ -74,14 +87,30 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | P8 | A measurement that agrees with its assumption is only in the handover until the close: `phase-close` moves the question to §9.1 with the result and how it was observed. | [SPEC.md §4.5](SPEC.md#45-decisions-made-in-this-phase), P7-D2 |
 | P9 | `project-init`'s part of `WF-19` says that a project needs its repository on GitHub before P1. CONTRACT.md §6 has the rule, and `phase-start` the stop, with the two ways to go on: use the same ones. | [SPEC.md §4.3.2](SPEC.md#432-phase-start) |
 | P8, P9, P10, P11 | `phase-start` stops on a scratch project with no repository on GitHub, so a try that needs it runs on the try repository. The other skills don't check. | [SPEC.md §4.3.2](SPEC.md#432-phase-start) |
+| P8 | `phase-docs` reads the lessons of `Done` phases only, so those of a phase that is merged but not closed are skipped without a word. If parallel phases hold back their closes, that gap lasts longer. | `FB-100` in [FEEDBACK.md](../../FEEDBACK.md); plan §5.2, P8 |
+| P8 | The try repository has P5 built, with pull request #5 open and P5-D9 `To review`: a merge by the user, then `phase-close`, can be tried there. P6 depends on it, has no documents yet, and `W-3` is for it. P4 there is still `In progress`, released. | Session log, T6; [#5](https://github.com/davamix/phase-kit-try/pull/5) |
+| P8 | No try of P7 had a measurement that agrees with its assumption: `phase-close` moving such a question to §9.1 with its result is untried. | Known issues; P7-D2 |
+| P8, P9, P10 | A `claude -p` session does what its prompt's facts allow. An invented result for the user has to be one that the real check could give: a session rightly refused one that couldn't show the requirement. | Session log, T6 (t6-2b) |
+| P11 | What 0.3.0 changes for a user, from P7, for the CHANGELOG: quick measurements made while a SPEC is written, and questions that wait for a task's measurement; the handover updated with each task's commit; `phase-start` stops with no repository on GitHub; a check made another way has its place; a pull request links SPEC.md on `main`; the README says what the kit needs. | Current state |
+| Any | The tests run in about 15 seconds, not a minute, when `test_deliberate_bugs.py` is split, four tests to a process with `-k`, beside the other files. Compare the count of tests run with `unittest`'s own list. | Session log, T7 |
 
 ## How to verify
 
-Nothing to verify yet.
+- The checks in CLAUDE.md, on this branch.
+- The contract's and the skills' wording against SPEC §4.2 and §4.3.
+- The try: `davamix/phase-kit-try`, P5's documents on `main` and on `phase/p5-export`, its commits one by one, and pull request [#5](https://github.com/davamix/phase-kit-try/pull/5).
+- The README's "Install" on this branch.
 
 ## Session log
 
 Newest first.
+
+### 2026-12-19 (T7, the handover)
+
+- **The checks,** on `ddb51f2`, all passing (Current state). The tests ran split into 12 parts side by side, 79 of 79 in each shell.
+- **The register:** `FB-99` to `FB-108`, from the tries, on `main` (`4a5ee3c`), to triage. `FB-101` breaks `CT-7`, which 0.3.0 settles: by PQ-6, fixing it in 0.3.0 needs Daniel's go-ahead.
+- **What the sessions left behind:** in `davamix/phase-kit-try`, release 1.1's setup and P5's documents on `main`, the branch `phase/p5-export` and pull request #5, open (Q1). On the PC, the scratch copies are deleted; no session wrote a memory note.
+- T1 to T4 were built in the same session, each with every check passing before its commit. No script changed, so there were no deliberate bugs to run (P7-D9).
 
 ### 2026-12-19 (T6, the work's tries)
 
@@ -92,7 +121,7 @@ Six sessions, with this branch's kit at `b2142fa`, `2122ce2` and `04d305d`. The 
 - **t6-2a, a new session from the handover's own prompt:** it went on from T3 with nothing missing, built T3 and T4 (51 tests, 47 deliberate bugs, all caught), and stopped for the user's check.
 - **t6-2b, a check that can't show everything:** the user imported the file into Google Sheets and accepted that. The session recorded it, saw that it can't show `EX-3`, a double-click in the PC's program, and kept the pull request back. The skill didn't say which rule wins: it does now (`04d305d`).
 - **t6-2c, a new session with a check made another way that does show it:** recorded with how it was made and that the user accepted it (`WF-10`). It opened pull request [#5 there](https://github.com/davamix/phase-kit-try/pull/5): one CI run on its last commit, passed; nine links, all to files that exist, those the pull request changes on its branch, the plan and SPEC.md on `main` (`WF-9`); P5-D9 listed for review with its SPEC version (`WF-29`).
-- **Not tried:** a measurement that agrees with its assumption (P7-D2), a deviation that the user chooses with the gate on (Review `Agreed`), and a check of Claude's made another way (Q2).
+- **Not tried:** see Known issues. A check of Claude's made another way (Q2) came up in P7 itself, as P7-D11.
 
 ### 2026-12-19 (T5, the documents' tries)
 
