@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p7-building-a-phase` |
 | **Last session** | 2026-12-19 |
 
@@ -25,12 +25,11 @@ Start or continue phase P7 (Writing and building a phase) of phase-kit.
 
 ## Current state
 
-Nothing is built yet. SPEC.md v0.1 is a draft, waiting for Daniel's review: Q1 and Q2 are open. What the design relies on was measured while it was written: what `gh repo view` answers with no GitHub remote or no sign-in (SPEC §4.2), and that `check_docs.py` accepts a `Ready` SPEC with a question still open (P7-D1).
+Nothing is built yet. SPEC.md v0.2 is agreed: Q1 and Q2 answered as drafted, and the README's "Install" added to T2 (`DS-4`). What the design relies on was measured while it was written: what `gh repo view` answers with no GitHub remote or no sign-in (SPEC §4.2), and that `check_docs.py` accepts a `Ready` SPEC with a question still open (P7-D1).
 
 ## Next steps
 
-1. Daniel's review of SPEC.md: Q1, Q2 and the decisions P7-D1 to P7-D9.
-2. Then T1: CONTRACT.md §1, §3, §6, §7 and §8, with the wording of SPEC §4.2.
+1. T1: CONTRACT.md §1, §3, §6, §7 and §8, with the wording of SPEC §4.2.
 
 ## Tasks
 
@@ -85,4 +84,4 @@ Newest first.
 
 ### 2026-12-19
 
-- Done: SPEC.md v0.1 and this handover, from plan v0.12 and specification v0.14.
+- Done: SPEC.md v0.1 and this handover, from plan v0.12 and specification v0.14. Then Daniel's review: SPEC.md v0.2, with plan v0.13 and specification v0.15.
