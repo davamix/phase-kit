@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.17, agreed |
+| **Status** | v0.18, agreed |
 | **Last updated** | 2026-12-19 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`) |
 
@@ -344,7 +344,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | WF-13 | The brief template shows what its "Repository" section means with an example. `project-init` asks once whether the repository is public, and never takes the kit's own repository as the project's. | Agreed | 0.2.0 |
 | WF-14 | When the user agrees a phase SPEC and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit. | Agreed | 0.2.0 |
 | WF-15 | CI runs once for a phase's pull request: `handover` commits before opening it, and `phase-close` records the pull request's link on `main`. | Agreed | 0.2.0 |
-| WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). It names each phase that is merged but not closed yet, takes the items that its section already has on `main`, and says in the SPEC that they may be incomplete. | Requested | 0.2.0, partly |
+| WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). It names each phase that is merged but not closed yet and, with the `phase-spec` gate on, offers to close it first. While that phase stays open, it takes the items that its section already has on `main`, and says in the SPEC that they may be incomplete. | Requested | 0.2.0, partly |
 | WF-17 | `handover` uses the phase's pull request when one is already open, such as a draft opened early so that CI runs while the phase is built. It updates the pull request's title and description and marks it ready for review, instead of opening another. The contract says a phase may open its pull request that way. | Agreed | 0.2.0 |
 | WF-18 | When `project-init` can't ask its round of questions, it takes the defaults: every review gate on, kit feedback on, and a local repository, treated as public. The other open points become questions in specification §8. Its report says what it took. | Agreed | — |
 | WF-19 | When a project has no repository on GitHub yet, `project-init` says that it needs one before P1 starts. `phase-start` stops when the repository has no GitHub remote, and says what to do. | Agreed | — |
@@ -354,7 +354,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | WF-23 | When the specification fixes the phases, `plan-draft` keeps them, and asks a question (`PQ-n`) about each one that breaks a rule for phases, such as their size. | Agreed | — |
 | WF-24 | A phase SPEC's question that a measurement will answer names the task that measures it. It stays open until then, even once its draft assumption is agreed or taken, so the answered table holds what was measured. | Agreed | — |
 | WF-25 | What can be measured in minutes can be measured while the phase SPEC is written, instead of in the phase's first tasks. | Agreed | — |
-| WF-26 | When a phase closes, `phase-close` finds each phase that isn't `Done`, has its documents written, and either depends on the closed phase or is named by a row of its "For later phases", `Any` included. `phase-docs` then brings that phase's SPEC up to date, and follows the gate that `GT-8` gives. | Agreed | — |
+| WF-26 | When a phase closes, `phase-close` finds each phase that isn't merged yet, has its documents written, and either depends on the closed phase or is named by a row of its "For later phases", `Any` included. `phase-docs` then brings that phase's SPEC up to date, and follows the gate that `GT-8` gives. A phase in progress takes the new version from `main` in its own session: when a session starts on it, after each task's commit, and before its pull request, never in the middle of a task. `phase-close` also compares what the closed phase learnt with each phase that closed while it was being built, and reports any contradiction. | Agreed | — |
 | WF-27 | `phase-close` checks CLAUDE.md's Code structure against what the phase built, and corrects it on `main`, so it stays right when phases are built in parallel. | Agreed | — |
 | WF-28 | Each task's commit also updates the handover: the task's row and "Next steps". A session cut short then leaves it up to date. | Agreed | — |
 | WF-29 | A handover decision that moves into SPEC §4.5 keeps its row in the handover, from which the pull request lists the decisions to review. The row names the SPEC version that holds the decision, and is written once that version exists. | Agreed | — |
@@ -536,6 +536,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.18 | 2026-12-19 | For 0.3.0, from the P8 spec review (P8 Q1): each phase closes once it is merged, the SPECs it affects are brought up to date then, and what it learnt is compared with the phases that closed meanwhile. `WF-26` changed: which phases it finds, when a phase in progress takes the new version, and the comparison. `WF-16` changed: `phase-docs` offers to close a phase that is merged but not closed. |
 | 0.17 | 2026-12-19 | For 0.3.0, from the triage of the other nine items of P7's tries, agreed: `FB-100`, `FB-102` to `FB-105`, `FB-107` and `FB-108` accepted, `FB-99` deferred to §10 and `FB-106` rejected. Added `WF-30`, `WF-31` and `GT-8`. Changed `WF-16`, `WF-26` and `DS-2`. §4.8 adds what 0.2.0 lacks of `CT-1`, `TE-1`, `WF-16` and `DS-2`. |
 | 0.16 | 2026-12-19 | For 0.3.0, from P7's tries, with Daniel's go-ahead: `FB-101` accepted, with no new requirement: it is a fault against `CT-7` (§4.8). |
 | 0.15 | 2026-12-19 | For 0.3.0, from the P7 spec review: added `DS-4`, requested: the README says that the kit needs git, GitHub and Python, and each project a repository on GitHub. Other version control systems join §10, and §2's "Out of scope". |
