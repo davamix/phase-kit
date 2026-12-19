@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 done, T2 is next |
+| **Status** | In progress: T1 and T2 done, T3 is next |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p8-closing-a-phase` |
 | **Last session** | 2026-12-19 |
@@ -25,21 +25,21 @@ Start or continue phase P8 (Closing a phase) of phase-kit.
 
 ## Current state
 
-The branch and its draft pull request are open (P8-D13). CONTRACT.md says what a close does (T1); the skills don't follow it yet. SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
+The branch and its draft pull request are open (P8-D13). CONTRACT.md, the HANDOVER template and the README say what a close does (T1, T2); the skills don't follow it yet. SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
 
 ## Next steps
 
-1. T2: the HANDOVER template's "Tasks" and "Decisions and deviations", and three rows of the README's table of gates (SPEC §4.2).
-2. T3: `phase-close` (SPEC §4.3.2).
+1. T3: `phase-close` (SPEC §4.3.2), keeping the lines of earlier phases that SPEC §2.2 names.
+2. T4: `phase-docs`, `phase-start` and `handover` (SPEC §4.3.3, §4.3.4).
 
 ## Tasks
 
-The task IDs come from SPEC.md §7.
+The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `In review` (the last task, while the pull request is open) or `Done`.
 
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | CONTRACT.md: §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2. §12's steps 4 and 5 name the Checks too, so that the move from 1 to 2 says the same as "Every move". |
-| T2 | To do | |
+| T2 | Done | The HANDOVER template's two legends, and three rows of the README's table of gates. This handover uses the new legends too. |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -49,7 +49,7 @@ The task IDs come from SPEC.md §7.
 
 ## Decisions and deviations
 
-Anything decided during implementation that SPEC.md doesn't say, or that changes it. A change to a requirement goes into SPEC.md, the plan or the specification first. Review: `—` when the decision settles a point SPEC.md left open; `To review` when it was taken with a review gate off, or the user should see it; `Agreed` once they have. A decision that SPEC.md takes over keeps its row, which names the SPEC version that holds it.
+Anything decided during implementation that SPEC.md doesn't say, or that changes it. A change to a requirement goes into SPEC.md, the plan or the specification first. Review: `—` when the decision settles a point SPEC.md left open, and it stays `—` after any review; `To review` when it was taken with a review gate off, or the user should see it; `Agreed` once they have, which their merge of the pull request says too. A decision that SPEC.md takes over keeps its row, which names the SPEC version that holds it.
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|

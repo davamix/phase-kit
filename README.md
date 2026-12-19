@@ -83,9 +83,9 @@ CLAUDE.md's Process section holds one line, `- **Review gates:** …`. It is `al
 |---|---|
 | `spec` | after each specification version with open questions or proposals |
 | `plan` | before writing the plan, and after each plan version with open questions or proposals |
-| `phase-spec` | before writing each phase's documents, and after each phase SPEC is written or changed, until you agree it |
-| `deviation` | when the work contradicts a SPEC, the plan or the specification, before changing course |
-| `pr` | at each pull request: you merge it |
+| `phase-spec` | before writing each phase's documents, and after a phase SPEC is written, or changed before its phase starts, until you agree it |
+| `deviation` | once a phase is in progress, when the work, or another phase's close, contradicts its SPEC, the plan or the specification, before changing course |
+| `pr` | at each pull request: you merge it, which also agrees the decisions it lists |
 | `skills` | at each skills review after a phase |
 
 With a gate off, Claude takes its draft assumption or the smallest change, marks it `Assumed` or `To review`, and carries on. `doc-review` lists everything assumed so you can review it later. [CONTRACT.md](plugins/phase-kit/CONTRACT.md) §5 says what each gate does, on and off.
