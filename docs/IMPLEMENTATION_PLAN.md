@@ -145,7 +145,7 @@ The seams the skills read, with what 0.2.0 adds:
 | P5 | Starting a project, and kit feedback | `docs/phases/P5-project-start/` | 0.2.0 | P4 | Done |
 | P6 | Release 0.2.0 | `docs/phases/P6-release/` | 0.2.0 | P2, P5 | Done |
 | P7 | Writing and building a phase | `docs/phases/P7-building-a-phase/` | 0.3.0 | P6 | Done |
-| P8 | Closing a phase | `docs/phases/P8-closing-a-phase/` | 0.3.0 | P7 | Planned |
+| P8 | Closing a phase | `docs/phases/P8-closing-a-phase/` | 0.3.0 | P7 | Spec draft |
 | P9 | Starting a project, and its documents | `docs/phases/P9-starting-a-project/` | 0.3.0 | P6 | Planned |
 | P10 | Releases, and the scripts | `docs/phases/P10-releases-and-scripts/` | 0.3.0 | P6 | Planned |
 | P11 | Release 0.3.0 | `docs/phases/P11-release/` | 0.3.0 | P8, P9, P10 | Planned |

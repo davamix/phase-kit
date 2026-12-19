@@ -1,0 +1,88 @@
+# P8 — Closing a phase: Handover
+
+| | |
+|---|---|
+| **Status** | Not started |
+| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Branch** | `phase/p8-closing-a-phase` |
+| **Last session** | 2026-12-19 |
+
+This document tracks the phase as it's built. Each task's commit updates the task's row and "Next steps", and the end of every session the rest, so the next one can continue from here.
+
+## Prompt to start or continue
+
+Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
+
+```text
+Start or continue phase P8 (Closing a phase) of phase-kit.
+
+1. Use the phase-kit:phase-start skill for P8. Read only docs/phases/P8-closing-a-phase/HANDOVER.md and SPEC.md; they contain everything needed.
+2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p8-closing-a-phase. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
+3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
+4. SPEC.md is a draft: it waits for my review, and Q1 decides what is built. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P8-D13). P8 changes the skills this session uses: after T3 and T4, start a new session, or run /reload-plugins, so that the changed ones load. T5 to T7 try the skills with the try-kit project skill; what may be done in davamix/phase-kit-try is in SPEC.md Q2.
+5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
+```
+
+## Current state
+
+Nothing is built yet. SPEC.md v0.1 is a draft, waiting for Daniel's review: Q1 and Q2 are open. Its §4.3.1 compares the ways to close phases that run in parallel, and the rest assumes option C. What the design relies on was measured while it was written (SPEC §4.2).
+
+## Next steps
+
+1. Daniel's review of SPEC.md: Q1 (the option), Q2 (the try repository) and the decisions P8-D1 to P8-D14.
+2. Q1's answer goes into the specification (`WF-26`, `WF-16`) and the plan (D-11, §5.1's ownership, P8's scope) first, with `doc-review`. Then SPEC.md quotes the new versions.
+3. Then T1: CONTRACT.md §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2.
+
+## Tasks
+
+The task IDs come from SPEC.md §7.
+
+| Task | Status | Notes |
+|---|---|---|
+| T1 | To do | |
+| T2 | To do | |
+| T3 | To do | |
+| T4 | To do | |
+| T5 | To do | |
+| T6 | To do | |
+| T7 | To do | |
+| T8 | To do | |
+
+## Decisions and deviations
+
+Anything decided during implementation that SPEC.md doesn't say, or that changes it. A change to a requirement goes into SPEC.md, the plan or the specification first. Review: `—` when the decision settles a point SPEC.md left open; `To review` when it was taken with a review gate off, or the user should see it; `Agreed` once they have. A decision that SPEC.md takes over keeps its row, which names the SPEC version that holds it.
+
+| ID | Date | Decision | Reason | Review |
+|---|---|---|---|---|
+
+## Known issues
+
+None.
+
+## Pending wiring
+
+Connections to other phases left for later. ID: the `W-n` that the plan gave the item from the start, or `—` until `phase-close` registers it in plan §5.4. For: the phase that completes it, or `—` if not chosen yet.
+
+| ID | What | For |
+|---|---|---|
+
+## For later phases
+
+What this phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. `handover` adds items as they come up, `phase-close` completes the section, and `phase-docs` reads it when it writes a later phase's documents. For: a phase ID, several (`P4, P5`), or `Any`. What: the knowledge itself, in a sentence or two. Where: the exact place that says more, a file and section, or an ID.
+
+| For | What | Where |
+|---|---|---|
+| P10 | A release's local date (`DO-16`) comes from the same conversion as a merge's: `gh`'s own `--jq`, with `fromdateiso8601` and `strflocaltime`, on `publishedAt`. It works from Git Bash and from PowerShell, with no `jq` installed. | [SPEC.md §4.2](SPEC.md#42-interfaces-and-data), P8-D9 |
+
+## How to verify
+
+- The checks in CLAUDE.md, on `main`: this phase has only its documents so far.
+
+## Session log
+
+Newest first.
+
+### 2026-12-19
+
+- Done: SPEC.md v0.1 and this handover, from plan v0.15 and specification v0.17.
+- Two findings from the triage of P7's items, which no document held, are in the SPEC. How a phase that is merged but not closed shows on `main` was checked on every commit of five projects (SPEC §4.2, P8-D1). The try repository's P4 is in that state, but it has no pull request, so it can't be closed there (SPEC §2.2).
