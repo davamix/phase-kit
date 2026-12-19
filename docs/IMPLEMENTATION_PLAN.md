@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.16, agreed |
+| **Status** | v0.17, agreed |
 | **Last updated** | 2026-12-19 |
 | **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.18 |
 | **Kit** | phase-kit, contract 2 |
@@ -384,7 +384,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 | PQ-1 | Whether P6 moves exam-practice-simulator to contract 2 | Yes, with Daniel's go-ahead, on a branch of that repository, merged through a pull request there: the first real use of `CT-9`. |
 | PQ-2 | Whether 0.2.0 still supports Python 3.9, past its end of life | Yes: `NF-2` stays, and CI tests 3.9 and the latest. |
 | PQ-3 | Whether P2 and P3 run in parallel | Yes, as the kit's first try of `WF-8`: two sessions, each in its own worktree; P2 merges `main` into its branch once P3 is merged. As it turned out, P2 started after P3 was closed (v0.7), so P6 makes that first try (P6 Q4). |
-| PQ-4 | What P11's acceptance runs | One run: Shelf Life's second release, 1.1.0, in `davamix/shelf-life-off`, where the review of 1.0.0 left one change and one assumption for later. Some of its sessions have the gates on and some off. With it, a short start of a new project with no GitHub repository, up to `phase-start`'s stop. P11's SPEC asks for the go-ahead to push, merge, tag and publish there. |
+| PQ-4 | What P11's acceptance runs | One run: Shelf Life's second release, 1.1.0, in `davamix/shelf-life-off`, where the review of 1.0.0 left one change and one assumption for later. Some of its sessions have the gates on and some off. With it, a short start of a new project with no GitHub repository, up to `phase-start`'s stop. Daniel's go-ahead covers the pushes, merges, tags and releases there: Claude manages `phase-kit-try`, `shelf-life-off` and `shelf-life-on` as its own (P8 Q2). |
 | PQ-5 | Whether P9 and P10 run beside P7 and P8 | No: one phase at a time, in the order of their numbers. VS Code loads the kit of one checkout, every phase but P11 changes CONTRACT.md, and 0.2.0's acceptance already tried parallel phases. |
 | PQ-6 | Which faults that 0.3.0's own tries find are fixed in 0.3.0 | As in P6 (its Q6): those that stop the lifecycle, give a wrong result or break a requirement 0.3.0 adds or changes, with Daniel's go-ahead. The others go into the feedback register for a later release. |
 
@@ -392,6 +392,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.17 | 2026-12-19 | From the P8 spec review (P8 Q2): Claude manages the three private repositories used for tries as its own, so P11's SPEC needn't ask (PQ-4). |
 | 0.16 | 2026-12-19 | From the P8 spec review (P8 Q1), based on specification v0.18: D-11 says what a close does about the phases built beside it. P8's scope follows, and P8 also changes what `WF-26` needs in `handover` (§5.1, §5.2). |
 | 0.15 | 2026-12-19 | Based on specification v0.17, from the triage of P7's other findings: P8 also covers `WF-30`, `WF-31`, `GT-8` and part of `CT-1`, P10 part of `TE-1`, and P11 part of `DS-2`. They settle `FB-100`, `FB-102` to `FB-105`, `FB-107` and `FB-108`. P8's comparison also covers phases that are merged but not closed. |
 | 0.14 | 2026-12-19 | Based on specification v0.16: P7 also settles `FB-101`, found by its own tries. |
