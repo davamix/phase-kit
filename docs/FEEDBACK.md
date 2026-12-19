@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Every item is triaged and agreed. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6 |
+| **Status** | Every item to FB-98, and FB-101, is triaged and agreed; the rest of FB-99 to FB-108, from P7's tries, to triage. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, and FB-101 |
 | **Last updated** | 2026-12-19 |
 | **Rounds** | R1 |
 
@@ -127,6 +127,16 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-96 | phase-kit, P6 try-d | Between `release` and `phase-close`, the last phase's handover still gives `release` as its next step. | Process gap | Accept: `release` makes it `phase-close`. | `RL-12` | 0.3.0 |
 | FB-97 | phase-kit, P6 try-d | CONTRACT.md §10 keeps a patch version for fixes, and `release` doesn't say whether to check the version asked for against it. | Wording | Accept: it compares the version with what the notes say is new, says when they don't fit, and the user decides. | `RL-11` | 0.3.0 |
 | FB-98 | phase-kit, P6 try-d | `release` step 8 doesn't run `check_docs.py` on what it records, as `CT-7` asks of every skill that changes a document. | Core fault | Accept: it runs it before it commits the record. | `CT-7` | 0.3.0 |
+| FB-99 | phase-kit, P7 T5 (t5-1, t5-3) | `check_docs.py` passes a specification, a plan or a `Ready` SPEC that still holds the template's own text. `phase-docs` step 1 reads the plan's §2, §4 and §6.1, and doesn't say what to do when they hold nothing. Neither template marks which of its sentences are guidance to replace. | Process gap | To triage | — | — |
+| FB-100 | phase-kit, P7 T5 (t5-1, t5-3) | `phase-docs` takes lessons only from `Done` phases. One that is merged, and even released, but not closed yet is skipped without a word, though the new phase may change its files. | Process gap | To triage | — | — |
+| FB-101 | phase-kit, P7 T5 (t5-2) | `phase-docs`, "After the review", doesn't run `check_docs.py`, as `CT-7` asks of every skill that changes a document, and gives no commit message for a SPEC that becomes `Ready` without starting. | Core fault | Accept: it runs the checker before either path, the SPEC committed or the phase started, and gives the message, `PN spec vX.Y ready: <what the review decided>`. | `CT-7` | 0.3.0 |
+| FB-102 | phase-kit, P7 T5 (t5-2) | An agreed answer that contradicts CLAUDE.md has no step: "Higher documents first" names only the specification and the plan. In the try, CLAUDE.md went on saying that every manual check counts on the emulator. | Process gap | To triage | — | — |
+| FB-103 | phase-kit, P7 T6 (t6-1) | With the `phase-spec` gate on and `deviation` off, CONTRACT.md §5 asks for two things when a SPEC changes during implementation: to stop "after writing or changing a phase SPEC", and to go on. `phase-docs` looks only at `deviation`. | Core fault | To triage | — | — |
+| FB-104 | phase-kit, P7 T6 (t6-3) | `phase-start` takes a missing phase branch for the first session, even when the plan and the handover say `In progress`: a branch that was lost, or never pushed, isn't noticed. | Process gap | To triage | — | — |
+| FB-105 | phase-kit, P7 T5 (t5-1, t5-3) | A change to a template's wording within one contract version doesn't reach existing projects. In the try, CLAUDE.md's Commands row still had the wording that `FB-36` replaced, and nothing says so. | Idea | To triage | — | — |
+| FB-106 | phase-kit, P7 T6 (t6-2) | `handover` step 2 asks for a new SPEC version when an internal interface the SPEC describes changes, and doesn't say whether adding to it counts. A session added a function that the SPEC doesn't list, and kept it as a decision. | Wording | To triage | — | — |
+| FB-107 | phase-kit, P7 T6 (t6-2) | `deliberate-bugs` records the bugs in "the task's session-log entry", where the handover's template has one entry per session. It also doesn't say whether another exception than the expected one, caused by the bug itself, is a catch. | Wording | To triage | — | — |
+| FB-108 | phase-kit, P7 T6 (t6-2) | A task's statuses are defined nowhere: `handover` uses `In review` for the last task, and neither CONTRACT.md §4 nor the handover's template lists them. | Wording | To triage | — | — |
 
 ## 3. Outside the kit
 

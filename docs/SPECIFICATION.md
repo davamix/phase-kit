@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.15, agreed |
+| **Status** | v0.16, agreed |
 | **Last updated** | 2026-12-19 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`) |
 
@@ -248,12 +248,12 @@ Release 0.2.0 settles every item listed here.
 
 ### 4.8 Known shortfalls of 0.2.0
 
-From P6, which ran the whole lifecycle on invented projects before the release. The [feedback register](FEEDBACK.md) triages each item, as `FB-40` to `FB-98`. Most become new requirements, listed in [§2](#2-scope). These fall short of a requirement 0.2.0 already has, and 0.3.0 settles them:
+From P6, which ran the whole lifecycle on invented projects before the release. The [feedback register](FEEDBACK.md) triages each item, as `FB-40` to `FB-98`; `FB-101` came later, from P7's tries. Most become new requirements, listed in [§2](#2-scope). These fall short of a requirement 0.2.0 already has, and 0.3.0 settles them:
 
 | Requirement | Shortfall | Item |
 |---|---|---|
 | `CT-6` | `--list-assumed` cuts each item at 200 characters. | `FB-74` |
-| `CT-7` | `release` doesn't run `check_docs.py` on what it records. | `FB-98` |
+| `CT-7` | `release` doesn't run `check_docs.py` on what it records, nor `phase-docs` after a SPEC's review. | `FB-98`, `FB-101` |
 | `DO-2` | A link in quoted text breaks in the phase's folder. | `FB-49` |
 | `WF-4` | After a SPEC's review, its handover still says that the SPEC waits for it. | `FB-50` |
 | `WF-5` | `phase-start` gives no commit message for the handover's status. | `FB-89` |
@@ -528,6 +528,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.16 | 2026-12-19 | For 0.3.0, from P7's tries, with Daniel's go-ahead: `FB-101` accepted, with no new requirement: it is a fault against `CT-7` (§4.8). |
 | 0.15 | 2026-12-19 | For 0.3.0, from the P7 spec review: added `DS-4`, requested: the README says that the kit needs git, GitHub and Python, and each project a repository on GitHub. Other version control systems join §10, and §2's "Out of scope". |
 | 0.14 | 2026-12-19 | For 0.3.0, from the triage of `FB-40` to `FB-98`, agreed: 51 of the 57 open items accepted, 1 deferred to §10 (`FB-62`) and 5 rejected (`FB-51`, `FB-75`, `FB-78`, `FB-79`, `FB-92`). Added `CT-10`, `CT-11`, `DO-12` to `DO-16`, `WF-18` to `WF-29`, `GT-6`, `GT-7`, `TE-14`, `RL-7` to `RL-14`, `LS-7` and `LS-8`. Changed `CT-6`, `DO-2`, `WF-7`, `WF-9`, `WF-10`, `WF-12`, `RL-1` and `LS-6`. §2 lists what 0.3.0 holds, and the new §4.8 the 14 requirements that 0.2.0 meets only partly. A project that stays local joins §10 (`FB-82`). |
 | 0.13 | 2026-12-15 | From P6's tries, with Daniel's go-ahead: `FB-83` accepted for 0.2.0, against `CT-9`, with no new requirement. §2 and §4.7 name it. |
