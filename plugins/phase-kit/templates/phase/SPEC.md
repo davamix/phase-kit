@@ -56,7 +56,7 @@ Public types, functions and data formats, with their signatures.
 
 ### 4.3 Behaviour
 
-Rules, state changes, diagrams and edge cases. Level-4 headings (4.3.1, …) for each area.
+Rules, state changes, diagrams and edge cases. Level-4 headings (4.3.1, …) for each area. A measured result says how it was observed: the command or the steps, the environment and the date.
 
 ### 4.4 Dependencies
 
@@ -113,6 +113,8 @@ The checks that must all pass before the phase is merged. A release's last phase
 - [ ] The install or upgrade check in CLAUDE.md's Release section passes
 
 ## 9. Open questions
+
+A question that a measurement will answer names the task that makes it ("T1 measures it"), and stays here until then, even once its draft assumption is agreed.
 
 | # | Question | Draft assumption |
 |---|---|---|

@@ -7,7 +7,7 @@
 | **Branch** | `phase/pN-<name>` |
 | **Last session** | YYYY-MM-DD |
 
-This document tracks the phase as it's built. Update it at the end of every session, so the next one can continue from here.
+This document tracks the phase as it's built. Each task's commit updates the task's row and "Next steps", and the end of every session the rest, so the next one can continue from here.
 
 ## Prompt to start or continue
 
@@ -17,7 +17,7 @@ Paste this prompt into a new Claude Code session to start or continue the phase.
 Start or continue phase PN (<Phase name>) of <project>.
 
 1. Use the phase-kit:phase-start skill for PN. Read only docs/phases/PN-<name>/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/pN-<name>. Commit after each task, once the checks pass.
+2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/pN-<name>. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
 4. <Notes for this phase or the next session: a device that must be connected, fakes to use, a question waiting for an answer, …>
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
@@ -41,7 +41,7 @@ The task IDs come from SPEC.md §7.
 
 ## Decisions and deviations
 
-Anything decided during implementation that SPEC.md doesn't say, or that changes it. A change to a requirement goes into SPEC.md, the plan or the specification first. Review: `—` when the decision settles a point SPEC.md left open; `To review` when it was taken with a review gate off, or the user should see it; `Agreed` once they have.
+Anything decided during implementation that SPEC.md doesn't say, or that changes it. A change to a requirement goes into SPEC.md, the plan or the specification first. Review: `—` when the decision settles a point SPEC.md left open; `To review` when it was taken with a review gate off, or the user should see it; `Agreed` once they have. A decision that SPEC.md takes over keeps its row, which names the SPEC version that holds it.
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 ## Pending wiring
 
-Connections to other phases left for later. ID `—` until `phase-close` registers the item in plan §5.4. For: the phase that completes it, or `—` if not chosen yet.
+Connections to other phases left for later. ID: the `W-n` that the plan gave the item from the start, or `—` until `phase-close` registers it in plan §5.4. For: the phase that completes it, or `—` if not chosen yet.
 
 | ID | What | For |
 |---|---|---|

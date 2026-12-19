@@ -29,7 +29,15 @@ flowchart LR
 
 ## Install
 
-The repository is a plugin marketplace. Installing the kit takes two steps: add the marketplace, then install the plugin from it. In Claude Code, in VS Code or the terminal:
+**What it needs:**
+
+- **git,** installed on your machine.
+- **A GitHub account,** with the GitHub CLI (`gh`) installed and signed in. Pull requests, CI and releases are made there. Each project needs its own repository on GitHub, public or private, before its first phase starts: its specification and plan can be written before that.
+- **Python 3.9 or later,** for the kit's scripts. They are tested on Windows, from Git Bash and from PowerShell, and on Linux.
+
+Other version control systems and code hosts aren't supported yet.
+
+**Install it.** The repository is a plugin marketplace. Installing the kit takes two steps: add the marketplace, then install the plugin from it. In Claude Code, in VS Code or the terminal:
 
 ```text
 /plugin marketplace add davamix/phase-kit
@@ -42,8 +50,6 @@ In VS Code you can also type `/plugins`, add `davamix/phase-kit` on the **Market
 - **Install for this project**: recorded in the project's `.claude/settings.json`, so the repository says it uses the kit.
 
 To stay on one version, add the marketplace with a tag: `/plugin marketplace add davamix/phase-kit#v0.2.0`.
-
-The kit's scripts need Python 3.9 or later and, for pull requests, CI and releases, the GitHub CLI (`gh`) signed in. They are tested on Windows, from Git Bash and from PowerShell, and on Linux.
 
 **Check it.** Adding the marketplace doesn't install the kit: install **phase-kit** from it too. Then start a new session, type `/phase-kit`, and see the kit's skills listed, such as `/phase-kit:project-init`. In VS Code, if none is listed, restart VS Code.
 

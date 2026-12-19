@@ -18,6 +18,11 @@ description: End-of-session routine for a phase of a phase-kit project. It runs 
    - **Specification or plan first,** when a decision changes them (`doc-review`).
 3. **Is the phase complete?** It is when every done criterion in SPEC §8 passes, apart from those that need the pull request itself. In a release's last phase, whose §8 has a group "After the merge", only the criteria before that group count here. If it isn't complete, go on to step 4.
    - **The user's checks first.** List each of the user's checks in SPEC §6.2 that comes before the pull request, or at one of the phase's tasks, and whose result the handover doesn't hold yet. Ask the user to make them, and wait for their results: whatever the gates, only the user can make them. Record each result in the session log. If the session ends before they report, the phase isn't complete yet: go on to step 4, with the checks that wait named in the status and in the prompt's point 4, and stop after step 5, leaving the pull request as it is.
+   - **A check made another way** than SPEC §6.2 says, with other steps or on another device:
+     - **The user's:** it counts if the user accepts it as that check's result. Ask, if their message doesn't say so. Record how it was made, what it showed, and that they accepted it.
+     - **Claude's:** it is a decision of the phase, with Review `To review`: how it was made, why, and what it showed. The pull request lists it, so it doesn't wait for the user here.
+     - **What it can't show is still to check,** even when the user accepts it: accepting settles how the check was made, not what the SPEC asks it to show. Record what it does show, say which part is missing and why, and ask for that part. Doing without it changes the SPEC (step 2), and so does a result that shows the SPEC's check to be wrong.
+   - **A question still to measure:** while SPEC §9 has a question that names a task, and the handover holds no result for it, the phase isn't complete.
    - **Find the pull request:** `gh pr list --head phase/pN-<name> --state open --json number,url,isDraft`. A draft opened early (CONTRACT.md §6) is the phase's pull request: step 6 updates it instead of opening another.
 4. **Update HANDOVER.md** in the phase folder. A complete phase's pull request opens only after this is pushed, so that CI runs once (CONTRACT.md §6).
    - **Last session:** today's date.
@@ -25,9 +30,9 @@ description: End-of-session routine for a phase of a phase-kit project. It runs 
    - **Prompt to start or continue:** make sure it works as it is for the next session. Point 4 holds what that session must know first: a question waiting for the user, a device that must be connected, a pull request that may have been merged or have review comments.
    - **Current state:** rewrite it to describe the state now; don't append. Include what the checks found. CI's result on the pull request isn't known yet: step 8 reports it, and `phase-close` records it on `main`.
    - **Next steps:** concrete enough to start without reading anything else. For a complete phase, say who merges as a condition, since a session's prompt can change the gates: if the `pr` gate is on, the user merges after the review, and comments are dealt with first; if it is off, `handover` merges once CI passes. Then `phase-close`; in a release's last phase, `release` first.
-   - **Tasks:** each one's status. For a complete phase, the last task is `In review`.
-   - **Decisions and deviations:** a row for each new decision, with the next free `PN-Dn`. Review: `—` when it settles a point SPEC.md left open, `To review` when it was taken with a review gate off or the user should see it.
-   - **Known issues** and **Pending wiring:** keep them current. A new wiring item gets ID `—` and the phase it is for, or `—`.
+   - **Tasks:** each one's status, which the tasks' commits have kept up to date: check them. For a complete phase, the last task is `In review`.
+   - **Decisions and deviations:** a row for each new decision, with the next free `PN-Dn`. Review: `—` when it settles a point SPEC.md left open, `To review` when it was taken with a review gate off or the user should see it. A decision that moved into SPEC.md keeps its row, which names the SPEC version that holds it (CONTRACT.md §3).
+   - **Known issues** and **Pending wiring:** keep them current. A new wiring item gets ID `—` and the phase it is for, or `—`. One that the plan registered from the start keeps its `W-n`.
    - **For later phases:** add what this session found that a later phase needs: a decision, a limit, something left out of scope, a pitfall. One row each: For (a phase ID, several, or `Any`), What (the knowledge itself, in a sentence or two), Where (the exact place that says more: a file and section, an ID, or this session's entry in the session log when the finding is written down nowhere else). A connection left to make is pending wiring instead (CONTRACT.md §9).
    - **How to verify:** the commands and manual steps that check the current state.
    - **Session log:** a new entry at the top: what was done, the user's checks and their results, the deliberate bugs and the tests that caught them, anything worth knowing.
@@ -45,12 +50,12 @@ description: End-of-session routine for a phase of a phase-kit project. It runs 
 
 ## Pull request body
 
-Fill in each part from SPEC.md and HANDOVER.md. Every link is a full address, never a relative path: GitHub resolves a relative link against the pull request's own page, where it leads nowhere. The plan and the specification link to `main`, the phase's own files to its branch. Leave out "Left for the reviewer" when SPEC §6.2 has no check for the review.
+Fill in each part from SPEC.md and HANDOVER.md. Every link is a full address, never a relative path: GitHub resolves a relative link against the pull request's own page, where it leads nowhere. The plan, the specification and SPEC.md link to `main`, where their versions go, and HANDOVER.md to the phase's branch. Any other file links to the branch if the pull request changes it, and to `main` if it doesn't. Leave out "Left for the reviewer" when SPEC §6.2 has no check for the review.
 
 ```markdown
 ## Goal
 
-PN of the [implementation plan](https://github.com/<owner>/<repo>/blob/main/docs/IMPLEMENTATION_PLAN.md): <goal, from SPEC §1>. Details: [SPEC.md](https://github.com/<owner>/<repo>/blob/phase/pN-<name>/docs/phases/PN-<name>/SPEC.md) · progress and decisions: [HANDOVER.md](https://github.com/<owner>/<repo>/blob/phase/pN-<name>/docs/phases/PN-<name>/HANDOVER.md).
+PN of the [implementation plan](https://github.com/<owner>/<repo>/blob/main/docs/IMPLEMENTATION_PLAN.md): <goal, from SPEC §1>. Details: [SPEC.md](https://github.com/<owner>/<repo>/blob/main/docs/phases/PN-<name>/SPEC.md) · progress and decisions: [HANDOVER.md](https://github.com/<owner>/<repo>/blob/phase/pN-<name>/docs/phases/PN-<name>/HANDOVER.md).
 
 ## What's in it
 
@@ -59,11 +64,11 @@ PN of the [implementation plan](https://github.com/<owner>/<repo>/blob/main/docs
 ## Checks
 
 - <each check from CLAUDE.md, with its result and counts>
-- <the manual checks made before the pull request, Claude's and the user's, naming the device; or "No device checks: <reason>">
+- <the manual checks made before the pull request, Claude's and the user's, naming the device, and how, for one made another way than the SPEC says; or "No device checks: <reason>">
 
 ## Decisions to review
 
-<the handover's decisions marked To review, and those where SPEC.md was silent or was changed; or "None.">
+<the handover's decisions marked To review, and those where SPEC.md was silent or was changed, each with the SPEC version its row names, if any; or "None.">
 
 ## Left for the reviewer
 
