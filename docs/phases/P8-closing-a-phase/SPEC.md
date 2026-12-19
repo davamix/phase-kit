@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.2 |
+| **Status** | Ready v0.3 |
 | **Phase** | P8, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P7 |
 | **Branch** | `phase/p8-closing-a-phase` |
@@ -55,7 +55,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
   - `FB-103`: with `phase-spec` on and `deviation` off, CONTRACT.md §5 asks both to stop and to go on when a SPEC changes during implementation. The phase's status decides: "The same goes for a SPEC that another phase's close brings up to date."
   - `FB-104`: `phase-start` takes a missing branch for the first session, even when the plan says `In progress`. It stops, and looks for the pull request.
   - `FB-108`: a task's statuses are defined nowhere. `To do`, `In progress`, `Blocked`, `In review` (the last task, while the pull request is open) and `Done`.
-- **Plan v0.16:**
+- **Plan v0.17:**
   - D-10: "0.3.0 adds no skill, script or template. Each new rule is written once, in CONTRACT.md or in the skill that applies it, and the contract stays at version 2."
   - D-11: "Only `phase-docs` changes another phase's SPEC. `phase-close` finds the phases that need it and hands them over, at each close. It also compares what the phase learnt with the phases that closed while it was being built (P8 Q1)." "A check in `phase-start` would have it read other phases' handovers (`WF-5`)."
   - Ownership in 0.3.0: P8 owns "`phase-close`, and in `phase-docs`, `phase-start` and `handover` what `WF-16`, `WF-26`, `WF-30` and `WF-31` need". "CONTRACT.md is shared: each SPEC lists the sections it changes."
@@ -78,7 +78,7 @@ From the "For later phases" sections of P1 to P7, all `Done`. Plan §5.4 has no 
 - **The try repository** (P6 and P7 handovers), `davamix/phase-kit-try`, checked on 2026-12-19:
   - P5, "Export", is built, with pull request #5 open and P5-D9 `To review`. P6, "Share", depends on it, has no documents, and `W-3` is for it.
   - P4 is released, `In progress` in the plan, and its handover on `main` says "every task done, merged into `main`". Its "For later phases" table is empty. It was set up by hand, with no branch and no pull request, so `phase-close` stops at its first step there: P4 can be used to try `phase-docs` and `phase-start`, not a close.
-  - The earlier go-ahead covered no merge: Q2 asks for what P8 needs.
+  - Daniel's go-ahead covers whatever P8 needs there (Q2).
 - **Trying a skill** (P5, P6 and P7 handovers, `try-kit`):
   - `phase-start` stops on a project with no repository on GitHub. §4.3.5 says how a local copy passes that check.
   - Each changed skill needs a session that reads it fresh, with a prompt that names the situation, not the rule. A fix is tried again: three of P6's ten had a fault.
@@ -113,7 +113,7 @@ From the "For later phases" sections of P1 to P7, all `Done`. Plan §5.4 has no 
 Changed, owned by this phase:
 
 - `plugins/phase-kit/skills/phase-close/SKILL.md`.
-- `.claude/skills/try-kit/SKILL.md`: what the try repository holds, and how a local copy passes `phase-start`'s check.
+- `.claude/skills/try-kit/SKILL.md`: what the try repository holds, Daniel's go-ahead for the three repositories (Q2), and how a local copy passes `phase-start`'s check.
 
 Shared, changed line by line:
 
@@ -414,7 +414,7 @@ In order. Each task takes one working session or less. What the design relies on
 | T5 | `try-kit`: the tries on local copies, side by side (§4.3.5). Faults fixed and tried again. |
 | T6 | `try-kit`: the documents' tries, in the try repository (Q2). Faults fixed and tried again. |
 | T7 | `try-kit`: the parallel phases, in the try repository (Q2) and on local copies. Faults fixed and tried again. |
-| T8 | `try-kit`'s text, with what the try repository holds now. Then the handover: P8's draft updated and marked ready, with one CI run on its last commit. |
+| T8 | `try-kit`'s text, with what the try repository holds now, and Q2's go-ahead in place of asking in each SPEC. Then the handover: P8's draft updated and marked ready, with one CI run on its last commit. |
 
 ## 8. Done criteria
 
@@ -432,17 +432,18 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q2 | What may P8 do in `davamix/phase-kit-try`? The tries of T6 and T7 need merges, which P7's go-ahead didn't cover. | Push to its `main` and to P7's branch there; open P7's pull request; merge #5 and P7's, once CI passes. Claude merges #5 itself, and tells the session that the user did, since GitHub shows the same either way (§4.2). No tag, release or deletion, and nothing in `shelf-life-off` or `shelf-life-on`. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
 | Q1 | What does closing a phase do about the phases that run beside it: A, update at each close; B, hold back the closes until every phase is implemented; or C, update at each close, and compare with the phases that closed meanwhile (§4.3.1)? | C: Daniel's choice, on 2026-12-19. `phase-docs` offers to close a phase that is merged but not closed first, with the `phase-spec` gate on (`FB-100`), and `WF-30` stays as written. He asked how a phase in progress adapts: between two tasks, never in the middle of one, and always before its pull request (P8-D11). |
+| Q2 | What may P8 do in `davamix/phase-kit-try`? The tries of T6 and T7 need merges, which P7's go-ahead didn't cover. | Whatever it needs. Daniel, on 2026-12-19: Claude can manage `phase-kit-try`, `shelf-life-off` and `shelf-life-on` as its own. P8 pushes to `main` and to P7's branch in `phase-kit-try`, opens P7's pull request, and merges #5 and P7's once CI passes. Claude merges #5 itself, and tells the session that the user did, since GitHub shows the same either way (§4.2). P8 needs no tag, release or deletion, and leaves `shelf-life-off` as it is for P11 (PQ-4). |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.3 | 2026-12-19 | Review: agreed, Ready. Q2 answered more widely than drafted: Claude manages the three private repositories as its own (plan v0.17), and `try-kit` says so (T8). |
 | 0.2 | 2026-12-19 | Review, first answer: Q1, option C (specification v0.18, plan v0.16). Added, from Daniel's question: a phase in progress also looks for a newer SPEC after each task's commit (§4.3.4, P8-D11), with its tries in T7. Q2 stays open. |
 | 0.1 | 2026-12-19 | First draft |

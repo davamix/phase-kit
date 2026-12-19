@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Not started: SPEC v0.2 waits for its review |
-| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
+| **Status** | Not started: SPEC v0.3 is Ready |
+| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p8-closing-a-phase` |
 | **Last session** | 2026-12-19 |
 
@@ -19,18 +19,18 @@ Start or continue phase P8 (Closing a phase) of phase-kit.
 1. Use the phase-kit:phase-start skill for P8. Read only docs/phases/P8-closing-a-phase/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p8-closing-a-phase. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. SPEC.md is a draft: Q1 is answered, and Q2 waits for my answer. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P8-D13). P8 changes the skills this session uses: after T3 and T4, start a new session, or run /reload-plugins, so that the changed ones load. T5 to T7 try the skills with the try-kit project skill; what may be done in davamix/phase-kit-try is in SPEC.md Q2.
+4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P8-D13). P8 changes the skills this session uses: after T3 and T4, start a new session, or run /reload-plugins, so that the changed ones load. T5 to T7 try the skills with the try-kit project skill; what may be done in davamix/phase-kit-try is in SPEC.md Q2.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
 ```
 
 ## Current state
 
-Nothing is built yet. SPEC.md v0.2 is a draft. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Q2, what P8 may do in the try repository, is open. What the design relies on was measured while it was written (SPEC §4.2).
+Nothing is built yet. SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
 
 ## Next steps
 
-1. The rest of Daniel's review of SPEC.md: Q2 (the try repository) and the decisions P8-D1 to P8-D14.
-2. Then T1: CONTRACT.md §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2.
+1. `phase-start` on P8: the branch, and the pull request opened as a draft (P8-D13).
+2. T1: CONTRACT.md §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2.
 
 ## Tasks
 
@@ -72,6 +72,7 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | For | What | Where |
 |---|---|---|
 | P10 | A release's local date (`DO-16`) comes from the same conversion as a merge's: `gh`'s own `--jq`, with `fromdateiso8601` and `strflocaltime`, on `publishedAt`. It works from Git Bash and from PowerShell, with no `jq` installed. | [SPEC.md §4.2](SPEC.md#42-interfaces-and-data), P8-D9 |
+| P9, P10, P11 | Claude manages `phase-kit-try`, `shelf-life-off` and `shelf-life-on` as its own: a SPEC needn't ask for a go-ahead to push, merge, tag or release there. | [SPEC.md §9.1](SPEC.md#91-answered-questions), Q2 |
 
 ## How to verify
 
@@ -85,4 +86,5 @@ Newest first.
 
 - Done: SPEC.md v0.1 and this handover, from plan v0.15 and specification v0.17.
 - The review's first answer: Q1, option C. Specification v0.18 and plan v0.16 first, then SPEC.md v0.2, which also has a phase in progress look for a newer SPEC after each task's commit (P8-D11), from a question of Daniel's.
+- The review's end: the decisions agreed, and Q2 answered. Plan v0.17 (PQ-4), and SPEC.md v0.3, Ready.
 - Two findings from the triage of P7's items, which no document held, are in the SPEC. How a phase that is merged but not closed shows on `main` was checked on every commit of five projects (SPEC §4.2, P8-D1). The try repository's P4 is in that state, but it has no pull request, so it can't be closed there (SPEC §2.2).
