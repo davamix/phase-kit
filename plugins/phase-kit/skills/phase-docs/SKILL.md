@@ -54,9 +54,10 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
   - **Agreed without changes:** every question answered as its draft assumption, and nothing else to change. Move the questions from §9 to §9.1, their draft assumptions as decisions. The version stays, and the change log gets no row (CONTRACT.md §1).
   - **Otherwise:** make the changes, raise SPEC.md's version, add a change-log row, and move answered questions from §9 to §9.1.
 - **Once the user agrees,** set SPEC.md's status to `Ready vX.Y`, and plan §5.1's to `Ready`.
-- **Update HANDOVER.md too,** which is on `main` until the phase starts: the Status and Spec rows; the task table, if tasks changed; "Current state", "Next steps" and the prompt's point 4, which no longer say that the SPEC waits for its review; any link to a question that moved to §9.1; and a line in the session log.
-- **Commit and push** every changed document to `main`, the SPEC, its handover and the plan's status in one commit.
-- **If the user asked to start the phase** in the same answer, don't commit the SPEC, its handover and the plan here: carry on with `phase-start` in the same session. Its first commit on `main` holds them, with the plan's `In progress` instead of `Ready` (CONTRACT.md §7). A change to the specification or the plan keeps its own commit, from `doc-review`.
+- **Update HANDOVER.md too,** which is on `main` until the phase starts: the Status and Spec rows; the task table, if tasks changed; "Current state", "Next steps" and the prompt's point 4, which no longer say that the SPEC waits for its review; any link to a question that moved to §9.1; anything else there that the answers change, such as "Known issues" or "For later phases"; and a line in the session log.
+- **Check the documents,** whichever of the next two points follows: run `check_docs.py` as in step 8, and fix every error.
+- **Commit and push** to `main`: the SPEC, its handover and the plan's status in one commit, `PN spec vX.Y ready: <what the review decided>`, or `PN spec vX.Y: <what changed>` while the SPEC is still a draft. A change to the specification or the plan has its own commit already, from `doc-review`.
+- **If the user asked to start the phase** in the same answer, don't commit the SPEC, its handover and the plan here: carry on with `phase-start` in the same session. Its first commit on `main` holds them, with the plan's `In progress` instead of `Ready` (CONTRACT.md §7).
 
 ## SPEC change during implementation
 
