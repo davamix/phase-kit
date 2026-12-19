@@ -16,6 +16,7 @@ Input: a phase ID, e.g. `P3`. The phases and their folders are in plan §5.1 (`d
    - **It finds no git remote, or none on GitHub:** stop, whatever the gates, and change nothing. Say that the phase can't start without a repository on GitHub, and how to go on:
      - **It exists already:** the user gives its address; then `git remote add origin <address>` and `git push -u origin main`. If `origin` already points somewhere else, ask what to do with that remote first.
      - **It doesn't yet:** ask for its name and whether it is public or private, and create it only with the user's go-ahead: `gh repo create <owner>/<name> --private --source . --push`, or `--public`.
+     - **Either way,** the branch to push is `main`, which the kit uses throughout. If the project's branch has another name, such as `master`, say so, and rename it first, once the user agrees: `git branch -m main`.
    - **Any other failure,** such as `gh` not signed in (exit code 4) or no network: say what it is, and stop. It doesn't mean that the repository is missing.
    - If the phase has no SPEC.md yet, write it with `phase-docs`, then follow its `phase-spec` gate. Once the SPEC is `Ready`, carry on here from step 2 in the same session. Never implement a draft.
    - If `phase-docs` left the SPEC's review uncommitted, because the user agreed it and asked to start the phase in the same answer, step 3 commits it.

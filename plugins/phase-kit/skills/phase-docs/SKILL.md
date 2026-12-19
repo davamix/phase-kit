@@ -25,7 +25,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
    - **Ownership:** list the packages and files the phase owns, and name every shared file it changes.
    - **Tasks:** in order, each one session or less, `T1`, `T2`, ….
    - **Measure first** (CONTRACT.md §7), when the design depends on platform or device behaviour nobody has measured:
-     - **What a throwaway probe can answer in minutes,** without code this phase has still to build: measure it now. The probe stays in the scratch folder, outside the repository, and touches no device setting, user data, account or paid service; a measurement that needs one of these is a task. The SPEC uses the result, and says how it was observed: the command or the steps, the environment and the date, with no personal data.
+     - **What a throwaway probe can answer in minutes,** without code this phase has still to build: measure it now. The probe stays in the scratch folder, outside the repository. It may read a device's settings but changes none, and uses no user data, account or paid service. A measurement that needs any of these, or the user's hands, is a task instead. The SPEC uses the result, and says how it was observed: the command or the steps, the environment and the date, with no personal data.
      - **The rest:** the first tasks measure it. Each is a question in §9 that names its task ("T1 measures it"), with what the design assumes until then.
    - **CLAUDE.md's Phase rules:** apply each one, such as which device a check counts on or how a screen's layout is checked.
    - **UI text is a suggestion:** list a screen's main texts so the review can see them, and say they are suggestions. The project's resource files hold the final wording; changing it needs no new SPEC version. Only text quoted from the specification is fixed.
@@ -36,7 +36,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
    - **Status:** `Draft v0.1`.
 6. **Write HANDOVER.md** from [the template](${CLAUDE_PLUGIN_ROOT}/templates/phase/HANDOVER.md):
    - Status `Not started`, every task `To do`, next step `T1`.
-   - **The prompt:** fill in the phase's ID, name, folder, branch and the project's name. Point 4 holds the phase's own notes: a device that must be connected, fakes to use while a dependency isn't merged. Keep the template's gates as conditions. In a release's last phase, the release comes before the close, so point 5's last sentence becomes: "If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close."
+   - **The prompt:** fill in the phase's ID, name, folder, branch and the project's name. Point 4 holds the phase's own notes: that the SPEC waits for its review, while it is a draft; a device that must be connected, fakes to use while a dependency isn't merged. Keep the template's gates as conditions. In a release's last phase, the release comes before the close, so point 5's last sentence becomes: "If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close."
    - **Pending wiring:** what this phase will leave for later: the items that the plan registered from the start, each with its `W-n`, and any other already known, with `—`.
    - **For later phases:** the template's empty table, or rows for what the phase already knows it leaves for a later one, such as its SPEC's "Out of scope".
 7. **Update the plan:** the phase's status in §5.1 becomes `Spec draft`. Status changes need no new plan version.
@@ -54,7 +54,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
   - **Agreed without changes:** every question answered as its draft assumption, and nothing else to change. Move the questions from §9 to §9.1, their draft assumptions as decisions. The version stays, and the change log gets no row (CONTRACT.md §1).
   - **Otherwise:** make the changes, raise SPEC.md's version, add a change-log row, and move answered questions from §9 to §9.1.
 - **Once the user agrees,** set SPEC.md's status to `Ready vX.Y`, and plan §5.1's to `Ready`.
-- **Update HANDOVER.md too,** which is on `main` until the phase starts: the Spec row's version; the task table, if tasks changed; and "Current state", "Next steps" and the prompt's point 4, which no longer say that the SPEC waits for its review.
+- **Update HANDOVER.md too,** which is on `main` until the phase starts: the Status and Spec rows; the task table, if tasks changed; "Current state", "Next steps" and the prompt's point 4, which no longer say that the SPEC waits for its review; any link to a question that moved to §9.1; and a line in the session log.
 - **Commit and push** every changed document to `main`, the SPEC, its handover and the plan's status in one commit.
 - **If the user asked to start the phase** in the same answer, don't commit the SPEC, its handover and the plan here: carry on with `phase-start` in the same session. Its first commit on `main` holds them, with the plan's `In progress` instead of `Ready` (CONTRACT.md §7). A change to the specification or the plan keeps its own commit, from `doc-review`.
 

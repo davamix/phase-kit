@@ -29,8 +29,8 @@ Nothing is built yet. SPEC.md v0.2 is agreed: Q1 and Q2 answered as drafted, and
 
 ## Next steps
 
-1. T5: set up P5, "Export", in the try repository, then the documents' tries (SPEC §4.3.4). Each runs in a new session that loads this branch's kit.
-2. Then T6, the work's tries.
+1. T6: the work's tries (SPEC §4.3.4). P5 of the try repository is `Ready`; Q2 there waits for T1. The stop with no repository on GitHub passed once, before its wording on `main` was fixed: try it again.
+2. Then T7: the handover, and the register's new findings.
 
 ## Tasks
 
@@ -42,7 +42,7 @@ The task IDs come from SPEC.md §7.
 | T2 | Done | The SPEC template's §4.3 and §9; the HANDOVER template's introduction, prompt, "Decisions and deviations" and "Pending wiring"; the README's "Install". |
 | T3 | Done | `phase-docs`, as SPEC §4.3.1 says. Still to try in T5. |
 | T4 | Done | `phase-start` and `handover`, as SPEC §4.3.2 and §4.3.3 say. Still to try in T6. |
-| T5 | To do | |
+| T5 | Done | Three sessions, all passing; three sentences of P7's own made clearer (session log). |
 | T6 | To do | |
 | T7 | To do | |
 
@@ -52,6 +52,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P7-D10 | 2026-12-19 | Tries that don't depend on each other run side by side, each session in its own folder: T5's first and third, and T6's third. SPEC §4.3.4 says one at a time. | They share nothing but the kit, which doesn't change while they run. It saves about 10 minutes of waiting. | To review |
 
 ## Known issues
 
@@ -82,6 +83,19 @@ Nothing to verify yet.
 ## Session log
 
 Newest first.
+
+### 2026-12-19 (T5, the documents' tries)
+
+Three `claude -p` sessions with this branch's kit (`b2142fa`), on Plant Water's new P5, "Export", set up by hand on the try repository's `main` (`836d8bb`). Claude checked each point in the files, not only in the reports.
+
+- **t5-1, `phase-docs` with every gate on:** P5's SPEC v0.1 and handover (`63340cf` there).
+  - The quoted links lead to the specification's §4.3 and §4.4 from P5's folder: 6 relative links, none broken (`DO-2`).
+  - SPEC §4.3.5 holds five things measured while it was written, each with its command, system and date (`DO-14`, `WF-25`).
+  - Q2, which file form the user's spreadsheet program reads, says "T1 measures it": the session left it to a task unprompted, so no question was added by hand (`WF-24`).
+  - `W-3`, which the plan registered from the start, is in the handover with its ID (`LS-7`).
+- **t5-2, the review, every answer as drafted:** one commit (`21d3f3c` there) with the SPEC, its handover and the plan's status. `Ready v0.1`, no change-log row; five questions in §9.1, Q2 still in §9 (`WF-12`, `WF-24`); the handover no longer says that the SPEC waits (`WF-4`).
+- **t5-3, `phase-docs` with the `phase-spec` gate off,** on a local copy with no remote: `Ready v0.1`, eight answers and four decisions starting `Assumed:`, its Q4 for T1 still open and unmarked, and no change-log row about the assumptions (`WF-12`, `WF-24`, P7-D3).
+- **Wording fixed after them,** all P7's own: a probe may read a setting but not change it, and a measurement that needs the user is a task; what the review updates in the handover also covers its Status row, links to questions that moved, and the session log.
 
 ### 2026-12-19
 
