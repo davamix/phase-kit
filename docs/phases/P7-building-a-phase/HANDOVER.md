@@ -29,7 +29,8 @@ Nothing is built yet. SPEC.md v0.2 is agreed: Q1 and Q2 answered as drafted, and
 
 ## Next steps
 
-1. T3: the `phase-docs` skill, as SPEC §4.3.1 says.
+1. T4: `phase-start` and `handover`, as SPEC §4.3.2 and §4.3.3 say.
+2. Then T5 in a new session, so that the changed skills load.
 
 ## Tasks
 
@@ -39,7 +40,7 @@ The task IDs come from SPEC.md §7.
 |---|---|---|
 | T1 | Done | CONTRACT.md §1, §3, §6, §7 and §8, with SPEC §4.2's wording. The version stays 2. |
 | T2 | Done | The SPEC template's §4.3 and §9; the HANDOVER template's introduction, prompt, "Decisions and deviations" and "Pending wiring"; the README's "Install". |
-| T3 | To do | |
+| T3 | Done | `phase-docs`, as SPEC §4.3.1 says. Still to try in T5. |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
