@@ -29,9 +29,8 @@ The branch and its draft pull request are open (P8-D13). CONTRACT.md, the HANDOV
 
 ## Next steps
 
-1. T7, SPEC §4.3.5, step 4: P7 again in the try repository, with every gate off. Read what it wrote there against the SPEC. If its session was cut off, go on from P7's handover's prompt.
-2. The point of step 2 still to show (`GT-8`): on a local copy of the try repository with `main` at P7's merge, P7's close with `phase-spec` on. P6, `Ready`, quotes P7's SPEC v0.1 ("with commas"), so its SPEC should become a draft again.
-3. T8: `try-kit`'s text, the feedback register, and the handover.
+1. T7, the two gate cases (`GT-8`), on local copies of the try repository: P7's close with `main` at P7's merge, `1ff8973`, and `phase-spec` on (P6, `Ready`, quotes P7's commas, so its SPEC should become a draft again); and P5's close with `main` at P5's merge, `a1c0958`, and every gate on (P7's SPEC shouldn't change before the user answers).
+2. T8: `try-kit`'s text, the feedback register, and the handover.
 
 ## Tasks
 
@@ -45,7 +44,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T4 | Done | `phase-docs`: step 4's merged phases, CLAUDE.md's line, and "When another phase closes". `phase-start`: the stop on a missing or merged branch, and "A newer SPEC on `main`", which `handover` cites. |
 | T5 | Done | The three local tries pass (session log). Two small gaps in `phase-close` fixed: what "Next steps" says when every phase is `Done`, and the commit message of step 7. |
 | T6 | Done | Both documents' tries pass, in the try repository (session log). The note in SPEC §2.2 now starts with today's date: the one in the try gave the merge's. |
-| T7 | In progress | Steps 1, 2, 3 and 5 pass, apart from one point of step 2: a `Ready` SPEC that goes back to draft with `phase-spec` on. Step 4 is running. |
+| T7 | In progress | The five steps pass. Two gate cases they didn't show are being tried on local copies: a `Ready` SPEC that goes back to draft with `phase-spec` on, and a contradiction for a phase in progress with `deviation` on. |
 | T8 | To do | |
 
 ## Decisions and deviations
@@ -103,6 +102,12 @@ Newest first.
 - **T7's step 2,** P5's close, told that the user merged #5 and with only `phase-spec` on: passes, but for one point. P5-D9 is `Agreed` and its `Assumed:` marks are gone, so `--list-assumed` lists neither it nor Q2 (`GT-6`). The date is local, and "How to verify" is for `main` (`DO-16`, `WF-7`). P7, in progress and named by `Any`, got SPEC v0.2 on `main`, with semicolons, `Assumed:`, and its branch wasn't touched (`WF-26`, `GT-8`). P4 got no update, and the report names it. The skills review's change was recorded as P5-D12, `To review`.
   - **Not shown:** P6's SPEC, written after P5's measurement, agreed with P5 already. It lost only its note that P5 wasn't merged, and stayed `Ready`.
 - **T7's step 3,** `phase-start` on P5 between its merge and its close, with its branch gone from `origin` and every gate off: passes. It stopped, said that the phase is to be closed, offered `phase-close`, and changed nothing (`WF-30`).
+- **T7's step 4,** P7 again from its handover's prompt, with every gate off: passes. It took SPEC v0.2 from `main` when it started, before T2, and recorded it as P7-D5, `To review` (`WF-26`). It built T2, opened pull request #6, merged it once CI passed, and closed P7.
+  - What was `To review` stays so, because Claude merged it (`GT-6`).
+  - Q2 is in SPEC §9.1, with its result and how it was observed, as this repository's P7-D2 asks.
+  - CLAUDE.md's Code structure names `export_waterings.py`, `data/history.txt` and the new test file, which P7's branch had left alone (`WF-27`).
+  - P6, `Ready`, got SPEC v0.4 from what P7 merged. With `phase-spec` off, it stayed `Ready`.
+  - The close compared P7 with P5, which closed meanwhile: no contradiction, but the two programs don't read a byte-order mark alike, a difference that neither phase had seen. It proposed a small fix, and changed no merged code.
 - **What P5's close found in the kit:** `phase-docs` doesn't read what a phase in progress has already measured, though its SPEC is on `main`. P7's SPEC v0.1 chose commas after P5's had measured that they fail. For the feedback register.
 - **What the close's session found in the kit:** "Next steps" had no wording for a plan whose phases are all `Done` (fixed). A "For later phases" row addressed to one phase is never read again once that phase is `Done`, though it can still hold: for the feedback register.
 - **The sample project's P2** says `In progress` in its handover on `main`, with no merge, so by CONTRACT.md §4's rule it reads as merged, not closed. Only a sample built by hand does.
