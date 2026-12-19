@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.14, agreed |
+| **Status** | v0.15, agreed |
 | **Last updated** | 2026-12-19 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`) |
 
@@ -76,6 +76,7 @@ The kit is the process, not the technology: it knows nothing about a language, a
   - **Review gates:** `GT-6`, `GT-7`.
   - **Releases, and changes after one:** `RL-7` to `RL-14`.
   - **The contract, the checker and the bug runner:** `CT-10`, `CT-11`, `TE-14`.
+- **What the kit needs,** said in the README before its install steps (`DS-4`).
 - **0.2.0's shortfalls,** against requirements it already has ([§4.8](#48-known-shortfalls-of-020)).
 - **The contract stays at version 2:** no section, column or ID that existing projects would have to add.
 
@@ -84,7 +85,7 @@ The kit is the process, not the technology: it knows nothing about a language, a
 Until a release plans it here:
 
 - Anything that names a stack in the core: it goes to a stack kit, the project or the user level (`EX-1`).
-- Code hosts other than GitHub, projects with no repository there (`WF-19`), and coding agents other than Claude Code.
+- Version control systems other than git, code hosts other than GitHub, projects with no repository there (`WF-19`), and coding agents other than Claude Code.
 - Migrating the projects built before the kit (workout-timer, pills-reminder): they keep their own skills.
 - Writing a stack kit before a project on that stack needs it (`EX-7`).
 
@@ -437,6 +438,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | DS-1 | This repository is a Claude Code plugin marketplace. `phase-kit` installs from it in the VS Code extension or the CLI, for one user or for one project. | Agreed | 0.2.0 |
 | DS-2 | Each plugin follows semantic versioning, with its own CHANGELOG. `phase-kit`'s releases are tagged `vX.Y.Z`, and a stack kit's `<stack>-kit-vX.Y.Z`. | Agreed | 0.2.0 |
 | DS-3 | The README's install section ends with a check: in a new session, type `/phase-kit` and see the skills listed. | Agreed | 0.2.0 |
+| DS-4 | The README says what the kit needs, before how to install it: git on the machine, a GitHub account with the GitHub CLI signed in, and Python. It also says that each project needs its own repository on GitHub before its first phase starts. | Requested | — |
 
 ### 5.10 Developing the kit
 
@@ -519,13 +521,14 @@ The backlog: ideas no release plans yet.
 - End-to-end runs with one subagent per phase, in parallel worktrees, each started from its handover's prompt. With the gates off, nothing writes the documents of every phase that can start at the same time yet (`FB-62`).
 - A lighter path for small projects (`KF-18`): fewer documents, or a shorter phase SPEC.
 - A skill that moves a project built before the kit onto the contract.
-- Code hosts other than GitHub.
+- Code hosts other than GitHub, and version control systems other than git.
 - A project that stays local, with no repository on GitHub, from its brief to its release (`FB-82`): most skills need pull requests and `gh`.
 
 ## 11. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.15 | 2026-12-19 | For 0.3.0, from the P7 spec review: added `DS-4`, requested: the README says that the kit needs git, GitHub and Python, and each project a repository on GitHub. Other version control systems join §10, and §2's "Out of scope". |
 | 0.14 | 2026-12-19 | For 0.3.0, from the triage of `FB-40` to `FB-98`, agreed: 51 of the 57 open items accepted, 1 deferred to §10 (`FB-62`) and 5 rejected (`FB-51`, `FB-75`, `FB-78`, `FB-79`, `FB-92`). Added `CT-10`, `CT-11`, `DO-12` to `DO-16`, `WF-18` to `WF-29`, `GT-6`, `GT-7`, `TE-14`, `RL-7` to `RL-14`, `LS-7` and `LS-8`. Changed `CT-6`, `DO-2`, `WF-7`, `WF-9`, `WF-10`, `WF-12`, `RL-1` and `LS-6`. §2 lists what 0.3.0 holds, and the new §4.8 the 14 requirements that 0.2.0 meets only partly. A project that stays local joins §10 (`FB-82`). |
 | 0.13 | 2026-12-15 | From P6's tries, with Daniel's go-ahead: `FB-83` accepted for 0.2.0, against `CT-9`, with no new requirement. §2 and §4.7 name it. |
 | 0.12 | 2026-12-15 | Release 0.2.0's specification (P6, `W-2`): §2's "Planned for 0.2.0" becomes "In 0.2.0", with `FB-31` to `FB-39` from P6's runs, which §4.7 adds; §3 says the scripts' tests run in CI on Linux and Windows; §4.2 lists 0.2.0's parts, with no line counts; §6 gives `wait_ci.py` and `--by-exit-code`, and all that `project-init` writes. The In column gives `0.2.0` to what 0.2.0 adds and to what 0.1.0 delivered partly, and `0.1.0` to `WF-8` and `GT-4`, which P6 tried (P6-D7). The glossary's Assumed covers decisions too (`FB-32`). |
