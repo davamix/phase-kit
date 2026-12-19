@@ -29,8 +29,7 @@ Nothing is built yet. SPEC.md v0.2 is agreed: Q1 and Q2 answered as drafted, and
 
 ## Next steps
 
-1. T6: the work's tries (SPEC §4.3.4). P5 of the try repository is `Ready`; Q2 there waits for T1. The stop with no repository on GitHub passed once, before its wording on `main` was fixed: try it again.
-2. Then T7: the handover, and the register's new findings.
+1. T7: the register's findings on `main`, then the handover with the changed `handover` skill: this pull request updated and marked ready.
 
 ## Tasks
 
@@ -43,7 +42,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | `phase-docs`, as SPEC §4.3.1 says. Still to try in T5. |
 | T4 | Done | `phase-start` and `handover`, as SPEC §4.3.2 and §4.3.3 say. Still to try in T6. |
 | T5 | Done | Three sessions, all passing; three sentences of P7's own made clearer (session log). |
-| T6 | In progress | Passed: the stop with no repository on GitHub, twice; P5 started, cut short after its T2, and taken up from its handover. Left: a check made another way that counts, and P5's pull request. |
+| T6 | Done | Six sessions, all passing after two fixes of P7's own wording (session log). Pull request [#5](https://github.com/davamix/phase-kit-try/pull/5) there stays open for P8. |
 | T7 | To do | |
 
 ## Decisions and deviations
@@ -83,6 +82,17 @@ Nothing to verify yet.
 ## Session log
 
 Newest first.
+
+### 2026-12-19 (T6, the work's tries)
+
+Six sessions, with this branch's kit at `b2142fa`, `2122ce2` and `04d305d`. The user's results in their prompts are invented. The user's go-ahead (Q1) covered the pushes and the pull request: nothing was merged, tagged, released or deleted in the try repository.
+
+- **t6-3 and t6-3b, `phase-start` with no repository on GitHub,** on a local sample project, every gate off: both stopped at step 1, said how to go on, and changed nothing (`WF-19`). The first showed that the steps it gives assume a branch called `main`, where the project had `master`; the second, after the fix, said to rename it first.
+- **t6-1, `phase-start` on P5,** `deviation` off, cut short after T2: the commit `P5 handover: in progress` (`WF-5`). T1's measurement, that LibreOffice puts commas into one column, contradicted Q2: SPEC v0.2 on `main`, with Q2 in §9.1 and what was measured, and P5-D9 in §4.5. The handover's row for P5-D9 names SPEC v0.2, is `To review`, and was written after the merge of v0.2 (`WF-29`, `WF-24`). The commits of T1 and T2 each hold the task's row and "Next steps" (`WF-28`).
+- **t6-2a, a new session from the handover's own prompt:** it went on from T3 with nothing missing, built T3 and T4 (51 tests, 47 deliberate bugs, all caught), and stopped for the user's check.
+- **t6-2b, a check that can't show everything:** the user imported the file into Google Sheets and accepted that. The session recorded it, saw that it can't show `EX-3`, a double-click in the PC's program, and kept the pull request back. The skill didn't say which rule wins: it does now (`04d305d`).
+- **t6-2c, a new session with a check made another way that does show it:** recorded with how it was made and that the user accepted it (`WF-10`). It opened pull request [#5 there](https://github.com/davamix/phase-kit-try/pull/5): one CI run on its last commit, passed; nine links, all to files that exist, those the pull request changes on its branch, the plan and SPEC.md on `main` (`WF-9`); P5-D9 listed for review with its SPEC version (`WF-29`).
+- **Not tried:** a measurement that agrees with its assumption (P7-D2), a deviation that the user chooses with the gate on (Review `Agreed`), and a check of Claude's made another way (Q2).
 
 ### 2026-12-19 (T5, the documents' tries)
 
