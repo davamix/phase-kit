@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 to T3 done, T4 is next |
+| **Status** | In progress: T1 to T4 done, T5 is next |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p8-closing-a-phase` |
 | **Last session** | 2026-12-19 |
@@ -25,12 +25,12 @@ Start or continue phase P8 (Closing a phase) of phase-kit.
 
 ## Current state
 
-The branch and its draft pull request are open (P8-D13). CONTRACT.md, the HANDOVER template and the README say what a close does (T1, T2); the skills don't follow it yet. SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
+The branch and its draft pull request are open (P8-D13). CONTRACT.md, the HANDOVER template, the README and the four skills say what a close does (T1 to T4). No skill has been tried yet. SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
 
 ## Next steps
 
-1. T4: `phase-docs`, `phase-start` and `handover` (SPEC §4.3.3, §4.3.4).
-2. T5: the tries on local copies (SPEC §4.3.5), in new sessions, side by side.
+1. T5: the three tries on local copies (SPEC §4.3.5), in new sessions, side by side, with `try-kit`. Faults fixed and tried again.
+2. T6: the documents' tries, in the try repository.
 
 ## Tasks
 
@@ -41,7 +41,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T1 | Done | CONTRACT.md: §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2. §12's steps 4 and 5 name the Checks too, so that the move from 1 to 2 says the same as "Every move". |
 | T2 | Done | The HANDOVER template's two legends, and three rows of the README's table of gates. This handover uses the new legends too. |
 | T3 | Done | `phase-close`, in nine steps. Its `gh` and `git` commands ran on this repository, from Git Bash and from PowerShell. |
-| T4 | To do | |
+| T4 | Done | `phase-docs`: step 4's merged phases, CLAUDE.md's line, and "When another phase closes". `phase-start`: the stop on a missing or merged branch, and "A newer SPEC on `main`", which `handover` cites. |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
@@ -54,6 +54,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
 | P8-D15 | 2026-12-19 | `phase-close` also writes into the closing session-log entry what it asks about other phases: a contradiction that the comparison found, and what `phase-docs` needs agreed for a phase in progress. | The same loss as `FB-56`: a question that only the conversation holds goes with the session, and no later close looks at that pair of phases again. | — |
+| P8-D16 | 2026-12-19 | Two more places look out for a newer SPEC once a phase's pull request is open. `handover`, with the `pr` gate off, goes back to its step 3 if merging `main` before the merge brings one. `phase-docs` says, in the close's report, that a pull request already open shouldn't be merged before its session has taken the new version. | `WF-26` takes a newer SPEC before the pull request. One that arrives between the pull request and the merge would otherwise be merged with code that doesn't follow it, without a word. | — |
 
 ## Known issues
 

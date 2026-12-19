@@ -1,6 +1,6 @@
 ---
 name: phase-docs
-description: Write the SPEC.md and HANDOVER.md of a phase-kit project's phase from the implementation plan and the kit's templates, apply the review of a phase's SPEC.md, and change a SPEC.md during implementation. Use when asked to write, create or prepare a phase's documents or specification, when the user answers a phase SPEC's questions, and when something found while building a phase contradicts its SPEC.md.
+description: Write the SPEC.md and HANDOVER.md of a phase-kit project's phase from the implementation plan and the kit's templates, apply the review of a phase's SPEC.md, change a SPEC.md during implementation, and bring one up to date when another phase closes. Use when asked to write, create or prepare a phase's documents or specification, when the user answers a phase SPEC's questions, when something found while building a phase contradicts its SPEC.md, and when phase-close hands over a phase that its close affects.
 ---
 
 # Write a phase's documents
@@ -15,6 +15,10 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
 2. **Quote the requirements.** For every requirement ID the phase covers, copy its exact text from `docs/SPECIFICATION.md`, and note the specification's version. Quote the terms, rules and example the phase applies too. The words stay exact, but a link inside them gets the path that works from the phase's folder: `[§4.3](#43-rules)` becomes `[§4.3](../../SPECIFICATION.md#43-rules)`.
 3. **Read the code it builds on:** only the merged code this phase uses, the interfaces from its dependencies, and the shared files it will touch.
 4. **Take over what earlier phases left.** A session implementing this phase reads only this phase's documents, so whatever it needs from elsewhere goes into SPEC §2.2, naming its source:
+   - **First, the phases that are merged but not closed yet** (CONTRACT.md §4). Run `git fetch origin`, then read the handover on `main` of each phase that plan §5.1 says is `In progress`: `git show origin/main:docs/phases/PN-<name>/HANDOVER.md`. If its Status says anything but `Not started`, the phase is merged, and what it leaves for later phases may be incomplete:
+     - **With the `phase-spec` gate on:** name it, and offer to close it first, with `phase-close`. A release's last phase that isn't released yet is only named: `release` comes first. Wait for the answer before writing anything.
+     - **With the gate off:** name it in the report, and go on. Don't close it: another session may be doing it at this moment.
+     - **If it stays open:** take the rows that its "For later phases" has on `main`, like a `Done` phase's below, and say so in SPEC §2.2: "P4 is merged but not closed yet (<date>): its rows may be incomplete." That phase's close then brings this SPEC up to date.
    - **Pending wiring:** from plan §5.4, every `Open` row whose For is this phase, and every row with For `—` that falls inside this phase's scope. Say which this phase completes and which it leaves. Don't scan other handovers for wiring: §5.4 is the register.
    - **Wiring that the plan registered from the start,** with this phase as its From: every such `Open` row. This phase leaves it for another one, and step 6 puts it into the handover.
    - **Lessons:** read the "For later phases" section of every `Done` phase's HANDOVER.md, and take the rows whose For names this phase or `Any` (CONTRACT.md §9). Follow a row's Where only for what the row itself doesn't say. Don't search the other sections of earlier handovers: `phase-close` puts in this section everything a later phase needs.
@@ -54,10 +58,11 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
   - **Agreed without changes:** every question answered as its draft assumption, and nothing else to change. Move the questions from §9 to §9.1, their draft assumptions as decisions. The version stays, and the change log gets no row (CONTRACT.md §1).
   - **Otherwise:** make the changes, raise SPEC.md's version, add a change-log row, and move answered questions from §9 to §9.1.
 - **Once the user agrees,** set SPEC.md's status to `Ready vX.Y`, and plan §5.1's to `Ready`.
+- **A line of CLAUDE.md that an agreed answer contradicts:** correct it now, in the same commit as the SPEC (CONTRACT.md §6). The new line stays true for every other phase: "Every manual check counts on the emulator" becomes "Every manual check counts on the emulator, apart from P6's, on the user's phone", not "… on the phone". Quote the line in the report, before and after.
 - **Update HANDOVER.md too,** which is on `main` until the phase starts: the Status and Spec rows; the task table, if tasks changed; "Current state", "Next steps" and the prompt's point 4, which no longer say that the SPEC waits for its review; any link to a question that moved to §9.1; anything else there that the answers change, such as "Known issues" or "For later phases"; and a line in the session log.
 - **Check the documents,** whichever of the next two points follows: run `check_docs.py` as in step 8, and fix every error.
-- **Commit and push** to `main`: the SPEC, its handover and the plan's status in one commit, `PN spec vX.Y ready: <what the review decided>`, or `PN spec vX.Y: <what changed>` while the SPEC is still a draft. A change to the specification or the plan has its own commit already, from `doc-review`.
-- **If the user asked to start the phase** in the same answer, don't commit the SPEC, its handover and the plan here: carry on with `phase-start` in the same session. Its first commit on `main` holds them, with the plan's `In progress` instead of `Ready` (CONTRACT.md §7).
+- **Commit and push** to `main`: the SPEC, its handover, the plan's status and CLAUDE.md's corrected line, if there is one, in one commit, `PN spec vX.Y ready: <what the review decided>`, or `PN spec vX.Y: <what changed>` while the SPEC is still a draft. A change to the specification or the plan has its own commit already, from `doc-review`.
+- **If the user asked to start the phase** in the same answer, don't commit any of these here: carry on with `phase-start` in the same session. Its first commit on `main` holds them, with the plan's `In progress` instead of `Ready` (CONTRACT.md §7).
 
 ## SPEC change during implementation
 
@@ -77,3 +82,24 @@ When something found while building a phase contradicts its SPEC.md (a measureme
 5. **Check, commit and push to `main`:** `PN spec vX.Y: <what changed>`. If the push is refused because another session pushed first, follow CONTRACT.md §6.
 6. **Merge it into the phase branch:** `git switch phase/pN-<name> && git merge --no-edit main && git push`.
 7. **Update HANDOVER.md** on the branch: the SPEC version in its header, the tasks table, "Next steps", and "Known issues" if the change resolves one. Then "Decisions and deviations": the decision's row, a new one or the one it has, names the SPEC version that holds it ("SPEC v0.3, Q2"). Review: `To review` with the `deviation` gate off, `Agreed` when the user chose the change. The row stays: the pull request lists the decisions to review from there (CONTRACT.md §3). Commit it with the next task, or on its own.
+
+## When another phase closes
+
+`phase-close` calls this with the phase it closed, PM below, and one whose SPEC that close affects, PN. PN's SPEC was written before PM closed, so it may lack what PM learnt, or contradict it. Work on `main`, where `phase-close` works.
+
+1. **Read** the rows for PN or `Any` in PM's "For later phases", and the `Open` wiring for PN in plan §5.4. If PN depends on PM, read the interfaces it uses too, as they were merged.
+2. **Compare** each one with PN's SPEC.md:
+   - **The SPEC says it already,** or it doesn't touch PN: nothing to do.
+   - **It adds something** that contradicts nothing: a line in §2.2, with its source.
+   - **It contradicts the SPEC:** the design changes, everywhere it shows, as in step 4 of "SPEC change during implementation". Record it in §9.1 as the next question: "From PM's close: <what PM learnt, and what this SPEC said>", and what was decided. It takes no `PN-Dn`: the next one may be taken already in PN's handover, on its branch. A decision of §4.5 that changes keeps its ID.
+   - **A note in §2.2 that PM's rows may be incomplete** goes, now that they are complete. That alone needs no new version.
+3. **Nothing to change:** say so, and leave the version.
+4. **Otherwise, a new version,** with a change-log row that names PM's close. PN's status in plan §5.1 decides which gate applies (CONTRACT.md §5):
+   - **`Spec draft`:** it stays a draft, and the change is part of what the user reviews.
+   - **`Ready`, with the `phase-spec` gate on:** any change waits for the user. The SPEC becomes `Draft vX.Y` again, and the plan says `Spec draft`. The handover's Status and Spec rows, "Current state" and the prompt's point 4 say that the SPEC waits for its review. The user's "agreed", or "start PN", makes it `Ready` as "After the review" says.
+   - **`Ready`, with the gate off:** `Ready vX.Y`. The decision in §9.1 starts with `Assumed:`, and the handover's Spec row names the new version.
+   - **`In progress`, only lines added to §2.2:** they contradict nothing, so they go in without a stop, whatever the gate: `Ready vX.Y`.
+   - **`In progress`, a contradiction, with the `deviation` gate on:** don't change the design yet. Explain what PM learnt and the change you propose, and ask with `phase-close`'s questions. Once the user agrees, write the version.
+   - **`In progress`, a contradiction, with the gate off:** the smallest change that keeps every requirement, as `Ready vX.Y`. The decision in §9.1 starts with `Assumed:`. A change that would drop or weaken a requirement, or touch plan §3, stops for the user whatever the gate.
+5. **Check, commit and push** to `main`: run `check_docs.py` as in step 8 of "Steps", and fix every error. One commit for each phase: `PN spec vX.Y: <what changed>, from PM's close`.
+6. **A phase in progress:** leave its branch, its worktree and its handover alone, since another session may be working there. Its own session takes the new version from `main` (`phase-start`, "A newer SPEC on `main`"). Say in the report that the version waits there. If the phase's pull request is open already, say that it shouldn't be merged before that.
