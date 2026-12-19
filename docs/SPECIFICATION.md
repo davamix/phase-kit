@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | v0.13, agreed |
-| **Last updated** | 2026-12-15 |
+| **Status** | v0.14, agreed |
+| **Last updated** | 2026-12-19 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`) |
 
 This document describes *what* phase-kit is and does: its current state, its parts and their purpose, and the line between what belongs in the kit and what belongs in a stack kit, a project or one machine. Once it is agreed, it is the base for how the kit changes from one release to the next ([§4.6](#46-lifecycle-of-a-kit-change)).
@@ -17,7 +17,7 @@ How to read it:
   - **Requested**: asked for by Daniel, in a conversation or in a review.
   - **Agreed**: a proposal accepted, in review or by building and testing it.
   - **Proposed**: a suggestion waiting for review.
-- The **In** column says which release delivers it: `0.1.0`, `0.1.0, untried` when no project has used it yet, `0.1.0, partly` when [§4.7](#47-known-shortfalls-of-010) lists a shortfall, or `—` when no release has it yet.
+- The **In** column says which release delivers it: `0.1.0`, `0.1.0, untried` when no project has used it yet, `0.1.0, partly` or `0.2.0, partly` when [§4.8](#48-known-shortfalls-of-020) lists a shortfall, or `—` when no release has it yet.
 - Unresolved points are listed in [§8](#8-open-questions), each with the assumption this version makes for now.
 - The kit's own terms are defined in [§4.1](#41-glossary).
 
@@ -67,12 +67,24 @@ The kit is the process, not the technology: it knows nothing about a language, a
 - **The kit's repository on its own contract** (`KD-1` to `KD-3`), with tests for its scripts on Windows and Linux (`NF-4`) and LF line endings (`NF-8`).
 - **Contract version 2,** for one new required section, "For later phases", in each handover (Q7, `WF-16`). A project on contract 1 moves to it as `CT-9` says.
 
+### Planned for 0.3.0
+
+- **What P6 found by running the whole lifecycle,** triaged in the [feedback register](FEEDBACK.md) as `FB-40` to `FB-98`. Most are steps that nobody had defined:
+  - **Starting a project and reviewing its documents:** `WF-18` to `WF-23`, `DO-12`, `DO-13`.
+  - **Phase SPECs, and what they measure:** `WF-24`, `WF-25`, `DO-14`.
+  - **Building and closing a phase:** `WF-26` to `WF-29`, `DO-15`, `DO-16`, `LS-7`, `LS-8`.
+  - **Review gates:** `GT-6`, `GT-7`.
+  - **Releases, and changes after one:** `RL-7` to `RL-14`.
+  - **The contract, the checker and the bug runner:** `CT-10`, `CT-11`, `TE-14`.
+- **0.2.0's shortfalls,** against requirements it already has ([§4.8](#48-known-shortfalls-of-020)).
+- **The contract stays at version 2:** no section, column or ID that existing projects would have to add.
+
 ### Out of scope
 
 Until a release plans it here:
 
 - Anything that names a stack in the core: it goes to a stack kit, the project or the user level (`EX-1`).
-- Code hosts other than GitHub, and coding agents other than Claude Code.
+- Code hosts other than GitHub, projects with no repository there (`WF-19`), and coding agents other than Claude Code.
 - Migrating the projects built before the kit (workout-timer, pills-reminder): they keep their own skills.
 - Writing a stack kit before a project on that stack needs it (`EX-7`).
 
@@ -233,6 +245,27 @@ Nine more came from P6, which ran the whole lifecycle on two invented projects b
 
 Release 0.2.0 settles every item listed here.
 
+### 4.8 Known shortfalls of 0.2.0
+
+From P6, which ran the whole lifecycle on invented projects before the release. The [feedback register](FEEDBACK.md) triages each item, as `FB-40` to `FB-98`. Most become new requirements, listed in [§2](#2-scope). These fall short of a requirement 0.2.0 already has, and 0.3.0 settles them:
+
+| Requirement | Shortfall | Item |
+|---|---|---|
+| `CT-6` | `--list-assumed` cuts each item at 200 characters. | `FB-74` |
+| `CT-7` | `release` doesn't run `check_docs.py` on what it records. | `FB-98` |
+| `DO-2` | A link in quoted text breaks in the phase's folder. | `FB-49` |
+| `WF-4` | After a SPEC's review, its handover still says that the SPEC waits for it. | `FB-50` |
+| `WF-5` | `phase-start` gives no commit message for the handover's status. | `FB-89` |
+| `WF-7` | A closed phase's "How to verify" can still name its branch, and the plan's last phase has no case. | `FB-54`, `FB-61` |
+| `WF-9` | The plan and the specification link to `main`, even in a pull request that changes them. | `FB-80` |
+| `WF-10` | A check made another way than the SPEC says, and accepted, has no place. | `FB-53` |
+| `WF-12` | An assumption is marked answered before it is measured, and nothing says whether the change log mentions the assumptions of a SPEC taken as ready. | `FB-47`, `FB-87` |
+| `WF-16` | Two steps of `phase-close` add rows to "For later phases", and it isn't clear which owns them. | `FB-90` |
+| `RL-1` | The acceptance record has no result for a check still to come, and no place for a discarded requirement. | `FB-58` |
+| `RL-2` | `release` doesn't say that its steps before the tag may run before the go-ahead. | `FB-66` |
+| `LS-6` | `phase-close` offers to file issues even when CLAUDE.md's line says to file none. | `FB-77` |
+| `EX-1` | The plan template's and `plan-draft`'s examples of shared files are an app's. | `FB-45` |
+
 ## 5. Functional requirements
 
 Requirements are grouped by area. Each area has its own ID prefix:
@@ -259,17 +292,19 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | CT-3 | A project records the contract version it follows in CLAUDE.md and in the plan's header. A skill stops when it differs from the installed kit's. | Agreed | 0.1.0 |
 | CT-4 | The required headings, header rows and table columns are written once, as blocks in CONTRACT.md, and the checker reads them from there. | Agreed | 0.1.0 |
 | CT-5 | `check_docs.py` checks a project's structure, IDs, phase folders and statuses, dependencies, requirement coverage, pending-wiring register, contract version, review gates and CLAUDE.md budget. It exits 1 on an error. | Agreed | 0.1.0 |
-| CT-6 | `check_docs.py --templates` checks the kit's own templates against the contract, and `--list-assumed` lists what was taken without review. | Agreed | 0.1.0 |
-| CT-7 | Every skill that changes a document runs `check_docs.py` and fixes every error before committing. | Agreed | 0.1.0 |
+| CT-6 | `check_docs.py --templates` checks the kit's own templates against the contract, and `--list-assumed` lists what was taken without review, each item whole. | Agreed | 0.1.0, partly |
+| CT-7 | Every skill that changes a document runs `check_docs.py` and fixes every error before committing. | Agreed | 0.1.0, partly |
 | CT-8 | `check_docs.py` warns about a question still open in the SPEC of a `Done` phase. | Agreed | 0.2.0 |
 | CT-9 | When a project follows an older contract than the installed kit's, the skills stop and offer to move it to the current one, and do so only with the user's go-ahead. CONTRACT.md lists what each contract version changed and how a project moves to it. For contract 2, each HANDOVER.md gets its "For later phases" section, filled for `Done` phases from what their documents leave for later. | Agreed | 0.2.0 |
+| CT-10 | `check_docs.py` reports an error for each line that starts with a merge's conflict marker, `<<<<<<<` or `>>>>>>>`. | Agreed | — |
+| CT-11 | A project's move to any newer contract runs CLAUDE.md's Checks before its pull request opens, and is merged only once the newer kit is installed where the project is worked on. Its stop before the commit shows the user what the move writes, so it holds even when a go-ahead given before included the commit. | Agreed | — |
 
 ### 5.2 Documents and templates
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
 | DO-1 | A project has one living specification and one living plan for every release, and one folder per phase with its SPEC.md and HANDOVER.md. | Requested | 0.1.0 |
-| DO-2 | A phase's SPEC.md quotes the requirement text, plan decisions and earlier phases' lessons it needs, so a session reads only CLAUDE.md and that phase's two documents. | Requested | 0.2.0 |
+| DO-2 | A phase's SPEC.md quotes the requirement text, plan decisions and earlier phases' lessons it needs, so a session reads only CLAUDE.md and that phase's two documents. A link in quoted text leads to the right place from the phase's folder. | Requested | 0.2.0, partly |
 | DO-3 | Each HANDOVER.md starts with a prompt that starts or continues its phase in a new session. | Requested | 0.1.0 |
 | DO-4 | The templates live in the kit, and projects don't copy them. | Agreed | 0.2.0 |
 | DO-5 | The specification comes before the plan, and the plan before a phase SPEC. A change is made in the highest document it touches, then flows down. | Requested | 0.1.0 |
@@ -279,6 +314,11 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | DO-9 | The handover's prompt describes each gate it mentions as a condition ("if the `deviation` gate is on"), never as if it were on. | Agreed | 0.2.0 |
 | DO-10 | `project-init` writes a `.gitattributes` that keeps line endings stable without choosing them for a stack: `* text=auto` and `*.sh text eol=lf`. P1, or a stack kit, adds the stack's rules. | Agreed | 0.2.0 |
 | DO-11 | The status line of a project's CLAUDE.md says which releases are out, and names the one being built when `project-init` or `release` knows it. It points to plan §5.1 for the phases' status, and for a next release planned later. It gives no document's status or version, so only `project-init` and `release` write it. | Agreed | 0.2.0 |
+| DO-12 | A requirement's Source says who decided what it says, its numbers included. A number that Claude adds to a quality the user asked for in words makes the requirement `Proposed` until the user reviews it. An answer that leaves a choice to Claude's recommendation gives `Agreed`. | Agreed | — |
+| DO-13 | The templates fit a project of any kind. The specification template says to rename the first column of §6's table in a project without screens, such as to Command or File. The shared files that the plan template and `plan-draft` give as examples are ones any project can have. | Agreed | — |
+| DO-14 | A measured result in a phase SPEC says how it was observed: the command or the steps, the environment and the date. | Agreed | — |
+| DO-15 | The commands in a project's CLAUDE.md run from the repository's root, unless their row names another folder. The template says so. | Agreed | — |
+| DO-16 | A date in a project's documents is the user's local date, a merge's and a release's included, though GitHub gives those in UTC. | Agreed | — |
 
 ### 5.3 Workflow skills
 
@@ -287,20 +327,32 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | WF-1 | `project-init` turns a brief into specification v0.1, CLAUDE.md and a README. It asks, in one round, only what the brief leaves open, and whether to keep a kit feedback file (`LS-6`). It lists the remaining open points as questions with draft assumptions. | Agreed | 0.2.0 |
 | WF-2 | `doc-review` applies a review round to the specification or the plan: answers, accepted, changed and discarded proposals, new requirements, a new version and change-log row, committed to `main`. | Requested | 0.1.0 |
 | WF-3 | `plan-draft` writes the plan from the agreed specification, and adds a later release's phases to it. | Agreed | 0.1.0 |
-| WF-4 | `phase-docs` writes a phase's SPEC.md and HANDOVER.md, applies their review, and changes a SPEC during implementation. | Requested | 0.2.0 |
-| WF-5 | `phase-start` loads one phase, checks its dependencies and sets up its branch or worktree. | Requested | 0.1.0 |
+| WF-4 | `phase-docs` writes a phase's SPEC.md and HANDOVER.md, applies their review, and changes a SPEC during implementation. | Requested | 0.2.0, partly |
+| WF-5 | `phase-start` loads one phase, checks its dependencies and sets up its branch or worktree. | Requested | 0.1.0, partly |
 | WF-6 | `handover` ends a session: the checks from CLAUDE.md, the handover, commit and push. When the done criteria pass, it opens the pull request and waits for CI on its commit. | Requested | 0.2.0 |
-| WF-7 | `phase-close` closes a merged phase on `main`, updates the pending-wiring register, and reviews what the phase taught. | Requested | 0.2.0 |
+| WF-7 | `phase-close` closes a merged phase on `main`, updates the pending-wiring register, and reviews what the phase taught. When every phase in the plan is `Done`, it says so, and that the next release starts with `doc-review`. | Requested | 0.2.0, partly |
 | WF-8 | Phases can run in parallel: package ownership, fakes, pending wiring and worktrees keep them apart, and status changes go straight to `main`. | Agreed | 0.1.0 |
-| WF-9 | Links in a pull request's description are full addresses on the code host, never relative paths. | Agreed | 0.2.0 |
-| WF-10 | Each manual check in a phase SPEC says who makes it, Claude or the user, and when: before the pull request, or during its review. `handover` asks for the user's checks that come before the pull request, and waits for them (Q6). | Agreed | 0.2.0 |
+| WF-9 | Links in a pull request's description are full addresses on the code host, never relative paths. A file that the pull request changes links to its branch, and any other to `main`. | Agreed | 0.2.0, partly |
+| WF-10 | Each manual check in a phase SPEC says who makes it, Claude or the user, and when: before the pull request, or during its review. `handover` asks for the user's checks that come before the pull request, and waits for them (Q6). A check made another way than the SPEC says, and accepted by the user, is recorded with how it was made and that they accepted it. | Agreed | 0.2.0, partly |
 | WF-11 | `phase-close` moves every answered question of the phase's SPEC to its answered table, without a new version. | Agreed | 0.2.0 |
-| WF-12 | A phase SPEC agreed without changes keeps its version: its status changes to `Ready`, and its questions answered as their draft assumptions move to its answered table. Any other change raises the version. | Agreed | 0.2.0 |
+| WF-12 | A phase SPEC agreed without changes keeps its version: its status changes to `Ready`, and its questions answered as their draft assumptions move to its answered table, apart from those that a measurement will answer (`WF-24`). Any other change raises the version. A SPEC taken as `Ready` with its assumptions, the `phase-spec` gate off, gets no change-log row either: its `Assumed:` marks show them. | Agreed | 0.2.0, partly |
 | WF-13 | The brief template shows what its "Repository" section means with an example. `project-init` asks once whether the repository is public, and never takes the kit's own repository as the project's. | Agreed | 0.2.0 |
 | WF-14 | When the user agrees a phase SPEC and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit. | Agreed | 0.2.0 |
 | WF-15 | CI runs once for a phase's pull request: `handover` commits before opening it, and `phase-close` records the pull request's link on `main`. | Agreed | 0.2.0 |
-| WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). | Requested | 0.2.0 |
+| WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). | Requested | 0.2.0, partly |
 | WF-17 | `handover` uses the phase's pull request when one is already open, such as a draft opened early so that CI runs while the phase is built. It updates the pull request's title and description and marks it ready for review, instead of opening another. The contract says a phase may open its pull request that way. | Agreed | 0.2.0 |
+| WF-18 | When `project-init` can't ask its round of questions, it takes the defaults: every review gate on, kit feedback on, and a local repository, treated as public. The other open points become questions in specification §8. Its report says what it took. | Agreed | — |
+| WF-19 | When a project has no repository on GitHub yet, `project-init` says that it needs one before P1 starts. `phase-start` stops when the repository has no GitHub remote, and says what to do. | Agreed | — |
+| WF-20 | When the user confirms a draft assumption that holds a behaviour no requirement has, `doc-review` adds that requirement, as `Agreed`, and its report says so. | Agreed | — |
+| WF-21 | When an answer moves a limit that the worked example shows, `doc-review` may change the example's data, which is invented, and works its numbers out again. | Agreed | — |
+| WF-22 | `doc-review` searches the plan for every ID that an answer touches, as it does the specification. It also corrects the rows of the handovers' "For later phases" that the review makes out of date. | Agreed | — |
+| WF-23 | When the specification fixes the phases, `plan-draft` keeps them, and asks a question (`PQ-n`) about each one that breaks a rule for phases, such as their size. | Agreed | — |
+| WF-24 | A phase SPEC's question that a measurement will answer names the task that measures it. It stays open until then, even once its draft assumption is agreed or taken, so the answered table holds what was measured. | Agreed | — |
+| WF-25 | What can be measured in minutes can be measured while the phase SPEC is written, instead of in the phase's first tasks. | Agreed | — |
+| WF-26 | When a phase closes, `phase-close` finds each phase that isn't `Done`, has its documents written, and either depends on the closed phase or is named by a row of its "For later phases", `Any` included. `phase-docs` then brings that phase's SPEC up to date, and follows the `phase-spec` gate. | Agreed | — |
+| WF-27 | `phase-close` checks CLAUDE.md's Code structure against what the phase built, and corrects it on `main`, so it stays right when phases are built in parallel. | Agreed | — |
+| WF-28 | Each task's commit also updates the handover: the task's row and "Next steps". A session cut short then leaves it up to date. | Agreed | — |
+| WF-29 | A handover decision that moves into SPEC §4.5 keeps its row in the handover, from which the pull request lists the decisions to review. The row names the SPEC version that holds the decision, and is written once that version exists. | Agreed | — |
 
 ### 5.4 Review gates
 
@@ -311,6 +363,8 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | GT-3 | Some stops hold whatever the gates: a release, anything that can't be undone, dropping a requirement, a security or privacy change, spending money, filing kit feedback. | Agreed | 0.1.0 |
 | GT-4 | `doc-review` lists everything assumed, and applies the user's review of it like any round. | Agreed | 0.1.0 |
 | GT-5 | The README and the contract describe every stop a gate makes. `phase-spec` also stops before the next phase's documents are written. | Agreed | 0.2.0 |
+| GT-6 | When the user merges a phase's pull request, the decisions it lists as `To review` become `Agreed`: `phase-close` sets them, and names them in its report. When Claude merges it, the `pr` gate off, they stay `To review`. A decision whose Review is `—` keeps it after any review. | Agreed | — |
+| GT-7 | An assumption that the user leaves for a later release's planning stays `Assumed`, with a line in specification §10 that names it. | Agreed | — |
 
 ### 5.5 Test evidence
 
@@ -329,17 +383,26 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | TE-11 | Each write of a bug's file, the bug and the restore, lands in a later whole second than the file's previous write, the runner waiting if needed. So a cache that checks a file's modification time, such as Python's `__pycache__`, never serves the bug's code once the file is restored. The file's original modification time isn't put back: tools that rebuild only what is newer than its output, such as `make`, would then keep the bug's build. | Agreed | 0.2.0 |
 | TE-12 | The runner reads a console line as a failing test only when the line names one: a summary line such as `FAILED (failures=1)` never does. Its common console formats (`TE-2`) include Python's `unittest`, whose `FAIL:` and `ERROR:` lines name each failing test. A test module that didn't load counts as a file, as `TE-7` says. | Agreed | 0.2.0 |
 | TE-13 | A blank line at the end of a bugs file's `old` or `new` block isn't part of its text: a block's text ends at its last line that isn't blank. Blank lines inside a block are kept. | Agreed | 0.2.0 |
+| TE-14 | The runner also writes its results to a file in its output folder, beside the logs, so a long run's aren't lost when the console cuts them off. | Agreed | — |
 
 ### 5.6 Releases
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
-| RL-1 | A release's last phase records how each requirement the release adds or changes was checked, in its ACCEPTANCE.md. | Requested | 0.1.0 |
-| RL-2 | `release` builds and checks the artifact as CLAUDE.md's Release section says, takes its hashes, shows the notes before publishing, tags and publishes only with the user's go-ahead, then checks what was published. | Agreed | 0.2.0 |
+| RL-1 | A release's last phase records how each requirement the release adds or changes was checked, in its ACCEPTANCE.md. A check still to come is recorded as such (`Waits for A8`), and a requirement discarded before the release is named under the table. | Requested | 0.1.0, partly |
+| RL-2 | `release` builds and checks the artifact as CLAUDE.md's Release section says, takes its hashes, shows the notes before publishing, tags and publishes only with the user's go-ahead, then checks what was published. | Agreed | 0.2.0, partly |
 | RL-3 | A later release reuses the living documents: ideas from the backlog become requirements, then phases numbered on from the last one. | Agreed | 0.1.0, untried |
 | RL-4 | A release's last phase ends in this order: pull request, merge, `release`, then `phase-close`. Its SPEC's done criteria come in two groups, before and after the merge, and `phase-close` checks that the release is published before marking the phase `Done`. | Agreed | 0.2.0 |
 | RL-5 | `phase-docs` names the acceptance record's template in the SPEC of a release's last phase. | Agreed | 0.2.0 |
 | RL-6 | When the user asks for a change to the repository on seeing the release notes, it goes through a pull request, and `release` starts again from its first step on the new commit. The user's agreement to the notes still counts if the notes and the artifact's hash are unchanged. | Agreed | 0.2.0 |
+| RL-7 | After publishing, `release` checks that the tag on GitHub is on the commit it built, and that the published notes are the agreed ones. | Agreed | — |
+| RL-8 | When a session ends between the release notes and the user's go-ahead, the next one starts `release` from its first step, and shows the notes again. | Agreed | — |
+| RL-9 | A project's first release, with no earlier one to install it over, is tried as a clean install, its first run included. | Agreed | — |
+| RL-10 | Before the go-ahead, `release` shows the user, with the notes, every item taken without review, as `--list-assumed` gives them. | Agreed | — |
+| RL-11 | `release` compares the version asked for with what the notes say is new: a minor version for new features, a patch for fixes only. It says when they don't fit, and the user decides. | Agreed | — |
+| RL-12 | `release` adds the release to the specification's Releases row after the earlier entries, separated by a comma, and leaves those as they are. In the last phase's handover, the next step becomes `phase-close`. | Agreed | — |
+| RL-13 | The release notes link the acceptance record at the release's tag, and on `main` too, where the results of the checks made after publishing are. | Agreed | — |
+| RL-14 | After a release, a change to one of its requirements for a release not planned yet waits in specification §10, as an idea that names the requirement. The requirement is rewritten when that release is planned. The SPECs of `Done` phases keep their versions. | Agreed | — |
 
 ### 5.7 Lessons and context
 
@@ -350,13 +413,15 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | LS-3 | Plan §5.4 is the one register of pending wiring: `phase-close` keeps it, and `phase-docs` reads it instead of every handover. | Requested | 0.1.0 |
 | LS-4 | Kit feedback is filed as an issue on the kit's repository only with the user's go-ahead. | Agreed | 0.2.0 |
 | LS-5 | A project can keep a kit feedback file, `docs/PHASE_KIT_FEEDBACK.md`. Any skill adds an item to it as soon as it finds the kit wrong, unclear or missing something, with the next `KF-n`: what happened, the cause and a suggested change. `phase-close` reviews the file, and offers to file its new items as issues. | Requested | 0.2.0 |
-| LS-6 | The kit feedback file is optional, and on by default. `project-init` asks whether to keep it, and CLAUDE.md's Process section records the answer, `Kit feedback: on` or `off`. The user can change it at any time. With it off, no skill writes the file or proposes kit feedback. In a project whose CLAUDE.md doesn't say, such as one started with 0.1.0, the first skill that would add an item asks, and records the answer; until then, nothing is written. | Requested | 0.2.0 |
+| LS-6 | The kit feedback file is optional, and on by default. `project-init` asks whether to keep it, and CLAUDE.md's Process section records the answer, `Kit feedback: on` or `off`. The user can change it at any time. With it off, no skill writes the file or proposes kit feedback. Words after `on` count too: with "on, no issues", or the like, `phase-close` reviews the file and offers to file nothing. In a project whose CLAUDE.md doesn't say, such as one started with 0.1.0, the first skill that would add an item asks, and records the answer; until then, nothing is written. | Requested | 0.2.0, partly |
+| LS-7 | A wiring item that the plan registered from the start, with a phase as its source, is listed in that phase's handover with its `W-n`, and `phase-close` doesn't register it again. | Agreed | — |
+| LS-8 | `phase-close` writes what its skills review proposes in the closing session-log entry before it asks, so a later session can make the changes. | Agreed | — |
 
 ### 5.8 Layers and stack kits
 
 | ID | Requirement | Source | In |
 |---|---|---|---|
-| EX-1 | The core kit names no language, framework, build tool, test runner or device. Anything that does belongs to a stack kit, a project or the user level, as [§4.3](#43-rules) decides. | Requested | 0.1.0 |
+| EX-1 | The core kit names no language, framework, build tool, test runner or device. Anything that does belongs to a stack kit, a project or the user level, as [§4.3](#43-rules) decides. | Requested | 0.1.0, partly |
 | EX-2 | The core reaches stack- and project-specific work only through CLAUDE.md's Commands, Checks, Phase rules, Release and Environment sections, and through skills it doesn't name. | Agreed | 0.1.0 |
 | EX-3 | A stack kit is a separate plugin in this marketplace, in `plugins/<stack>-kit/`, named `<stack>-kit`. It depends on `phase-kit` with a version range, and says which contract version it supports. | Agreed | — |
 | EX-4 | A stack kit only adds: skills, and the content of the seams in `EX-2`. It never changes the contract, replaces a core skill or adds a required section. | Agreed | — |
@@ -451,15 +516,17 @@ Each question lists the assumption this version uses until it is answered.
 
 The backlog: ideas no release plans yet.
 
-- End-to-end runs with one subagent per phase, in parallel worktrees, each started from its handover's prompt.
+- End-to-end runs with one subagent per phase, in parallel worktrees, each started from its handover's prompt. With the gates off, nothing writes the documents of every phase that can start at the same time yet (`FB-62`).
 - A lighter path for small projects (`KF-18`): fewer documents, or a shorter phase SPEC.
 - A skill that moves a project built before the kit onto the contract.
 - Code hosts other than GitHub.
+- A project that stays local, with no repository on GitHub, from its brief to its release (`FB-82`): most skills need pull requests and `gh`.
 
 ## 11. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.14 | 2026-12-19 | For 0.3.0, from the triage of `FB-40` to `FB-98`, agreed: 51 of the 57 open items accepted, 1 deferred to §10 (`FB-62`) and 5 rejected (`FB-51`, `FB-75`, `FB-78`, `FB-79`, `FB-92`). Added `CT-10`, `CT-11`, `DO-12` to `DO-16`, `WF-18` to `WF-29`, `GT-6`, `GT-7`, `TE-14`, `RL-7` to `RL-14`, `LS-7` and `LS-8`. Changed `CT-6`, `DO-2`, `WF-7`, `WF-9`, `WF-10`, `WF-12`, `RL-1` and `LS-6`. §2 lists what 0.3.0 holds, and the new §4.8 the 14 requirements that 0.2.0 meets only partly. A project that stays local joins §10 (`FB-82`). |
 | 0.13 | 2026-12-15 | From P6's tries, with Daniel's go-ahead: `FB-83` accepted for 0.2.0, against `CT-9`, with no new requirement. §2 and §4.7 name it. |
 | 0.12 | 2026-12-15 | Release 0.2.0's specification (P6, `W-2`): §2's "Planned for 0.2.0" becomes "In 0.2.0", with `FB-31` to `FB-39` from P6's runs, which §4.7 adds; §3 says the scripts' tests run in CI on Linux and Windows; §4.2 lists 0.2.0's parts, with no line counts; §6 gives `wait_ci.py` and `--by-exit-code`, and all that `project-init` writes. The In column gives `0.2.0` to what 0.2.0 adds and to what 0.1.0 delivered partly, and `0.1.0` to `WF-8` and `GT-4`, which P6 tried (P6-D7). The glossary's Assumed covers decisions too (`FB-32`). |
 | 0.11 | 2026-12-12 | From the P6 spec review (P6 Q3): `DO-11` says how CLAUDE.md's status line treats a release planned after `release` last wrote it. The line points to plan §5.1 for it, so it stays true and no other skill has to write it. |
