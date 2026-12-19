@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.12, agreed |
+| **Status** | v0.13, agreed |
 | **Last updated** | 2026-12-19 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.14 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.15 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -259,13 +259,14 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 #### P7 — Writing and building a phase
 
 - **Goal:** a phase's documents say what was measured and how, and stay up to date while the phase is built, even when a session is cut short.
-- **Covers:** `DO-2`, `DO-14`, `WF-4`, `WF-5`, `WF-9`, `WF-10`, `WF-12`, `WF-24`, `WF-25`, `WF-28`, `WF-29`, `LS-7`, and `phase-start`'s part of `WF-19`. Settles `FB-47` to `FB-50`, `FB-53`, `FB-55`, `FB-57`, `FB-63`, `FB-80` and `FB-87` to `FB-89`.
+- **Covers:** `DO-2`, `DO-14`, `WF-4`, `WF-5`, `WF-9`, `WF-10`, `WF-12`, `WF-24`, `WF-25`, `WF-28`, `WF-29`, `LS-7`, `DS-4`, and `phase-start`'s part of `WF-19`. Settles `FB-47` to `FB-50`, `FB-53`, `FB-55`, `FB-57`, `FB-63`, `FB-80` and `FB-87` to `FB-89`.
 - **Scope:**
   - CONTRACT.md: a SPEC agreed without changes (§1), a decision that moves into a SPEC (§3), links in a pull request (§6), measuring, each task's commit and a check made another way (§7), wiring registered from the start (§8).
   - The phase SPEC and HANDOVER templates.
   - `phase-docs`: questions that a measurement answers, and measuring while the SPEC is written; links in quoted text; the handover updated with the SPEC's review; a decision that keeps its row.
   - `phase-start`: the stop without a GitHub remote; the handover's commit message; each task's commit updates the handover.
   - `handover`: the links, a check made another way, and the rows of decisions that moved.
+  - The README's "Install": what the kit needs, and the repository on GitHub that each project needs.
 - **Done when:** each changed skill is tried in a new session on a scratch project, with a measurement that contradicts its draft assumption and a SPEC changed during implementation; the checks pass.
 
 #### P8 — Closing a phase
@@ -334,7 +335,7 @@ Every requirement in the specification is assigned to a phase, to release 0.1.0,
 | `WF-1`, `WF-13`, `DO-7`, `DO-8`, `DO-10`, `DS-1`, `DS-3`, `LS-4`–`LS-6`, `EX-8` | P5; `LS-6` also P8 (`FB-77`) |
 | `DO-11` | P6 |
 | `KD-2`, `KD-3`, `DS-2`, `WF-8`, `GT-4` | P6: the release and the register; `WF-8` and `GT-4` in the lifecycle run with the gates off |
-| `DO-14`, `WF-24`, `WF-25`, `WF-28`, `WF-29`, `LS-7` | P7 |
+| `DO-14`, `WF-24`, `WF-25`, `WF-28`, `WF-29`, `LS-7`, `DS-4` | P7 |
 | `WF-19` | P7 (`phase-start`), P9 (`project-init`) |
 | `WF-26`, `WF-27`, `GT-6`, `LS-8`, `CT-11` | P8 |
 | `DO-16` | P8 (the rule, and a merge's date), P10 (a release's date) |
@@ -392,6 +393,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.13 | 2026-12-19 | From the P7 spec review, based on specification v0.15: P7 also covers `DS-4`, what the README says the kit needs. |
 | 0.12 | 2026-12-19 | Review of 0.3.0's phases: PQ-4 to PQ-6 answered as drafted. What a close does about phases that run in parallel is settled in P8's SPEC, which compares `WF-26` as written with Daniel's proposal, to hold back their closes. So P8 builds all of `WF-26`, P7 none of it; D-11 is its starting point, and `W-3` is dropped. The plan is agreed. |
 | 0.11 | 2026-12-19 | For 0.3.0, based on specification v0.14: five phases, P7 to P11, which settle the items accepted of `FB-40` to `FB-98`; D-10 and D-11; `W-3`; the coverage of the 32 new requirements, and of the 14 that 0.2.0 meets only partly; `RL-3` tried in P11. New questions PQ-4 to PQ-6. |
 | 0.10 | 2026-12-12 | From the P6 spec review (P6 Q3 to Q5), based on specification v0.11: P2 and P3 never ran in parallel, so P6 tries `WF-8`, in the lifecycle run with the gates off (§5.2, §5.3, PQ-3). exam-practice-simulator's pull request is merged after the release. §2.1 lists the kit feedback file's template. |
