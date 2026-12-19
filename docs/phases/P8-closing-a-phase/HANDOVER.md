@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 to T5 done, T6 is next |
+| **Status** | In progress: T1 to T6 done, T7 is next |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p8-closing-a-phase` |
 | **Last session** | 2026-12-19 |
@@ -25,12 +25,12 @@ Start or continue phase P8 (Closing a phase) of phase-kit.
 
 ## Current state
 
-The branch and its draft pull request are open (P8-D13). CONTRACT.md, the HANDOVER template, the README and the four skills say what a close does (T1 to T4). The tries on local copies pass (T5). SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
+The branch and its draft pull request are open (P8-D13). CONTRACT.md, the HANDOVER template, the README and the four skills say what a close does (T1 to T4). The tries on local copies and those of the documents pass (T5, T6). SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
 
 ## Next steps
 
-1. T6: the documents' tries, in the try repository: P6's documents with P4 left open, then the review of its SPEC with the answer about the user's phone.
-2. T7: P7 set up in the try repository, then SPEC §4.3.5's five steps. Step 5's two local copies don't depend on the others.
+1. T7: P7 set up in the try repository, then SPEC §4.3.5's five steps. Step 5's second try, `handover` with every task done, has passed; its first, a SPEC that changes after T1's commit, is being run again (session log).
+2. T8: `try-kit`'s text, the feedback register, and the handover.
 
 ## Tasks
 
@@ -43,7 +43,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T3 | Done | `phase-close`, in nine steps. Its `gh` and `git` commands ran on this repository, from Git Bash and from PowerShell. |
 | T4 | Done | `phase-docs`: step 4's merged phases, CLAUDE.md's line, and "When another phase closes". `phase-start`: the stop on a missing or merged branch, and "A newer SPEC on `main`", which `handover` cites. |
 | T5 | Done | The three local tries pass (session log). Two small gaps in `phase-close` fixed: what "Next steps" says when every phase is `Done`, and the commit message of step 7. |
-| T6 | To do | |
+| T6 | Done | Both documents' tries pass, in the try repository (session log). The note in SPEC §2.2 now starts with today's date: the one in the try gave the merge's. |
 | T7 | To do | |
 | T8 | To do | |
 
@@ -91,6 +91,12 @@ Newest first.
   - **`phase-close` on Shelf Life's P2** (gates on, at `6e19734`): passes. P2-D13, listed in the pull request, became `Agreed`; P2-D10 and P2-D11, listed too, kept `—` (`GT-6`). The date is local. "How to verify" is for `main` (`WF-7`). CLAUDE.md's Code structure got the one file it didn't name, `tools/__init__.py` (`WF-27`). The three proposals were committed in the log before the report asked (`LS-8`). It added two kit feedback items and offered none to file, as the line says `on, no issues` (`LS-6`). It said that every phase is `Done`, and that the next release starts with `doc-review` (`WF-7`).
   - **`phase-start` on Plant Water's P4,** in progress with no branch and no pull request: passes. It stopped with the gates off, said what it found, and asked (`WF-30`). It changed nothing.
   - **A move from contract 1 to 2,** whose prompt included the commit, the push and the pull request in the go-ahead: passes. The project's Checks ran, then it stopped before the commit, and showed their results and the rows (`CT-11`).
+- **T6's tries,** in `davamix/phase-kit-try`:
+  - **`phase-docs` on P6,** `phase-spec` on: passes. It stopped before writing anything, named P4 as merged and not closed, and offered to close it first. Told to go on, it wrote P6's documents, with "P4 is merged but not closed yet (2026-12-15): its rows may be incomplete" in SPEC §2.2 (`WF-16`).
+  - **The review of P6's SPEC:** passes. The user's answer put P6's checks of the app on their phone. CLAUDE.md's line now ends "apart from P6's, on the user's phone, a Pixel 7a with Android 16", in the SPEC's commit (`WF-31`), and P6 is `Ready`. The specification and the plan changed first, each in its own commit.
+- **T7's step 5,** on two local copies of the try repository, side by side with the others:
+  - **`handover` with every task done by SPEC v0.1,** and v0.2 on `main`: passes. It found v0.2, merged `main`, made the change as a task of its own, T3, ran the checks again, and only then called the phase complete. v0.2's `Assumed:` change got its row, P7-D4, `To review` (`WF-26`).
+  - **A SPEC that changes after T1's commit:** it looked after T1's commit, and took `main`'s version before T2. But the session had already changed the same point itself: P7's SPEC said commas, and the session read on this PC that its list separator is a semicolon. P7's SPEC now says why the user agreed commas, and the try runs again on a fresh copy.
 - **What the close's session found in the kit:** "Next steps" had no wording for a plan whose phases are all `Done` (fixed). A "For later phases" row addressed to one phase is never read again once that phase is `Done`, though it can still hold: for the feedback register.
 - **The sample project's P2** says `In progress` in its handover on `main`, with no merge, so by CONTRACT.md §4's rule it reads as merged, not closed. Only a sample built by hand does.
 
