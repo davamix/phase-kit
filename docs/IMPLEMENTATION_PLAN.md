@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.15, agreed |
+| **Status** | v0.16, agreed |
 | **Last updated** | 2026-12-19 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.17 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.18 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -62,7 +62,7 @@ How to read it:
 | D-8 | The tests live in `tests/` at the repository's root, outside the plugin, so installs don't carry them. They build every project they need in temporary folders, from the kit's templates, with invented data. | `NF-4`, `NF-5`. |
 | D-9 | CI runs on pull requests and on pushes to `main`: the template check, this repository's check, the tests and the search for positional parameters. `claude plugin validate` stays a local check. | `NF-4`, `NF-1`, contract §6. The validation needs the Claude Code CLI, which the runners don't have. |
 | D-10 | 0.3.0 adds no skill, script or template. Each new rule is written once, in CONTRACT.md or in the skill that applies it, and the contract stays at version 2. | Specification §2. The gaps are missing steps in skills that exist, and no project's documents have to change. |
-| D-11 | The starting point for `WF-26`, which P8's SPEC confirms or changes: only `phase-docs` changes another phase's SPEC, and `phase-close` finds the phases that need it and hands them over. | `phase-docs` already has the rules this needs: versions, the gates (`GT-8` says which one applies), and a phase in progress on its own branch. A check in `phase-start` would have it read other phases' handovers (`WF-5`). Daniel proposes another way for phases built in parallel, holding back their closes (P8, §5.2): P8 compares them before anything is built. |
+| D-11 | Only `phase-docs` changes another phase's SPEC. `phase-close` finds the phases that need it and hands them over, at each close. It also compares what the phase learnt with the phases that closed while it was being built (P8 Q1). | `phase-docs` already has the rules this needs: versions, the gates (`GT-8` says which one applies), and a phase in progress on its own branch. A check in `phase-start` would have it read other phases' handovers (`WF-5`). The comparison comes from Daniel's proposal, to hold back the closes of phases built in parallel. P8's SPEC compared both ways: holding them back would keep every phase that depends on a merged one waiting for the slowest. |
 
 ## 2. Architecture
 
@@ -173,7 +173,7 @@ flowchart LR
 
 **Rules that make parallel work safe:**
 
-- **Ownership.** Each phase owns the files its SPEC lists. P2 owns `deliberate_bugs.py`, `wait_ci.py` and the `deliberate-bugs` skill; P3 owns `check_docs.py` and CONTRACT.md during its phase. A change to a file another phase owns is listed line by line in both SPECs: P2 changes only the lines of `handover` that start the CI wait, and one Commands row of the CLAUDE.md template. In 0.3.0, P7 owns `phase-docs`, `phase-start` and `handover`; P8 `phase-close`, and in `phase-docs` and `phase-start` what `WF-16`, `WF-26`, `WF-30` and `WF-31` need; P9 `project-init`, `doc-review` and `plan-draft`; P10 `release`, `deliberate-bugs` and the scripts. CONTRACT.md is shared: each SPEC lists the sections it changes.
+- **Ownership.** Each phase owns the files its SPEC lists. P2 owns `deliberate_bugs.py`, `wait_ci.py` and the `deliberate-bugs` skill; P3 owns `check_docs.py` and CONTRACT.md during its phase. A change to a file another phase owns is listed line by line in both SPECs: P2 changes only the lines of `handover` that start the CI wait, and one Commands row of the CLAUDE.md template. In 0.3.0, P7 owns `phase-docs`, `phase-start` and `handover`; P8 `phase-close`, and in `phase-docs`, `phase-start` and `handover` what `WF-16`, `WF-26`, `WF-30` and `WF-31` need; P9 `project-init`, `doc-review` and `plan-draft`; P10 `release`, `deliberate-bugs` and the scripts. CONTRACT.md is shared: each SPEC lists the sections it changes.
 - **Tests per script.** Each script has its own test file, so P2 and P3 don't edit the same tests.
 - **Pending wiring.** A connection left for later goes into §5.4.
 - **Branches.** Each phase works on its own branch, in its own git worktree when phases run in parallel. P2's branch starts from `main` after P3 is merged, so its handover follows contract 2 from the start.
@@ -274,16 +274,12 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 - **Goal:** closing a phase leaves nothing out of date: its decisions, its handover, CLAUDE.md, and the SPECs already written for other phases. A phase that is merged but not closed yet isn't overlooked.
 - **Covers:** `WF-7`, `WF-16`, `WF-27`, `GT-6`, `LS-6`, `LS-8`, `CT-11`, `DO-16`, `WF-26`, `WF-30`, `WF-31`, `GT-8`, and what 0.2.0 lacks of `CT-1`. Settles `FB-54`, `FB-56`, `FB-59`, `FB-61`, `FB-64`, `FB-65`, `FB-71`, `FB-77`, `FB-81`, `FB-84` to `FB-86`, `FB-90`, `FB-100`, `FB-102` to `FB-104` and `FB-108`.
 - **Scope:**
-  - First, in its SPEC, before anything is built: what closing a phase does about the phases that run beside it. The SPEC compares the options with Daniel, at least these two:
-    - **Update at each close:** the SPECs that the closed phase affects are brought up to date at once, a phase in progress included (`WF-26` as written, D-11).
-    - **Hold back the closes** (Daniel's proposal): phases built in parallel close only once all of them are implemented. What each one learnt is collected then, to see whether each can close as it is, or they conflict.
-
-    A choice that changes `WF-26` changes the specification first. The comparison also settles whether `phase-docs` offers to close a phase that is merged but not closed before it writes another phase's documents (`FB-100`). Holding back the closes makes such phases usual, each `In progress` for longer, perhaps with its branch deleted already (`WF-30`).
+  - What closing a phase does about the phases that run beside it, settled in its SPEC (P8 Q1, D-11): each phase closes once it is merged; the SPECs it affects are brought up to date then, a phase in progress included; and what it learnt is compared with the phases that closed meanwhile (`WF-26`).
   - CONTRACT.md: a task's statuses (§4), what the user's merge agrees and which gate a SPEC's change follows (§5), CLAUDE.md corrected on `main` after a SPEC's review (§6), the close (§7), what the `Kit feedback` line says after `on` (§9), local dates (§11), and the rules of every move to a newer contract (§12).
   - The HANDOVER template: what Review's `—` means after a review, and a task's statuses. The README's table of gates, with `GT-8`.
-  - `phase-docs`: the phases merged but not closed, and an answer that contradicts CLAUDE.md. `phase-start`: the stop when a phase in progress has no branch.
-  - `phase-close`: the decisions that the merge agreed; "How to verify"; the merge's local date, which `gh`'s own `--jq` can give; CLAUDE.md's Code structure; one step that owns each "For later phases" row; the skills review's proposals written before it asks; no offer to file issues when the line says none; the plan's last phase; what the option chosen for `WF-26` needs, in `phase-docs` too.
-- **Done when:** `phase-close` is tried on the try repository after a merge by the user and after one by Claude, and on a plan's last phase. `phase-docs` is tried with another phase merged but not closed, and with an answer that contradicts CLAUDE.md; `phase-start` on a phase in progress whose branch is missing. What `phase-close` does about phases running in parallel is tried on phases that do, in one of the `shelf-life-*` projects or a new one, as the SPEC says. The checks pass.
+  - `phase-docs`: the phases merged but not closed, with the offer to close them first; an answer that contradicts CLAUDE.md; and a SPEC brought up to date when another phase closes. `phase-start`: the stop when a phase in progress has no branch. `phase-start` and `handover`: a newer SPEC taken from `main`.
+  - `phase-close`: the decisions that the merge agreed; "How to verify"; the merge's local date, which `gh`'s own `--jq` can give; CLAUDE.md's Code structure; one step that owns each "For later phases" row; the skills review's proposals written before it asks; no offer to file issues when the line says none; the plan's last phase; the phases that the close affects, and the comparison (`WF-26`).
+- **Done when:** `phase-close` is tried on the try repository after a merge by the user and after one by Claude, and on a plan's last phase. `phase-docs` is tried with another phase merged but not closed, and with an answer that contradicts CLAUDE.md; `phase-start` on a phase in progress whose branch is missing. What `phase-close` does about phases running in parallel is tried on phases that do, in the project that the SPEC names. The checks pass.
 
 #### P9 — Starting a project, and its documents
 
@@ -396,6 +392,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.16 | 2026-12-19 | From the P8 spec review (P8 Q1), based on specification v0.18: D-11 says what a close does about the phases built beside it. P8's scope follows, and P8 also changes what `WF-26` needs in `handover` (§5.1, §5.2). |
 | 0.15 | 2026-12-19 | Based on specification v0.17, from the triage of P7's other findings: P8 also covers `WF-30`, `WF-31`, `GT-8` and part of `CT-1`, P10 part of `TE-1`, and P11 part of `DS-2`. They settle `FB-100`, `FB-102` to `FB-105`, `FB-107` and `FB-108`. P8's comparison also covers phases that are merged but not closed. |
 | 0.14 | 2026-12-19 | Based on specification v0.16: P7 also settles `FB-101`, found by its own tries. |
 | 0.13 | 2026-12-19 | From the P7 spec review, based on specification v0.15: P7 also covers `DS-4`, what the README says the kit needs. |
