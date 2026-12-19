@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Not started: SPEC v0.3 is Ready |
+| **Status** | In progress: T1 is next |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p8-closing-a-phase` |
 | **Last session** | 2026-12-19 |
@@ -25,12 +25,11 @@ Start or continue phase P8 (Closing a phase) of phase-kit.
 
 ## Current state
 
-Nothing is built yet. SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
+The branch and its draft pull request are open (P8-D13). Nothing is built yet. SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
 
 ## Next steps
 
-1. `phase-start` on P8: the branch, and the pull request opened as a draft (P8-D13).
-2. T1: CONTRACT.md §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2.
+1. T1: CONTRACT.md §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2.
 
 ## Tasks
 
