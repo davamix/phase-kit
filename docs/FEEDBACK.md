@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Every item to FB-98 is triaged and agreed; FB-99 to FB-108, from P7's tries, to triage. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6 |
+| **Status** | Every item to FB-98, and FB-101, is triaged and agreed; the rest of FB-99 to FB-108, from P7's tries, to triage. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, and FB-101 |
 | **Last updated** | 2026-12-19 |
 | **Rounds** | R1 |
 
@@ -129,7 +129,7 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-98 | phase-kit, P6 try-d | `release` step 8 doesn't run `check_docs.py` on what it records, as `CT-7` asks of every skill that changes a document. | Core fault | Accept: it runs it before it commits the record. | `CT-7` | 0.3.0 |
 | FB-99 | phase-kit, P7 T5 (t5-1, t5-3) | `check_docs.py` passes a specification, a plan or a `Ready` SPEC that still holds the template's own text. `phase-docs` step 1 reads the plan's §2, §4 and §6.1, and doesn't say what to do when they hold nothing. Neither template marks which of its sentences are guidance to replace. | Process gap | To triage | — | — |
 | FB-100 | phase-kit, P7 T5 (t5-1, t5-3) | `phase-docs` takes lessons only from `Done` phases. One that is merged, and even released, but not closed yet is skipped without a word, though the new phase may change its files. | Process gap | To triage | — | — |
-| FB-101 | phase-kit, P7 T5 (t5-2) | `phase-docs`, "After the review", doesn't run `check_docs.py`, as `CT-7` asks of every skill that changes a document, and gives no commit message for a SPEC that becomes `Ready` without starting. | Core fault | To triage | — | — |
+| FB-101 | phase-kit, P7 T5 (t5-2) | `phase-docs`, "After the review", doesn't run `check_docs.py`, as `CT-7` asks of every skill that changes a document, and gives no commit message for a SPEC that becomes `Ready` without starting. | Core fault | Accept: it runs the checker before either path, the SPEC committed or the phase started, and gives the message, `PN spec vX.Y ready: <what the review decided>`. | `CT-7` | 0.3.0 |
 | FB-102 | phase-kit, P7 T5 (t5-2) | An agreed answer that contradicts CLAUDE.md has no step: "Higher documents first" names only the specification and the plan. In the try, CLAUDE.md went on saying that every manual check counts on the emulator. | Process gap | To triage | — | — |
 | FB-103 | phase-kit, P7 T6 (t6-1) | With the `phase-spec` gate on and `deviation` off, CONTRACT.md §5 asks for two things when a SPEC changes during implementation: to stop "after writing or changing a phase SPEC", and to go on. `phase-docs` looks only at `deviation`. | Core fault | To triage | — | — |
 | FB-104 | phase-kit, P7 T6 (t6-3) | `phase-start` takes a missing phase branch for the first session, even when the plan and the handover say `In progress`: a branch that was lost, or never pushed, isn't noticed. | Process gap | To triage | — | — |
