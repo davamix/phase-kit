@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.10, agreed |
-| **Last updated** | 2026-12-12 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.11 |
+| **Status** | v0.11, draft for review |
+| **Last updated** | 2026-12-19 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.14 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -61,6 +61,8 @@ How to read it:
 | D-7 | The kit feedback rule lives in the project's CLAUDE.md, in its `Kit feedback` line, so every session and every skill follows it without each skill repeating it. `phase-close` reviews the file. | `LS-5`, `LS-6`. It is how exam-practice-simulator collected its 24 items. |
 | D-8 | The tests live in `tests/` at the repository's root, outside the plugin, so installs don't carry them. They build every project they need in temporary folders, from the kit's templates, with invented data. | `NF-4`, `NF-5`. |
 | D-9 | CI runs on pull requests and on pushes to `main`: the template check, this repository's check, the tests and the search for positional parameters. `claude plugin validate` stays a local check. | `NF-4`, `NF-1`, contract §6. The validation needs the Claude Code CLI, which the runners don't have. |
+| D-10 | 0.3.0 adds no skill, script or template. Each new rule is written once, in CONTRACT.md or in the skill that applies it, and the contract stays at version 2. | Specification §2. The gaps are missing steps in skills that exist, and no project's documents have to change. |
+| D-11 | Only `phase-docs` changes another phase's SPEC. It gets a part for a SPEC that is written before a phase it depends on closes, or that a new "For later phases" row names. `phase-close` finds those phases, and hands them to it. | `WF-26`. `phase-docs` already has the rules this needs: versions, the `phase-spec` gate, and a phase in progress on its own branch. The alternative, a check in `phase-start`, would have it read other phases' handovers (`WF-5`). |
 
 ## 2. Architecture
 
@@ -123,11 +125,11 @@ The seams the skills read, with what 0.2.0 adds:
 
 - **Unit tests** (`unittest`, D-8), one file per script:
   - `check_docs.py`: a project built from the templates passes; each kind of error, introduced one at a time, is found; a contract-1 project is named as one, with the way to move it.
-  - `deliberate_bugs.py`: a toy repository with a stand-in test command that writes JUnit XML or TRX reports, covering `FB-1` to `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25`, `FB-26` and `FB-28`, and files with Windows line endings.
+  - `deliberate_bugs.py`: a toy repository with a stand-in test command that writes JUnit XML or TRX reports, covering `FB-1` to `FB-4`, `FB-11`, `FB-12`, `FB-20`, `FB-22`, `FB-25`, `FB-26`, `FB-28` and `FB-52`, and files with Windows line endings.
   - `wait_ci.py`: with a stand-in for `gh`.
 - **CI** (D-9): on Ubuntu and on Windows, from Git Bash and from PowerShell, with Python 3.9 and the latest.
 - **Deliberate bugs on the kit's own scripts:** new tests that pass at once are shown able to fail with the kit's runner (`TE-1`).
-- **Skills** can't be unit-tested. Each phase that changes a skill tries it in a session that loads the kit being built, on a scratch project made with `SK-1`, and its handover says what was tried. The release's last phase runs the whole lifecycle that way.
+- **Skills** can't be unit-tested. Each phase that changes a skill tries it in a session that loads the kit being built, on a scratch project made with `SK-1`, and its handover says what was tried. The release's last phase runs the lifecycle that way: the whole of it for 0.2.0, and a project's second release for 0.3.0 (PQ-4).
 - **Windows by hand:** before the release, Daniel runs the release's acceptance on his PC (User, before the pull request).
 
 ## 5. Phases
@@ -142,6 +144,11 @@ The seams the skills read, with what 0.2.0 adds:
 | P4 | Phases and releases | `docs/phases/P4-phases-and-releases/` | 0.2.0 | P3 | Done |
 | P5 | Starting a project, and kit feedback | `docs/phases/P5-project-start/` | 0.2.0 | P4 | Done |
 | P6 | Release 0.2.0 | `docs/phases/P6-release/` | 0.2.0 | P2, P5 | Done |
+| P7 | Writing and building a phase | `docs/phases/P7-building-a-phase/` | 0.3.0 | P6 | Planned |
+| P8 | Closing a phase | `docs/phases/P8-closing-a-phase/` | 0.3.0 | P7 | Planned |
+| P9 | Starting a project, and its documents | `docs/phases/P9-starting-a-project/` | 0.3.0 | P6 | Planned |
+| P10 | Releases, and the scripts | `docs/phases/P10-releases-and-scripts/` | 0.3.0 | P6 | Planned |
+| P11 | Release 0.3.0 | `docs/phases/P11-release/` | 0.3.0 | P8, P9, P10 | Planned |
 
 ```mermaid
 flowchart LR
@@ -151,13 +158,22 @@ flowchart LR
     P4 --> P5["P5 Project start"]
     P2 --> P6["P6 Release 0.2.0"]
     P5 --> P6
+    P6 --> P7["P7 Building a phase"]
+    P6 --> P9["P9 Starting a project"]
+    P6 --> P10["P10 Releases and scripts"]
+    P7 --> P8["P8 Closing a phase"]
+    P8 --> P11["P11 Release 0.3.0"]
+    P9 --> P11
+    P10 --> P11
 ```
 
-**Running phases in parallel:** after P1, P2 can run beside P3, P4 and P5: it owns the scripts other than the checker, while those three change the contract, the templates and the skills. P3, P4 and P5 run one after the other, because they change the same skills and sections of the contract. As it turned out, P2 starts once P3 is merged, and P4 waits for P2 to be done (§6.1). The critical path is P1, P3, P4, P5, P6. The riskiest phase is P3: it changes the contract every project follows, and moves this repository first.
+**Running phases in parallel, in 0.2.0:** after P1, P2 can run beside P3, P4 and P5: it owns the scripts other than the checker, while those three change the contract, the templates and the skills. P3, P4 and P5 run one after the other, because they change the same skills and sections of the contract. As it turned out, P2 starts once P3 is merged, and P4 waits for P2 to be done (§6.1). The critical path is P1, P3, P4, P5, P6. The riskiest phase is P3: it changes the contract every project follows, and moves this repository first.
+
+**Running phases in parallel, in 0.3.0:** P9 and P10 can each run beside P7 and P8, and beside each other, since every phase owns whole skills. They are built one at a time, in the order of their numbers (PQ-5). P7 and P8 come first because this repository is built with the kit being built (§6.1): the rest of 0.3.0 is then written, built and closed with the skills they change. The critical path is P7, P8, P11. The riskiest phase is P8: closing a phase then changes the SPECs of other phases, one of which may be in progress on its own branch.
 
 **Rules that make parallel work safe:**
 
-- **Ownership.** Each phase owns the files its SPEC lists. P2 owns `deliberate_bugs.py`, `wait_ci.py` and the `deliberate-bugs` skill; P3 owns `check_docs.py` and CONTRACT.md during its phase. A change to a file another phase owns is listed line by line in both SPECs: P2 changes only the lines of `handover` that start the CI wait, and one Commands row of the CLAUDE.md template.
+- **Ownership.** Each phase owns the files its SPEC lists. P2 owns `deliberate_bugs.py`, `wait_ci.py` and the `deliberate-bugs` skill; P3 owns `check_docs.py` and CONTRACT.md during its phase. A change to a file another phase owns is listed line by line in both SPECs: P2 changes only the lines of `handover` that start the CI wait, and one Commands row of the CLAUDE.md template. In 0.3.0, P7 owns `phase-docs`, `phase-start` and `handover`; P8 `phase-close`; P9 `project-init`, `doc-review` and `plan-draft`; P10 `release`, `deliberate-bugs` and the scripts. CONTRACT.md is shared: each SPEC lists the sections it changes.
 - **Tests per script.** Each script has its own test file, so P2 and P3 don't edit the same tests.
 - **Pending wiring.** A connection left for later goes into §5.4.
 - **Branches.** Each phase works on its own branch, in its own git worktree when phases run in parallel. P2's branch starts from `main` after P3 is merged, so its handover follows contract 2 from the start.
@@ -240,25 +256,87 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
   - The release, in the order `RL-4` sets: pull request, merge, `release`, then `phase-close`.
 - **Done when:** `v0.2.0` is tagged and published, the upgrade check passes in VS Code (User), and the phase is closed.
 
+#### P7 — Writing and building a phase
+
+- **Goal:** a phase's documents say what was measured and how, and stay up to date while the phase is built, even when a session is cut short.
+- **Covers:** `DO-2`, `DO-14`, `WF-4`, `WF-5`, `WF-9`, `WF-10`, `WF-12`, `WF-24`, `WF-25`, `WF-28`, `WF-29`, `LS-7`, `phase-docs`' part of `WF-26` and `phase-start`'s part of `WF-19`. Settles `FB-47` to `FB-50`, `FB-53`, `FB-55`, `FB-57`, `FB-63`, `FB-80` and `FB-87` to `FB-89`.
+- **Scope:**
+  - CONTRACT.md: a SPEC agreed without changes (§1), a decision that moves into a SPEC (§3), links in a pull request (§6), measuring, each task's commit and a check made another way (§7), wiring registered from the start (§8).
+  - The phase SPEC and HANDOVER templates.
+  - `phase-docs`: questions that a measurement answers, and measuring while the SPEC is written; links in quoted text; the handover updated with the SPEC's review; a decision that keeps its row; a written SPEC brought up to date (D-11), which P8 connects (`W-3`).
+  - `phase-start`: the stop without a GitHub remote; the handover's commit message; each task's commit updates the handover.
+  - `handover`: the links, a check made another way, and the rows of decisions that moved.
+- **Done when:** each changed skill is tried in a new session on a scratch project, with a measurement that contradicts its draft assumption and a SPEC changed during implementation; the checks pass.
+
+#### P8 — Closing a phase
+
+- **Goal:** closing a phase leaves nothing out of date: its decisions, its handover, CLAUDE.md, and the SPECs already written for other phases.
+- **Covers:** `WF-7`, `WF-16`, `WF-27`, `GT-6`, `LS-6`, `LS-8`, `CT-11`, `DO-16`, and `phase-close`'s part of `WF-26`. Settles `FB-54`, `FB-56`, `FB-59`, `FB-61`, `FB-64`, `FB-65`, `FB-71`, `FB-77`, `FB-81`, `FB-84` to `FB-86` and `FB-90`.
+- **Scope:**
+  - CONTRACT.md: what the user's merge agrees (§5), the close (§7), what the `Kit feedback` line says after `on` (§9), local dates (§11), and the rules of every move to a newer contract (§12).
+  - The HANDOVER template: what Review's `—` means after a review.
+  - `phase-close`: the decisions that the merge agreed; "How to verify"; the merge's local date, which `gh`'s own `--jq` can give; CLAUDE.md's Code structure; one step that owns each "For later phases" row; the skills review's proposals written before it asks; no offer to file issues when the line says none; the plan's last phase; the written SPECs to bring up to date, through `phase-docs`, which completes `W-3`.
+- **Done when:** `phase-close` is tried on the try repository after a merge by the user and after one by Claude, with another phase's documents already written, and on a plan's last phase; the checks pass.
+
+#### P9 — Starting a project, and its documents
+
+- **Goal:** what Claude chose stands out from what the user asked for, and a review reaches every document it touches, a change for a later release included.
+- **Covers:** `WF-18`, `WF-20` to `WF-23`, `DO-12`, `DO-13`, `DO-15`, `GT-7`, `RL-14`, `EX-1`, and `project-init`'s part of `WF-19`. Settles `FB-40` to `FB-46`, `FB-70`, `FB-72`, `FB-73`, `FB-82` and `FB-91`.
+- **Scope:**
+  - CONTRACT.md: the Source column (§3); a change, or an assumption, left for a release not planned yet (§10).
+  - The templates of the specification, the plan and CLAUDE.md.
+  - `project-init`: the defaults when it can't ask, and the GitHub repository a project needs before P1.
+  - `doc-review`: a requirement for a confirmed behaviour that has none; the worked example's data; the plan searched for each ID; "For later phases" rows out of date; what waits in specification §10.
+  - `plan-draft`: the phases that the specification fixes, and examples of shared files that any project can have.
+- **Done when:** these are tried in new sessions: a project started with no way to ask, a review that moves the worked example's limit and confirms a behaviour with no requirement, and a change for a release not planned yet; the checks pass.
+
+#### P10 — Releases, and the scripts
+
+- **Goal:** a release shows what is still to review before it is published, and checks and records what was published; the scripts' results are whole.
+- **Covers:** `CT-6`, `CT-7`, `CT-10`, `TE-14`, `RL-1`, `RL-2`, `RL-7` to `RL-13`, and the release's date in `DO-16`. Settles `FB-52`, `FB-58`, `FB-60`, `FB-66` to `FB-69`, `FB-74` and `FB-93` to `FB-98`.
+- **Scope:**
+  - `check_docs.py`: an error for a merge's conflict markers, and `--list-assumed` with each item whole. `deliberate_bugs.py`: its results in a file too, which the `deliberate-bugs` skill names. Tests for each change.
+  - CONTRACT.md §10, and the ACCEPTANCE template: a check still to come, and a discarded requirement.
+  - `release`: which steps the go-ahead is for; the version against the notes; the items still to review shown with the notes; notes shown again in a new session; a first release; the tag's commit and the published notes checked; the acceptance record linked on `main`; the Releases row and the handover's next step; `check_docs.py` before the record is committed.
+- **Done when:** the tests pass in CI on both systems and both Windows shells, and are shown able to fail; `release` is tried on the try repository, and a first release as the SPEC says; the checks pass.
+
+#### P11 — Release 0.3.0
+
+- **Goal:** 0.3.0 is released, tried on a project's second release.
+- **Covers:** `RL-3` as tried, and the acceptance of every requirement 0.3.0 adds or changes.
+- **Scope:**
+  - First, the plugin's version, 0.3.0, so that the runs' sessions report the kit they load.
+  - The acceptance run with the kit being built (PQ-4), and its findings (PQ-6).
+  - The specification at 0.3.0: §2, §4.2, §4.8 and the In column. The README and the CHANGELOG.
+  - `ACCEPTANCE.md`, and the release, in the order `RL-4` sets: pull request, merge, `release`, then `phase-close`.
+- **Done when:** `v0.3.0` is tagged and published, the upgrade check passes in VS Code (User), and the phase is closed.
+
 ### 5.3 Requirement coverage
 
 Every requirement in the specification is assigned to a phase, to release 0.1.0, or to no phase yet.
 
 | Requirements | Phases |
 |---|---|
-| `CT-1`–`CT-7`, `DO-1`, `DO-3`, `DO-5`, `DO-6`, `WF-2`, `WF-3`, `WF-5`, `GT-2`, `GT-3`, `TE-1`, `RL-1`, `LS-1`, `LS-3`, `EX-1`, `EX-2`, `NF-2`, `NF-3`, `NF-5`–`NF-7` | 0.1.0, built before this plan. P1's tests cover the scripts' part of them. |
+| `CT-1`–`CT-7`, `DO-1`, `DO-3`, `DO-5`, `DO-6`, `WF-2`, `WF-3`, `WF-5`, `GT-2`, `GT-3`, `TE-1`, `RL-1`, `LS-1`, `LS-3`, `EX-1`, `EX-2`, `NF-2`, `NF-3`, `NF-5`–`NF-7` | 0.1.0, built before this plan. P1's tests cover the scripts' part of them. What 0.2.0 still lacked of them (specification §4.8): `WF-5` in P7, `EX-1` in P9, `CT-6`, `CT-7` and `RL-1` in P10. |
 | `NF-4`, `NF-8`, `KD-1` | P1 |
 | `TE-2`–`TE-13`, `NF-1` | P2; `TE-6` also P6 (`FB-29`) |
-| `CT-8`, `CT-9`, `WF-11`, `WF-16`, `DO-2`, `LS-2` | P3 |
-| `WF-4` | P3 (`WF-16`), P4 (`WF-12`, `RL-5`) |
+| `CT-8`, `CT-9`, `WF-11`, `WF-16`, `DO-2`, `LS-2` | P3; `DO-2` also P7 (`FB-49`), `WF-16` also P8 (`FB-90`) |
+| `WF-4` | P3 (`WF-16`), P4 (`WF-12`, `RL-5`), P7 (`FB-50`) |
 | `WF-6` | P2 (the CI wait), P4 (links, manual checks, one CI run) |
-| `WF-7` | P3 (`WF-11`, `WF-16`), P4 (`RL-4`) |
-| `WF-9`, `WF-10`, `WF-12`, `WF-14`, `WF-15`, `WF-17`, `RL-2`, `RL-4`–`RL-6`, `GT-1`, `GT-5`, `DO-9` | P4 |
+| `WF-7` | P3 (`WF-11`, `WF-16`), P4 (`RL-4`), P8 (`FB-54`, `FB-61`) |
+| `WF-9`, `WF-10`, `WF-12`, `WF-14`, `WF-15`, `WF-17`, `RL-2`, `RL-4`–`RL-6`, `GT-1`, `GT-5`, `DO-9` | P4; `WF-9`, `WF-10` and `WF-12` also P7, `RL-2` also P10 |
 | `DO-4` | P4 (`DO-9`), P5 (`DO-8`) |
-| `WF-1`, `WF-13`, `DO-7`, `DO-8`, `DO-10`, `DS-1`, `DS-3`, `LS-4`–`LS-6`, `EX-8` | P5 |
+| `WF-1`, `WF-13`, `DO-7`, `DO-8`, `DO-10`, `DS-1`, `DS-3`, `LS-4`–`LS-6`, `EX-8` | P5; `LS-6` also P8 (`FB-77`) |
 | `DO-11` | P6 |
 | `KD-2`, `KD-3`, `DS-2`, `WF-8`, `GT-4` | P6: the release and the register; `WF-8` and `GT-4` in the lifecycle run with the gates off |
-| `RL-3` | No phase: tried when a project plans its second release |
+| `DO-14`, `WF-24`, `WF-25`, `WF-28`, `WF-29`, `LS-7` | P7 |
+| `WF-19` | P7 (`phase-start`), P9 (`project-init`) |
+| `WF-26` | P7 (`phase-docs`), P8 (`phase-close`) |
+| `WF-27`, `GT-6`, `LS-8`, `CT-11` | P8 |
+| `DO-16` | P8 (the rule, and a merge's date), P10 (a release's date) |
+| `WF-18`, `WF-20`–`WF-23`, `DO-12`, `DO-13`, `DO-15`, `GT-7`, `RL-14` | P9 |
+| `CT-10`, `TE-14`, `RL-7`–`RL-13` | P10 |
+| `RL-3` | P11: tried with the acceptance run's project, which plans its second release (PQ-4) |
 | `EX-3`–`EX-7` | No phase yet: the first stack kit, when the next Android project starts (Q3) |
 
 ### 5.4 Pending wiring
@@ -269,6 +347,7 @@ Connections between phases left for later. `phase-close` adds each phase's items
 |---|---|---|---|---|
 | W-1 | P1 | P2 | P1 measured that a bare `bash` isn't Git Bash on GitHub's Windows runners, so the 2 `deliberate_bugs.py` tests that need the test command to run are marked as expected to fail on Windows (`needs_the_test_command` in `tests/test_deliberate_bugs.py`). P2 finds Git Bash (D-3) and removes the marks. | Done (P2) |
 | W-2 | P2 | P6 | The specification's §4.2 and §6 describe 0.1.0's scripts and name `wait_ci.sh`, which P2 replaced with `wait_ci.py`. P6 brings them to 0.2.0 with the release, as it does the README and the CHANGELOG. | Done (P6) |
+| W-3 | P7 | P8 | `phase-docs` can bring a SPEC already written up to date (D-11), but nothing asks it to. P8 has `phase-close` find the phases that need it when a phase closes (`WF-26`). | Open |
 
 ## 6. Working method
 
@@ -293,6 +372,9 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | # | Question | Draft assumption |
 |---|---|---|
+| PQ-4 | What P11's acceptance runs. P6 ran the whole lifecycle twice, in about 12 sessions over four days. | One run: Shelf Life's second release, 1.1.0, in `davamix/shelf-life-off`, where the review of 1.0.0 left one change and one assumption for later. Some of its sessions have the gates on and some off. With it, a short start of a new project with no GitHub repository, up to `phase-start`'s stop. P11's SPEC asks for the go-ahead to push, merge, tag and publish there. |
+| PQ-5 | Whether P9 and P10 run beside P7 and P8. | No: one phase at a time, in the order of their numbers. VS Code loads the kit of one checkout, every phase but P11 changes CONTRACT.md, and 0.2.0's acceptance already tried parallel phases. |
+| PQ-6 | Which faults that 0.3.0's own tries find are fixed in 0.3.0. | As in P6 (its Q6): those that stop the lifecycle, give a wrong result or break a requirement 0.3.0 adds or changes, with Daniel's go-ahead. The others go into the feedback register for a later release. |
 
 ### 8.1 Answered questions
 
@@ -306,6 +388,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.11 | 2026-12-19 | For 0.3.0, based on specification v0.14: five phases, P7 to P11, which settle the items accepted of `FB-40` to `FB-98`; D-10 and D-11; `W-3`; the coverage of the 32 new requirements, and of the 14 that 0.2.0 meets only partly; `RL-3` tried in P11. New questions PQ-4 to PQ-6. |
 | 0.10 | 2026-12-12 | From the P6 spec review (P6 Q3 to Q5), based on specification v0.11: P2 and P3 never ran in parallel, so P6 tries `WF-8`, in the lifecycle run with the gates off (§5.2, §5.3, PQ-3). exam-practice-simulator's pull request is merged after the release. §2.1 lists the kit feedback file's template. |
 | 0.9 | 2026-12-12 | Based on specification v0.10: P6 also covers `DO-11` and part of `TE-6`, and settles `FB-29` and `FB-30`, found in P5, as its first tasks. |
 | 0.8 | 2026-12-11 | Based on specification v0.8: P2 also covers `TE-13` and settles `FB-28`, found in P3's deliberate bugs. |
