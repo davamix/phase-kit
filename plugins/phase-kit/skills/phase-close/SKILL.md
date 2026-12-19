@@ -35,7 +35,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
      - **Last session:** today's date.
      - **Prompt to start or continue:** replace everything under the heading with "Phase done: no prompt needed."
      - **Current state:** merged into `main`, keeping the summary of what was built. Add the pull request's link and CI's result on its last commit (`gh pr checks <N>`): the handover on the branch was pushed before the pull request opened, so it couldn't record them (CONTRACT.md §6). In a release's last phase, the release too: its tag, date and link.
-     - **Next steps:** "None for PN.", then the phases that can start now: those in plan §5.1 whose dependencies are all `Done`.
+     - **Next steps:** "None for PN.", then the phases that can start now: those in plan §5.1 whose dependencies are all `Done`. When every phase of the plan is `Done`, say that instead: the next release starts with `doc-review`, then `plan-draft`.
      - **Tasks:** the last task becomes `Done`.
      - **Decisions and deviations,** when the user merged it: each `To review` that the pull request's description lists (`gh pr view <N> --json body -q .body`) becomes `Agreed`. One that it doesn't list, left out or taken after the merge, stays `To review`. A `—` stays `—`, listed or not. When Claude merged it, change none.
        - **The same decision's marks in SPEC.md go too:** remove `Assumed:` from its row in §4.5, and from the question of §9.1 that its handover row names. This needs no new version. Every other `Assumed:` stays: the merge says nothing about it.
@@ -81,7 +81,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
    - **Compare** what this phase learnt with each phase that closed while it was being built. `git log --first-parent --format='%h %s' --grep 'PN in progress' origin/main` gives the commit where this phase started; if none matches, it is the one that set its status in plan §5.1. `git log --first-parent --format=%s --grep '^Close P' <that commit>..origin/main` gives the closes since, this one included. For each other phase, read "Decisions and deviations" and "For later phases" in both handovers.
      - **Two entries that can't both hold** are a contradiction. Report it with both sources and the fix you propose: a small fix (CONTRACT.md §6), a row for a later phase, or a new phase. Write it into the closing session-log entry first. Change no merged code here.
      - **None:** say in the report which phases you compared.
-   - **Commit and push** what this step added to the session log, before asking anything: a later session can then take it up.
+   - **Commit and push** what this step added to the session log (`PN close: the other phases`), before asking anything: a later session can then take it up.
 8. **Kit feedback.** A lesson about the process itself (the contract, a template, a kit skill, a script) belongs in the kit, so every later project gets it. What happens depends on CLAUDE.md's `Kit feedback` line (CONTRACT.md §9):
    - **`on`:**
      1. **Add** each lesson of step 6 about the process to `docs/PHASE_KIT_FEEDBACK.md`, as the next `KF-n`, unless an item says it already: which kit file, what happened, the cause, and the suggested change, with the evidence from this phase. If the file is missing, create it first from [the template](${CLAUDE_PLUGIN_ROOT}/templates/PHASE_KIT_FEEDBACK.md).
