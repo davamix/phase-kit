@@ -21,7 +21,7 @@ description: End-of-session routine for a phase of a phase-kit project. It runs 
    - **A check made another way** than SPEC §6.2 says, with other steps or on another device:
      - **The user's:** it counts if the user accepts it as that check's result. Ask, if their message doesn't say so. Record how it was made, what it showed, and that they accepted it.
      - **Claude's:** it is a decision of the phase, with Review `To review`: how it was made, why, and what it showed. The pull request lists it, so it doesn't wait for the user here.
-     - One that can't show what the SPEC asks for doesn't count: the check is still to make. One that shows the SPEC's check to be wrong needs a SPEC change instead (step 2).
+     - **What it can't show is still to check,** even when the user accepts it: accepting settles how the check was made, not what the SPEC asks it to show. Record what it does show, say which part is missing and why, and ask for that part. Doing without it changes the SPEC (step 2), and so does a result that shows the SPEC's check to be wrong.
    - **A question still to measure:** while SPEC §9 has a question that names a task, and the handover holds no result for it, the phase isn't complete.
    - **Find the pull request:** `gh pr list --head phase/pN-<name> --state open --json number,url,isDraft`. A draft opened early (CONTRACT.md §6) is the phase's pull request: step 6 updates it instead of opening another.
 4. **Update HANDOVER.md** in the phase folder. A complete phase's pull request opens only after this is pushed, so that CI runs once (CONTRACT.md §6).

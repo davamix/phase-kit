@@ -43,7 +43,7 @@ The task IDs come from SPEC.md §7.
 | T3 | Done | `phase-docs`, as SPEC §4.3.1 says. Still to try in T5. |
 | T4 | Done | `phase-start` and `handover`, as SPEC §4.3.2 and §4.3.3 say. Still to try in T6. |
 | T5 | Done | Three sessions, all passing; three sentences of P7's own made clearer (session log). |
-| T6 | To do | |
+| T6 | In progress | Passed: the stop with no repository on GitHub, twice; P5 started, cut short after its T2, and taken up from its handover. Left: a check made another way that counts, and P5's pull request. |
 | T7 | To do | |
 
 ## Decisions and deviations
