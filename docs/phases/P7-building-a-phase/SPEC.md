@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.2 |
+| **Status** | Ready v0.3 |
 | **Phase** | P7, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P6 |
 | **Branch** | `phase/p7-building-a-phase` |
@@ -16,7 +16,7 @@ A phase's documents say what was measured and how, and stay true while the phase
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.15). This phase settles the feedback items `FB-47` (with `WF-24`, `WF-12`), `FB-48` (`LS-7`), `FB-49` (`DO-2`), `FB-50` (`WF-4`), `FB-53` (`WF-10`), `FB-55` (`WF-25`), `FB-57` (`DO-14`), `FB-63` (`WF-28`), `FB-80` (`WF-9`), `FB-87` (`WF-12`), `FB-88` (`WF-29`) and `FB-89` (`WF-5`).
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.16). This phase settles the feedback items `FB-47` (with `WF-24`, `WF-12`), `FB-48` (`LS-7`), `FB-49` (`DO-2`), `FB-50` (`WF-4`), `FB-53` (`WF-10`), `FB-55` (`WF-25`), `FB-57` (`DO-14`), `FB-63` (`WF-28`), `FB-80` (`WF-9`), `FB-87` (`WF-12`), `FB-88` (`WF-29`), `FB-89` (`WF-5`) and `FB-101` (`CT-7`).
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
@@ -34,6 +34,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
 | WF-29 | A handover decision that moves into SPEC §4.5 keeps its row in the handover, from which the pull request lists the decisions to review. The row names the SPEC version that holds the decision, and is written once that version exists. | CONTRACT.md §3, the HANDOVER template, `phase-docs` and `handover`. |
 | LS-7 | A wiring item that the plan registered from the start, with a phase as its source, is listed in that phase's handover with its `W-n`, and `phase-close` doesn't register it again. | CONTRACT.md §8, the HANDOVER template and `phase-docs`. `phase-close` already registers only the items whose ID is `—`, so it doesn't change. |
 | DS-4 | The README says what the kit needs, before how to install it: git on the machine, a GitHub account with the GitHub CLI signed in, and Python. It also says that each project needs its own repository on GitHub before its first phase starts. | The README's "Install" section (§4.3.5). Asked for by Daniel in this SPEC's review. |
+| CT-7, its part | Every skill that changes a document runs `check_docs.py` and fixes every error before committing. | `phase-docs` runs it after a SPEC's review too (`FB-101`, §4.3.1). `release`'s part is P10's. |
 
 ### 2.1 Quoted from the specification and the plan
 
@@ -50,7 +51,8 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
   - `FB-87`: "Nothing says whether the change log of a SPEC taken as ready with its assumptions mentions them." Decision: "they don't. Their `Assumed:` marks show them, and `phase-docs` says so."
   - `FB-88`: "For a SPEC changed during implementation, `phase-docs` moves the handover's decision into SPEC §4.5, but doesn't say whether the handover keeps its row, from which the pull request lists what is to review; and it records the decision before the SPEC's new version exists." Decision: "the row stays, names the SPEC version, and is written once that version exists."
   - `FB-89`: "`phase-start` step 4 gives no commit message for the handover's status." Decision: "`PN handover: in progress`."
-- **Plan v0.13:**
+  - `FB-101`, found by this phase's T5: "`phase-docs`, "After the review", doesn't run `check_docs.py`, as `CT-7` asks of every skill that changes a document, and gives no commit message for a SPEC that becomes `Ready` without starting." Decision: "it runs the checker before either path, the SPEC committed or the phase started, and gives the message, `PN spec vX.Y ready: <what the review decided>`."
+- **Plan v0.14:**
   - D-10: "0.3.0 adds no skill, script or template. Each new rule is written once, in CONTRACT.md or in the skill that applies it, and the contract stays at version 2."
   - Ownership in 0.3.0: "P7 owns `phase-docs`, `phase-start` and `handover`; P8 `phase-close`, and what `WF-26` needs in the other skills; P9 `project-init`, `doc-review` and `plan-draft`; P10 `release`, `deliberate-bugs` and the scripts. CONTRACT.md is shared: each SPEC lists the sections it changes."
   - Order (PQ-5): "one phase at a time, in the order of their numbers."
@@ -185,6 +187,7 @@ The wording below is a suggestion. The files hold the final wording, and changin
 - **After the review:**
   - **Agreed without changes** (`WF-24`): the same exception. Agreeing such a question's assumption agrees what the design uses until the measurement.
   - **The handover** (`WF-4`), in the commit that applies the review, whatever the answers were: the Spec row's version, "Current state", "Next steps", and point 4 of the prompt no longer say that the SPEC waits for its review. New or renumbered tasks reach its table.
+  - **The check and the commit** (`CT-7`, P7-D12): `check_docs.py` runs, and every error is fixed, before the commit, or before `phase-start` makes it. The commit's message is `PN spec vX.Y ready: <what the review decided>`, or `PN spec vX.Y: <what changed>` while the SPEC is still a draft.
 - **SPEC change during implementation** (`WF-29`, `WF-24`):
   - Step 1 chooses the change. The decision's row isn't written yet.
   - Step 4: a decision that changes what the SPEC describes goes into §4.5 with its ID, whether the handover has its row already or not. When the change answers a question of §9, that question moves to §9.1 with the result and how it was observed, instead of a new one being added.
@@ -262,6 +265,7 @@ Each step's result goes into the handover's session log. A fault is fixed as PQ-
 | P7-D7 | In a pull request, a phase's SPEC.md links to `main`, no longer to the branch as P4-D1 said. | `WF-9`: every SPEC version goes to `main` first, so the pull request doesn't change it. The link also outlives the branch. |
 | P7-D8 | P7's pull request opens early, as a draft, once its branch has its first commit. At the end, the `handover` that T4 changes updates it and marks it ready. | As in P2 to P6: CI runs on each task's push. |
 | P7-D9 | P7 changes no script and adds no test, so it has no deliberate bugs to run. CONTRACT.md §12 gets no row. | No required section, column, ID, status or gate changes. The tests still check the changed templates. |
+| P7-D12 | P7 also fixes `FB-101`, which its own tries found, in `phase-docs`. | Daniel's choice, once the pull request was open. It breaks `CT-7`, which 0.3.0 settles (PQ-6), and it is two sentences in a skill that P7 changes already. |
 
 ## 5. Security and privacy
 
@@ -286,6 +290,7 @@ No new tests (P7-D9). The changed templates are checked by the existing ones.
 
 - **(Claude, T5)** The documents' tries (§4.3.4) show: a quoted link that opens the right place (`DO-2`); a measured result with how it was observed (`DO-14`, `WF-25`); a question for a task that stays open after the review and with the gate off (`WF-24`, `WF-12`); no change-log row for assumptions taken (`WF-12`); the handover brought up to date with the review (`WF-4`); the plan's wiring item with its `W-n` (`LS-7`).
 - **(Claude, T6)** The work's tries show: the commit `P5 handover: in progress` (`WF-5`); each task's commit with the handover's row and "Next steps" (`WF-28`); a decision in SPEC §4.5 that keeps its row, naming the version (`WF-29`); a check made another way, recorded (`WF-10`); a pull request whose links open the right pages (`WF-9`); the stop with no repository on GitHub (`WF-19`).
+- **(Claude, T8)** A new session that applies a SPEC's review runs `check_docs.py` before it commits, with the message of §4.3.1 (`CT-7`).
 - **(Claude, before the pull request)** The checks in CLAUDE.md pass, the tests in Git Bash and in PowerShell, and CI's six jobs pass on the pull request.
 - **(User, during the review)** Daniel reads CONTRACT.md §7's "Measure first", and agrees that it says when to measure, and what a question waiting for a measurement looks like.
 - **(User, during the review)** Daniel reads the README's "Install" on the branch, and agrees that it says what the kit needs (`DS-4`).
@@ -304,6 +309,7 @@ In order. Each task takes one working session or less. What the design relies on
 | T5 | `try-kit`: the scenario set up in the try repository (Q1), then the documents' tries (§4.3.4). Faults fixed and tried again. |
 | T6 | `try-kit`: the work's tries (§4.3.4). Faults fixed and tried again. |
 | T7 | The handover, with the `handover` of T4: P7's draft updated and marked ready, with one CI run on its last commit. |
+| T8 | `FB-101`: the check and the commit's message after a SPEC's review, in `phase-docs` (§4.3.1), tried in a new session. The handover and the pull request follow. |
 
 ## 8. Done criteria
 
@@ -328,10 +334,12 @@ The checks that must all pass before the phase is merged.
 |---|---|---|
 | Q1 | Where does P7 try the steps that need GitHub? `phase-start` now stops without it, and `handover` opens a pull request. | In `davamix/phase-kit-try`, with the P5 of §4.3.4. Daniel's go-ahead, given in this review on 2026-12-19, covers pushing to its `main` and to P5's branch, and opening P5's pull request. It covers no merge, tag, release or deletion. That pull request stays open: P8 can use it for a try of a merge and a close. |
 | Q2 | A check that Claude makes another way than the SPEC says: does it need the user's acceptance before the pull request opens, like a check of the user's? | No. It is recorded as a decision, `To review`, with how it was made and what it showed, and the pull request lists it, so the user accepts it there. A check that can't show what the SPEC asks for doesn't count, and the phase isn't complete. |
+| Q3 | Found by T5: after a SPEC's review, `phase-docs` doesn't run the checker (`FB-101`). Does P7 fix it, with its pull request already open, or does it wait for the triage? | P7 fixes it, in the same pull request: Daniel's choice, on 2026-12-19 (P7-D12, T8). |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.3 | 2026-12-19 | Found by T5, with Daniel's go-ahead: P7 also fixes `FB-101` (`CT-7`), as T8 (Q3, P7-D12). Quotes specification v0.16 and plan v0.14. |
 | 0.2 | 2026-12-19 | Review: agreed, Ready. Q1 and Q2 answered as drafted. Added, as Daniel asked: the README says what the kit needs (`DS-4`, specification v0.15), in T2. |
 | 0.1 | 2026-12-19 | First draft |
