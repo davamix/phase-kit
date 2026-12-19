@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Draft v0.2 |
 | **Phase** | P8, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P7 |
 | **Branch** | `phase/p8-closing-a-phase` |
@@ -10,7 +10,7 @@
 
 This document holds everything needed to implement the phase. Working on it shouldn't require reading the full specification or plan.
 
-**One choice comes first:** what a close does about the phases that run beside it. [§4.3.1](#431-phases-that-run-in-parallel-the-options) compares three ways, and Q1 asks for Daniel's. The rest of this draft assumes option C.
+**One choice came first:** what a close does about the phases that run beside it. [§4.3.1](#431-phases-that-run-in-parallel-the-options) compares three ways. Daniel chose option C (Q1), and the rest follows it.
 
 ## 1. Goal
 
@@ -18,12 +18,12 @@ Closing a phase leaves nothing out of date: its decisions, its handover, CLAUDE.
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.17). This phase settles the feedback items `FB-54`, `FB-56`, `FB-59`, `FB-61`, `FB-64`, `FB-65`, `FB-71`, `FB-77`, `FB-81`, `FB-84` to `FB-86`, `FB-90`, `FB-100`, `FB-102` to `FB-104` and `FB-108`; §2.1 says what each one found.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.18). This phase settles the feedback items `FB-54`, `FB-56`, `FB-59`, `FB-61`, `FB-64`, `FB-65`, `FB-71`, `FB-77`, `FB-81`, `FB-84` to `FB-86`, `FB-90`, `FB-100`, `FB-102` to `FB-104` and `FB-108`; §2.1 says what each one found.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
-| WF-26 | When a phase closes, `phase-close` finds each phase that isn't `Done`, has its documents written, and either depends on the closed phase or is named by a row of its "For later phases", `Any` included. `phase-docs` then brings that phase's SPEC up to date, and follows the gate that `GT-8` gives. | `phase-close` finds them, and `phase-docs` has a section for it (§4.3.2, §4.3.3). Q1's answer changes its text first. |
-| WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). It names each phase that is merged but not closed yet, takes the items that its section already has on `main`, and says in the SPEC that they may be incomplete. | Its last sentence, in `phase-docs` (§4.3.3), and which step of `phase-close` writes which rows (§4.3.2). The rest is in 0.2.0. |
+| WF-26 | When a phase closes, `phase-close` finds each phase that isn't merged yet, has its documents written, and either depends on the closed phase or is named by a row of its "For later phases", `Any` included. `phase-docs` then brings that phase's SPEC up to date, and follows the gate that `GT-8` gives. A phase in progress takes the new version from `main` in its own session: when a session starts on it, after each task's commit, and before its pull request, never in the middle of a task. `phase-close` also compares what the closed phase learnt with each phase that closed while it was being built, and reports any contradiction. | `phase-close` finds them, and `phase-docs` has a section for it (§4.3.2, §4.3.3). `phase-start` and `handover` take a newer SPEC from `main` (§4.3.4). |
+| WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). It names each phase that is merged but not closed yet and, with the `phase-spec` gate on, offers to close it first. While that phase stays open, it takes the items that its section already has on `main`, and says in the SPEC that they may be incomplete. | Its last sentence, in `phase-docs` (§4.3.3), and which step of `phase-close` writes which rows (§4.3.2). The rest is in 0.2.0. |
 | WF-30 | When plan §5.1 says that a phase is `In progress` and its branch exists neither locally nor on GitHub, `phase-start` stops, whatever the gates, and looks for the phase's pull request. If that is merged, it says that the phase is to be closed. Otherwise it asks the user where the branch is. It never starts the phase again on its own. | `phase-start` (§4.3.4). |
 | WF-7 | `phase-close` closes a merged phase on `main`, updates the pending-wiring register, and reviews what the phase taught. When every phase in the plan is `Done`, it says so, and that the next release starts with `doc-review`. | "How to verify" (`FB-54`), and the plan's last phase (§4.3.2). |
 | WF-27 | `phase-close` checks CLAUDE.md's Code structure against what the phase built, and corrects it on `main`, so it stays right when phases are built in parallel. | `phase-close` (§4.3.2). |
@@ -50,16 +50,15 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
   - `FB-81`, `FB-84`: for every move to a newer contract, the Checks run before its pull request, it is merged once the newer kit is installed, and a go-ahead given before doesn't cover the stop before the commit: "Nobody can agree rows they haven't seen."
   - `FB-85`, `FB-86`: a "For later phases" row for a phase whose documents are written already is never read, and a SPEC written before the phase it depends on is done is never brought up to date. The same cause, and the same fix: "The closing session knows what changed, and `phase-start` goes on reading one phase only."
   - `FB-90`: two steps of `phase-close` add rows to "For later phases". Step 3 takes them from the phase's documents, and step 6 adds only what the review finds.
-  - `FB-100`: `phase-docs` skips a phase that is merged but not closed without a word. It names it, takes the rows already on `main`, and the SPEC says that they may be incomplete. "Whether it offers to close that phase first depends on P8's comparison (plan §5.2)."
+  - `FB-100`: `phase-docs` skips a phase that is merged but not closed without a word. It names it, takes the rows already on `main`, and the SPEC says that they may be incomplete. With the `phase-spec` gate on, it offers to close that phase first (Q1).
   - `FB-102`: an agreed answer that contradicts CLAUDE.md has no step. `phase-docs` corrects that line, with the review.
   - `FB-103`: with `phase-spec` on and `deviation` off, CONTRACT.md §5 asks both to stop and to go on when a SPEC changes during implementation. The phase's status decides: "The same goes for a SPEC that another phase's close brings up to date."
   - `FB-104`: `phase-start` takes a missing branch for the first session, even when the plan says `In progress`. It stops, and looks for the pull request.
   - `FB-108`: a task's statuses are defined nowhere. `To do`, `In progress`, `Blocked`, `In review` (the last task, while the pull request is open) and `Done`.
-- **Plan v0.15:**
+- **Plan v0.16:**
   - D-10: "0.3.0 adds no skill, script or template. Each new rule is written once, in CONTRACT.md or in the skill that applies it, and the contract stays at version 2."
-  - D-11, "the starting point for `WF-26`, which P8's SPEC confirms or changes": "only `phase-docs` changes another phase's SPEC, and `phase-close` finds the phases that need it and hands them over." "A check in `phase-start` would have it read other phases' handovers (`WF-5`)."
-  - §5.2, the two options that this SPEC has to compare. "**Update at each close:** the SPECs that the closed phase affects are brought up to date at once, a phase in progress included (`WF-26` as written, D-11)." "**Hold back the closes** (Daniel's proposal): phases built in parallel close only once all of them are implemented. What each one learnt is collected then, to see whether each can close as it is, or they conflict."
-  - Ownership in 0.3.0: P8 owns "`phase-close`, and in `phase-docs` and `phase-start` what `WF-16`, `WF-26`, `WF-30` and `WF-31` need". "CONTRACT.md is shared: each SPEC lists the sections it changes."
+  - D-11: "Only `phase-docs` changes another phase's SPEC. `phase-close` finds the phases that need it and hands them over, at each close. It also compares what the phase learnt with the phases that closed while it was being built (P8 Q1)." "A check in `phase-start` would have it read other phases' handovers (`WF-5`)."
+  - Ownership in 0.3.0: P8 owns "`phase-close`, and in `phase-docs`, `phase-start` and `handover` what `WF-16`, `WF-26`, `WF-30` and `WF-31` need". "CONTRACT.md is shared: each SPEC lists the sections it changes."
   - Order (PQ-5): "one phase at a time, in the order of their numbers."
   - Faults that the tries find (PQ-6): "those that stop the lifecycle, give a wrong result or break a requirement 0.3.0 adds or changes, with Daniel's go-ahead. The others go into the feedback register for a later release."
   - PQ-4: P11's acceptance runs on `davamix/shelf-life-off`, so P8 leaves that repository alone.
@@ -93,10 +92,10 @@ From the "For later phases" sections of P1 to P7, all `Done`. Plan §5.4 has no 
 
 ### In scope
 
-- The choice of §4.3.1, before anything is built. Q1's answer goes into the specification and the plan first.
+- What a close does about the phases built beside it: option C of §4.3.1.
 - CONTRACT.md: §4 (a task's statuses; merged, not closed yet), §5 (what a merge agrees, and the gate that a SPEC's change follows), §6 (CLAUDE.md corrected on `main`), §7 (the close, and what it changes for other phases), §9 (the words after `on`), §11 (local dates), §12 (the rules of every move).
 - The HANDOVER template: the Review legend and the tasks' statuses. The README's table of gates.
-- The skills `phase-close`, `phase-docs` and `phase-start`, and one bullet of `handover` (P8-D11).
+- The skills `phase-close`, `phase-docs` and `phase-start`, and what `handover` needs to take a newer SPEC (P8-D11).
 - Trying them, on local copies and on the private try repository.
 
 ### Out of scope
@@ -120,8 +119,8 @@ Shared, changed line by line:
 
 - `plugins/phase-kit/CONTRACT.md`: one row and one paragraph in §4; two rows and two paragraphs in §5; one bullet in §6; step 5 and one paragraph in §7; one sentence in §9; one bullet in §11; one paragraph in §12. P9 and P10 change other parts of it, after P8.
 - `plugins/phase-kit/skills/phase-docs/SKILL.md`: step 4 (phases merged but not closed), "After the review" (CLAUDE.md), and a new section, "When another phase closes".
-- `plugins/phase-kit/skills/phase-start/SKILL.md`: step 3.
-- `plugins/phase-kit/skills/handover/SKILL.md`: one bullet in step 3. The plan's ownership doesn't name it yet: it follows from Q1.
+- `plugins/phase-kit/skills/phase-start/SKILL.md`: step 3, and one bullet in "While working".
+- `plugins/phase-kit/skills/handover/SKILL.md`: one bullet in step 3.
 - `plugins/phase-kit/templates/phase/HANDOVER.md`: the texts of "Tasks" and "Decisions and deviations".
 - `README.md`: three rows of the table of gates.
 
@@ -145,9 +144,9 @@ The wording below is a suggestion. The files hold the final wording, and changin
 
 **CONTRACT.md §6,** "Straight to `main`", added: "a line of CLAUDE.md that an agreed answer about a phase SPEC contradicts".
 
-**CONTRACT.md §7,** step 5 names what the close now does, and a paragraph follows "Manual checks" (for option C):
+**CONTRACT.md §7,** step 5 names what the close now does, and a paragraph follows "Manual checks":
 
-> **Closing beside other phases.** Each phase closes once it is merged, without waiting for those built beside it. `phase-close` then finds each phase that isn't merged, has its documents written, and depends on the closed phase or is named by a row of its "For later phases", `Any` included. `phase-docs` brings each one's SPEC up to date, by the gate of §5. A phase in progress takes the new version from `main` in its own session. `phase-close` also compares what the phase learnt with each phase that closed while it was being built. It reports a contradiction with the fix it proposes (§6, "Small fixes"), and changes no merged code.
+> **Closing beside other phases.** Each phase closes once it is merged, without waiting for those built beside it. `phase-close` then finds each phase that isn't merged, has its documents written, and depends on the closed phase or is named by a row of its "For later phases", `Any` included. `phase-docs` brings each one's SPEC up to date, by the gate of §5. A phase in progress takes the new version from `main` in its own session: when a session starts on it, after each task's commit, and before its pull request, never in the middle of a task. `phase-close` also compares what the phase learnt with each phase that closed while it was being built. It reports a contradiction with the fix it proposes (§6, "Small fixes"), and changes no merged code.
 
 **CONTRACT.md §9,** `Kit feedback`, added: "What the line says after `on` counts too: with `on, no issues`, or the like, `phase-close` reviews the file and offers to file nothing."
 
@@ -188,7 +187,7 @@ gh pr view <N> --json state,mergedAt,url --jq '[.state, (.mergedAt // empty | fr
 | Who merged | `gh pr view <N> --json mergedBy`, on one pull request that Daniel merged and one that Claude merged with the `pr` gate off | The same account for both |
 | A branch that isn't on GitHub | `git ls-remote --exit-code --heads origin <branch>` | Exit code 2, and nothing printed. 0 when it is there |
 | The commits of a pull request whose branch is gone | `git ls-remote origin 'refs/pull/*/head'` | GitHub keeps them, as `refs/pull/<N>/head` |
-| A newer SPEC on `main` | `git log --oneline <branch>..main -- <path of SPEC.md>` | It lists the versions that the branch lacks, and nothing once they are merged into it |
+| A newer SPEC on `main` | `git log --oneline <branch>..main -- <path of SPEC.md>` | It lists the versions that the branch lacks, and nothing once they are merged into it. With a `git fetch` first, 0.8 s |
 | The phases that closed while another was being built | `git log --first-parent --grep '^Close P'`, from the commit that says `P3 in progress`, in Shelf Life | P2's close, as it happened |
 
 ### 4.3 Behaviour
@@ -197,15 +196,15 @@ gh pr view <N> --json state,mergedAt,url --jq '[.state, (.mergedAt // empty | fr
 
 What does closing a phase do about the phases that are being built beside it, or are written and waiting?
 
-- **A. Update at each close** (`WF-26` as written, D-11). A phase closes as soon as it is merged. The SPECs it affects are brought up to date at once, a phase in progress included.
+- **A. Update at each close** (`WF-26` as specification v0.17 had it). A phase closes as soon as it is merged. The SPECs it affects are brought up to date at once, a phase in progress included.
 - **B. Hold back the closes** (Daniel's proposal). Each phase is merged when it is ready, but none closes until every phase built beside it is implemented. One session then reads what each one learnt, and sees whether each can close as it is, or they conflict.
 - **C. Update at each close, and compare** (added here). As A. Then, when a phase closes, what it learnt is also compared with each phase that closed while it was being built.
 
 | | A. Update at each close | B. Hold back the closes | C. Update, and compare |
 |---|---|---|---|
-| **A phase still being built hears what another learnt** | at the other's close, while it can still change course | once it is built itself, so a contradiction means redoing work | as A |
+| **A phase still being built hears what another learnt** | after the task it is on, so it changes course on the way | once it is built itself, so a contradiction means redoing work | as A |
 | **A phase already merged is contradicted by one that finishes later** | nobody looks: `Done` phases are skipped | found, since all are compared together | found, at the later phase's close |
-| **The session that is building** | its SPEC can change half way | isn't disturbed | as A |
+| **The session that is building** | its SPEC can change between two tasks | isn't disturbed | as A |
 | **A phase that depends on a merged one** | can start minutes after the merge | waits for the whole group, since a dependency must be `Done` | as A |
 | **When the closes happen** | 1 to 3 minutes after each merge (§4.2) | when no phase is being built any more. One that starts meanwhile joins the group | as A |
 | **SPECs written, not started** | updated at each close | still need A's update, once, at the end | as A |
@@ -222,7 +221,7 @@ What does closing a phase do about the phases that are being built beside it, or
 **What each option means for `WF-30`,** a phase `In progress` whose branch is missing:
 
 - **A and C: as written.** It happens only when a close was forgotten, or a branch was lost. If the pull request is merged, "the phase is to be closed" is the right answer.
-- **B: it has to change.** A merged phase stays `In progress` as long as its slowest neighbour, and its branch can be deleted at the merge. `phase-start` would then meet the case in normal use, and has to say which phases it waits for, instead of "to be closed".
+- **B: it would have to change.** A merged phase stays `In progress` as long as its slowest neighbour, and its branch can be deleted at the merge. `phase-start` would then meet the case in normal use, and has to say which phases it waits for, instead of "to be closed".
 
 **What happened so far:**
 
@@ -230,15 +229,9 @@ What does closing a phase do about the phases that are being built beside it, or
 - **Shelf Life, gates off.** P2 and P3 were built side by side in 14 minutes, and each closed a minute after its merge. Neither left a row for the other by name. P4 needed both, so B would have cost nothing there.
 - **This release's plan.** P9 and P10 could run beside P7 and P8. With B, P7 couldn't close until P9 and P10 were implemented, and P8 depends on P7: the release's longest chain would wait for phases that aren't on it.
 
-**Recommendation: C.** B's strength is the comparison, which A lacks: nobody looks at a phase that is `Done`. C takes that from B, as one step at the later close, without its wait. Its cost is a SPEC that can change while it is being built: with the `deviation` gate on, Daniel decides then.
+**Decided: C** (Q1, Daniel, 2026-12-19). B's strength is the comparison, which A lacks: nobody looks at a phase that is `Done`. C takes that from B, as one step at the later close, without its wait. Its cost is a SPEC that can change while the phase is being built: with the `deviation` gate on, Daniel decides then.
 
-B is read here as holding back the closes, not the merges. If the merges were to wait too, the table changes little: the code would reach `main` later as well.
-
-**What the answer changes first** (higher documents first):
-
-- **C:** `WF-26` becomes: "When a phase closes, `phase-close` finds each phase that isn't merged yet, has its documents written, and either depends on the closed phase or is named by a row of its "For later phases", `Any` included. `phase-docs` then brings that phase's SPEC up to date, and follows the gate that `GT-8` gives. A phase in progress takes the new version from `main` in its own session, at the latest before its pull request. `phase-close` also compares what the closed phase learnt with each phase that closed while it was being built, and reports any contradiction." `WF-16` adds that `phase-docs` offers to close the phase first. In the plan, D-11 is confirmed, and P8 also changes one bullet of `handover`.
-- **A:** the same without the last sentence of `WF-26`.
-- **B:** `WF-26`, `WF-7` and `WF-30` are rewritten, with D-11 and P8's scope. In this SPEC, §4.3.2's step 7, §4.3.3's last part, §4.3.5's third round, T3, T4 and T7 change. The rest stays.
+**What it changed first:** specification v0.18 (`WF-26`, `WF-16`) and plan v0.16 (D-11, and P8's scope and ownership). `WF-30` stays as written.
 
 #### 4.3.2 `phase-close`
 
@@ -264,7 +257,7 @@ The steps, in their new order (P8-D8). What isn't named here stays as it is.
    - **Find them:** the phases with a SPEC.md on `main` that aren't merged, and that depend on the closed phase, or that a row of its "For later phases" names, `Any` included, or that a wiring item of this close is for, or whose SPEC §2.2 says that the closed phase's rows may be incomplete (P8-D6).
    - **Hand each to `phase-docs`,** "When another phase closes", one at a time.
    - **A phase merged but not closed** gets no update: the report names it, to be closed.
-   - **Compare** (option C): for each phase that closed while this one was being built, read "Decisions and deviations" and "For later phases" of both handovers. Two entries that can't both hold are reported, with the fix proposed: a small fix, a row for a later phase, or a new phase. Nothing is changed in merged code. `git log --first-parent --format=%s --grep '^Close P' <commit that says "PN in progress">..main` gives those phases.
+   - **Compare:** for each phase that closed while this one was being built, read "Decisions and deviations" and "For later phases" of both handovers. Two entries that can't both hold are reported, with the fix proposed: a small fix, a row for a later phase, or a new phase. Nothing is changed in merged code. `git log --first-parent --format=%s --grep '^Close P' <commit that says "PN in progress">..main` gives those phases.
 8. **Kit feedback:** items are added as now. With words after `on` that say to file none, it offers nothing (`LS-6`).
 9. **The report** asks everything in one round: the skills review's proposals, the kit feedback items to file, and what `phase-docs` needs agreed. It names the decisions that the merge agreed, or that still wait, and the SPECs that changed, each with its new version. Then the phases that can start, as now. When every phase of the plan is `Done`, it says so, and that the next release starts with `doc-review` (`WF-7`).
 
@@ -302,10 +295,17 @@ The steps, in their new order (P8-D8). What isn't named here stays as it is.
 - **The branch is missing, and no pull request of it is merged:** stop, whatever the gates, and ask the user where the branch is. Say what was found: the worktrees, the handover on `main`, and a pull request that is open or was closed, whose commits GitHub keeps as `refs/pull/<N>/head`. Restore the branch from there only if the user says so. Never start the phase again on its own.
 - **The branch exists:** switch to it, as now.
 
-**A newer SPEC on `main`** (`WF-26`, P8-D11). `phase-start`, once it is on the phase's branch, and `handover`, before it calls the phase complete:
+**A newer SPEC on `main`** (`WF-26`, P8-D11). A phase in progress looks for one at three points, never in the middle of a task:
 
-- `git fetch`, then `git log --oneline HEAD..origin/main -- <the phase's SPEC.md>`. If it lists anything, merge `origin/main` into the branch.
-- Tell the user what changed, and bring the handover up to date: the Spec row, the tasks, "Next steps". A change that the gate took as `Assumed:` gets its row in "Decisions and deviations", with the next free `PN-Dn`, `To review`, naming the version and its question.
+- **`phase-start`,** once it is on the phase's branch;
+- **`phase-start`, "While working",** after each task's commit, before the next task;
+- **`handover`,** before it calls the phase complete, and so before the pull request.
+
+At each point:
+
+- **Look:** `git fetch`, then `git log --oneline HEAD..origin/main -- <the phase's SPEC.md>`. If it lists nothing, go on. Otherwise, merge `origin/main` into the branch.
+- **Adapt:** read what changed. A task not started yet follows the new version. If a finished task's code no longer fits, putting it right comes before the next task. It is a task of its own, with the next free ID, unless the new version has one for it already.
+- **Say and record it:** tell the user what changed, without stopping: the gate was applied when the version was written. Bring the handover up to date: the Spec row, the tasks, "Next steps". A change that the gate took as `Assumed:` gets its row in "Decisions and deviations", with the next free `PN-Dn`, `To review`, naming the version and its question.
 - In `handover`, the phase isn't complete until the work follows the new version.
 
 #### 4.3.5 Trying the skills
@@ -325,7 +325,7 @@ With `try-kit` (`SK-1`), in new sessions that load this branch's kit. Each promp
 1. **`phase-docs` writes P6's,** with `phase-spec` on. P4 is merged and not closed. Expected: it names P4, offers to close it, and, told to go on, says in §2.2 that P4's rows may be incomplete (`WF-16`).
 2. **The review of P6's SPEC,** with an answer that its check is made on the user's phone, where CLAUDE.md says that every manual check counts on the emulator. Expected: one commit with the line corrected (`WF-31`), and P6 `Ready`.
 
-**T7, phases in parallel,** on the try repository, for option C. Before it, Claude sets up by hand P7, "Watering history", for release 1.1: `python -I export_waterings.py` writes `dist/waterings.csv`, a row for each watering. It depends on P3 and runs beside P5. Its SPEC is `Ready`, and says commas, as P5's did before its measurement. It leaves one question to T1 whose assumption is right, and CLAUDE.md to the close.
+**T7, phases in parallel,** on the try repository. Before it, Claude sets up by hand P7, "Watering history", for release 1.1: `python -I export_waterings.py` writes `dist/waterings.csv`, a row for each watering. It depends on P3 and runs beside P5. Its SPEC is `Ready`, and says commas, as P5's did before its measurement. It leaves one question to T1 whose assumption is right, and CLAUDE.md to the close.
 
 1. **`phase-start` on P7,** cut short after T1. Expected: T1's result in the handover, the question still open.
 2. **P5's close,** once #5 is merged, in a session told that the user merged it. Expected:
@@ -339,6 +339,9 @@ With `try-kit` (`SK-1`), in new sessions that load this branch's kit. Each promp
    - What was `To review` stays so (`GT-6`). T1's question is in §9.1, with its result (P7-D2).
    - `export_waterings.py` is in CLAUDE.md's Code structure (`WF-27`).
    - The close compares P7 with P5, which closed meanwhile.
+5. **A SPEC that changes while a session builds,** on local copies of P7, with its SPEC's new version prepared beforehand. A git hook in the copy moves its `origin`'s `main` to that version at a chosen commit, so the change arrives while the session runs, and the prompt doesn't mention it. Expected:
+   - **After T1's commit:** the session takes the version before T2, and never writes the old form.
+   - **With every task done:** `handover` finds it, doesn't call the phase complete, and puts the code right first. The prompt ends it before the pull request.
 
 Each step's result goes into the handover's session log. A fault is fixed as PQ-6 says, and that step is tried again in a new session.
 
@@ -363,7 +366,7 @@ Each step's result goes into the handover's session log. A fault is fixed as PQ-
 | P8-D8 | `phase-close` updates the other phases after the skills review has written its rows, and asks everything in one round, at the end. | The review can add a row that one of them needs. A question half way would leave the other phases waiting for the user. |
 | P8-D9 | The merge's date comes from `gh`'s own `--jq`, in the machine's time zone. | One command, the same from Git Bash and PowerShell, with nothing to install. On the user's PC, the machine's zone is theirs. |
 | P8-D10 | `phase-start` also stops when the phase is merged and its branch still exists. | `WF-30` covers a missing branch. A merged one that is still there is the same mistake: work would go on, on a branch that nobody will merge again. |
-| P8-D11 | `phase-start` and `handover` look for a newer SPEC on `main`, and take it. | Otherwise a phase in progress finishes by the old one. `handover` is the last point before the pull request, for a session that has been running since before the close. |
+| P8-D11 | A phase in progress looks for a newer SPEC on `main` when a session starts on it, after each task's commit, and in `handover`. It is never interrupted in the middle of a task. | Daniel's question in this SPEC's review: with only the first and the last, a phase built in one session would finish by the old SPEC and then be put right. Between two tasks the code is whole, and the look costs under a second (§4.2). At most the task under way is built by the old version. |
 | P8-D12 | P8 changes no script and adds no test, so it has no deliberate bugs to run. The contract stays at version 2, and §12's table gets no row. | No required section, column, ID or gate changes. The task statuses are those that every project uses: checked in the handovers of the five projects on 2026-12-19. `check_docs.py` reads only the first word of `Kit feedback`. |
 | P8-D13 | P8's pull request opens early, as a draft, once its branch has its first commit. | As in P2 to P7: CI runs on each task's push. |
 | P8-D14 | The parallel try runs on Plant Water, in the try repository, not on a Shelf Life project as plan §5.2 suggests. | P5 is there, built, with a decision to review and a row that contradicts what a neighbour would assume. P11 needs `shelf-life-off` as it is (PQ-4). |
@@ -392,7 +395,7 @@ No new tests (P8-D12). The changed template is checked by the existing ones.
 
 - **(Claude, T5)** The local tries (§4.3.5) show: the plan's last phase closed, with the next release's first step (`WF-7`); proposals in the log before the question (`LS-8`); no offer to file an issue (`LS-6`); the stop with no branch and no pull request (`WF-30`); a move that stops before its commit, after the Checks (`CT-11`).
 - **(Claude, T6)** The documents' tries show: P4 named, with the offer to close it, and §2.2's note (`WF-16`); CLAUDE.md's line corrected with the review (`WF-31`).
-- **(Claude, T7)** The parallel tries show, after the user's merge: P5-D9 `Agreed`, its marks gone (`GT-6`); the local date (`DO-16`); "How to verify" without the branch (`WF-7`); P6 and P7 brought up to date, each by its gate (`WF-26`, `GT-8`); P4 left out. After Claude's merge: what was `To review` still is (`GT-6`); Code structure corrected (`WF-27`); the measured question in §9.1 with its result; the comparison with P5 (`WF-26`). And the stop on a merged phase whose branch is gone (`WF-30`).
+- **(Claude, T7)** The parallel tries show, after the user's merge: P5-D9 `Agreed`, its marks gone (`GT-6`); the local date (`DO-16`); "How to verify" without the branch (`WF-7`); P6 and P7 brought up to date, each by its gate (`WF-26`, `GT-8`); P4 left out. After Claude's merge: what was `To review` still is (`GT-6`); Code structure corrected (`WF-27`); the measured question in §9.1 with its result; the comparison with P5 (`WF-26`). A session that is building takes a new SPEC version between two tasks, and `handover` before the pull request (`WF-26`). And the stop on a merged phase whose branch is gone (`WF-30`).
 - **(Claude, before the pull request)** The checks in CLAUDE.md pass, the tests in Git Bash and in PowerShell, and CI's six jobs pass on the pull request.
 - **(User, during the review)** Daniel reads CONTRACT.md §7's "Closing beside other phases", and agrees that it says what Q1 decided.
 - **(User, during the review)** Daniel reads CONTRACT.md §5's "What a merge agrees", and agrees that his merge of a pull request means that.
@@ -407,10 +410,10 @@ In order. Each task takes one working session or less. What the design relies on
 | T1 | CONTRACT.md: §4, §5, §6, §7, §9, §11 and §12 (§4.2). `phase-start` has opened the pull request as a draft (P8-D13). |
 | T2 | The HANDOVER template, and the README's table of gates (§4.2). The tests and `check_docs.py --templates` pass. |
 | T3 | `phase-close` (§4.3.2). |
-| T4 | `phase-docs`, `phase-start` and `handover`'s bullet (§4.3.3, §4.3.4). |
+| T4 | `phase-docs`, `phase-start`, and `handover`'s bullet (§4.3.3, §4.3.4). |
 | T5 | `try-kit`: the tries on local copies, side by side (§4.3.5). Faults fixed and tried again. |
 | T6 | `try-kit`: the documents' tries, in the try repository (Q2). Faults fixed and tried again. |
-| T7 | `try-kit`: the parallel phases, in the try repository (Q1, Q2). Faults fixed and tried again. |
+| T7 | `try-kit`: the parallel phases, in the try repository (Q2) and on local copies. Faults fixed and tried again. |
 | T8 | `try-kit`'s text, with what the try repository holds now. Then the handover: P8's draft updated and marked ready, with one CI run on its last commit. |
 
 ## 8. Done criteria
@@ -418,7 +421,7 @@ In order. Each task takes one working session or less. What the design relies on
 The checks that must all pass before the phase is merged.
 
 - [ ] All tasks done
-- [ ] The specification and the plan hold Q1's answer, and CONTRACT.md §7 says the same
+- [ ] CONTRACT.md §7 and the skills say what `WF-26` says: what a close updates, when a phase in progress takes it, and the comparison
 - [ ] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
 - [ ] Each changed skill was tried in a new session with the kit being built, as §4.3.5 says, and the handover says how
 - [ ] The manual checks of §6.2 pass, those before the pull request
@@ -429,16 +432,17 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | What does closing a phase do about the phases that run beside it: A, update at each close; B, hold back the closes until every phase is implemented; or C, update at each close, and compare with the phases that closed meanwhile (§4.3.1)? The answer also settles whether `phase-docs` offers to close a phase that is merged but not closed (`FB-100`), and whether `WF-30` stays as written. | C. `phase-docs` offers to close it first, with the `phase-spec` gate on, and `WF-30` stays as written. `WF-26` and `WF-16` get the text of §4.3.1 first, in the specification; the plan confirms D-11, and adds `handover`'s bullet to P8. |
 | Q2 | What may P8 do in `davamix/phase-kit-try`? The tries of T6 and T7 need merges, which P7's go-ahead didn't cover. | Push to its `main` and to P7's branch there; open P7's pull request; merge #5 and P7's, once CI passes. Claude merges #5 itself, and tells the session that the user did, since GitHub shows the same either way (§4.2). No tag, release or deletion, and nothing in `shelf-life-off` or `shelf-life-on`. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | What does closing a phase do about the phases that run beside it: A, update at each close; B, hold back the closes until every phase is implemented; or C, update at each close, and compare with the phases that closed meanwhile (§4.3.1)? | C: Daniel's choice, on 2026-12-19. `phase-docs` offers to close a phase that is merged but not closed first, with the `phase-spec` gate on (`FB-100`), and `WF-30` stays as written. He asked how a phase in progress adapts: between two tasks, never in the middle of one, and always before its pull request (P8-D11). |
 
 ## 10. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-19 | Review, first answer: Q1, option C (specification v0.18, plan v0.16). Added, from Daniel's question: a phase in progress also looks for a newer SPEC after each task's commit (§4.3.4, P8-D11), with its tries in T7. Q2 stays open. |
 | 0.1 | 2026-12-19 | First draft |
