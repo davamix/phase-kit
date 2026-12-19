@@ -22,6 +22,7 @@ This project's own skills, in `.claude/skills/` (plan §7):
 
 - `try-kit` (`SK-1`): tries the kit being built on a scratch project made from the templates. Every phase that changes a script or a skill uses it.
 - `kit-bugs` (`SK-2`): runs deliberate bugs on this repository's own tests, with this checkout's runner and plain `unittest`. Every phase that adds tests uses it.
+- `kit-checks` (`SK-3`): runs every check below at once, side by side. Every task uses it before its commit.
 
 ## Commands
 
@@ -29,6 +30,7 @@ On Windows, `python` instead of `python3`.
 
 | Task | Command |
 |---|---|
+| Run every check at once (`kit-checks`) | `python3 -I .claude/skills/kit-checks/checks.py` |
 | Check the kit's templates against the contract | `python3 -I plugins/phase-kit/scripts/check_docs.py --templates` |
 | Check this repository's documents | `python3 -I plugins/phase-kit/scripts/check_docs.py` |
 | Validate the marketplace and the plugin | `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit` |
@@ -41,7 +43,7 @@ On Windows, `python` instead of `python3`.
 
 ## Checks
 
-What the `handover` skill runs at the end of a session, in this order.
+What the `handover` skill runs at the end of a session, in this order. `kit-checks` runs them all at once.
 
 1. Both checks with `check_docs.py`: the templates, then this repository's documents.
 2. Both plugin validations.
