@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: T1 is next |
+| **Status** | In progress: T1 done, T2 is next |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p8-closing-a-phase` |
 | **Last session** | 2026-12-19 |
@@ -25,11 +25,12 @@ Start or continue phase P8 (Closing a phase) of phase-kit.
 
 ## Current state
 
-The branch and its draft pull request are open (P8-D13). Nothing is built yet. SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
+The branch and its draft pull request are open (P8-D13). CONTRACT.md says what a close does (T1); the skills don't follow it yet. SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
 
 ## Next steps
 
-1. T1: CONTRACT.md §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2.
+1. T2: the HANDOVER template's "Tasks" and "Decisions and deviations", and three rows of the README's table of gates (SPEC §4.2).
+2. T3: `phase-close` (SPEC §4.3.2).
 
 ## Tasks
 
@@ -37,7 +38,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | CONTRACT.md: §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2. §12's steps 4 and 5 name the Checks too, so that the move from 1 to 2 says the same as "Every move". |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |
