@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.2 is agreed: Q1 and Q2 answered as drafted, and
 
 ## Next steps
 
-1. T1: CONTRACT.md §1, §3, §6, §7 and §8, with the wording of SPEC §4.2.
+1. T2: the SPEC and HANDOVER templates, and the README's "Install", with the wording of SPEC §4.2.
 
 ## Tasks
 
@@ -37,7 +37,7 @@ The task IDs come from SPEC.md §7.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | CONTRACT.md §1, §3, §6, §7 and §8, with SPEC §4.2's wording. The version stays 2. |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |

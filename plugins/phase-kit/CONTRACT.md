@@ -28,7 +28,7 @@ The templates live in the kit (`templates/`). A project doesn't copy them.
 
 **Precedence.** The specification, then the plan, then a phase SPEC. A problem found in a higher document is fixed there first, with a new version, and then flows down.
 
-**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria, register updates, a release's record and a link to the plan once it exists don't need a new version. Nor does a phase SPEC agreed without changes, its questions all answered as their draft assumptions: its status changes to `Ready`, and the questions move to its answered table. Any other change raises the version.
+**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria, register updates, a release's record and a link to the plan once it exists don't need a new version. Nor does a phase SPEC agreed without changes, its questions all answered as their draft assumptions: its status changes to `Ready`, and the questions move to its answered table, apart from those that a measurement will answer, which stay open until then (§7). The same goes for a SPEC taken as `Ready` with the `phase-spec` gate off: its `Assumed:` marks show what was taken, so its change log gets no row. Any other change raises the version.
 
 ## 2. Required structure
 
@@ -234,7 +234,7 @@ Specification
 
 - **IDs are never reused or renumbered.** A discarded requirement keeps its ID in specification §9.2. A new question takes the number after the highest ever used, answered ones included. A new task takes the next free number; only tasks not yet started may be renumbered.
 - **Phase numbers go on across releases.** The second release's first phase is the one after the first release's last. Code, commits and documents cite IDs such as `P3-D2`, so each must stay unique.
-- **A phase decision taken during implementation** gets the next free `PN-Dn` in the handover's "Decisions and deviations" table. When the SPEC gets a new version, the decisions that change what it describes move into its §4.5.
+- **A phase decision taken during implementation** gets the next free `PN-Dn` in the handover's "Decisions and deviations" table. When the SPEC gets a new version, the decisions that change what it describes go into its §4.5 too, with the same ID. The handover keeps each one's row, which then names the SPEC version that holds it: the pull request lists the decisions to review from there.
 - **The Source column** of a requirement says where it comes from:
   - `Requested`: asked for by the user, in the brief or in a review.
   - `Agreed`: a proposal the user accepted.
@@ -291,6 +291,7 @@ A stop before a step ends when the user asks for that step, which they can do in
 ## 6. Git
 
 - `main` always builds and passes CI.
+- **The repository on GitHub** exists before the first phase starts: pull requests, CI and releases are made there. `phase-start` stops without it, whatever the gates: only the user decides where it lives and whether it is public.
 - Each phase is built on its own branch, `phase/pN-<name>`, where `<name>` is the phase folder's name without its `PN-` prefix. The branch is created from `main` with `--no-track` and pushed with `-u`, so a plain `git push` never pushes to `main`. Phases running in parallel use separate git worktrees.
 - **Straight to `main`:** every version of the specification, the plan and a phase SPEC (one made during implementation too, then merged into the phase branch); phase status changes; the pending-wiring register; the kit feedback file (§9); a release's record, once it is published; the closing edits after a phase is merged.
 - **Several sessions on `main`,** as with phases in parallel:
@@ -301,7 +302,7 @@ A stop before a step ends when the user asks for that step, which they can do in
 - CI runs on pull requests and on pushes to `main`. A push to a phase branch that has no pull request yet starts no run.
 - **A pull request opened early.** A phase may open its pull request as a draft once its branch has its first commit, so that CI runs on each push while it is built. Its SPEC says so. `handover` then updates that pull request and marks it ready for review, instead of opening another.
 - **One CI run for the pull request.** `handover` commits and pushes the handover before it opens the pull request, or marks the draft ready, which starts no run. `phase-close` records the pull request's link and CI's result on `main`.
-- **Links in a pull request's description** are full addresses, `https://github.com/<owner>/<repo>/blob/<branch>/<path>`, never relative paths: GitHub resolves a relative link against the pull request's own page, where it leads nowhere. The plan and the specification link to `main`, the phase's own files to its branch.
+- **Links in a pull request's description** are full addresses, `https://github.com/<owner>/<repo>/blob/<branch>/<path>`, never relative paths: GitHub resolves a relative link against the pull request's own page, where it leads nowhere. A file that the pull request changes links to its branch, and any other to `main`. So a phase's HANDOVER.md links to its branch, and its SPEC.md, the plan and the specification, whose versions go straight to `main`, link there.
 - **Small fixes** need no phase: a bug, or a small change that needs no design decision and fits in one session, is tracked as a GitHub issue, built on `fix/<name>` from `main` and merged through a pull request. If it changes what the specification describes, the specification changes first. Anything bigger is a phase.
 - A public repository never gets personal data or secrets: examples and test data use the specification's example (§4.4).
 
@@ -312,16 +313,16 @@ A stop before a step ends when the user asks for that step, which they can do in
 3. **Each phase:**
    1. `phase-docs` writes its SPEC.md and HANDOVER.md, and applies their review: the phase becomes `Ready`. A SPEC agreed without changes keeps its version (§1). When the user agrees it and asks to start the phase in the same answer, `Ready` and `In progress` go into one commit.
    2. `phase-start` begins each session: branch or worktree, status, next steps.
-   3. Work follows SPEC.md, task by task, committing after each.
+   3. Work follows SPEC.md, task by task, committing after each. Each task's commit also updates the handover: the task's row and "Next steps". A session cut short then leaves it up to date.
    4. `handover` ends each session: the checks, the handover, commit and push; when the done criteria pass, the pull request, once the handover is pushed (§6). It adds to the handover's "For later phases" what the session found that a later phase needs.
    5. After the merge, `phase-close` moves the SPEC's answered questions to its §9.1, completes "For later phases", marks the phase `Done`, records the pull request's link and CI's result, updates the pending-wiring register, and reviews the skills and CLAUDE.md.
 4. **Release:** the release's last phase checks every requirement it adds or changes, in ACCEPTANCE.md, written from the kit's template. It ends in this order: its pull request, the merge, the `release` skill, then `phase-close`, which checks that the release is published before marking the phase `Done`. Its SPEC's done criteria come in two groups, before the merge and after it.
 
-**Measure first.** When a design depends on platform or device behaviour that nobody has measured (timing, what the system does in the background, a permission dialog, a library's limit), the phase's first tasks measure it with a throwaway probe, and its SPEC says what it assumes until then.
+**Measure first.** When a design depends on platform or device behaviour that nobody has measured (timing, what the system does in the background, a permission dialog, a library's limit), a throwaway probe measures it before anything is built on it. What takes minutes, and needs nothing the phase has still to build, can be measured while the SPEC is written. The rest is measured by the phase's first tasks: a question in SPEC §9 names the task, with what the design assumes until then. It stays there until it is measured, even once its assumption is agreed or taken, so §9.1 holds what was measured. A measured result says how it was observed: the command or the steps, the environment and the date.
 
 **Tests that can fail.** A new test that passes on its first run is shown able to fail: one deliberate bug at a time in the code under test (the `deliberate-bugs` skill). The handover records each bug and the tests that caught it.
 
-**Manual checks.** Each manual check in a SPEC's §6.2 starts with who makes it and when: `(User, before the pull request)`. `handover` asks for the user's checks that come before the pull request, and waits for them whatever the gates; those for the review go into the pull request's list for the reviewer. With the `pr` gate off there is no reviewer, so `handover` asks for those too, and waits, before it merges.
+**Manual checks.** Each manual check in a SPEC's §6.2 starts with who makes it and when: `(User, before the pull request)`. `handover` asks for the user's checks that come before the pull request, and waits for them whatever the gates; those for the review go into the pull request's list for the reviewer. With the `pr` gate off there is no reviewer, so `handover` asks for those too, and waits, before it merges. A check made another way than the SPEC says counts once the user accepts it: the handover records how it was made, what it showed, and that they accepted it. One that Claude made another way is a decision of the phase, `To review`, which the pull request lists.
 
 ## 8. Pending wiring
 
@@ -332,10 +333,10 @@ When a phase uses a fake or a placeholder because the phase that provides the re
 | W-3 | P6 | P8 | The editors use the in-memory repository; switch to the store. | Open |
 
 - **During a phase**, a new item goes into the handover's "Pending wiring" table, with `—` as its ID and the phase it is for, or `—` when no phase is chosen yet.
-- **At the phase's close**, `phase-close` gives each item the next `W-n` in plan §5.4 (`Open`), writes the ID back into the handover, and sets `Done (PN)` on the items this phase completed: those its SPEC §2.2 lists and its handover doesn't list as still open. An item no longer needed becomes `Dropped`, with the reason.
+- **At the phase's close**, `phase-close` gives each item whose ID is `—` the next `W-n` in plan §5.4 (`Open`), writes the ID back into the handover, and sets `Done (PN)` on the items this phase completed: those its SPEC §2.2 lists and its handover doesn't list as still open. An item no longer needed becomes `Dropped`, with the reason.
 - **When a phase's documents are written**, `phase-docs` takes the `Open` items whose For is this phase, or `—` and inside its scope, into SPEC §2.2. It doesn't scan other handovers for them.
 - **A release's last phase** ends with no `Open` item for that release.
-- The plan can list items from the start, when the design already leaves a connection for later.
+- The plan can list items from the start, when the design already leaves a connection for later. `phase-docs` puts each one into the handover of the phase it comes from, with its `W-n`.
 
 ## 9. Lessons and context
 
