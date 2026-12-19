@@ -248,9 +248,12 @@ Specification
 | A phase, in plan §5.1 | `Planned` → `Spec draft` → `Ready` → `In progress` → `Done` |
 | A phase SPEC, in its header | `Draft vX.Y` → `Ready vX.Y` |
 | A handover, in its header | `Not started`, `In progress`, `Blocked`, `Done`, each with a short explanation |
+| A task, in its handover's table | `To do`, `In progress`, `Blocked`, `In review` (the last task, while the pull request is open), `Done` |
 | The specification or the plan, in its header | `vX.Y, draft for review`, `vX.Y, agreed`, or `vX.Y, agreed with assumptions` when a gate was off |
 
 Phase status changes in plan §5.1 are committed straight to `main`, never on a phase branch: parallel phases would conflict.
+
+**Merged, not closed yet.** On `main`, a phase's HANDOVER.md says `Not started` until its branch is merged (§6). So when plan §5.1 says `In progress`, and the handover on `main` says anything else, the phase is merged and waits for `phase-close`; in a release's last phase, for `release` first.
 
 ## 5. Review gates
 
@@ -275,12 +278,16 @@ skills
 |---|---|---|
 | `spec` | after each specification version that has open questions or proposals, until the user answers. | takes each draft assumption as the answer and accepts each proposal as written, marked `Assumed`, and goes on to the plan. |
 | `plan` | once the specification is agreed, before writing the plan, until the user asks for it. Then after each plan version that has open questions or proposals, until the user answers. | writes the plan, does for it what `spec` does for the specification, and goes on to the first phase's documents. |
-| `phase-spec` | before writing a phase's documents, until the user asks for them: the first phase's once the plan is agreed, and the next phase's once a phase is closed. Then after writing or changing a phase SPEC, until the user agrees it is `Ready`. | writes them, sets the SPEC `Ready` with its draft assumptions marked `Assumed`, and goes on to implement it. |
-| `deviation` | when something found during implementation contradicts a phase SPEC, the specification or the plan, before changing course. | makes the smallest change that keeps every requirement, through the usual flow (higher document first, new version), records it as a decision to review, and goes on. |
+| `phase-spec` | before writing a phase's documents, until the user asks for them: the first phase's once the plan is agreed, and the next phase's once a phase is closed. Then after writing or changing the SPEC of a phase that hasn't started, until the user agrees it is `Ready`. | writes them, sets the SPEC `Ready` with its draft assumptions marked `Assumed`, and goes on to implement it. |
+| `deviation` | when something found during implementation contradicts a phase SPEC, the specification or the plan, or when another phase's close contradicts the SPEC of a phase in progress, before changing course. | makes the smallest change that keeps every requirement, through the usual flow (higher document first, new version), records it as a decision to review, and goes on. |
 | `pr` | once a phase's pull request is open, until the user merges it. | merges it itself, once CI passes on its last commit and every done criterion passes, then closes the phase. In a release's last phase, `release` comes between the merge and the close, and still waits for the user's go-ahead. |
 | `skills` | after the skills review at a phase's close, until the user picks which changes to make. | makes the changes to the project's own skills and CLAUDE.md that clearly save time later, and lists them for review. |
 
 A stop before a step ends when the user asks for that step, which they can do in the answer that agrees the step before ("agreed; start P3").
+
+**A change to a phase SPEC** follows the phase's status, whoever makes the change: `phase-spec` until the phase starts, and `deviation` once it is `In progress`.
+
+**What a merge agrees.** When the user merges a phase's pull request, the decisions it lists as `To review` become `Agreed`: `phase-close` sets them, removes the same decisions' `Assumed:` marks from the SPEC, and names them in its report. When Claude merges it, with the `pr` gate off, nobody has reviewed them, and they stay `To review`. A decision whose Review is `—` keeps it after any review.
 
 **Always a stop, whatever the gates.** Tagging or publishing a release. Anything that can't be undone: force-pushing, rewriting `main`'s history, deleting branches, tags, repositories or the user's data on a device. Dropping or weakening a requirement. A change to security and privacy (plan §3): a new permission, network access, a secret, or a dependency outside the plan's list. Spending money or creating accounts. Filing kit feedback as an issue on the kit's repository (§9); adding an item to the project's kit feedback file needs no stop.
 
@@ -293,7 +300,7 @@ A stop before a step ends when the user asks for that step, which they can do in
 - `main` always builds and passes CI.
 - **The repository on GitHub** exists before the first phase starts: pull requests, CI and releases are made there. `phase-start` stops without it, whatever the gates: only the user decides where it lives and whether it is public.
 - Each phase is built on its own branch, `phase/pN-<name>`, where `<name>` is the phase folder's name without its `PN-` prefix. The branch is created from `main` with `--no-track` and pushed with `-u`, so a plain `git push` never pushes to `main`. Phases running in parallel use separate git worktrees.
-- **Straight to `main`:** every version of the specification, the plan and a phase SPEC (one made during implementation too, then merged into the phase branch); phase status changes; the pending-wiring register; the kit feedback file (§9); a release's record, once it is published; the closing edits after a phase is merged.
+- **Straight to `main`:** every version of the specification, the plan and a phase SPEC (one made during implementation too, then merged into the phase branch); a line of CLAUDE.md that an agreed answer about a phase SPEC contradicts; phase status changes; the pending-wiring register; the kit feedback file (§9); a release's record, once it is published; the closing edits after a phase is merged.
 - **Several sessions on `main`,** as with phases in parallel:
   - **A push to `main` refused** because another session pushed first: `git fetch`, then `git rebase origin/main`. Two statuses on neighbouring rows of plan §5.1 stop the rebase on a conflict: keep both changes, `git add` the plan, and `git rebase --continue`. Then run `check_docs.py`, and push again.
   - **`main` checked out in another worktree,** so `git switch main` fails: work in a worktree detached at `origin/main` (`git worktree add --detach <folder> origin/main`), commit there, push with `git push origin HEAD:main`, and remove the worktree afterwards.
@@ -315,7 +322,7 @@ A stop before a step ends when the user asks for that step, which they can do in
    2. `phase-start` begins each session: branch or worktree, status, next steps.
    3. Work follows SPEC.md, task by task, committing after each. Each task's commit also updates the handover: the task's row and "Next steps". A session cut short then leaves it up to date.
    4. `handover` ends each session: the checks, the handover, commit and push; when the done criteria pass, the pull request, once the handover is pushed (§6). It adds to the handover's "For later phases" what the session found that a later phase needs.
-   5. After the merge, `phase-close` moves the SPEC's answered questions to its §9.1, completes "For later phases", marks the phase `Done`, records the pull request's link and CI's result, updates the pending-wiring register, and reviews the skills and CLAUDE.md.
+   5. After the merge, `phase-close` moves the SPEC's answered questions to its §9.1, sets what the merge agreed (§5), completes "For later phases", marks the phase `Done`, records the pull request's link and CI's result, updates the pending-wiring register, corrects CLAUDE.md's Code structure, and reviews the skills and CLAUDE.md. Then it has the SPECs of the phases that the close affects brought up to date, and compares the phase with those closed while it was built ("Closing beside other phases", below).
 4. **Release:** the release's last phase checks every requirement it adds or changes, in ACCEPTANCE.md, written from the kit's template. It ends in this order: its pull request, the merge, the `release` skill, then `phase-close`, which checks that the release is published before marking the phase `Done`. Its SPEC's done criteria come in two groups, before the merge and after it.
 
 **Measure first.** When a design depends on platform or device behaviour that nobody has measured (timing, what the system does in the background, a permission dialog, a library's limit), a throwaway probe measures it before anything is built on it. What takes minutes, and needs nothing the phase has still to build, can be measured while the SPEC is written. The rest is measured by the phase's first tasks: a question in SPEC §9 names the task, with what the design assumes until then. It stays there until it is measured, even once its assumption is agreed or taken, so §9.1 holds what was measured. A measured result says how it was observed: the command or the steps, the environment and the date.
@@ -323,6 +330,8 @@ A stop before a step ends when the user asks for that step, which they can do in
 **Tests that can fail.** A new test that passes on its first run is shown able to fail: one deliberate bug at a time in the code under test (the `deliberate-bugs` skill). The handover records each bug and the tests that caught it.
 
 **Manual checks.** Each manual check in a SPEC's §6.2 starts with who makes it and when: `(User, before the pull request)`. `handover` asks for the user's checks that come before the pull request, and waits for them whatever the gates; those for the review go into the pull request's list for the reviewer. With the `pr` gate off there is no reviewer, so `handover` asks for those too, and waits, before it merges. A check made another way than the SPEC says counts once the user accepts it: the handover records how it was made, what it showed, and that they accepted it. One that Claude made another way is a decision of the phase, `To review`, which the pull request lists.
+
+**Closing beside other phases.** Each phase closes once it is merged, without waiting for those built beside it. `phase-close` then finds each phase that isn't merged, has its documents written, and either depends on the closed phase or is named by a row of its "For later phases", `Any` included. `phase-docs` brings each one's SPEC up to date, by the gate of §5. A phase in progress takes the new version from `main` in its own session: when a session starts on it, after each task's commit, and before its pull request, never in the middle of a task. `phase-close` also compares what the closed phase learnt with each phase that closed while it was being built. It reports a contradiction with the fix it proposes (§6, "Small fixes"), and changes no merged code.
 
 ## 8. Pending wiring
 
@@ -357,6 +366,7 @@ Each phase runs in fresh sessions, so a lesson not written down is lost. Where i
 
 **Kit feedback.** A project keeps a kit feedback file, `docs/PHASE_KIT_FEEDBACK.md`, when CLAUDE.md's Process section says `- **Kit feedback:** on`, the default. That line holds the rule, so every session follows it: as soon as a session finds the kit wrong, unclear or missing something, it adds an item with the next `KF-n`: what happened, the cause and a suggested change, with no private data from the project. The file goes straight to `main` (§6). `phase-close` reviews it after each phase, and offers to file each item with no issue yet on the kit's repository. It files one only with the user's go-ahead, whatever the gates, and the item records the issue.
 
+- **Words after `on`** count too: with `on, no issues`, or the like, `phase-close` reviews the file and offers to file nothing.
 - **`off`:** no skill writes the file or proposes kit feedback.
 - **No line,** as in a project started with kit 0.1.0: the first skill that would add an item asks whether to keep the file, and records the answer as the line. Until then, nothing is written.
 - The user can change the line at any time. A skill that finds it `on` with no file creates the file from the kit's template.
@@ -381,6 +391,7 @@ Each phase runs in fresh sessions, so a lesson not written down is lost. Where i
 - **Every open point is a question** with the assumption the document uses meanwhile, so the user can just confirm it. Never settle an open point silently.
 - **UI text** quoted in the specification is fixed wording. Elsewhere it is a suggestion: the project's resource files hold the final wording, and changing it needs no new SPEC version.
 - **Keep the structure:** the headings and tables of §2, and rows in their order rather than sorted by ID.
+- **Dates** are the user's local ones. GitHub gives the time of a merge or a release in UTC: convert it before writing it down.
 - **Plain, short sentences.** Name things by their ID the first time they come up in a paragraph.
 
 ## 12. Contract versions
@@ -394,6 +405,12 @@ The contract's version changes only when existing projects' documents would have
 
 **When a project is older.** A skill that finds a project on an older contract stops and offers to move it, one version at a time, with the steps below. It moves the project only with the user's go-ahead, whatever the review gates say. `check_docs.py` names the project's version and this section; its other errors then show what the move will change. Don't change the version's number by hand: the documents must change with it.
 
+**Every move,** whatever the versions:
+
+- CLAUDE.md's Checks run before the stop, and so before the pull request opens.
+- The stop before the commit shows the user the Checks' results and what the move writes. It holds even when a go-ahead given before included the commit: nobody can agree what they haven't seen.
+- The pull request is merged only once the newer kit is installed where the project is worked on: until then, the installed one stops on it.
+
 **Moving from 1 to 2:**
 
 1. **A branch:** `contract-2`, from an up-to-date `main`. The move is one commit there, merged through a pull request like a small fix (§6), but with no issue.
@@ -402,6 +419,6 @@ The contract's version changes only when existing projects' documents would have
    - **Every other phase:** the empty table. Its handover is on `main` from the time `phase-docs` wrote it, so `main` needs the section too.
    - **A phase in progress on its own branch** takes the section from `main` in step 6, and adds its rows there.
 3. **The version:** CLAUDE.md's Process line and the plan's Kit row say `contract 2`, as does any other place in the plan that names the contract's number. Like a status change, this needs no new plan version.
-4. **The check:** `check_docs.py` passes.
-5. **Stop before the commit,** whatever the gates: show the user the rows of every `Done` phase, and change them as the user says. Then commit, push the branch, and open the pull request.
+4. **The checks:** `check_docs.py` passes, and so do CLAUDE.md's Checks.
+5. **Stop before the commit,** whatever the gates: show the user the Checks' results and the rows of every `Done` phase, and change them as the user says. Then commit, push the branch, and open the pull request.
 6. **Once it is merged,** merge `main` into the branch of every phase in progress, and push. Until then that branch's CLAUDE.md names the older contract, and the skills stop there. If its HANDOVER.md conflicts, because the branch changed the lines next to the new section, keep both.

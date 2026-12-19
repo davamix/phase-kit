@@ -33,7 +33,7 @@ One short paragraph: what works now, and what doesn't yet.
 
 ## Tasks
 
-The task IDs come from SPEC.md §7.
+The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `In review` (the last task, while the pull request is open) or `Done`.
 
 | Task | Status | Notes |
 |---|---|---|
@@ -41,7 +41,7 @@ The task IDs come from SPEC.md §7.
 
 ## Decisions and deviations
 
-Anything decided during implementation that SPEC.md doesn't say, or that changes it. A change to a requirement goes into SPEC.md, the plan or the specification first. Review: `—` when the decision settles a point SPEC.md left open; `To review` when it was taken with a review gate off, or the user should see it; `Agreed` once they have. A decision that SPEC.md takes over keeps its row, which names the SPEC version that holds it.
+Anything decided during implementation that SPEC.md doesn't say, or that changes it. A change to a requirement goes into SPEC.md, the plan or the specification first. Review: `—` when the decision settles a point SPEC.md left open, and it stays `—` after any review; `To review` when it was taken with a review gate off, or the user should see it; `Agreed` once they have, which their merge of the pull request says too. A decision that SPEC.md takes over keeps its row, which names the SPEC version that holds it.
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|

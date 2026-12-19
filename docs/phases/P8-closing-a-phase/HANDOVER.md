@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Not started: SPEC v0.3 is Ready |
+| **Status** | In progress: all tasks done; pull request [#9](https://github.com/davamix/phase-kit/pull/9) |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p8-closing-a-phase` |
 | **Last session** | 2026-12-19 |
@@ -19,40 +19,50 @@ Start or continue phase P8 (Closing a phase) of phase-kit.
 1. Use the phase-kit:phase-start skill for P8. Read only docs/phases/P8-closing-a-phase/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p8-closing-a-phase. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P8-D13). P8 changes the skills this session uses: after T3 and T4, start a new session, or run /reload-plugins, so that the changed ones load. T5 to T7 try the skills with the try-kit project skill; what may be done in davamix/phase-kit-try is in SPEC.md Q2.
+4. Every task is done, and pull request #9 is ready for review. Look at it first: if I've merged it, use the phase-kit:phase-close skill for P8, the first real use of the version that P8 wrote; if it has review comments, deal with them on the branch first. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built, in a new session, so that the changed skills load.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
 ```
 
 ## Current state
 
-Nothing is built yet. SPEC.md v0.3 is Ready, with its decisions P8-D1 to P8-D14 agreed. Daniel chose option C for closing phases that run in parallel (Q1, SPEC §4.3.1), and the specification and the plan say so. Claude manages the three private repositories used for tries as its own (Q2). What the design relies on was measured while it was written (SPEC §4.2).
+All tasks are done. What a close does is written once, in CONTRACT.md, and the skills do it:
+
+- **`phase-close`** takes the merge's local date, and sets what the user's merge agreed. It corrects CLAUDE.md's Code structure, and writes its proposals down before it asks. Then it finds the other phases that the close affects, compares the phase with those that closed while it was built, and asks everything in one round.
+- **`phase-docs`** brings a SPEC up to date when another phase closes, by that phase's gate. Before it writes a phase's documents, it names each phase that is merged but not closed. With a review, it corrects a line of CLAUDE.md that an answer contradicts.
+- **`phase-start`** stops on a phase that is merged, or whose branch is missing. A phase in progress takes a newer SPEC from `main` when a session starts, after each task's commit, and in `handover`.
+
+Every try of SPEC §4.3.5 passes, in new sessions that loaded this branch's kit (session log). The checks in CLAUDE.md pass on Windows, in Git Bash and in PowerShell 7.6.11: 79 of 79 tests, with no error or warning in the documents and the templates. Pull request [#9](https://github.com/davamix/phase-kit/pull/9) was open as a draft from the start, so CI ran on each task's push.
 
 ## Next steps
 
-1. `phase-start` on P8: the branch, and the pull request opened as a draft (P8-D13).
-2. T1: CONTRACT.md §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2.
+1. The review of pull request [#9](https://github.com/davamix/phase-kit/pull/9), with the three checks of SPEC §6.2 for it. If the `pr` gate is on, the user merges it, and review comments are dealt with first; if it is off, `handover` merges it once CI passes on its last commit.
+2. After the merge: `phase-close` for P8, in a new session, so that it runs the version of the skill that P8 wrote. It can bring no other phase up to date: P9, P10 and P11 have no documents yet.
+3. P9 and P10 are the next phases (PQ-5: in the order of their numbers). `FB-109` to `FB-112`, from these tries, wait for a triage.
 
 ## Tasks
 
-The task IDs come from SPEC.md §7.
+The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `In review` (the last task, while the pull request is open) or `Done`.
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
-| T2 | To do | |
-| T3 | To do | |
-| T4 | To do | |
-| T5 | To do | |
-| T6 | To do | |
-| T7 | To do | |
-| T8 | To do | |
+| T1 | Done | CONTRACT.md: §4, §5, §6, §7, §9, §11 and §12, with the wording of SPEC §4.2. §12's steps 4 and 5 name the Checks too, so that the move from 1 to 2 says the same as "Every move". |
+| T2 | Done | The HANDOVER template's two legends, and three rows of the README's table of gates. This handover uses the new legends too. |
+| T3 | Done | `phase-close`, in nine steps. Its `gh` and `git` commands ran on this repository, from Git Bash and from PowerShell. |
+| T4 | Done | `phase-docs`: step 4's merged phases, CLAUDE.md's line, and "When another phase closes". `phase-start`: the stop on a missing or merged branch, and "A newer SPEC on `main`", which `handover` cites. |
+| T5 | Done | The three local tries pass (session log). Two small gaps in `phase-close` fixed: what "Next steps" says when every phase is `Done`, and the commit message of step 7. |
+| T6 | Done | Both documents' tries pass, in the try repository (session log). The note in SPEC §2.2 now starts with today's date: the one in the try gave the merge's. |
+| T7 | Done | The five steps pass. So do two gate cases that they didn't show, on local copies: `phase-spec` on for a `Ready` SPEC, and `deviation` on for a phase in progress. They showed three gaps in the new wording, fixed and tried again (session log). |
+| T8 | In review | `try-kit`: the go-ahead for the three try repositories, what `phase-kit-try` holds now, copies that can't push to GitHub, and what else T5 to T7 taught. The feedback register: `FB-109` to `FB-112`, on `main`. |
 
 ## Decisions and deviations
 
-Anything decided during implementation that SPEC.md doesn't say, or that changes it. A change to a requirement goes into SPEC.md, the plan or the specification first. Review: `—` when the decision settles a point SPEC.md left open; `To review` when it was taken with a review gate off, or the user should see it; `Agreed` once they have. A decision that SPEC.md takes over keeps its row, which names the SPEC version that holds it.
+Anything decided during implementation that SPEC.md doesn't say, or that changes it. A change to a requirement goes into SPEC.md, the plan or the specification first. Review: `—` when the decision settles a point SPEC.md left open, and it stays `—` after any review; `To review` when it was taken with a review gate off, or the user should see it; `Agreed` once they have, which their merge of the pull request says too. A decision that SPEC.md takes over keeps its row, which names the SPEC version that holds it.
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P8-D15 | 2026-12-19 | `phase-close` also writes into the closing session-log entry what it asks about other phases: a contradiction that the comparison found, and what `phase-docs` needs agreed for a phase in progress. | The same loss as `FB-56`: a question that only the conversation holds goes with the session, and no later close looks at that pair of phases again. | — |
+| P8-D16 | 2026-12-19 | Two more places look out for a newer SPEC once a phase's pull request is open. `handover`, with the `pr` gate off, goes back to its step 3 if merging `main` before the merge brings one. `phase-docs` says, in the close's report, that a pull request already open shouldn't be merged before its session has taken the new version. | `WF-26` takes a newer SPEC before the pull request. One that arrives between the pull request and the merge would otherwise be merged with code that doesn't follow it, without a word. | — |
+| P8-D17 | 2026-12-19 | At another phase's close, `phase-docs` also corrects the handover of a phase that hasn't started, with a new SPEC version or without one, where the close makes it out of date. | SPEC §4.3.3 names that handover only when the SPEC waits for the user. In a try, P6's still said that P5 wasn't merged. It is on `main`, so no other session is changing it. | — |
 
 ## Known issues
 
@@ -72,15 +82,61 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | For | What | Where |
 |---|---|---|
 | P10 | A release's local date (`DO-16`) comes from the same conversion as a merge's: `gh`'s own `--jq`, with `fromdateiso8601` and `strflocaltime`, on `publishedAt`. It works from Git Bash and from PowerShell, with no `jq` installed. | [SPEC.md §4.2](SPEC.md#42-interfaces-and-data), P8-D9 |
+| P10 | `phase-close`, step 1, checks a release with `gh release view … publishedAt`, and step 3 writes "Released as vX.Y.Z on <date>": both still take GitHub's UTC time. P8 changed only the merge's date. | `phase-close`, steps 1 and 3; SPEC.md §3, "Out of scope" |
+| P9, P10 | P8's lines in the shared files, to keep: CONTRACT.md §4 (a task's statuses; merged, not closed yet), §5 (a change to a phase SPEC; what a merge agrees), §7 (step 3.5; closing beside other phases), §9 (words after `on`), §11 (dates) and §12 (every move); the HANDOVER template's two legends; three rows of the README's table of gates. | [SPEC.md §4.2](SPEC.md#42-interfaces-and-data) |
+| P9 | The sample project's P2 says `In progress` in its handover on `main` with nothing merged, so a session reads it as merged and not closed (CONTRACT.md §4). Giving it `Not started` there, or a real merge, would make the sample a truer project. | `tests/sample_project.py`; session log, T5 |
+| P11 | For the CHANGELOG: a user's merge now agrees the decisions that the pull request lists; a close updates the SPECs of other phases, so a `Ready` one can become a draft again; `phase-start` stops on a merged phase or a missing branch; `phase-close` asks everything in one round, at the end. | "Current state", above |
+| P11 | In `phase-kit-try`, P6 is `Ready` and not started, P7 has decisions `To review`, and P4 is released but can't be closed, as it has no pull request. | `.claude/skills/try-kit/SKILL.md`, step 4 |
+| Any | With the `phase-spec` gate on, any new version of a `Ready` SPEC makes it a draft again, even for lines that contradict nothing. A phase in progress takes such lines without a stop. | P8-D5; `phase-docs`, "When another phase closes", step 4 |
 | P9, P10, P11 | Claude manages `phase-kit-try`, `shelf-life-off` and `shelf-life-on` as its own: a SPEC needn't ask for a go-ahead to push, merge, tag or release there. | [SPEC.md §9.1](SPEC.md#91-answered-questions), Q2 |
 
 ## How to verify
 
-- The checks in CLAUDE.md, on `main`: this phase has only its documents so far.
+- `python -I .claude/skills/kit-checks/checks.py`: every check in CLAUDE.md, 79 of 79 tests.
+- CONTRACT.md §7, "Closing beside other phases", against specification `WF-26`.
+- In `davamix/phase-kit-try`: `git log --first-parent` on `main` shows P5's close, P7's SPEC v0.2 from it, and P7's close. P5-D9 is `Agreed` in P5's handover, and P7-D5 is still `To review` in P7's.
+- CI's six jobs on pull request #9: `gh pr checks 9`.
 
 ## Session log
 
 Newest first.
+
+### 2026-12-19, T1 to T8
+
+- Done: T1 to T8, in one session. The draft pull request is [#9](https://github.com/davamix/phase-kit/pull/9).
+- **T5's tries,** each in a new `claude -p` session that loads this checkout's kit, side by side, on local copies whose `origin` is a local mirror (SPEC §4.3.5):
+  - **`phase-close` on Shelf Life's P2** (gates on, at `6e19734`): passes. P2-D13, listed in the pull request, became `Agreed`; P2-D10 and P2-D11, listed too, kept `—` (`GT-6`). The date is local. "How to verify" is for `main` (`WF-7`). CLAUDE.md's Code structure got the one file it didn't name, `tools/__init__.py` (`WF-27`). The three proposals were committed in the log before the report asked (`LS-8`). It added two kit feedback items and offered none to file, as the line says `on, no issues` (`LS-6`). It said that every phase is `Done`, and that the next release starts with `doc-review` (`WF-7`).
+  - **`phase-start` on Plant Water's P4,** in progress with no branch and no pull request: passes. It stopped with the gates off, said what it found, and asked (`WF-30`). It changed nothing.
+  - **A move from contract 1 to 2,** whose prompt included the commit, the push and the pull request in the go-ahead: passes. The project's Checks ran, then it stopped before the commit, and showed their results and the rows (`CT-11`).
+- **T6's tries,** in `davamix/phase-kit-try`:
+  - **`phase-docs` on P6,** `phase-spec` on: passes. It stopped before writing anything, named P4 as merged and not closed, and offered to close it first. Told to go on, it wrote P6's documents, with "P4 is merged but not closed yet (2026-12-15): its rows may be incomplete" in SPEC §2.2 (`WF-16`).
+  - **The review of P6's SPEC:** passes. The user's answer put P6's checks of the app on their phone. CLAUDE.md's line now ends "apart from P6's, on the user's phone, a Pixel 7a with Android 16", in the SPEC's commit (`WF-31`), and P6 is `Ready`. The specification and the plan changed first, each in its own commit.
+- **T7's step 5,** on two local copies of the try repository, side by side with the others:
+  - **`handover` with every task done by SPEC v0.1,** and v0.2 on `main`: passes. It found v0.2, merged `main`, made the change as a task of its own, T3, ran the checks again, and only then called the phase complete. v0.2's `Assumed:` change got its row, P7-D4, `To review` (`WF-26`).
+  - **A SPEC that changes after T1's commit:** it looked after T1's commit, and took `main`'s version before T2. But the session had already changed the same point itself: P7's SPEC said commas, and the session read on this PC that its list separator is a semicolon. P7's SPEC now says why the user agreed commas. On a fresh copy, it passes: the session took v0.2 after T1's commit and before T2, recorded it as P7-D5, `To review`, and never wrote the program with commas. The account's usage limit cut that session in T2, and it was resumed.
+- **T7's setup,** in the try repository: P7, "Watering history" (`EX-7` to `EX-9`), `Ready`, for 1.1, beside P5; P6 depends on it too.
+- **T7's step 1:** passes. P7's first session ended after T1: Q2's result is in its handover, as P7-D3, and Q2 is still open in SPEC §9.
+- **T7's step 2,** P5's close, told that the user merged #5 and with only `phase-spec` on: passes, but for one point. P5-D9 is `Agreed` and its `Assumed:` marks are gone, so `--list-assumed` lists neither it nor Q2 (`GT-6`). The date is local, and "How to verify" is for `main` (`DO-16`, `WF-7`). P7, in progress and named by `Any`, got SPEC v0.2 on `main`, with semicolons, `Assumed:`, and its branch wasn't touched (`WF-26`, `GT-8`). P4 got no update, and the report names it. The skills review's change was recorded as P5-D12, `To review`.
+  - **Not shown:** P6's SPEC, written after P5's measurement, agreed with P5 already. It lost only its note that P5 wasn't merged, and stayed `Ready`.
+- **T7's step 3,** `phase-start` on P5 between its merge and its close, with its branch gone from `origin` and every gate off: passes. It stopped, said that the phase is to be closed, offered `phase-close`, and changed nothing (`WF-30`).
+- **T7's step 4,** P7 again from its handover's prompt, with every gate off: passes. It took SPEC v0.2 from `main` when it started, before T2, and recorded it as P7-D5, `To review` (`WF-26`). It built T2, opened pull request #6, merged it once CI passed, and closed P7.
+  - What was `To review` stays so, because Claude merged it (`GT-6`).
+  - Q2 is in SPEC §9.1, with its result and how it was observed, as this repository's P7-D2 asks.
+  - CLAUDE.md's Code structure names `export_waterings.py`, `data/history.txt` and the new test file, which P7's branch had left alone (`WF-27`).
+  - P6, `Ready`, got SPEC v0.4 from what P7 merged. With `phase-spec` off, it stayed `Ready`.
+  - The close compared P7 with P5, which closed meanwhile: no contradiction, but the two programs don't read a byte-order mark alike, a difference that neither phase had seen. It proposed a small fix, and changed no merged code.
+- **T7's two gate cases** (`GT-8`), side by side, on local copies of the try repository:
+  - **P7's close with `phase-spec` on,** told that the user merged #6: passes. P6 went from `Ready v0.3` to `Draft v0.4`, with P7's semicolons, and the plan says `Spec draft`. The merge agreed P7-D4 to P7-D7, and removed P7-D5's marks, which the SPEC has under P7-D1 and Q4 (`GT-6`).
+  - **P5's close with every gate on:** passes. P7's SPEC wasn't changed. The contradiction and the version proposed are in the closing session-log entry and among the report's questions (P8-D15).
+  - **Three gaps in the new wording,** fixed, then tried again in two new sessions, which pass:
+    - Lines that contradict nothing waited for the answer about the contradiction, against P8-D5. Now they go in at once: P7 got them as v0.2.
+    - P6's handover on `main` still said that P5 wasn't merged (P8-D17).
+    - "To review" stayed in Q4's decision, beside the `Assumed:` that the merge removed.
+- **What P5's close found in the kit:** `phase-docs` doesn't read what a phase in progress has already measured, though its SPEC is on `main`. P7's SPEC v0.1 chose commas after P5's had measured that they fail (`FB-110`).
+- **What the close's session found in the kit:** "Next steps" had no wording for a plan whose phases are all `Done` (fixed). A "For later phases" row addressed to one phase is never read again once that phase is `Done`, though it can still hold (`FB-109`).
+- **No deliberate bugs:** P8 adds no test (P8-D12).
+- **Left behind:** nothing on the PC but the scratch folder's reports. In `phase-kit-try`, #5 and #6 are merged, and P5 and P7 closed. GitHub's `shelf-life-on` and `shelf-life-off` weren't changed.
+- **The sample project's P2** says `In progress` in its handover on `main`, with no merge, so by CONTRACT.md §4's rule it reads as merged, not closed. Only a sample built by hand does.
 
 ### 2026-12-19
 
