@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Every item to FB-108 is triaged and agreed. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, and of FB-99 to FB-108, from P7's tries |
+| **Status** | Every item to FB-108 is triaged and agreed; FB-109 to FB-112, from P8's tries, to triage. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, and of FB-99 to FB-108, from P7's tries |
 | **Last updated** | 2026-12-19 |
 | **Rounds** | R1 |
 
@@ -137,6 +137,10 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-106 | phase-kit, P7 T6 (t6-2) | `handover` step 2 asks for a new SPEC version when an internal interface the SPEC describes changes, and doesn't say whether adding to it counts. A session added a function that the SPEC doesn't list, and kept it as a decision. | Wording | Reject: the rule asks whether a decision contradicts the SPEC's text, and an added function contradicts nothing. The session read it that way. | — | — |
 | FB-107 | phase-kit, P7 T6 (t6-2) | `deliberate-bugs` records the bugs in "the task's session-log entry", where the handover's template has one entry per session. It also doesn't say whether another exception than the expected one, caused by the bug itself, is a catch. | Wording | Accept: the bugs go into the session's entry, under their task, and an exception that the bug itself causes is a catch, whichever exception the test expected. | `TE-1` | 0.3.0 |
 | FB-108 | phase-kit, P7 T6 (t6-2) | A task's statuses are defined nowhere: `handover` uses `In review` for the last task, and neither CONTRACT.md §4 nor the handover's template lists them. | Wording | Accept: CONTRACT.md §4 and the handover's template list `To do`, `In progress`, `Blocked`, `In review` (the last task, while the pull request is open) and `Done`. Projects use no others, so the contract stays at version 2. | `CT-1` | 0.3.0 |
+| FB-109 | phase-kit, P8 T5 (Shelf Life's close) | A "For later phases" row that names one phase is read only when that phase's documents are written. Once it is `Done`, no later phase sees the row, though it can still hold: Shelf Life's P1 left nine rows for P2, one of them about PowerShell 5.1's `>`, which holds for any release. Nothing asks the close of the phase it named to carry it on. | Process gap | To triage | — | — |
+| FB-110 | phase-kit, P8 T6 and T7 (P6's documents, P5's close) | `phase-docs` takes lessons from phases that are `Done` or merged, and doesn't read what one in progress has already measured or decided, though its SPEC is on `main`. In the try, P7's SPEC chose commas after P5's had measured that they fail. `WF-26` puts it right only at the other phase's close. | Process gap | To triage | — | — |
+| FB-111 | phase-kit, P8 T6 (P6's review) | Nothing says in which order a document's change log goes. In the try repository, one SPEC has the oldest version first, and the others the newest. | Wording | To triage | — | — |
+| FB-112 | phase-kit, P8 T5 and T7 | A close adds many "For later phases" rows for `Any`: 12 in one try, 15 and 8 in two others. Every later phase's documents, and since `WF-26` every close beside an open phase, read all of them, and a plan with many phases collects them all. | Idea | To triage | — | — |
 
 ## 3. Outside the kit
 
