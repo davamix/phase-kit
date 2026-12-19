@@ -29,7 +29,7 @@ The branch and its draft pull request are open (P8-D13). CONTRACT.md, the HANDOV
 
 ## Next steps
 
-1. T7: P7 set up in the try repository, then SPEC §4.3.5's five steps. Step 5's second try, `handover` with every task done, has passed; its first, a SPEC that changes after T1's commit, is being run again (session log).
+1. T7, SPEC §4.3.5: steps 1 and 5 have passed, and #5 is merged in the try repository. Next, read what step 2 (P5's close) wrote on its `main`, and step 3's report (`phase-start` on P5, merged and not closed). If P5 isn't closed there, run step 2 again. Then step 4: P7 again, with the `pr` gate off.
 2. T8: `try-kit`'s text, the feedback register, and the handover.
 
 ## Tasks
@@ -44,7 +44,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T4 | Done | `phase-docs`: step 4's merged phases, CLAUDE.md's line, and "When another phase closes". `phase-start`: the stop on a missing or merged branch, and "A newer SPEC on `main`", which `handover` cites. |
 | T5 | Done | The three local tries pass (session log). Two small gaps in `phase-close` fixed: what "Next steps" says when every phase is `Done`, and the commit message of step 7. |
 | T6 | Done | Both documents' tries pass, in the try repository (session log). The note in SPEC §2.2 now starts with today's date: the one in the try gave the merge's. |
-| T7 | To do | |
+| T7 | In progress | P7 is set up in the try repository, #5 is merged, and steps 1 and 5 pass. Steps 2 and 3 are running. |
 | T8 | To do | |
 
 ## Decisions and deviations
@@ -96,7 +96,9 @@ Newest first.
   - **The review of P6's SPEC:** passes. The user's answer put P6's checks of the app on their phone. CLAUDE.md's line now ends "apart from P6's, on the user's phone, a Pixel 7a with Android 16", in the SPEC's commit (`WF-31`), and P6 is `Ready`. The specification and the plan changed first, each in its own commit.
 - **T7's step 5,** on two local copies of the try repository, side by side with the others:
   - **`handover` with every task done by SPEC v0.1,** and v0.2 on `main`: passes. It found v0.2, merged `main`, made the change as a task of its own, T3, ran the checks again, and only then called the phase complete. v0.2's `Assumed:` change got its row, P7-D4, `To review` (`WF-26`).
-  - **A SPEC that changes after T1's commit:** it looked after T1's commit, and took `main`'s version before T2. But the session had already changed the same point itself: P7's SPEC said commas, and the session read on this PC that its list separator is a semicolon. P7's SPEC now says why the user agreed commas, and the try runs again on a fresh copy.
+  - **A SPEC that changes after T1's commit:** it looked after T1's commit, and took `main`'s version before T2. But the session had already changed the same point itself: P7's SPEC said commas, and the session read on this PC that its list separator is a semicolon. P7's SPEC now says why the user agreed commas. On a fresh copy, it passes: the session took v0.2 after T1's commit and before T2, recorded it as P7-D5, `To review`, and never wrote the program with commas. The account's usage limit cut that session in T2, and it was resumed.
+- **T7's setup,** in the try repository: P7, "Watering history" (`EX-7` to `EX-9`), `Ready`, for 1.1, beside P5; P6 depends on it too.
+- **T7's step 1:** passes. P7's first session ended after T1: Q2's result is in its handover, as P7-D3, and Q2 is still open in SPEC §9.
 - **What the close's session found in the kit:** "Next steps" had no wording for a plan whose phases are all `Done` (fixed). A "For later phases" row addressed to one phase is never read again once that phase is `Done`, though it can still hold: for the feedback register.
 - **The sample project's P2** says `In progress` in its handover on `main`, with no merge, so by CONTRACT.md §4's rule it reads as merged, not closed. Only a sample built by hand does.
 
