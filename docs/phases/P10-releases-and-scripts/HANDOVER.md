@@ -25,11 +25,11 @@ Start or continue phase P10 (Releases, and the scripts) of phase-kit.
 
 ## Current state
 
-T1 is done: CONTRACT.md and the four templates say the new rules. The scripts and the skills don't yet. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
+T1 and T2 are done: CONTRACT.md and the four templates say the new rules, and `check_docs.py` finds a merge's conflict markers and lists each assumed item whole. `deliberate_bugs.py` and the skills are still to change. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
 
 ## Next steps
 
-1. T2: `check_docs.py`, with the conflict markers and `--list-assumed` whole (SPEC §4.3.1), its tests and deliberate bugs.
+1. T3: `deliberate_bugs.py` writes `results.txt` (SPEC §4.3.2), with its tests, deliberate bugs and an interrupted run by hand. Then the `deliberate-bugs` skill.
 
 ## Tasks
 
@@ -38,7 +38,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | CONTRACT.md §6, §9 and §10, and the templates of the acceptance record, CLAUDE.md, the specification and the brief, with the wording of SPEC §4.2. Every check passes, 79 of 79 tests. |
-| T2 | To do | |
+| T2 | Done | `check_docs.py`: `check_conflicts`, before every other check, and `--list-assumed` without its cut. 9 new tests, 18 deliberate bugs, all caught. Every check passes, 88 of 88 tests, from Git Bash and from PowerShell 7. |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -82,7 +82,22 @@ Nothing to verify yet: only these documents exist. `python -I plugins/phase-kit/
 
 Newest first.
 
-### 2026-12-20
+### 2026-12-20, implementation
+
+- **T1:** CONTRACT.md §6, §9 and §10, and four templates, with the wording of SPEC §4.2.
+- **T2:** `check_docs.py`. The tests were written first: on the unchanged script, every new one failed but the one that expects no error.
+  - Deliberate bugs, 18 of 18 caught, in `FindsAMergesConflictMarkers` unless another class is named:
+    - C1 and C2, only one kind of marker; C3, `=======` too; C11, lines counted from 0: the tests that name both markers' lines.
+    - C4, a marker anywhere in a line; C5, an indented one: `test_a_marker_in_the_middle_of_a_line_or_a_line_of_equals_signs`.
+    - C6, not in code blocks: `test_a_marker_inside_a_code_block`.
+    - C7, after the other errors: `test_a_marker_of_each_kind_before_the_errors_that_follow_from_them` and `test_a_marker_that_breaks_the_structure_comes_first`.
+    - C8, only the first level of `docs/`; C9, not in README.md; C10, not in CLAUDE.md: `test_a_marker_in_a_file_the_contract_does_not_name`.
+    - C12, the `\r` of a Windows line end shown: `test_a_marker_in_a_file_with_windows_line_endings`.
+    - C13, the marker's line not cut: `test_a_long_marker_is_cut_at_40_characters`.
+    - C14, `--templates` without CONTRACT.md; C15, only the first level of `templates/`; C16, only the templates with a contract pattern: `test_a_marker_in_the_kits_own_files`.
+    - C17, an item cut at 600 characters; C18, an item on two lines: `Passes`, `test_list_assumed_lists_a_long_item_whole`.
+
+### 2026-12-20, SPEC
 
 - Done: SPEC.md v0.1 and this handover, from plan v0.22 and specification v0.23, after the triage of `FB-115` to `FB-126`.
 - Measured on clones of the projects built with the kit, and from both shells (SPEC §4.2): the tag's commit, the published notes against the saved ones, a release's local date, CI's result with its commit, git's local exclude file, the length of assumed items, and what it costs to read the other phases' rows.
