@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.18, agreed |
+| **Status** | v0.19, agreed |
 | **Last updated** | 2026-12-20 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.19 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.20 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -285,12 +285,13 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 #### P9 — Starting a project, and its documents
 
 - **Goal:** what Claude chose stands out from what the user asked for, and a review reaches every document it touches, a change for a later release included.
-- **Covers:** `WF-18`, `WF-20` to `WF-23`, `DO-12`, `DO-13`, `DO-15`, `GT-7`, `RL-14`, `EX-1`, `project-init`'s part of `WF-19`, and what `WF-16` and `DO-6` still lack. Settles `FB-40` to `FB-46`, `FB-70`, `FB-72`, `FB-73`, `FB-82`, `FB-91`, `FB-109`, `FB-111` and `FB-112`.
+- **Covers:** `WF-18`, `WF-20` to `WF-23`, `DO-12`, `DO-13`, `DO-15`, `GT-7`, `RL-14`, `EX-1`, `project-init`'s part of `WF-19`, and what `WF-16` and `DO-6` still lack. Settles `FB-40` to `FB-46`, `FB-70`, `FB-72`, `FB-73`, `FB-82`, `FB-91`, `FB-109`, `FB-111`, `FB-112` and `FB-114`.
 - **Scope:**
   - CONTRACT.md: the order of a change log (§1); the Source column (§3); what a "For later phases" row is for (§9); a change, or an assumption, left for a release not planned yet (§10).
-  - The templates of the specification, the plan and CLAUDE.md, and the HANDOVER template's text for "For later phases".
+  - The templates of the specification, the plan, CLAUDE.md and a phase SPEC, and the HANDOVER template's text for "For later phases".
   - `phase-close`: the rows that the phase took from earlier ones and that still hold, from its SPEC §2.2; no row for what the code, the tests, CLAUDE.md or a project skill says already.
   - `project-init`: the defaults when it can't ask, and the GitHub repository a project needs before P1.
+  - No stack's tool in an example of `project-init` or of the CLAUDE.md template.
   - `doc-review`: a requirement for a confirmed behaviour that has none; the worked example's data; the plan searched for each ID; "For later phases" rows out of date; what waits in specification §10.
   - `plan-draft`: the phases that the specification fixes, and examples of shared files that any project can have.
 - **Done when:** these are tried in new sessions: a project started with no way to ask, a review that moves the worked example's limit and confirms a behaviour with no requirement, a change for a release not planned yet, and the close of a phase whose SPEC took rows from an earlier one; the checks pass.
@@ -394,6 +395,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.19 | 2026-12-20 | From the P9 spec review, based on specification v0.20: P9 also settles `FB-114` (P9 Q2), and changes one line of the phase SPEC template (P9-D11). |
 | 0.18 | 2026-12-20 | Based on specification v0.19, from the triage of what P8's tries and its close found, with Daniel's go-ahead for 0.3.0 (PQ-6): P9 also covers what `WF-16` and `DO-6` still lack, with a change to `phase-close`, so it depends on P8 too, and P11 covers one more line of `DS-2`. They settle `FB-109` and `FB-111` to `FB-113`. |
 | 0.17 | 2026-12-19 | From the P8 spec review (P8 Q2): Claude manages the three private repositories used for tries as its own, so P11's SPEC needn't ask (PQ-4). |
 | 0.16 | 2026-12-19 | From the P8 spec review (P8 Q1), based on specification v0.18: D-11 says what a close does about the phases built beside it. P8's scope follows, and P8 also changes what `WF-26` needs in `handover` (§5.1, §5.2). |
