@@ -16,7 +16,7 @@ The skills read only the sections they need. Where a skill says "CONTRACT.md §5
 | `docs/SPECIFICATION.md` | What the project does, for every release. | `project-init` (v0.1) | `doc-review` |
 | `docs/IMPLEMENTATION_PLAN.md` | How it is built: stack, decisions, architecture, phases. | `plan-draft` (v0.1) | `doc-review`; status changes by the phase skills |
 | `docs/phases/PN-<name>/SPEC.md` | One phase, self-contained. | `phase-docs` | `phase-docs` |
-| `docs/phases/PN-<name>/HANDOVER.md` | One phase's progress, decisions and next steps. | `phase-docs` | `phase-start`, `handover`, `phase-close` |
+| `docs/phases/PN-<name>/HANDOVER.md` | One phase's progress, decisions and next steps. | `phase-docs` | `phase-start`, `handover`, `phase-close`; `doc-review`, where a review makes it out of date (§9) |
 | `docs/phases/PN-<name>/ACCEPTANCE.md` | A release's acceptance record, written in its last phase from the kit's template `templates/phase/ACCEPTANCE.md`, which that phase's SPEC names. | that phase | that phase |
 | `CLAUDE.md` | What every session needs. | `project-init` | every phase; `phase-close` keeps it within budget |
 | `.claude/skills/<name>/` | The project's own skills. | `phase-close` (skills review) | `phase-close` |
@@ -28,7 +28,7 @@ The templates live in the kit (`templates/`). A project doesn't copy them.
 
 **Precedence.** The specification, then the plan, then a phase SPEC. A problem found in a higher document is fixed there first, with a new version, and then flows down.
 
-**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria, register updates, a release's record and a link to the plan once it exists don't need a new version. Nor does a phase SPEC agreed without changes, its questions all answered as their draft assumptions: its status changes to `Ready`, and the questions move to its answered table, apart from those that a measurement will answer, which stay open until then (§7). The same goes for a SPEC taken as `Ready` with the `phase-spec` gate off: its `Assumed:` marks show what was taken, so its change log gets no row. Any other change raises the version.
+**Versions.** The specification, the plan and each phase SPEC count their own versions: v0.1, v0.2, …, v0.9, v0.10. A review round or a change raises the minor number. They are not the app's version, and they keep counting across releases; a release's tag keeps them as they were (`git show v1.0.0:docs/SPECIFICATION.md`). Status changes, ticked done criteria, register updates, a release's record and a link to the plan once it exists don't need a new version. Nor does a phase SPEC agreed without changes, its questions all answered as their draft assumptions: its status changes to `Ready`, and the questions move to its answered table, apart from those that a measurement will answer, which stay open until then (§7). The same goes for a SPEC taken as `Ready` with the `phase-spec` gate off: its `Assumed:` marks show what was taken, so its change log gets no row. Any other change raises the version. A change log has its newest version first; a document that already has another order keeps it.
 
 ## 2. Required structure
 
@@ -235,10 +235,10 @@ Specification
 - **IDs are never reused or renumbered.** A discarded requirement keeps its ID in specification §9.2. A new question takes the number after the highest ever used, answered ones included. A new task takes the next free number; only tasks not yet started may be renumbered.
 - **Phase numbers go on across releases.** The second release's first phase is the one after the first release's last. Code, commits and documents cite IDs such as `P3-D2`, so each must stay unique.
 - **A phase decision taken during implementation** gets the next free `PN-Dn` in the handover's "Decisions and deviations" table. When the SPEC gets a new version, the decisions that change what it describes go into its §4.5 too, with the same ID. The handover keeps each one's row, which then names the SPEC version that holds it: the pull request lists the decisions to review from there.
-- **The Source column** of a requirement says where it comes from:
+- **The Source column** of a requirement says who decided what it says, its numbers included:
   - `Requested`: asked for by the user, in the brief or in a review.
-  - `Agreed`: a proposal the user accepted.
-  - `Proposed`: a suggestion waiting for review.
+  - `Agreed`: a proposal the user accepted, or a choice that they left to Claude's recommendation.
+  - `Proposed`: a suggestion waiting for review. A number that Claude adds to a quality the user asked for in words, such as "under 2 minutes" for "quick", makes the requirement one.
   - `Assumed`: a proposal accepted without review, because the `spec` gate is off (§5).
 
 ## 4. Statuses
@@ -362,7 +362,7 @@ Each phase runs in fresh sessions, so a lesson not written down is lost. Where i
 | Every project on this machine, whatever the stack: its shell, its paths, how a tool behaves there | The user level, `~/.claude/CLAUDE.md`: proposed to the user, and added only with their go-ahead, whatever the gates |
 | Any project: the process itself | The project's kit feedback file, if it keeps one; filed as an issue on the kit's repository only with the user's go-ahead |
 
-**For later phases.** Each handover's section holds what its phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. Each row names the phase it is for (a phase ID, several, or `Any`), says the knowledge itself in a sentence or two, and links to the exact place that says more. `handover` adds rows as they come up, and `phase-close` completes the section. `phase-docs` takes a new phase's rows from every `Done` phase, those for that phase or `Any`, instead of searching their other sections. It holds knowledge, not work: a connection left to make is pending wiring (§8).
+**For later phases.** Each handover's section holds what its phase leaves for a later one, and what that phase couldn't learn from the code, the tests, CLAUDE.md or a project skill: a decision, a limit, something left out of scope, a pitfall. Each row names the phases it is for when the plan has them (a phase ID, or several), or `Any`, for what every later phase needs or no planned one covers. It says the knowledge itself in a sentence or two, and links to the exact place that says more. `handover` adds rows as they come up, and `phase-close` completes the section: with what the phase's own documents hold, and with what the phase took from earlier ones, in its SPEC §2.2, that still holds for a later phase. A row that names one phase is read only when that phase's documents are written, so nobody else would pass it on. `doc-review` corrects a row that a review makes out of date. `phase-docs` takes a new phase's rows from every `Done` phase, those for that phase or `Any`, instead of searching their other sections. It holds knowledge, not work: a connection left to make is pending wiring (§8).
 
 **Kit feedback.** A project keeps a kit feedback file, `docs/PHASE_KIT_FEEDBACK.md`, when CLAUDE.md's Process section says `- **Kit feedback:** on`, the default. That line holds the rule, so every session follows it: as soon as a session finds the kit wrong, unclear or missing something, it adds an item with the next `KF-n`: what happened, the cause and a suggested change, with no private data from the project. The file goes straight to `main` (§6). `phase-close` reviews it after each phase, and offers to file each item with no issue yet on the kit's repository. It files one only with the user's go-ahead, whatever the gates, and the item records the issue.
 
@@ -380,7 +380,9 @@ Each phase runs in fresh sessions, so a lesson not written down is lost. Where i
 ## 10. Releases
 
 - **Living documents.** One specification and one plan cover every release. Specification §2 says what each release holds, and §10 is the backlog.
-- **Planning a release:** pick ideas from the backlog and turn them into requirements with new IDs (`doc-review`), listed under the release in specification §2. Then `plan-draft` adds the release's phases to the plan, numbered on from the last phase.
+- **Planning a release:** pick ideas from the backlog (`doc-review`). A new idea becomes a requirement with a new ID. One that names a requirement rewrites it, under its own ID. An assumption that waits there is reviewed now. Each is listed under the release in specification §2, and leaves the backlog. Then `plan-draft` adds the release's phases to the plan, numbered on from the last phase.
+- **A change for a release not planned yet,** one that specification §2 has no part for, to a requirement already released: the specification goes on describing what exists. The change waits in §10, as an idea that names the requirement and, if the user said one, the release. The requirement is rewritten when that release is planned. The SPECs of `Done` phases keep their versions: they say what was built.
+- **An assumption that the user leaves for a later release's planning** stays `Assumed`, with a line in specification §10 that names it.
 - **Version numbers:** a release with new features raises the minor version (1.1.0); one with only fixes raises the patch (1.0.1).
 - **A release's last phase** records how each requirement the release adds or changes was checked, in its ACCEPTANCE.md, written from the kit's template. It ends in this order: its pull request, the merge, the `release` skill, then `phase-close`, which checks that the release is published before marking the phase `Done` (§7). Only the user's go-ahead tags and publishes it.
 - **A change on seeing the release notes:** a change to the repository goes through a pull request, and `release` starts again from its first step on the new commit. The user's agreement to the notes still counts if the notes and the artifact's hash are unchanged.

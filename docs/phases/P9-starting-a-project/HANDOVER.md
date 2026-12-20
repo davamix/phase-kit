@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.2 is Ready. One question is open, Q1, which T1 
 
 ## Next steps
 
-1. T1: Q1's measurement, then CONTRACT.md §1, §3, §9 and §10, with the wording of SPEC §4.2.
+1. T2: the five templates, with the wording of SPEC §4.2. The tests and `check_docs.py --templates` pass.
 
 ## Tasks
 
@@ -37,7 +37,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | Q1 measured (P9-D17). CONTRACT.md §1, §3, §9 and §10, with the wording of SPEC §4.2. §1's table also says that `doc-review` changes a handover. |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |
@@ -53,6 +53,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P9-D17 | 2026-12-20 | Q1 measured: a session with nobody to answer has no AskUserQuestion tool, as the assumption says. Without it, the session writes its question as text and ends its turn. So `project-init` says to go on with the defaults instead of ending with questions in text. | Two `claude -p` sessions, Claude Code 2.1.340 on Windows 11, each in an empty folder, were told to ask one question with that tool and to report what came back. One had the tool allowed by name. Both looked for it, found none, and ended by asking in plain text. | — |
 
 ## Known issues
 
