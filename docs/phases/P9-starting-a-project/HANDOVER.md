@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.2 is Ready. One question is open, Q1, which T1 
 
 ## Next steps
 
-1. T2: the five templates, with the wording of SPEC §4.2. The tests and `check_docs.py --templates` pass.
+1. T3: `project-init` (SPEC §4.3.1). Q1's result is P9-D17.
 
 ## Tasks
 
@@ -38,7 +38,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | Q1 measured (P9-D17). CONTRACT.md §1, §3, §9 and §10, with the wording of SPEC §4.2. §1's table also says that `doc-review` changes a handover. |
-| T2 | To do | |
+| T2 | Done | The five templates. This handover uses the new text of "For later phases" too. |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -68,7 +68,7 @@ Connections to other phases left for later. ID: the `W-n` that the plan gave the
 
 ## For later phases
 
-What this phase leaves for a later one: a decision, a limit, something left out of scope, a pitfall. `handover` adds items as they come up, `phase-close` completes the section, and `phase-docs` reads it when it writes a later phase's documents. For: a phase ID, several (`P4, P5`), or `Any`. What: the knowledge itself, in a sentence or two. Where: the exact place that says more, a file and section, or an ID.
+What this phase leaves for a later one, and what that phase couldn't learn from the code, the tests, CLAUDE.md or a project skill: a decision, a limit, something left out of scope, a pitfall. `handover` adds items as they come up, `phase-close` completes the section, and `phase-docs` reads it when it writes a later phase's documents. For: the phases it is for when the plan has them (`P4`, or `P4, P5`), or `Any`. What: the knowledge itself, in a sentence or two. Where: the exact place that says more, a file and section, or an ID.
 
 | For | What | Where |
 |---|---|---|

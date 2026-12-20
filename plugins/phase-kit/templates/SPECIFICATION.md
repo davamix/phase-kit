@@ -13,10 +13,10 @@ It is a living document: one specification for every release, not a copy per rel
 How to read it:
 
 - Every requirement has an ID (`XX-1`, `NF-3`, …) so that the plan and later discussions can refer to it. IDs are never reused. Discarded proposals keep their ID and are listed in [§9.2](#92-discarded-proposals).
-- The **Source** column says where a requirement comes from:
+- The **Source** column says who decided what a requirement says, its numbers included:
   - **Requested**: asked for in the brief or in a review.
-  - **Agreed**: a proposal accepted in review.
-  - **Proposed**: a suggestion waiting for review.
+  - **Agreed**: a proposal accepted in review, or a choice left to Claude's recommendation.
+  - **Proposed**: a suggestion waiting for review, such as a number that Claude added to "quick".
   - **Assumed**: a proposal accepted without review, while the `spec` review gate was off.
 - Unresolved points are listed in [§8](#8-open-questions), each with the assumption this version makes for now.
 - The project's own terms are defined in [§4.1](#41-glossary).
@@ -104,7 +104,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 
 ## 6. User interface
 
-The screens, or for a project without screens, the commands, API or files the user works with: each one's purpose and main actions, with a rough sketch where layout matters. UI text quoted here is fixed wording; elsewhere it is a suggestion.
+The screens, or for a project without screens, the commands, API or files the user works with: each one's purpose and main actions, with a rough sketch where layout matters. UI text quoted here is fixed wording; elsewhere it is a suggestion. In a project without screens, rename the table's first column, such as to Command or File.
 
 | Screen | Purpose | Main actions |
 |---|---|---|
@@ -137,11 +137,13 @@ Each question lists the assumption this version uses until it is answered. Quest
 
 ## 10. Future ideas
 
-The backlog: ideas no release plans yet, listed so they are not lost. An idea picked for a release becomes requirements with new IDs in that release's part of §2, and leaves this list.
+The backlog: ideas no release plans yet, listed so they are not lost. What waits for a release's planning is here too, each line naming its ID: a change to a requirement already released, or an assumption still to review. An idea picked for a release goes into that release's part of §2, as requirements with new IDs or as a change to the one it names, and leaves this list.
 
 - 
 
 ## 11. Change log
+
+Newest first.
 
 | Version | Date | Changes |
 |---|---|---|

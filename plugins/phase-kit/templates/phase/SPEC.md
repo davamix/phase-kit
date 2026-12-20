@@ -126,6 +126,8 @@ A question that a measurement will answer names the task that makes it ("T1 meas
 
 ## 10. Change log
 
+Newest first.
+
 | Version | Date | Changes |
 |---|---|---|
 | 0.1 | YYYY-MM-DD | First draft |
