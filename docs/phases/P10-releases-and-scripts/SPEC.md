@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P10, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P6, P8, P9 |
 | **Branch** | `phase/p10-releases-and-scripts` |
@@ -16,7 +16,7 @@ Before a release is published, the user sees what nobody has reviewed yet, and w
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.23). This phase settles the feedback items `FB-52`, `FB-58`, `FB-60`, `FB-66` to `FB-69`, `FB-74`, `FB-93` to `FB-98`, `FB-107`, `FB-115` to `FB-117`, `FB-119` to `FB-122` and `FB-124` to `FB-126`; §2.1 says what each one found.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.24). This phase settles the feedback items `FB-52`, `FB-58`, `FB-60`, `FB-66` to `FB-69`, `FB-74`, `FB-93` to `FB-98`, `FB-107`, `FB-115` to `FB-117`, `FB-119` to `FB-122` and `FB-124` to `FB-126`; §2.1 says what each one found.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
@@ -42,7 +42,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
 | WF-2 | `doc-review` applies a review round to the specification or the plan: answers, accepted, changed and discarded proposals, new requirements, a new version and change-log row, committed to `main`. | `doc-review`: the search for an answered question's ID (§4.3.5). |
 | WF-7 | `phase-close` closes a merged phase on `main`, updates the pending-wiring register, and reviews what the phase taught. When every phase in the plan is `Done`, it says so, and that the next release starts with `doc-review`. | `phase-close`: the closing entry's date, and CI's result with its commit (§4.3.6). |
 | WF-16 | Each HANDOVER.md has a "For later phases" section: what the phase leaves for a later one, such as a decision, a limit, something left out of scope or a pitfall, each with the phase it is for and a link to the exact place that says more. An item holds what a later phase couldn't learn from the code, the tests, CLAUDE.md or a project skill, and it names the phases when the plan has them, or `Any`. `handover` adds items as they come up, and `phase-close` completes the section before closing the phase. It also carries on what the phase took from earlier ones, in its SPEC §2.2, and still holds for a later phase. In the sections of the other `Done` phases, it corrects or removes each item that the closed phase's work makes untrue, and its report names them. `phase-docs` takes a new phase's items from this section of every `Done` phase, instead of searching their other sections (Q7). It names each phase that is merged but not closed yet and, with the `phase-spec` gate on, offers to close it first. While that phase stays open, it takes the items that its section already has on `main`, and says in the SPEC that they may be incomplete. | Its sentence on the sections of the other `Done` phases, in CONTRACT.md §9 and `phase-close` (§4.2, §4.3.6). P3, P8 and P9 did the rest. |
-| WF-32 | In a public project, or one treated as public, `project-init` leaves a brief given as a file out of its commit, and its report says so. The file stays in the folder, where no later commit picks it up, until the user asks to commit it. In a private project, it is committed with the rest, unless the user asks to leave it out (`WF-33`). | `project-init` steps 1, 8 and 9 (§4.3.4, Q2). |
+| WF-32 | In a public project, or one treated as public, `project-init` leaves a brief given as a file out of its commit, and its report says so. The file stays in the folder, where no later commit picks it up, until the user asks to commit it. In a private project, it is committed with the rest, unless the user asks to leave it out (`WF-33`) or nobody can answer: then it stays out too, and the report says how to add it. | `project-init` steps 1, 8 and 9 (§4.3.4, Q2). |
 | WF-33 | Before its first commit, `project-init` tells the user what it does with a brief given as a file (`WF-32`). In a private project, it warns that the repository's history would show the brief if the repository is made public later, and offers to leave it out. | `project-init` step 2 (§4.3.4, Q1). |
 
 ### 2.1 Quoted from the specification and the plan
@@ -74,7 +74,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
   - `FB-125`: nobody corrects a "For later phases" row that a later phase's work makes untrue. `phase-close` reads that section in the handovers of the other `Done` phases, and corrects or removes each row that its phase made untrue.
   - `FB-126`: only a public project gets the rule against personal data and secrets, and nothing says where they go instead. The rule holds for every project. "The stack's entries in `.gitignore` stay with P1 or a stack kit, as now."
 - **Specification §4.3,** rule 1: "A piece belongs in the core kit only if it would read the same in a project on any stack, on any machine." Test report formats, and the console formats that the bug runner reads, are fine.
-- **Plan v0.22:**
+- **Plan v0.23:**
   - D-2: "Every script is Python with its standard library only."
   - D-7: the kit feedback rule lives in CLAUDE.md's `Kit feedback` line.
   - D-10: "0.3.0 adds no skill, script or template. Each new rule is written once, in CONTRACT.md or in the skill that applies it, and the contract stays at version 2."
@@ -425,14 +425,14 @@ A question that a measurement will answer names the task that makes it ("T1 meas
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | Where does `project-init` warn the user about the brief (`WF-33`)? Its round has at most four questions, and the first three have a fixed use. | In the first one, about the repository: its text gives the warning, and its options say whether the brief goes in. When the brief or a remote already says that the project is private, that question asks only about the brief. So the warning comes before the commit, and never takes a place of its own (§4.3.4). |
-| Q2 | What happens to the brief of a private project when nobody can answer? `WF-32` says that it is committed unless the user asks to leave it out. | It stays out, and the report says how to add it. Adding it is one commit, and taking it out is rewriting history. `WF-33` then says so: the specification changes first. |
-| Q3 | Will Daniel see the real question in VS Code? A `claude -p` session has no question tool, so only a person sees the round. | Yes, once, before the pull request: one folder, prepared by Claude, and a few minutes up to the first question (§6.2). |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | Where does `project-init` warn the user about the brief (`WF-33`)? Its round has at most four questions, and the first three have a fixed use. | In the first one, about the repository: its text gives the warning, and its options say whether the brief goes in. When the brief or a remote already says that the project is private, that question asks only about the brief. So the warning comes before the commit, and never takes a place of its own (§4.3.4). |
+| Q2 | What happens to the brief of a private project when nobody can answer? | It stays out, and the report says how to add it. Adding it is one commit, and taking it out is rewriting history. `WF-32` says so since specification v0.24. |
+| Q3 | Will Daniel see the real question in VS Code? A `claude -p` session has no question tool, so only a person sees the round. | Yes, once, before the pull request: one folder, prepared by Claude, and a few minutes up to the first question (§6.2). |
 
 ## 10. Change log
 
@@ -440,4 +440,5 @@ Newest first.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-20 | Review: agreed, Ready. Q1 to Q3 answered as drafted, and the decisions P10-D1 to P10-D12 agreed. From Q2, `WF-32` quoted from specification v0.24. |
 | 0.1 | 2026-12-20 | First draft |

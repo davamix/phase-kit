@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p10-releases-and-scripts` |
 | **Last session** | 2026-12-20 |
 
@@ -19,19 +19,17 @@ Start or continue phase P10 (Releases, and the scripts) of phase-kit.
 1. Use the phase-kit:phase-start skill for P10. Read only docs/phases/P10-releases-and-scripts/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p10-releases-and-scripts. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. SPEC.md is a draft: it waits for my review, with Q1 to Q3 open. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P10-D12). P10 changes skills that this session uses: after T4 and T6, start a new session, or run /reload-plugins, so that the changed ones load. T7 and T8 try the skills with the try-kit project skill, in about nine sessions: start T8's once the account's 5-hour limit has room. Only T8's release, in davamix/phase-kit-try, changes anything on GitHub. One check of mine comes before the pull request is ready (SPEC §6.2).
+4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P10-D12). P10 changes skills that this session uses: after T4 and T6, start a new session, or run /reload-plugins, so that the changed ones load. T7 and T8 try the skills with the try-kit project skill, in about nine sessions: start T8's once the account's 5-hour limit has room. Only T8's release, in davamix/phase-kit-try, changes anything on GitHub. One check of mine comes before the pull request is ready (SPEC §6.2).
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
 ```
 
 ## Current state
 
-Nothing is built yet. SPEC.md v0.1 is a draft, waiting for Daniel's review: Q1 to Q3 are open. What the design relies on was measured while it was written (SPEC §4.2).
+Nothing is built yet. SPEC.md v0.2 is agreed and ready, with no open question. What the design relies on was measured while it was written (SPEC §4.2).
 
 ## Next steps
 
-1. Daniel's review of SPEC.md: Q1 (where the warning about the brief goes), Q2 (a private project with nobody to answer), Q3 (his check in VS Code) and the decisions P10-D1 to P10-D12.
-2. Q2's answer changes `WF-33`, so it goes into the specification first, with `doc-review`. Then SPEC.md quotes the new version.
-3. Then T1: CONTRACT.md §6, §9 and §10, and the four templates, with the wording of SPEC §4.2.
+1. T1: CONTRACT.md §6, §9 and §10, and the four templates, with the wording of SPEC §4.2.
 
 ## Tasks
 
@@ -89,3 +87,4 @@ Newest first.
 - Done: SPEC.md v0.1 and this handover, from plan v0.22 and specification v0.23, after the triage of `FB-115` to `FB-126`.
 - Measured on clones of the projects built with the kit, and from both shells (SPEC §4.2): the tag's commit, the published notes against the saved ones, a release's local date, CI's result with its commit, git's local exclude file, the length of assumed items, and what it costs to read the other phases' rows.
 - Found meanwhile: the published notes differ from the saved ones by one line end, which `gh` adds, so a byte-for-byte check would always fail. And this repository at P7's merge, `4b32174`, has the very row that P7 made untrue, so `FB-125`'s fix is tried on the case that showed it.
+- The review: everything agreed as drafted, the decisions P10-D1 to P10-D12 included. Specification v0.24 first, for `WF-32` (Q2), and plan v0.23, then SPEC.md v0.2, Ready.
