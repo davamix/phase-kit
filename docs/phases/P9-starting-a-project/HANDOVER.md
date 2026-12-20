@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.2 is Ready. One question is open, Q1, which T1 
 
 ## Next steps
 
-1. T3: `project-init` (SPEC §4.3.1). Q1's result is P9-D17.
+1. T4: `doc-review` (SPEC §4.3.2).
 
 ## Tasks
 
@@ -39,7 +39,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 |---|---|---|
 | T1 | Done | Q1 measured (P9-D17). CONTRACT.md §1, §3, §9 and §10, with the wording of SPEC §4.2. §1's table also says that `doc-review` changes a handover. |
 | T2 | Done | The five templates. This handover uses the new text of "For later phases" too. |
-| T3 | To do | |
+| T3 | Done | `project-init` steps 2 to 5, 8 and 9. What step 9 says about the repository and the defaults, it says whatever the `spec` gate. |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
