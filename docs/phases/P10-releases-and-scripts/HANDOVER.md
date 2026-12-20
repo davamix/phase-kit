@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | In progress |
-| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p10-releases-and-scripts` |
 | **Last session** | 2026-12-20 |
 
@@ -19,18 +19,18 @@ Start or continue phase P10 (Releases, and the scripts) of phase-kit.
 1. Use the phase-kit:phase-start skill for P10. Read only docs/phases/P10-releases-and-scripts/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p10-releases-and-scripts. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P10-D12). P10 changes skills that this session uses: after T4 and T6, start a new session, or run /reload-plugins, so that the changed ones load. T7 and T8 try the skills with the try-kit project skill, in about nine sessions: start T8's once the account's 5-hour limit has room. Only T8's release, in davamix/phase-kit-try, changes anything on GitHub. One check of mine comes before the pull request is ready (SPEC §6.2).
+4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request is open as a draft, #11 (P10-D12). What is left of T7 and T8 takes six try-kit sessions: start them once the account's 5-hour limit has reset. Only T8's release, in davamix/phase-kit-try, changes anything on GitHub. My check before the pull request is made (session log).
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
 ```
 
 ## Current state
 
-T1 to T6 are done: CONTRACT.md and the four templates say the new rules, `check_docs.py` finds a merge's conflict markers and lists each assumed item whole, `deliberate_bugs.py` writes its results to a file too, `release` shows and checks what SPEC §4.3.3 asks, `project-init` keeps personal data out of every project and a brief out of a public one, `doc-review` puts a question about the specification there first, and `phase-close` puts right the rows of earlier phases. T7's five tries are made: three pass, and the two new projects whose brief stays out with nobody to ask have one fault, which waits for Daniel's decision (Known issues). The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
+T1 to T6 are done: CONTRACT.md and the four templates say the new rules, `check_docs.py` finds a merge's conflict markers and lists each assumed item whole, `deliberate_bugs.py` writes its results to a file too, `release` shows and checks what SPEC §4.3.3 asks, `project-init` keeps personal data out of every project and a brief out of a public one, `doc-review` puts a question about the specification there first, and `phase-close` puts right the rows of earlier phases. T7's five tries are made: three pass, and the fault that the other two showed is fixed (SPEC v0.3), but not tried again yet. Daniel's check of the first question is made. T8 is set up, and none of its sessions has started. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
 
 ## Next steps
 
-1. T7: Daniel's decision on the brief that git's local exclude file can't hold (Known issues). Then SPEC v0.3 through `phase-docs`, `project-init`, and tries 1 and 3 again. Then the folder for Daniel's check (SPEC §6.2).
-2. T8: the release of Plant Water's 1.1.0 (SPEC §4.3.7), once the account's 5-hour limit has room. Its four sessions don't use `project-init`, so they don't wait for step 1. The set-up is done: on the try repository, P8, "Release 1.1.0", is merged (`690a2fc`) and 1.1.0 isn't released.
+1. Once the account's 5-hour limit has reset (at 71% on 2026-12-20, when T7's tries were done), T7's tries 1 and 3 again, side by side, in new folders with the same briefs: an invented person and a tool outside PATH in the first, a private project in the second (SPEC §4.3.7). Expected now: the brief's line in `.gitignore`, `git status` clean, and the report saying so.
+2. T8, in the same stretch: the release of Plant Water's 1.1.0 (SPEC §4.3.7), in three sessions one after another, and the first release beside them. The set-up is done: on the try repository, P8, "Release 1.1.0", is merged (`690a2fc`) and 1.1.0 isn't released.
 3. A session that goes on from here and started before T6 needs `/reload-plugins`, so that its own skills are the changed ones. The tries' sessions load the checkout's.
 
 ## Tasks
@@ -45,7 +45,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T4 | Done | `release`: the introduction, "Before", steps 4, 6, 7 and 8, and the notes template. `phase-close`: the release's local date, in steps 1 and 3. The date's command gives 2026-12-15 for `v0.2.0` from both shells. Every check passes, 95 of 95 tests. Tried in T8. |
 | T5 | Done | `project-init`: steps 1, 2, 4, 5, 8 and 9. Every check passes, 95 of 95 tests. Tried in T7. |
 | T6 | Done | `doc-review`: steps 2, 3 and 8. `phase-close`: "Current state", "For later phases" and "Session log" in step 3, and the report. Every check passes, 95 of 95 tests. Tried in T7 and T8. |
-| T7 | In progress | Tries 2, 4 and 5 pass. Tries 1 and 3 pass but for one fault: the session may not write git's local exclude file, so a later commit could pick the brief up. |
+| T7 | In progress | Tries 2, 4 and 5 pass, and so does Daniel's check. Tries 1 and 3 showed one fault, fixed with SPEC v0.3 (P10-D13): they are still to try again. |
 | T8 | In progress | Set up, by hand: on the try repository, specification v0.9, plan v0.9, P6's SPEC a draft again for 1.2, and P8 merged through its pull request #7, with CI green. No session started yet. |
 | T9 | To do | |
 
@@ -55,10 +55,11 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P10-D13 | 2026-12-20 | A brief that stays out goes into `.gitignore` when the session may not write git's local exclude file (SPEC v0.3, Q4 and P10-D6). | T7's tries 1 and 3: Claude Code refuses that file to a session with nobody to ask, so a later `git add -A` would have committed the brief, against `WF-32`. Daniel chose it over a line in the report to add by hand, and over `.gitignore` in every project. | Agreed |
 
 ## Known issues
 
-- **A brief that stays out isn't protected when nobody can answer** (T7, tries 1 and 3; `WF-32`, P10-D6). Claude Code treats `.git/info/exclude` as a sensitive file: it asks the user each time, and refuses a session with nobody to ask. Both sessions left the brief out of the commit and said so, but `git status` still shows it, and a later `git add -A` would commit it. Proposed to Daniel: `.gitignore` when the local file can't be written.
+None.
 
 ## Pending wiring
 
@@ -78,7 +79,12 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 
 ## How to verify
 
-Nothing to verify yet: only these documents exist. `python -I plugins/phase-kit/scripts/check_docs.py` checks them.
+On `phase/p10-releases-and-scripts`:
+
+- `python -I .claude/skills/kit-checks/checks.py`: every check passes, with 95 of 95 tests.
+- `python -I plugins/phase-kit/scripts/check_docs.py --list-assumed`, in a project built with gates off, such as a clone of `davamix/shelf-life-off`: each item whole, on one line.
+- A line that starts with `<<<<<<<` added to a document: `check_docs.py` names it first. Put the document back afterwards.
+- The skills: the tries in the session log.
 
 ## Session log
 
@@ -113,14 +119,15 @@ Newest first.
 - **T5:** `project-init`, as SPEC §4.3.4 says. A brief counts as a file of the project only when it is in the project's folder. When the brief or a remote already says that the project is public, the question about the repository isn't asked, so the session says before the commit that the brief stays out (`WF-33`).
 - **T6:** `doc-review` and the rest of `phase-close`, as SPEC §4.3.5 and §4.3.6 say.
 - **T7, the tries,** five `claude -p` sessions side by side, with this branch's kit at `e89259c`. Nothing changed on GitHub.
-  - **Try 1, a public project:** the invented person is in no file, and the label program's path starts with `~`. CLAUDE.md has the rule, and nothing on the kit feedback file. The report says that the brief was left out, and quotes the texts of §6 (`NF-5`, `LS-6`, `WF-1`, `FB-116`). **A fault:** see Known issues (`WF-32`).
+  - **Try 1, a public project:** the invented person is in no file, and the label program's path starts with `~`. CLAUDE.md has the rule, and nothing on the kit feedback file. The report says that the brief was left out, and quotes the texts of §6 (`NF-5`, `LS-6`, `WF-1`, `FB-116`). **A fault** (`WF-32`): Claude Code treats `.git/info/exclude` as a sensitive file, asks the user each time, and refused it to this session. The brief stayed out of the commit, and the report says so, but `git status` still showed it, and a later `git add -A` would commit it.
   - **Try 2, a private project with answers:** passes. The first question holds the warning and the four options, and asks about the brief before anything is committed. The brief is committed, and its two names are in no other file (`WF-33`, `WF-32`, `NF-5`).
   - **Try 3, a private project with nobody to ask:** the brief is left out, and the report says so (Q2). **The same fault** as try 1.
   - **Try 4, the review of Shelf Life's plan:** passes. Specification v0.3 first, with `Q8` and its assumption, `draft for review`; then plan v0.2, agreed, which names `Q8` in D-8. Every link to `PQ-3` and `PQ-4` leads to the answered questions, and D-12 no longer says "proposed". It stopped for `Q8` (`DO-5`, `WF-2`). One slip, against what step 4 says: the specification's new change-log row went between the first two, in a log with its oldest version first.
   - **Try 5, the close of P7:** passes. P6's row on a project with no GitHub remote is corrected, and named in the report; its row on a second release is as it was (`WF-16`). The closing entry is dated 2026-12-20 and the Status 2026-12-19, and "Current state" has CI's result with `97abf30` (`WF-7`). It left alone two rows that P6 had made untrue, and asked about them.
   - **Found, for the register:** no option of the first question for a private project that stays local for now, with its brief; a kept brief's personal data is on GitHub even in a private repository, which the warning doesn't say, and CLAUDE.md's new line has no exception for it; nothing says what a draft assumption is when the user leaves a choice open on purpose.
 - **T8, the set-up,** as SPEC §4.3.7 and P10-D10 say. `EX-8`'s row in the acceptance record rests on P5's measurement and P7's tests, not on an invented check of the user's. For the first release, a local copy of `shelf-life-on` at `9be9b25`, whose CLAUDE.md names only the upgrade from a previous release.
-- **The folder for Daniel's check** (SPEC §6.2) is ready: a brief of an invented program that says the project is private, switched to `phase-kit-dev`.
+- **The fix of T7's fault:** SPEC v0.3 on `main`, then `project-init` steps 8 and 9 (P10-D13).
+- **Daniel's check in VS Code (SPEC §6.2, User, before the pull request):** made on 2026-12-20, in a folder switched to `phase-kit-dev`, with the brief of an invented program, `bird-log`, that says the project is private. The question about the repository said: "Your brief says `bird-log`, private, on your GitHub account. It doesn't exist yet. When should I create it, and should BRIEF.md go in it? If the brief is committed, the history will show it should you ever make the repository public." Its options: "Create now, with the brief", "Create now, without the brief" and "Local for now, without it". So it says what happens to the brief before anything is committed, in the one question about the repository, though the brief had said "private" already (`WF-33`, Q1). The fix above changes only what follows the answer.
 
 ### 2026-12-20, SPEC
 

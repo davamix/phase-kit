@@ -79,7 +79,8 @@ Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §1–§5 first: the docum
    - **With kit feedback on, `docs/PHASE_KIT_FEEDBACK.md`** from [the template](${CLAUDE_PLUGIN_ROOT}/templates/PHASE_KIT_FEEDBACK.md), with the project's name.
 7. **Check the documents:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"` from the repository's root, and fix every error.
 8. **Commit** everything with the message `Specification v0.1 and the phase workflow`, the brief included only if the user chose to keep it.
-   - **A brief that stays out:** before the commit, add its path from the root, as `/<its name>`, to git's local exclude file, which `git rev-parse --git-path info/exclude` names. The brief stays in the folder, and no later commit picks it up: `git status --short` doesn't show it. Don't use `.gitignore`, which is committed: it would name a file that nobody else has.
+   - **A brief that stays out:** before the commit, add its path from the root, as `/<its name>`, to git's local exclude file, which `git rev-parse --git-path info/exclude` names. The brief stays in the folder, and no later commit picks it up: `git status --short` doesn't show it.
+     - **If you may not write that file,** since Claude Code asks the user each time and nobody can answer, or the user says no: don't look for another way to write it. Add the same line to the project's `.gitignore` instead, before the commit. Only then: `.gitignore` is committed, and names there a file that nobody else has.
 
    Then do what step 2's answer about the repository says, without asking again:
    - **With a remote:** push to `main`.
@@ -89,7 +90,7 @@ Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §1–§5 first: the docum
    Never create the kit's own repository, or push to it.
 9. **Report, then go on by the `spec` gate.** Whatever the gate, say:
    - **What was taken by default,** if the round couldn't be asked: each default, and how to change it: CLAUDE.md's `Review gates` and `Kit feedback` lines, and the repository, below.
-   - **The brief, when it stayed out:** it isn't in the repository, so it is on this machine only. To add it, remove its line from git's local exclude file, naming that file, then commit it. In a repository that had it already, say that its history holds it.
+   - **The brief, when it stayed out:** it isn't in the repository, so it is on this machine only. To add it, remove its line from the file that holds it, which you name, git's local exclude file or `.gitignore`, then commit it. If it is `.gitignore`, say that the line is committed, and why. In a repository that had it already, say that its history holds it.
    - **The texts that you worded in specification §6,** each one quoted: messages, labels, a command's output. They are fixed wording once the specification is agreed (CONTRACT.md §11), so ask the user to read them. Leave out those that the brief worded itself.
    - **What became `Agreed`** because the user left the choice to you: each requirement, and what you recommended. They may not have seen it.
    - **The repository,** if the project has none on GitHub yet: it needs one before P1 starts, since pull requests, CI and releases are made there (CONTRACT.md §6). The specification and the plan can be written before that. When the user is ready, they give the address of one that exists, or a name and whether it is public, and you create it.
