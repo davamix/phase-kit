@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.2 is Ready. One question is open, Q1, which T1 
 
 ## Next steps
 
-1. T4: `doc-review` (SPEC §4.3.2).
+1. T5: `plan-draft` and `phase-close` (SPEC §4.3.3, §4.3.4).
 
 ## Tasks
 
@@ -40,7 +40,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T1 | Done | Q1 measured (P9-D17). CONTRACT.md §1, §3, §9 and §10, with the wording of SPEC §4.2. §1's table also says that `doc-review` changes a handover. |
 | T2 | Done | The five templates. This handover uses the new text of "For later phases" too. |
 | T3 | Done | `project-init` steps 2 to 5, 8 and 9. What step 9 says about the repository and the defaults, it says whatever the `spec` gate. |
-| T4 | To do | |
+| T4 | Done | `doc-review` steps 2 to 5 and 8, "Rounds with a gate off" and "Reviewing the assumptions". The rule on a release not planned yet stands in step 2, where the answer is applied, rather than in step 4. The review of a phase's assumptions also gets a commit message. |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
