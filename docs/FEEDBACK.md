@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Every item to FB-114 is triaged and agreed; FB-115 to FB-124, from P9's tries, to triage. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, of FB-99 to FB-108, from P7's tries, of FB-109 to FB-113, from P8's tries and its close, and FB-114, from P9's SPEC |
+| **Status** | Every item to FB-114 is triaged and agreed; FB-115 to FB-125, from P9's tries and its close, to triage. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, of FB-99 to FB-108, from P7's tries, of FB-109 to FB-113, from P8's tries and its close, and FB-114, from P9's SPEC |
 | **Last updated** | 2026-12-20 |
 | **Rounds** | R1 |
 
@@ -153,6 +153,7 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-122 | phase-kit, P9 T8 (t8-1, t8-2) | `phase-close` writes the closing session-log entry under `### <date> (close)`, and doesn't say whether that is the merge's date, which step 1 says to use below, or today's. The two differ when a phase is closed later. Both sessions used today's. | Wording | To triage | — | — |
 | FB-123 | phase-kit, P9 T8 (t8-1) | `phase-close` sets `Agreed` on the decisions that the pull request lists, but one can be listed there with no row in the handover, as Shelf Life's P2-D12. Nothing says what to do with it. The session added the row. | Process gap | To triage | — | — |
 | FB-124 | phase-kit, P9 T8 (t8-1, t8-2) | `phase-close` step 3 records CI's result "on its last commit" from `gh pr checks <N>`, which doesn't say which commit the checks ran on. Both sessions needed a second command, `gh run view` or `gh pr view --json headRefOid`. | Wording | To triage | — | — |
+| FB-125 | phase-kit, P9's close | Nobody corrects a "For later phases" row of an earlier phase that a later phase's work makes untrue. `phase-close` reads only the rows of the phase it closes, and `doc-review` corrects only what a review changes. Rows for `Any` are read for every new phase. Of the 30 here, from P1 to P8, 5 no longer hold: P3's on the installed 0.1.0, which is 0.2.0 now; P5's on `FB-29`, which P6 fixed; and three of P6's, on a project with no GitHub remote, where `phase-start` has stopped since P7, on the gaps of a second release, which P9 filled, and on a close that the try repository's P4 can't have. | Process gap | To triage | — | — |
 
 ## 3. Outside the kit
 
