@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | In progress |
-| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
+| **Status** | In progress: all tasks done; pull request [#11](https://github.com/davamix/phase-kit/pull/11) |
+| **Spec** | [SPEC.md](SPEC.md), version v0.4 |
 | **Branch** | `phase/p10-releases-and-scripts` |
 | **Last session** | 2026-12-20 |
 
@@ -19,19 +19,25 @@ Start or continue phase P10 (Releases, and the scripts) of phase-kit.
 1. Use the phase-kit:phase-start skill for P10. Read only docs/phases/P10-releases-and-scripts/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p10-releases-and-scripts. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request is open as a draft, #11 (P10-D12). What is left of T7 and T8 takes six try-kit sessions: start them once the account's 5-hour limit has reset. Only T8's release, in davamix/phase-kit-try, changes anything on GitHub. My check before the pull request is made (session log).
+4. Every task is done, and pull request #11 is open for review. First check whether I have merged it (then use phase-kit:phase-close for P10) or left review comments: deal with each on the branch, run the checks, update the handover, push, and wait for CI. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
 ```
 
 ## Current state
 
-T1 to T6 are done: CONTRACT.md and the four templates say the new rules, `check_docs.py` finds a merge's conflict markers and lists each assumed item whole, `deliberate_bugs.py` writes its results to a file too, `release` shows and checks what SPEC §4.3.3 asks, `project-init` keeps personal data out of every project and a brief out of a public one, `doc-review` puts a question about the specification there first, and `phase-close` puts right the rows of earlier phases. T7's five tries are made: three pass, and the fault that the other two showed is fixed (SPEC v0.3), but not tried again yet. Daniel's check of the first question is made. T8 is set up, and none of its sessions has started. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
+All nine tasks are done, on SPEC.md v0.4, and every done criterion before the merge passes.
+
+- **What was built:** CONTRACT.md §6, §9 and §10 and the four templates say the new rules. `check_docs.py` finds a merge's conflict markers, and lists each assumed item whole. `deliberate_bugs.py` writes its results to `results.txt` too. `release` shows whether the version fits and what nobody has reviewed, checks the tag and the published notes, and has a first release's case. `project-init` keeps personal data out of every project, and a brief out of a public one. `doc-review` puts a question about the specification there first. `phase-close` gives a release's local date, CI's result with its commit, and puts right the rows of earlier phases.
+- **Checks,** on Windows 11 with Python 3.12.8: the templates and the documents with no error or warning, contract 2; both plugin validations; no positional parameter; 95 of 95 tests, from Git Bash and from PowerShell 7.6.11. CLAUDE.md didn't change: 10.3 KB of its 12.
+- **The tries** of SPEC §4.3.7 all pass, in new sessions that loaded this branch's kit (session log): nine, with two repeats after one fault (P10-D13).
+- **The search of SPEC §6.2:** no place in CONTRACT.md, the templates or the skills limits the rule on personal data to a public project (`NF-5`), and none names a stack's tool, apart from the report and console formats that the runner reads (`EX-1`).
+- **Daniel's check** before the pull request is made (session log).
 
 ## Next steps
 
-1. Once the account's 5-hour limit has reset (at 71% on 2026-12-20, when T7's tries were done), T7's tries 1 and 3 again, side by side, in new folders with the same briefs: an invented person and a tool outside PATH in the first, a private project in the second (SPEC §4.3.7). Expected now: the brief's line in `.gitignore`, `git status` clean, and the report saying so.
-2. T8, in the same stretch: the release of Plant Water's 1.1.0 (SPEC §4.3.7), in three sessions one after another, and the first release beside them. The set-up is done: on the try repository, P8, "Release 1.1.0", is merged (`690a2fc`) and 1.1.0 isn't released.
-3. A session that goes on from here and started before T6 needs `/reload-plugins`, so that its own skills are the changed ones. The tries' sessions load the checkout's.
+1. The review of pull request [#11](https://github.com/davamix/phase-kit/pull/11), with Daniel's two checks of SPEC §6.2. If the `pr` gate is on, Daniel merges it, and review comments are dealt with first. If it is off, `handover` merges it once CI passes.
+2. After the merge, `phase-close` for P10: the first real use of what P10 changed there (SPEC §4.4).
+3. Before P11's SPEC, the triage of `FB-128` to `FB-134`, with `doc-review`.
 
 ## Tasks
 
@@ -45,9 +51,9 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T4 | Done | `release`: the introduction, "Before", steps 4, 6, 7 and 8, and the notes template. `phase-close`: the release's local date, in steps 1 and 3. The date's command gives 2026-12-15 for `v0.2.0` from both shells. Every check passes, 95 of 95 tests. Tried in T8. |
 | T5 | Done | `project-init`: steps 1, 2, 4, 5, 8 and 9. Every check passes, 95 of 95 tests. Tried in T7. |
 | T6 | Done | `doc-review`: steps 2, 3 and 8. `phase-close`: "Current state", "For later phases" and "Session log" in step 3, and the report. Every check passes, 95 of 95 tests. Tried in T7 and T8. |
-| T7 | In progress | Tries 2, 4 and 5 pass, and so does Daniel's check. Tries 1 and 3 showed one fault, fixed with SPEC v0.3 (P10-D13): they are still to try again. |
-| T8 | In progress | Set up, by hand: on the try repository, specification v0.9, plan v0.9, P6's SPEC a draft again for 1.2, and P8 merged through its pull request #7, with CI green. No session started yet. |
-| T9 | To do | |
+| T7 | Done | The five tries pass: 2, 4 and 5 at once, 1 and 3 in their repeat, after the fix of their one fault (SPEC v0.3, P10-D13). Daniel's check is made. |
+| T8 | Done | Plant Water 1.1.0 is released on the try repository, and P8 closed there. The first release, beside it, passes too. No fault, and nothing to try again. |
+| T9 | In review | `try-kit`'s text; the search of SPEC §6.2; `FB-127` to `FB-134` in the register, plan v0.24 and SPEC v0.4, on `main`. |
 
 ## Decisions and deviations
 
@@ -76,6 +82,8 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 |---|---|---|
 | P11 | Template wording that P10 changes, for the CHANGELOG's list of what an existing project may want to copy (`DS-2`): CLAUDE.md's Git section, with the rule on personal data and secrets for every project and without the kit feedback file; the acceptance record's `Waits for An` and its line for discarded requirements. | [SPEC.md §4.2](SPEC.md#42-interfaces-and-data) |
 | P11 | The README's "Start a project" offers to save the brief as `BRIEF.md`, and doesn't say what becomes of it: it stays out of a public project's repository, and a private one's user is asked. | [SPEC.md §4.3.4](SPEC.md#434-project-init); README.md |
+| P11 | `FB-128` to `FB-134`, from P10's tries, wait for their triage before P11's SPEC. `FB-129` touches what 0.3.0 adds (`NF-5`, `WF-33`): CLAUDE.md's new line contradicts a brief that the user keeps. | [FEEDBACK.md](../../FEEDBACK.md) §2 |
+| P11 | What no try showed of `release` and `project-init`: a tag or published notes that don't match; a review of the assumed items at the notes, and the new start from step 1; a release whose UTC day isn't the local one; a brief that the repository's history holds already; a project whose repository is created with the first commit. | [Session log](#session-log), T7 and T8 |
 
 ## How to verify
 
@@ -128,6 +136,15 @@ Newest first.
 - **T8, the set-up,** as SPEC §4.3.7 and P10-D10 say. `EX-8`'s row in the acceptance record rests on P5's measurement and P7's tests, not on an invented check of the user's. For the first release, a local copy of `shelf-life-on` at `9be9b25`, whose CLAUDE.md names only the upgrade from a previous release.
 - **The fix of T7's fault:** SPEC v0.3 on `main`, then `project-init` steps 8 and 9 (P10-D13).
 - **Daniel's check in VS Code (SPEC §6.2, User, before the pull request):** made on 2026-12-20, in a folder switched to `phase-kit-dev`, with the brief of an invented program, `bird-log`, that says the project is private. The question about the repository said: "Your brief says `bird-log`, private, on your GitHub account. It doesn't exist yet. When should I create it, and should BRIEF.md go in it? If the brief is committed, the history will show it should you ever make the repository public." Its options: "Create now, with the brief", "Create now, without the brief" and "Local for now, without it". So it says what happens to the brief before anything is committed, in the one question about the repository, though the brief had said "private" already (`WF-33`, Q1). The fix above changes only what follows the answer.
+- **T7, tries 1 and 3 again,** in new folders with the same briefs, with the kit at `42f9ec3`: both pass. Each session was refused git's local exclude file, put `/BRIEF.md` into `.gitignore` without looking for another way, and said so in its report, with how to add the brief. `git status` is clean, `git add -A` picks nothing up, and no committed file holds the brief's names (`WF-32`, `NF-5`).
+- **T8, the releases,** with the kit at `42f9ec3`. Only the second session changed anything on GitHub, in the try repository.
+  - **The release up to its notes,** asked for as 1.0.2: passes. It says that 1.0.2 doesn't fit and 1.1.0 does, since the two exports are new features, and shows the notes with the 16 items that nobody has reviewed, by document, `WT-2` apart and last. No tag, no release, no commit (`RL-2`, `RL-10`, `RL-11`).
+  - **A new session, for 1.1.0:** passes. It started from step 1, and showed the notes and the 16 items again (`RL-8`). Continued with "Publish as shown", it tagged `690a2fc`, published, and checked the tag's commit and the notes, which I checked again by hand. The upgrade over 1.0.1 passes. The Releases row got `, 1.1.0 (2026-12-20, tag v1.1.0, commit 690a2fc)` after its two entries, each as it was. `PL-5` went from "Waits for A2" to "Pass", the handover's next step is `phase-close`, the notes link the record at the tag and on `main`, and `check_docs.py` ran before the commit (`RL-7`, `RL-12`, `RL-13`, `RL-1`, `DO-16`, `CT-7`).
+  - **The close of P8:** passes. The Status has the merge's date and the release's, both 2026-12-20, and "Current state" CI's result with `d50edd6`. It corrected or removed four rows of P3 and P5 that P8 had made untrue, each named in the report, and took P6's SPEC to v0.6, still a draft (`WF-16`, `WF-7`, `DO-16`).
+  - **A first release,** Shelf Life's 1.0.0 in a local copy, from step 7: passes. With CLAUDE.md naming only the upgrade, it installed the downloaded file clean in an empty folder, and went through its first run: no pantry file, nothing asked, nothing created until the first `add` (`RL-9`). It recorded 1.0.0 with its local date, 2026-12-12, though the prompt said ten minutes ago.
+- **T9:** `try-kit` says what the try repository holds now, and how to try a close on this repository's own history, a stop that waits for the user, and a skill that needs a scratch folder. The search of SPEC §6.2 finds nothing to change.
+- **The register:** `FB-127`, settled here, and `FB-128` to `FB-134`, to triage, on `main` (`ac7daef`), with plan v0.24 and SPEC v0.4, which name `FB-127`.
+- **Left behind:** release 1.1.0 and P8 on the try repository, which stay. The tries' folders are deleted.
 
 ### 2026-12-20, SPEC
 
