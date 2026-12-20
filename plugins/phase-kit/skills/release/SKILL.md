@@ -5,19 +5,22 @@ description: Release a version of a phase-kit project from main, with the user's
 
 # Release a version
 
-Input: the version, `X.Y.Z` (CONTRACT.md §10: minor for new features, patch for fixes only). **Only with the user's go-ahead:** a tag and a release are public, and no review gate changes that.
+Input: the version, `X.Y.Z` (CONTRACT.md §10: minor for new features, patch for fixes only). **Only with the user's go-ahead:** a tag and a release are public, and no review gate changes that. Steps 1 to 4 publish nothing, and may run before it: the go-ahead is for step 5, and the user gives it on the notes that step 4 shows.
+
+**Scripts:** `<python>` is Python's command from CLAUDE.md's Environment.
 
 CLAUDE.md's "Release" section says how this project's release is built and checked. If it is still the template's placeholder, stop: the release's last phase fills it in first.
 
-**No build:** when the Release section says the release has no build, the release is the tagged commit. Steps 1 and 2 run its checks on `main`, step 3 is skipped, the notes leave out "Verifying", `gh release create` gets no files, and step 6 checks only that the release is published.
+**No build:** when the Release section says the release has no build, the release is the tagged commit. Steps 1 and 2 run its checks on `main`, step 3 is skipped, the notes leave out "Verifying", `gh release create` gets no files, and step 6 has none to compare.
 
 ## Before
 
 - The release's changes are merged into `main`, the last phase's pull request included, and CI passed there. That phase stays open: `phase-close` closes it after this skill, once the release is published (CONTRACT.md §7).
-- The release's acceptance record (`docs/phases/PN-<name>/ACCEPTANCE.md`) says every requirement passes, or the user has said which may wait.
+- The release's acceptance record (`docs/phases/PN-<name>/ACCEPTANCE.md`) says that every requirement passes, or waits only for a check made after publishing (`Waits for A8`), or the user has said which may wait.
 - Plan §5.4 has no `Open` wiring item for this release, apart from those the last phase completes (its SPEC §2.2 and its merged handover say which): its `phase-close`, after this skill, marks them `Done`.
 - The version is set where CLAUDE.md says, to `X.Y.Z`, with anything else the platform requires raised (a build number, a version code). If not, that change goes through a pull request first.
 - Whatever signing needs is in place, as CLAUDE.md says. **Never print a secret,** or put it in a command line, a file in the repository or a commit.
+- **An earlier session may have ended between the notes and the go-ahead.** It left nothing to take up: start from step 1, and show the notes again, even if the user saw them there.
 
 ## Steps
 
@@ -26,7 +29,10 @@ Work in a scratch folder outside the repository for everything that isn't in it:
 1. **Build on `main`:** `git switch main && git pull --ff-only`, note the commit (`git rev-parse HEAD`), and run CLAUDE.md's build command, writing its output to a file and checking its exit code.
 2. **Run CLAUDE.md's release checks** on the artifact: its signature, its contents, its version. A check that fails stops the release: say what failed.
 3. **Copy and hash:** copy each artifact into `<scratch>/release/` with the version in its name (`<project>-X.Y.Z.<ext>`), unless CLAUDE.md's Release section or a requirement fixes its name: then keep that name. Take its SHA-256.
-4. **Release notes:** write them to `<scratch>/release/notes.md` from the template below, and **show them to the user before anything is published**, for example as an AskUserQuestion with "Publish as shown", "Change the notes first" and "Change the repository first". In a public repository: no personal data.
+4. **Release notes:** write them to `<scratch>/release/notes.md` from the template below, with no personal data, and **show them to the user before anything is published**, together with whether the version fits and what nobody has reviewed. Then ask, for example with an AskUserQuestion: "Publish as shown", "Change the notes first", "Change the repository first" and, when something waits for a review, "Review that first".
+   - **Whether the version fits:** compare `X.Y.Z` with the notes' "What's new". New features raise the minor version, and only fixes raise the patch (CONTRACT.md §10). If it doesn't fit, say so, with the version that would. The user decides. If a file holds the version, another one is a change to the repository, below.
+   - **What nobody has reviewed:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py" --list-assumed`, and show every item it lists, by document, or say that there is none. This is the last chance to review them before the version is published. An item that specification §10 names is one that the user left for a later release's planning (CONTRACT.md §10): list those apart, last.
+     - **If the user reviews some of them now,** their answers go through `doc-review`, which commits to `main`. Then start again from step 1, as after a change to the repository.
    - **A change to the notes:** make it, and show them again.
    - **A change to the repository** (the code, a document, the version): stop the release. The change goes through a pull request, as a small fix (CONTRACT.md §6), and CI passes on `main`. Then start again from step 1 on the new commit. Keep the notes and the artifact's hash the user saw: if the new ones are the same, their agreement still counts, and step 5 follows without asking again. With no build, the notes alone decide. Otherwise, show the notes again.
 5. **Tag and publish,** once the user agrees:
@@ -36,15 +42,22 @@ Work in a scratch folder outside the repository for everything that isn't in it:
    gh release create vX.Y.Z <scratch>/release/<artifacts> --title "<Project> X.Y.Z" --notes-file <scratch>/release/notes.md --verify-tag
    ```
 
-6. **Check what was published:** download the assets into `<scratch>/release/download` (`gh release download vX.Y.Z -D <folder> --clobber`) and compare their SHA-256 with the notes. `gh release view vX.Y.Z --json isDraft,isPrerelease,assets` must show the release published, not a pre-release unless asked, with every asset.
+6. **Check what was published,** with or without a build:
+   - **The release:** `gh release view vX.Y.Z --json isDraft,isPrerelease,assets` must show it published, not a pre-release unless asked, with every asset.
+   - **The assets:** download them into `<scratch>/release/download` (`gh release download vX.Y.Z -D <folder> --clobber`), and compare their SHA-256 with the notes.
+   - **The tag:** `gh api "repos/{owner}/{repo}/commits/vX.Y.Z" --jq .sha` must print the commit noted in step 1. Type `{owner}` and `{repo}` as they are: `gh` fills them in. `gh release view` can't tell: it gives the branch as the release's target, whatever the tag's commit.
+   - **The notes** must be the ones the user agreed: `gh release view vX.Y.Z --json body --jq .body > <scratch>/release/published.md`, then `git diff --no-index --ignore-space-at-eol --ignore-blank-lines <scratch>/release/notes.md <scratch>/release/published.md` must print nothing. `gh` ends its output with one more line end, which isn't a difference.
+   - **If one doesn't match,** stop, and say so. Moving a tag, or changing a published release, needs the user's go-ahead.
 7. **Try it over the previous release,** as CLAUDE.md's install or upgrade check says: install or deploy the downloaded artifact where the previous version runs, and check the version, that the user's data is kept, and anything the release notes promise.
+   - **A first release** has no earlier one to install it over. Install the downloaded artifact (with no build, the tagged commit) clean: where the project was never installed, or in an empty folder. Then go through its first run: what it asks for, what it creates, and what it shows with no data. CLAUDE.md's install check adds what the project itself needs.
 8. **Record it,** straight on `main`, with no new version of any document, and no new "Last updated" (CONTRACT.md §1, §6):
+   - **The release's date,** wherever it goes below, is the user's local one (CONTRACT.md §11), and GitHub's is in UTC: `gh release view vX.Y.Z --json publishedAt --jq '.publishedAt | fromdateiso8601 | strflocaltime("%Y-%m-%d")'`.
    - **CLAUDE.md's status line,** rewritten whatever it said: the releases that are out, each with its date, then where the next one is. `**Status:** 1.0.0 (2026-03-14) is released. The next release, if one is being built, and each phase's status are in plan §5.1.` If plan §5.1 already holds a later release's phases, name that release: `1.0.0 (2026-03-14) is released, and 1.1.0 is being built. The phases' status is in plan §5.1.` The line gives no document's status or version.
-   - **The specification's header row Releases,** where the new release goes after those before it as `X.Y.Z (<date>, tag vX.Y.Z, commit <short sha>)`.
-   - **The acceptance record,** `ACCEPTANCE.md` in the release's last phase: the result of each check made after the merge, such as the install or upgrade check, in that check's own part, then in the record's Status and in the rows that waited for it.
-   - **The last phase's HANDOVER.md:** a session-log entry for the release, with the commit, the tag, and each check and its result. `phase-close` adds its own entry after it.
+   - **The specification's header row Releases,** where the new release goes after those before it, and a comma, as `X.Y.Z (<date>, tag vX.Y.Z, commit <short sha>)`. Leave the earlier entries as they are, whatever their form.
+   - **The acceptance record,** `ACCEPTANCE.md` in the release's last phase: the result of each check made after the merge, such as the install or upgrade check, in that check's own part, then in the record's Status, and in each row that waited for it, in place of its `Waits for An`.
+   - **The last phase's HANDOVER.md:** its next step becomes `phase-close`, since the release is out. A session-log entry for the release has the commit, the tag, and each check and its result. `phase-close` adds its own entry after it.
 
-   Commit with `Record release X.Y.Z`, and push. Then `phase-close` closes the release's last phase: it checks the release is published, and ticks its done criteria after the merge.
+   Run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"`, and fix every error. Commit with `Record release X.Y.Z`, and push. Then `phase-close` closes the release's last phase: it checks the release is published, and ticks its done criteria after the merge.
 
 ## Release notes template
 
@@ -66,5 +79,5 @@ Work in a scratch folder outside the repository for everything that isn't in it:
 
 ## How it was checked
 
-<The acceptance record and the checks behind this release, with links pinned to the tag: https://github.com/<owner>/<repo>/blob/vX.Y.Z/…>
+<The checks behind this release, in short, and two links to its acceptance record: as it was released, https://github.com/<owner>/<repo>/blob/vX.Y.Z/docs/phases/PN-<name>/ACCEPTANCE.md, and on `main`, https://github.com/<owner>/<repo>/blob/main/docs/phases/PN-<name>/ACCEPTANCE.md, where the results of the checks made after publishing are. Any other link is pinned to the tag.>
 ```

@@ -24,14 +24,20 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
      - **Claude,** when this session's `handover` merged it, or the user says that Claude did.
      - **The user,** when they say that it is merged, or that they merged it.
      - **Nothing says,** as with a bare "close P3": ask, with the report's other questions (step 9). Until they answer, no decision becomes `Agreed`; then set them as step 3 says.
-   - **A release's last phase,** whose SPEC §8 has a group "After the merge": check the release too, with its version from plan §5.1's Release column: `gh release view vX.Y.Z --json tagName,isDraft,publishedAt,url`. If there is none, or it is a draft, stop: `release` comes first, with the user's go-ahead, then `phase-close` (CONTRACT.md §7). Check that group's other criteria too, such as the install or upgrade check.
+   - **A release's last phase,** whose SPEC §8 has a group "After the merge": check the release too, with its version from plan §5.1's Release column. It prints the tag, whether it is a draft, its date in the user's local time, as the merge's above, and its link:
+
+     ```text
+     gh release view vX.Y.Z --json tagName,isDraft,publishedAt,url --jq '[.tagName, .isDraft, (.publishedAt // empty | fromdateiso8601 | strflocaltime("%Y-%m-%d")), .url] | @tsv'
+     ```
+
+     If there is none, or it is a draft (`true`), stop: `release` comes first, with the user's go-ahead, then `phase-close` (CONTRACT.md §7). Check that group's other criteria too, such as the install or upgrade check.
 2. **Update `main`:** `git switch main && git pull --ff-only`. If this working copy is busy with another phase, or another worktree has `main`, don't switch it: use `git worktree add --detach ../<repo>-close origin/main`, push from it with `git push origin HEAD:main`, and remove that worktree when done (CONTRACT.md §6).
 3. **Close the documents.** These edits go straight to `main`, because the phase branch is merged.
    - **Plan §5.1:** the phase's status becomes `Done`.
    - **SPEC.md §8:** tick every done criterion (`- [x]`), in both groups in a release's last phase. Ticking isn't a spec change: no new version.
    - **SPEC.md §9:** move every question that has been answered, by a review or a measurement, to §9.1 as `| Qn | <question> | <decision> |`, keeping its number. For one that a task measured, the decision is the result and how it was observed, from the handover's "Qn measured: …". This isn't a spec change either: no new version. A question still without an answer is asked now: `check_docs.py` warns while one stays open in a `Done` phase.
    - **HANDOVER.md:**
-     - **Status:** `Done. Merged in pull request [#N](<url>) on <date>.` In a release's last phase, add `Released as vX.Y.Z on <date>.`
+     - **Status:** `Done. Merged in pull request [#N](<url>) on <date>.` In a release's last phase, add `Released as vX.Y.Z on <date>.`, with the release's own date from step 1.
      - **Last session:** today's date.
      - **Prompt to start or continue:** replace everything under the heading with "Phase done: no prompt needed."
      - **Current state:** merged into `main`, keeping the summary of what was built. Add the pull request's link and CI's result on its last commit (`gh pr checks <N>`): the handover on the branch was pushed before the pull request opened, so it couldn't record them (CONTRACT.md §6). In a release's last phase, the release too: its tag, date and link.

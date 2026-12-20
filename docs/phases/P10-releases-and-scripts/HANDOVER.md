@@ -25,11 +25,12 @@ Start or continue phase P10 (Releases, and the scripts) of phase-kit.
 
 ## Current state
 
-T1 to T3 are done: CONTRACT.md and the four templates say the new rules, `check_docs.py` finds a merge's conflict markers and lists each assumed item whole, and `deliberate_bugs.py` writes its results to a file too, which the `deliberate-bugs` skill names. The other skills are still to change. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
+T1 to T4 are done: CONTRACT.md and the four templates say the new rules, `check_docs.py` finds a merge's conflict markers and lists each assumed item whole, `deliberate_bugs.py` writes its results to a file too, and `release` shows and checks what SPEC §4.3.3 asks. `project-init`, `doc-review` and the rest of `phase-close` are still to change. No changed skill is tried yet. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
 
 ## Next steps
 
-1. T4: `release` (SPEC §4.3.3), and a release's date in `phase-close` steps 1 and 3 (SPEC §4.3.6). Then a new session, or `/reload-plugins`.
+1. T5: `project-init` (SPEC §4.3.4).
+2. T6: `doc-review` and the rest of `phase-close` (SPEC §4.3.5, §4.3.6). Then a new session, or `/reload-plugins`, so that this session's own skills are the changed ones.
 
 ## Tasks
 
@@ -40,7 +41,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T1 | Done | CONTRACT.md §6, §9 and §10, and the templates of the acceptance record, CLAUDE.md, the specification and the brief, with the wording of SPEC §4.2. Every check passes, 79 of 79 tests. |
 | T2 | Done | `check_docs.py`: `check_conflicts`, before every other check, and `--list-assumed` without its cut. 9 new tests, 18 deliberate bugs, all caught. Every check passes, 88 of 88 tests, from Git Bash and from PowerShell 7. |
 | T3 | Done | `deliberate_bugs.py` writes `results.txt`, and the `deliberate-bugs` skill names it. 7 new tests, 15 deliberate bugs, all caught, and a run interrupted by a real Ctrl+C. Every check passes, 95 of 95 tests, from Git Bash and from PowerShell 7. |
-| T4 | To do | |
+| T4 | Done | `release`: the introduction, "Before", steps 4, 6, 7 and 8, and the notes template. `phase-close`: the release's local date, in steps 1 and 3. The date's command gives 2026-12-15 for `v0.2.0` from both shells. Every check passes, 95 of 95 tests. Tried in T8. |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
@@ -107,6 +108,7 @@ Newest first.
     - R11, the message of a file not restored: `test_a_file_that_was_not_restored`.
     - R13, made before a refused bugs file: `test_list_and_a_refused_run_write_nothing`.
   - **An interrupted run (SPEC §6.2):** on Windows, a script in a hidden console of its own sent a real Ctrl+C to a run during its second bug. `results.txt` ends with "deliberate_bugs.py: interrupted, restored", as the console does, after the first bug's lines. The file was as before, byte for byte, and the exit code 130. The runner acted once the bug's command had ended, as it did before this phase.
+- **T4:** `release`, and a release's date in `phase-close`, as SPEC §4.3.3 and §4.3.6 say. The command of `phase-close` step 1 gives the tag, whether the release is a draft, its local date and its link in one line, as the one for the merge does.
 
 ### 2026-12-20, SPEC
 
