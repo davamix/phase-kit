@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.21, agreed |
+| **Status** | v0.22, agreed |
 | **Last updated** | 2026-12-20 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.22 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.23 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -176,7 +176,7 @@ flowchart LR
 
 **Rules that make parallel work safe:**
 
-- **Ownership.** Each phase owns the files its SPEC lists. P2 owns `deliberate_bugs.py`, `wait_ci.py` and the `deliberate-bugs` skill; P3 owns `check_docs.py` and CONTRACT.md during its phase. A change to a file another phase owns is listed line by line in both SPECs: P2 changes only the lines of `handover` that start the CI wait, and one Commands row of the CLAUDE.md template. In 0.3.0, P7 owns `phase-docs`, `phase-start` and `handover`; P8 `phase-close`, and in `phase-docs`, `phase-start` and `handover` what `WF-16`, `WF-26`, `WF-30` and `WF-31` need; P9 `project-init`, `doc-review` and `plan-draft`, and in `phase-close` what `WF-16` still needs; P10 `release`, `deliberate-bugs` and the scripts, and in `project-init`, `doc-review`, `phase-close` and the CLAUDE.md template what it settles of `FB-115` to `FB-125`. CONTRACT.md is shared: each SPEC lists the sections it changes.
+- **Ownership.** Each phase owns the files its SPEC lists. P2 owns `deliberate_bugs.py`, `wait_ci.py` and the `deliberate-bugs` skill; P3 owns `check_docs.py` and CONTRACT.md during its phase. A change to a file another phase owns is listed line by line in both SPECs: P2 changes only the lines of `handover` that start the CI wait, and one Commands row of the CLAUDE.md template. In 0.3.0, P7 owns `phase-docs`, `phase-start` and `handover`; P8 `phase-close`, and in `phase-docs`, `phase-start` and `handover` what `WF-16`, `WF-26`, `WF-30` and `WF-31` need; P9 `project-init`, `doc-review` and `plan-draft`, and in `phase-close` what `WF-16` still needs; P10 `release`, `deliberate-bugs` and the scripts, and in `project-init`, `doc-review`, `phase-close` and the CLAUDE.md template what it settles of `FB-115` to `FB-126`. CONTRACT.md is shared: each SPEC lists the sections it changes.
 - **Tests per script.** Each script has its own test file, so P2 and P3 don't edit the same tests.
 - **Pending wiring.** A connection left for later goes into §5.4.
 - **Branches.** Each phase works on its own branch, in its own git worktree when phases run in parallel. P2's branch starts from `main` after P3 is merged, so its handover follows contract 2 from the start.
@@ -301,16 +301,17 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 #### P10 — Releases, and the scripts
 
 - **Goal:** a release shows what is still to review before it is published, and checks and records what was published; the scripts' results are whole. What P9's tries found is fixed before P11's acceptance run uses it.
-- **Covers:** `CT-6`, `CT-7`, `CT-10`, `TE-14`, `RL-1`, `RL-2`, `RL-7` to `RL-13`, the release's date in `DO-16`, `WF-32`, `WF-33`, what 0.2.0 lacks of `TE-1`, `DO-5`, `WF-1`, `WF-2` and `NF-5`, and what `WF-7`, `WF-16` and `LS-6` still lack. Settles `FB-52`, `FB-58`, `FB-60`, `FB-66` to `FB-69`, `FB-74`, `FB-93` to `FB-98`, `FB-107`, `FB-115` to `FB-117`, `FB-119` to `FB-122`, `FB-124` and `FB-125`.
+- **Covers:** `CT-6`, `CT-7`, `CT-10`, `TE-14`, `RL-1`, `RL-2`, `RL-7` to `RL-13`, the release's date in `DO-16`, `WF-32`, `WF-33`, what 0.2.0 lacks of `TE-1`, `DO-5`, `WF-1`, `WF-2` and `NF-5`, and what `WF-7`, `WF-16` and `LS-6` still lack. Settles `FB-52`, `FB-58`, `FB-60`, `FB-66` to `FB-69`, `FB-74`, `FB-93` to `FB-98`, `FB-107`, `FB-115` to `FB-117`, `FB-119` to `FB-122` and `FB-124` to `FB-126`.
 - **Scope:**
   - `check_docs.py`: an error for a merge's conflict markers, and `--list-assumed` with each item whole. `deliberate_bugs.py`: its results in a file too, which the `deliberate-bugs` skill names. Tests for each change.
   - `deliberate-bugs`: where the handover records the bugs, and an exception that the bug itself causes.
   - CONTRACT.md §10, and the ACCEPTANCE template: a check still to come, and a discarded requirement.
   - `release`: which steps the go-ahead is for; the version against the notes; the items still to review shown with the notes; notes shown again in a new session; a first release; the tag's commit and the published notes checked; the acceptance record linked on `main`; the Releases row and the handover's next step; `check_docs.py` before the record is committed.
   - `project-init`: the brief of a public project left out of the commit; the warning about the brief before the first commit, whose place in the round of questions, and what a private project does when nobody can answer, its SPEC settles; a tool's path only when it isn't on PATH, with no user's name in it; the interface texts that Claude worded, in the report. The CLAUDE.md template's Git section without the kit feedback file.
+  - Personal data and secrets, for every project: the rule, and where they go instead, in CONTRACT.md §6 and the CLAUDE.md template's Git section, so `project-init` no longer adds it only to a public one. Each place in the kit that limits it to a public project: its question about the repository, the ACCEPTANCE template, and the notes that `release` writes.
   - `doc-review`: the search for an answered question's ID; a question about the specification that a review of the plan opens.
   - `phase-close`: the rows of other `Done` phases that the closed phase's work makes untrue, with CONTRACT.md §9; the closing entry's date; CI's result and its commit, from one command.
-- **Done when:** the tests pass in CI on both systems and both Windows shells, and are shown able to fail; `release` is tried on the try repository, and a first release as the SPEC says; these are tried in new sessions: a public project started from a brief file, with kit feedback off, a private one, for its warning, a review of the plan that opens a question about the specification, and the close of a phase whose work makes an earlier phase's row untrue; the checks pass.
+- **Done when:** the tests pass in CI on both systems and both Windows shells, and are shown able to fail; `release` is tried on the try repository, and a first release as the SPEC says; these are tried in new sessions: a public project started from a brief file, with kit feedback off, a private one, for its warning and for the rule on personal data, a review of the plan that opens a question about the specification, and the close of a phase whose work makes an earlier phase's row untrue; the checks pass.
 
 #### P11 — Release 0.3.0
 
@@ -400,6 +401,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.22 | 2026-12-20 | Based on specification v0.23: P10 also settles `FB-126`, the rule on personal data and secrets for every project (`NF-5`). |
 | 0.21 | 2026-12-20 | Based on specification v0.22: P10 also covers `WF-33`, the warning about the brief before the first commit. |
 | 0.20 | 2026-12-20 | Based on specification v0.21, from the triage of what P9's tries and its close found, with Daniel's go-ahead for 0.3.0 (PQ-6): P10 also covers `WF-32` and parts of `DO-5`, `WF-1`, `WF-2`, `WF-7`, `WF-16`, `LS-6` and `NF-5`, with changes to `project-init`, `doc-review`, `phase-close` and the CLAUDE.md template, so it depends on P8 and P9 too. It settles `FB-115` to `FB-117`, `FB-119` to `FB-122`, `FB-124` and `FB-125`. |
 | 0.19 | 2026-12-20 | From the P9 spec review, based on specification v0.20: P9 also settles `FB-114` (P9 Q2), and changes one line of the phase SPEC template (P9-D11). |
