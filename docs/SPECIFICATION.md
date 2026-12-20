@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.21, agreed |
+| **Status** | v0.22, agreed |
 | **Last updated** | 2026-12-20 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`) |
 
@@ -78,7 +78,7 @@ The kit is the process, not the technology: it knows nothing about a language, a
   - **The contract, the checker and the bug runner:** `CT-10`, `CT-11`, `TE-14`.
 - **What P7's tries found,** triaged as `FB-99` to `FB-108`: a branch that is missing and an answer that contradicts CLAUDE.md (`WF-30`, `WF-31`), and which gate a SPEC's change follows (`GT-8`).
 - **What P8's tries and its close found,** triaged as `FB-109` to `FB-113`: which rows "For later phases" holds, and which a close carries on (`WF-16`), the order of a change log (`DO-6`), and what a project does once after updating (`DS-2`).
-- **What P9's tries and its close found,** triaged as `FB-115` to `FB-125`: the brief of a public project (`WF-32`), the interface texts that Claude words (`WF-1`), and the rows for later phases that a phase's work makes untrue (`WF-16`).
+- **What P9's tries and its close found,** triaged as `FB-115` to `FB-125`: what happens to a brief given as a file (`WF-32`, `WF-33`), the interface texts that Claude words (`WF-1`), and the rows for later phases that a phase's work makes untrue (`WF-16`).
 - **What the kit needs,** said in the README before its install steps (`DS-4`).
 - **0.2.0's shortfalls,** against requirements it already has ([§4.8](#48-known-shortfalls-of-020)).
 - **The contract stays at version 2:** no section, column or ID that existing projects would have to add.
@@ -367,7 +367,8 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | WF-29 | A handover decision that moves into SPEC §4.5 keeps its row in the handover, from which the pull request lists the decisions to review. The row names the SPEC version that holds the decision, and is written once that version exists. | Agreed | — |
 | WF-30 | When plan §5.1 says that a phase is `In progress` and its branch exists neither locally nor on GitHub, `phase-start` stops, whatever the gates, and looks for the phase's pull request. If that is merged, it says that the phase is to be closed. Otherwise it asks the user where the branch is. It never starts the phase again on its own. | Agreed | — |
 | WF-31 | When an agreed answer about a phase SPEC contradicts a line of CLAUDE.md, `phase-docs` corrects that line on `main`, with the review. | Agreed | — |
-| WF-32 | In a public project, or one treated as public, `project-init` leaves a brief given as a file out of its commit, and its report says so. The file stays in the folder, where no later commit picks it up, until the user asks to commit it. In a private project, it is committed with the rest. | Agreed | — |
+| WF-32 | In a public project, or one treated as public, `project-init` leaves a brief given as a file out of its commit, and its report says so. The file stays in the folder, where no later commit picks it up, until the user asks to commit it. In a private project, it is committed with the rest, unless the user asks to leave it out (`WF-33`). | Agreed | — |
+| WF-33 | Before its first commit, `project-init` tells the user what it does with a brief given as a file (`WF-32`). In a private project, it warns that the repository's history would show the brief if the repository is made public later, and offers to leave it out. | Requested | — |
 
 ### 5.4 Review gates
 
@@ -545,6 +546,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.22 | 2026-12-20 | For 0.3.0, from Daniel's review of `WF-32`: added `WF-33`, requested: `project-init` warns the user about the brief before its first commit, in a private project above all. `WF-32` changed to match. |
 | 0.21 | 2026-12-20 | For 0.3.0, from the triage of what P9's tries and its close found, agreed: `FB-115` to `FB-117`, `FB-119` to `FB-122`, `FB-124` and `FB-125` accepted, `FB-118` and `FB-123` rejected. Added `WF-32`. Changed `WF-1` and `WF-16`. §4.8 adds what 0.2.0 lacks of them, and of `DO-5`, `WF-2`, `WF-7`, `LS-6` and `NF-5`. |
 | 0.20 | 2026-12-20 | For 0.3.0, from the P9 spec review (P9 Q2): `FB-114` accepted, with no new requirement: it is a fault against `EX-1` (§4.8). |
 | 0.19 | 2026-12-20 | For 0.3.0, from the triage of what P8's tries and its close found, agreed: `FB-109` and `FB-111` to `FB-113` accepted, each changed, and `FB-110` deferred to §10. Changed `WF-16`, `DO-6` and `DS-2`. §4.8 adds what 0.2.0 lacks of them. |
