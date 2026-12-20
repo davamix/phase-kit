@@ -47,22 +47,22 @@ A test that passes on its first run may be testing nothing. Show it can fail: on
    - **The failing tests' names** come from JUnit XML or TRX reports that the bug's own run wrote or changed, found anywhere in the repository; pass `--results '<glob>'` to narrow the search to where your runner writes them, such as `--results 'build/test-results/**/*.xml'`. Otherwise they come from the console: JUnit's, pytest's, dotnet's and Python `unittest`'s failure lines.
    - **The shell:** the command runs in Bash. On Windows, that is the Git Bash next to git, found from `git --exec-path`, whether the session runs in Git Bash or in PowerShell; elsewhere, `bash` from PATH. `PHASE_KIT_BASH`, a full path, overrides it.
    - **Timing:** each write of a bug's file lands in a later whole second than the one before, so that no cache that trusts a file's time, such as Python's bytecode, serves the bug's code after the restore. A run takes about a second more per bug when the tests are quick.
-   - Run it in the background when it takes minutes.
+   - **The results go into a file too,** `<output folder>/results.txt`: every line of the console, as it is printed. A console can cut off a long run's lines, so read that file for a long run, or for one in the background. Run it in the background when it takes minutes.
    - The command gets no stdin, so a tool that reads input (a device bridge) can't swallow anything.
-6. **Read the result.** The first run's line, one line per bug, then the total:
+6. **Read the result,** on the console or in `results.txt`. The first run's line, one line per bug, then the total:
    - `caught by Class > test; …`: the tests that failed. Under it, one line per test, `  Class > test: <the first line of its failure>`.
    - `caught by the exit code (exit N)`: with `--by-exit-code`, the command failed. Any failing test is listed under it.
    - `NOT CAUGHT`: no test noticed. Add or sharpen a test, or explain why the bug can't be seen. It can also mean a test read its result too early.
    - `failed with no failing test found`: most likely the bug doesn't compile, or a test file didn't load, which the line names. Its log, `<output folder>/<ID>.log`, says.
    - `not applied`: its `old` text isn't in the file exactly once.
 
-   **Check that each catching test's first line fits its bug.** An assertion about what the bug broke is a catch. A timeout, or an error that has nothing to do with the bug, isn't: sharpen the test or its waits, and run again.
+   **Check that each catching test's first line fits its bug.** An assertion about what the bug broke is a catch. So is an exception that the bug itself causes, even when the test expected another one. A timeout, or an error that has nothing to do with the bug, isn't: sharpen the test or its waits, and run again.
 
    Every bug's line ends with `restored`, or `NOT RESTORED`. That should never happen; if it does, the run stops, and the file's original is in the output folder: put it back, or take it from git, and say so. An interrupted run also puts back the file it was changing.
 
    **The exit code** is 0 only when every bug was applied and caught; 1 otherwise, with the reason on its line; 130 when interrupted.
 7. **Check the working tree:** `git status --short` shows only your own changes.
-8. **Record the bugs in the handover,** in the task's session-log entry: each bug, and the tests that caught it.
+8. **Record the bugs in the handover,** in the session's entry of its session log, under their task: each bug, and the tests that caught it.
 
 ## Notes
 

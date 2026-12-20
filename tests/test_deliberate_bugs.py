@@ -394,6 +394,74 @@ class Results(DeliberateBugsTest):
         self.assert_left_as_before()
 
 
+class ResultsFile(DeliberateBugsTest):
+    """P10 SPEC §4.3.2: results.txt, in the output folder, holds every line of the console as the run printed it
+    (TE-14)."""
+
+    def results(self):
+        return (self.out / "results.txt").read_bytes().decode("utf-8")
+
+    def test_it_holds_what_the_console_showed(self):
+        result = self.run_bugs(CAUGHT, NOT_CAUGHT, NOT_ONCE, NO_FILE, SYNTAX)
+        self.assertEqual(self.results(), result.stdout)
+        # The first run, a line for each bug, the one under the caught bug, and the total.
+        self.assertEqual(len(result.stdout.splitlines()), 8, result.stdout)
+        self.assertIn("caught 1 of 5\n", self.results())
+
+    def test_it_is_there_after_a_first_run_that_fails(self):
+        edit(self.repo / "src" / "plants.py", "days_since >= interval", "days_since > interval")
+        result = self.run_bugs(CAUGHT)
+        self.assertEqual(self.results(), f"first run: FAILED (exit 1): the tests must pass before any bug; see "
+                                         f"{self.out / 'first-run.log'}\n")
+        self.assertEqual(self.results(), result.stdout)
+
+    def test_a_second_run_starts_it_again(self):
+        self.run_bugs(CAUGHT, NOT_CAUGHT)
+        result = self.run_bugs(NO_FILE)
+        self.assertEqual(self.results(), result.stdout)
+        self.assertNotIn("not-caught", self.results())
+
+    def test_it_is_utf_8_with_lf_line_endings(self):
+        bug = CAUGHT.replace("    return days_since > interval", '    raise AssertionError("Pâté and jalapeños: 7 days")')
+        python = shlex.quote(sys.executable.replace(os.sep, "/"))
+        self.command = f"{python} -I -B -m unittest discover -s unit_tests"
+        self.run_bugs(bug)
+        data = (self.out / "results.txt").read_bytes()
+        self.assertNotIn(b"\r", data)
+        self.assertIn("test_needs_water_on_the_day: AssertionError: Pâté and jalapeños: 7 days\n".encode("utf-8"), data)
+
+    def test_each_line_is_there_as_soon_as_it_is_printed(self):
+        """A run that is cut short leaves what it had: the second bug's command reads the file as it is then."""
+        copy = "import shutil; shutil.copy(r'%s', r'%s')" % (self.out / "results.txt", self.out.with_name("seen.txt"))
+        python = shlex.quote(sys.executable.replace(os.sep, "/"))
+        self.command += f" && {python} -I -c {shlex.quote(copy)}"
+        result = self.run_bugs(CAUGHT, NOT_CAUGHT)
+        self.assertEqual(self.out.with_name("seen.txt").read_bytes().decode("utf-8").splitlines(),
+                         result.stdout.splitlines()[:3], result.stdout + result.stderr)
+
+    def test_a_file_that_was_not_restored(self):
+        """The run stops, and says where the original is: on the console's error output, and in results.txt."""
+        # With the bug applied, a folder takes the file's place, so that nothing can write the file back.
+        trap = ("import os, pathlib, sys\np = pathlib.Path('src/plants.py')\n"
+                "if b'days_since > interval' in p.read_bytes():\n    os.remove(p)\n    p.mkdir()\n    sys.exit(1)\n")
+        (self.repo / "trap.py").write_bytes(trap.encode("utf-8"))
+        self.command = self.command.replace("run_tests.py", "trap.py")
+        result = self.run_bugs(CAUGHT, NOT_CAUGHT)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        original = self.out / "caught.original"
+        self.assertEqual(result.stderr,
+                         f"deliberate_bugs.py: src/plants.py NOT RESTORED: stopping; its original is {original}\n")
+        self.assertEqual(self.results(), result.stdout + result.stderr)
+        self.assertNotIn("not-caught", self.results())
+        self.assertEqual(original.read_bytes(), self.before["src/plants.py"])
+
+    def test_list_and_a_refused_run_write_nothing(self):
+        self.bugs.write_bytes(CAUGHT.encode("utf-8"))
+        run_script("deliberate_bugs.py", "list", str(self.bugs), cwd=self.repo)
+        self.run_bugs("# Bugs to come.\n")
+        self.assertEqual(sorted(p.name for p in self.repo.parent.rglob("results.txt")), [])
+
+
 class FindingBash(DeliberateBugsTest):
     """SPEC §4.3.1: PHASE_KIT_BASH, else on Windows the Git Bash next to git, else bash from PATH (NF-1, D-3)."""
 
@@ -449,7 +517,7 @@ class FirstRun(DeliberateBugsTest):
         self.assertEqual(result.stdout.splitlines(),
                          [f"first run: FAILED (exit 1): the tests must pass before any bug; see {log}"])
         self.assertIn("check failed: check_needs_water", log.read_text(encoding="utf-8"))
-        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["first-run.log"])
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["first-run.log", "results.txt"])
         self.assert_left_as_before()
 
     def test_by_exit_code_a_failing_command_without_tests_catches_a_bug(self):

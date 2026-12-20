@@ -4,12 +4,15 @@
     python3 -I check_docs.py [--root DIR]           check the project at DIR (default: the current folder)
     python3 -I check_docs.py --list-assumed [--root DIR]
                                                     list every answer, requirement and decision taken
-                                                    without review (a review gate was off)
+                                                    without review (a review gate was off), each one whole,
+                                                    on one line
     python3 -I check_docs.py --templates            check the kit's own templates against the contract
 
-It reads the required headings, header rows and table columns from the fenced blocks in CONTRACT.md, then checks
+It looks for the conflict markers that a merge leaves in CLAUDE.md, README.md and every Markdown file under docs/.
+Then it reads the required headings, header rows and table columns from the fenced blocks in CONTRACT.md, and checks
 IDs, statuses, phase folders, requirement coverage, the pending-wiring register, questions left open in Done
-phases, the contract version and the CLAUDE.md budget. It prints one ERROR or WARN line per finding, then a summary, and exits 1 if there is an error.
+phases, the contract version and the CLAUDE.md budget. It prints one ERROR or WARN line per finding, then a summary,
+and exits 1 if there is an error.
 Standard library only; Python 3.9 or later.
 """
 import argparse
@@ -35,6 +38,7 @@ REVIEW_VALUES = ["", "—", "-", "To review", "Agreed"]
 EMPTY = ("", "—", "-")
 FENCE = re.compile(r"^\s{0,3}(```|~~~)")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+CONFLICT_MARKERS = ("<<<<<<<", ">>>>>>>")  # not "=======": it also underlines a heading
 RANGE = re.compile(r"\b([A-Z]{2,3})-(\d+)`?\s*[–—]\s*`?([A-Z]{2,3})-(\d+)\b")
 REQ_ID = re.compile(r"\b([A-Z]{2,3})-(\d+)\b")
 
@@ -198,6 +202,19 @@ class Contract:
 
     def patterns(self):
         return sorted(set(self.headings) | set(self.header) | set(self.columns))
+
+
+def check_conflicts(base, paths, report):
+    """CT-10: a line that starts with a merge's conflict marker, inside a code block too, since a merge doesn't know
+    where those are. The files are named from base; one that doesn't exist is skipped."""
+    for path in paths:
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")  # a file the contract doesn't name can be anything
+        for number, line in enumerate(text.split("\n"), 1):
+            if line.startswith(CONFLICT_MARKERS):
+                report.error(f"{path.relative_to(base).as_posix()}:{number}",
+                             f"a merge's conflict marker, '{line[:40].rstrip()}': settle the conflict, and remove its markers")
 
 
 def check_structure(doc, pattern, contract, report):
@@ -535,7 +552,7 @@ def list_assumed(root):
                     or (review is not None and review < len(cells) and clean(cells[review]) == "To review")
                 if hit:
                     found += 1
-                    print(f"{doc.where(line)}: {text[:200]}")
+                    print(f"{doc.where(line)}: {text}")
     print(f"{found} item(s) taken without review")
 
 
@@ -597,15 +614,19 @@ def main():
     parser.add_argument("--templates", action="store_true", help="check the kit's templates instead of a project")
     parser.add_argument("--list-assumed", action="store_true", help="list what was taken without review")
     args = parser.parse_args()
-    contract = Contract(CONTRACT)
     report = Report()
+    root = pathlib.Path(args.root).resolve()
+    # The markers come first: the other errors can follow from them, and so can a CONTRACT.md that can't be read.
     if args.templates:
+        check_conflicts(KIT, [CONTRACT, *sorted((KIT / "templates").rglob("*.md"))], report)
+        contract = Contract(CONTRACT)
         check_templates(contract, report)
+    elif args.list_assumed:
+        list_assumed(root)
+        return
     else:
-        root = pathlib.Path(args.root).resolve()
-        if args.list_assumed:
-            list_assumed(root)
-            return
+        check_conflicts(root, [root / "CLAUDE.md", root / "README.md", *sorted((root / "docs").rglob("*.md"))], report)
+        contract = Contract(CONTRACT)
         check_project(root, contract, report)
     print(f"check_docs: {report.errors} error(s), {report.warnings} warning(s), contract {contract.version}")
     sys.exit(1 if report.errors else 0)

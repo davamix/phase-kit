@@ -1,8 +1,12 @@
 """Tests for check_docs.py: the templates and the sample project pass, each kind of error and warning is found, and
 --list-assumed lists what was taken without review. P1 SPEC §4.3.2 lists 0.1.0's checks; P3 SPEC §6.1 adds
-contract 2's; P5 SPEC §6.1 adds the Kit feedback line's."""
+contract 2's; P5 SPEC §6.1 adds the Kit feedback line's; P10 SPEC §6.1 adds a merge's conflict markers, and assumed
+items listed whole."""
 import pathlib
 import re
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -124,6 +128,19 @@ class Passes(CheckDocsTest):
                 self.assertEqual(len(listed), 1, result.stdout)
                 self.assertTrue(listed[0].endswith(f"{reason.replace('`', '')} | To review"), listed[0])
                 self.assertIn("4 item(s) taken without review", result.stdout)
+
+    def test_list_assumed_lists_a_long_item_whole(self):
+        """CT-6: an item is one line, however long it is."""
+        reason = " ".join(f"reason {n}" for n in range(1, 81)) + ", and the last word"
+        self.assertGreater(len(reason), 600)
+        root = self.project()
+        edit(root / P1_HANDOVER, "in a session. | To review |", f"in a session: {reason}. | To review |")
+        result = self.check(root, "--list-assumed")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        listed = [line for line in result.stdout.splitlines() if line.startswith(P1_HANDOVER + ":")]
+        self.assertEqual(len(listed), 1, result.stdout)
+        self.assertTrue(listed[0].endswith(f"in a session: {reason}. | To review"), listed[0])
+        self.assertEqual(len(result.stdout.splitlines()), 5, result.stdout)
 
     def test_kit_feedback_off_with_an_explanation_or_no_line_at_all(self):
         """P5-D4: only the line's first word counts. LS-6: a project with no line, such as one started with 0.1.0, is
@@ -321,6 +338,99 @@ class FindsInClaudeMd(CheckDocsTest):
         with open(claude, "ab") as file:
             file.write(("\n- A note that every session needs.\n" * (padding // 30 + 1)).encode("utf-8"))
         self.warning(root, "CLAUDE.md", f"over the {budget} KB budget")
+
+
+class FindsAMergesConflictMarkers(CheckDocsTest):
+    """CT-10: a conflict settled by a session on `main` is checked by this script (CONTRACT.md §6)."""
+
+    def conflict(self, path, text, other="Another session's text."):
+        """Turns the line text of a file into a conflict between it and other, as git writes one. Returns the numbers of
+        its two markers' lines."""
+        edit(path, f"\n{text}\n", f"\n<<<<<<< HEAD\n{text}\n=======\n{other}\n>>>>>>> 1a2b3c4 (Plan v0.3)\n")
+        lines = path.read_bytes().decode("utf-8").replace("\r\n", "\n").split("\n")
+        return lines.index("<<<<<<< HEAD") + 1, lines.index(">>>>>>> 1a2b3c4 (Plan v0.3)") + 1
+
+    def assert_names(self, result, where, numbers):
+        """The run's first two lines are the errors for a conflict's markers, in the file called where."""
+        advice = "settle the conflict, and remove its markers"
+        self.assertEqual(result.stdout.splitlines()[:2], [
+            f"ERROR {where}:{numbers[0]}: a merge's conflict marker, '<<<<<<< HEAD': {advice}",
+            f"ERROR {where}:{numbers[1]}: a merge's conflict marker, '>>>>>>> 1a2b3c4 (Plan v0.3)': {advice}",
+        ], result.stdout + result.stderr)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
+    def assert_finds_a_conflict(self, root, where, text):
+        """A conflict around the line text of the file called where gives its two errors, and nothing else."""
+        numbers = self.conflict(root / where, text)
+        result = self.check(root)
+        self.assert_names(result, where, numbers)
+        self.assertIn("2 error(s), 0 warning(s)", result.stdout)
+
+    def test_a_marker_of_each_kind_before_the_errors_that_follow_from_them(self):
+        root = self.project()
+        row = "| PL-1 | A plant has a name, a place and a watering interval in days. | Requested |"
+        numbers = self.conflict(root / SPEC, row, row.replace("in days", "in weeks"))
+        result = self.check(root)
+        self.assert_names(result, SPEC, numbers)
+        self.assertNotIn("=======", result.stdout)
+
+    def test_a_marker_that_breaks_the_structure_comes_first(self):
+        root = self.project()
+        numbers = self.conflict(root / P2_HANDOVER, "## For later phases", "## Later")
+        edit(root / SPEC, "\n## 4. Concepts\n", "\n## 4. Ideas\n")
+        result = self.check(root)
+        self.assert_names(result, P2_HANDOVER, numbers)
+        self.assert_finds(result, "ERROR", SPEC, "missing heading '## 4. Concepts'", code=1)
+
+    def test_a_marker_inside_a_code_block(self):
+        root = self.project()
+        prompt = (root / P1_HANDOVER).read_bytes().decode("utf-8").split("```text\n")[1].split("\n")[0]
+        self.assert_finds_a_conflict(root, P1_HANDOVER, prompt)
+
+    def test_a_marker_in_a_file_the_contract_does_not_name(self):
+        """P10-D1: the kit feedback file, any other Markdown file under docs/, CLAUDE.md and README.md."""
+        for where in ("docs/PHASE_KIT_FEEDBACK.md", "docs/research/soil/NOTES.md", "CLAUDE.md", "README.md"):
+            with self.subTest(where=where):
+                root = self.project()
+                path = root / where
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with open(path, "ab") as file:
+                    file.write(b"\nA line of the user's.\n")
+                self.assert_finds_a_conflict(root, where, "A line of the user's.")
+
+    def test_a_marker_in_a_file_with_windows_line_endings(self):
+        root = self.project(crlf=True)
+        numbers = self.conflict(root / SPEC, "## 4. Concepts")
+        self.assertIn(b"<<<<<<< HEAD\r\n", (root / SPEC).read_bytes())
+        self.assert_names(self.check(root), SPEC, numbers)
+
+    def test_a_long_marker_is_cut_at_40_characters(self):
+        root = self.project()
+        edit(root / SPEC, "\n## 4. Concepts\n", "\n## 4. Concepts\n\n>>>>>>> 1a2b3c4 (Specification v0.24 agreed, as drafted)\n")
+        self.error(root, SPEC, "marker, '>>>>>>> 1a2b3c4 (Specification v0.24 agr': settle")
+
+    def test_a_marker_in_the_middle_of_a_line_or_a_line_of_equals_signs(self):
+        root = self.project()
+        edit(root / SPEC, "\n## 4. Concepts\n", "\n## 4. Concepts\n\nA conflict has `<<<<<<<` and `>>>>>>>` lines.\n\n"
+             " <<<<<<< HEAD\n\nA heading with a line under it\n=======\n")
+        result = self.check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(CLEAN, result.stdout)
+
+    def test_a_marker_in_the_kits_own_files(self):
+        """--templates looks in CONTRACT.md and in every template: here, in a copy of the kit."""
+        for where, text in (("CONTRACT.md", "## 6. Git"), ("templates/phase/SPEC.md", "## 7. Tasks"),
+                            ("templates/BRIEF.md", "## What it is")):
+            with self.subTest(where=where), tempfile.TemporaryDirectory(prefix="phase-kit-test-") as folder:
+                kit = pathlib.Path(folder) / "phase-kit"
+                for part in ("scripts", "templates"):
+                    shutil.copytree(KIT / part, kit / part, ignore=shutil.ignore_patterns("__pycache__"))
+                shutil.copy(KIT / "CONTRACT.md", kit)
+                numbers = self.conflict(kit / where, text)
+                result = subprocess.run([sys.executable, "-I", str(kit / "scripts" / "check_docs.py"), "--templates"],
+                                        cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                                        encoding="utf-8", timeout=120)
+                self.assert_names(result, where, numbers)
 
 
 if __name__ == "__main__":

@@ -24,34 +24,46 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
      - **Claude,** when this session's `handover` merged it, or the user says that Claude did.
      - **The user,** when they say that it is merged, or that they merged it.
      - **Nothing says,** as with a bare "close P3": ask, with the report's other questions (step 9). Until they answer, no decision becomes `Agreed`; then set them as step 3 says.
-   - **A release's last phase,** whose SPEC §8 has a group "After the merge": check the release too, with its version from plan §5.1's Release column: `gh release view vX.Y.Z --json tagName,isDraft,publishedAt,url`. If there is none, or it is a draft, stop: `release` comes first, with the user's go-ahead, then `phase-close` (CONTRACT.md §7). Check that group's other criteria too, such as the install or upgrade check.
+   - **A release's last phase,** whose SPEC §8 has a group "After the merge": check the release too, with its version from plan §5.1's Release column. It prints the tag, whether it is a draft, its date in the user's local time, as the merge's above, and its link:
+
+     ```text
+     gh release view vX.Y.Z --json tagName,isDraft,publishedAt,url --jq '[.tagName, .isDraft, (.publishedAt // empty | fromdateiso8601 | strflocaltime("%Y-%m-%d")), .url] | @tsv'
+     ```
+
+     If there is none, or it is a draft (`true`), stop: `release` comes first, with the user's go-ahead, then `phase-close` (CONTRACT.md §7). Check that group's other criteria too, such as the install or upgrade check.
 2. **Update `main`:** `git switch main && git pull --ff-only`. If this working copy is busy with another phase, or another worktree has `main`, don't switch it: use `git worktree add --detach ../<repo>-close origin/main`, push from it with `git push origin HEAD:main`, and remove that worktree when done (CONTRACT.md §6).
 3. **Close the documents.** These edits go straight to `main`, because the phase branch is merged.
    - **Plan §5.1:** the phase's status becomes `Done`.
    - **SPEC.md §8:** tick every done criterion (`- [x]`), in both groups in a release's last phase. Ticking isn't a spec change: no new version.
    - **SPEC.md §9:** move every question that has been answered, by a review or a measurement, to §9.1 as `| Qn | <question> | <decision> |`, keeping its number. For one that a task measured, the decision is the result and how it was observed, from the handover's "Qn measured: …". This isn't a spec change either: no new version. A question still without an answer is asked now: `check_docs.py` warns while one stays open in a `Done` phase.
    - **HANDOVER.md:**
-     - **Status:** `Done. Merged in pull request [#N](<url>) on <date>.` In a release's last phase, add `Released as vX.Y.Z on <date>.`
+     - **Status:** `Done. Merged in pull request [#N](<url>) on <date>.` In a release's last phase, add `Released as vX.Y.Z on <date>.`, with the release's own date from step 1.
      - **Last session:** today's date.
      - **Prompt to start or continue:** replace everything under the heading with "Phase done: no prompt needed."
-     - **Current state:** merged into `main`, keeping the summary of what was built. Add the pull request's link and CI's result on its last commit (`gh pr checks <N>`): the handover on the branch was pushed before the pull request opened, so it couldn't record them (CONTRACT.md §6). In a release's last phase, the release too: its tag, date and link.
+     - **Current state:** merged into `main`, keeping the summary of what was built. Add the pull request's link, and CI's result with the commit that it ran on: the handover on the branch was pushed before the pull request opened, so it couldn't record them (CONTRACT.md §6). In a release's last phase, the release too: its tag, date and link. This prints the pull request's last commit, then each of its CI jobs and the result:
+
+       ```text
+       gh pr view <N> --json headRefOid,statusCheckRollup --jq '.headRefOid, (.statusCheckRollup[] | [(.name // .context), (.conclusion // .state)] | @tsv)'
+       ```
+
      - **Next steps:** "None for PN.", then the phases that can start now: those in plan §5.1 whose dependencies are all `Done`. When every phase of the plan is `Done`, say that instead: the next release starts with `doc-review`, then `plan-draft`.
      - **Tasks:** the last task becomes `Done`.
      - **Decisions and deviations,** when the user merged it: each `To review` that the pull request's description lists (`gh pr view <N> --json body -q .body`) becomes `Agreed`. One that it doesn't list, left out or taken after the merge, stays `To review`. A `—` stays `—`, listed or not. When Claude merged it, change none.
        - **The same decision's marks in SPEC.md go too:** remove `Assumed:` from the row of §4.5 that holds it, which can have another ID that the handover's row names, and from the question of §9.1 that it names, with any other words there that say it waits for a review. This needs no new version. Every other `Assumed:` stays: the merge says nothing about it.
      - **How to verify:** rewrite it for the merged state, on `main`: the commands and steps that check it now. It no longer names the phase's branch, its worktree or its pull request as something to check out, or a step that is gone.
-     - **For later phases** (CONTRACT.md §9): complete it, here, from the two places below. Step 6 adds only what its review finds. `phase-docs` reads only this section of earlier handovers, so what isn't here is lost to later phases.
+     - **For later phases** (CONTRACT.md §9): complete it, here, from the first two places below. Then look at the third. Step 6 adds only what its review finds. `phase-docs` reads only this section of earlier handovers, so what isn't here is lost to later phases.
        - **The phase's own documents:** start with SPEC.md's "Out of scope" and §4.5, and the handover's decisions, known issues and session log, then anything else in them that a later phase needs.
        - **What the phase took from earlier ones,** in its SPEC §2.2: each item that still holds, now that the phase is built, and that a later phase needs. Find the row it came from, in "For later phases" of the handover that §2.2 names. If that row is for `Any`, or names a later phase too, leave it: `phase-docs` still reads it there. Otherwise nobody would read it again: write a new row here. Its Where leads to the same exact place, with the path that works from this phase's folder.
-       - **What gets a row,** from either place: only what a later phase couldn't learn from the code, the tests, CLAUDE.md or a project skill. Look there before you write one. The README isn't one of those places: it is for the project's users, and the session that writes a later phase's documents needn't read it. The row's For names the phases of the plan that need it. `Any` is for what every later phase needs, or when the plan has no phase after this one.
+       - **The rows of the other `Done` phases,** in their own handovers: this phase's work can have made one untrue, by fixing the fault, removing the limit or building the step that it tells of. Nobody else looks for these. Read that section in the handover of every other phase that plan §5.1 says is `Done`: the rows for `Any`, and those that name a phase that isn't `Done`, since nobody reads the others any more. Correct there each row that this phase's work made untrue, or remove it when nothing of it holds. A row that still holds stays as it is, even when it is old, or repeats what something else says. Leave the handover of a phase in progress, or merged and not closed: that phase's own close completes it.
+       - **What gets a row here,** from either of the first two places: only what a later phase couldn't learn from the code, the tests, CLAUDE.md or a project skill. Look there before you write one. The README isn't one of those places: it is for the project's users, and the session that writes a later phase's documents needn't read it. The row's For names the phases of the plan that need it. `Any` is for what every later phase needs, or when the plan has no phase after this one.
        - **The rows already in this section** follow the same rule. They were written while the phase was being built: one that the code, the tests, CLAUDE.md or a project skill says by now goes.
-     - **Session log:** a new entry at the top, `### <date> (close)`: the pull request is merged and the phase closed.
+     - **Session log:** a new entry at the top, `### <today's date> (close)`: the pull request is merged and the phase closed. The merge's date, which can be an earlier one, is in the Status.
    - **CLAUDE.md's Code structure:** compare it with what the phase added, moved or removed. `gh pr view <N> --json mergeCommit -q .mergeCommit.oid` gives the merge commit, and `git diff --stat <merge>^1 <merge>` its files. Correct a line that is missing or wrong, as short as its neighbours: phases built in parallel leave this section to their closes.
 4. **Update the pending-wiring register,** plan §5.4 (CONTRACT.md §8):
    - Each item in the handover's "Pending wiring" with ID `—` gets the next free `W-n`: a row `| W-n | PN | <For> | <What> | Open |`. Write the ID back into the handover's row.
    - Each item SPEC §2.2 says this phase completes, and that the handover doesn't list as still open, becomes `Done (PN)`.
    - An item no longer needed becomes `Dropped: <reason>`.
-5. **Check, commit and push to `main`:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"`, fix every error, then commit with `Close PN: mark done in plan, spec and handover` and push. The commit holds CLAUDE.md's correction too. A push refused because a phase built in parallel pushed first: fetch, rebase and keep both statuses, as CONTRACT.md §6 says.
+5. **Check, commit and push to `main`:** run `<python> -I "${CLAUDE_PLUGIN_ROOT}/scripts/check_docs.py"`, fix every error, then commit with `Close PN: mark done in plan, spec and handover` and push. The commit holds CLAUDE.md's correction and the other phases' rows too. A push refused because a phase built in parallel pushed first: fetch, rebase and keep both statuses, as CONTRACT.md §6 says.
 6. **Review what the phase taught** (CONTRACT.md §9). Each phase runs in fresh sessions, so a lesson not written down is lost to the next one.
    - **Look back** at the handover ("Decisions and deviations", "Known issues", the session log) and at what cost time in this phase's sessions: a command that had to be worked out, a platform behaviour that surprised, a step repeated by hand, a skill that was wrong or missing a case, a document that wasn't enough.
    - **Sort each lesson by who needs it:**
@@ -98,7 +110,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
 
    Whatever the gates, nothing is filed without the user's go-ahead, and nothing about the project's private data goes into an item or an issue.
 9. **Report to the user,** and ask everything in one round, at the end:
-   - **What was closed:** the register changes, CLAUDE.md's Code structure, if it changed, and the rows for later phases that were carried on from an earlier phase, or removed. The decisions that the merge agreed, by their ID and what each says, and those that still wait for a review.
+   - **What was closed:** the register changes, CLAUDE.md's Code structure, if it changed, the rows for later phases that were carried on from an earlier phase, or removed, and each row of another phase that was corrected or removed, and why. The decisions that the merge agreed, by their ID and what each says, and those that still wait for a review.
    - **The other phases:** each SPEC that changed, with its new version and what changed; each phase that is merged but not closed; what the comparison found.
    - **The questions,** numbered, so that one answer settles them: who merged, if nothing said; the skills review's proposals, with the `skills` gate on; any note for the user level; the kit feedback items to file; what `phase-docs` needs agreed for each phase of step 7.
    - **With a gate off,** what was done without asking: the skills review's changes, and each SPEC changed with `Assumed:`.

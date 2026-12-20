@@ -13,10 +13,11 @@ full path; otherwise, on Windows, the Git Bash next to git (a bare `bash` there 
 Output: the first run's line, then one line per bug: "caught by <tests>", "NOT CAUGHT", "failed with no failing test
 found" (most likely the bug doesn't compile; its log says), or "not applied". Every bug's line ends with "restored"
 or "NOT RESTORED". With --by-exit-code, for checks without tests, a bug whose command fails is "caught by the exit
-code". The logs go in the output folder: first-run.log, and one per bug. Each write of a bug's file, the bug and
-the restore, lands in a later whole second than the one before, waiting up to a second if needed, so that no cache
-that trusts a file's time serves the bug's code once the file is restored. The exit code is 0 only if every bug was
-applied and caught; 130 if interrupted; otherwise 1.
+code". The output folder gets the logs, first-run.log and one per bug, and results.txt: every line above as it is
+printed, in UTF-8, so that a console that cuts a long run's lines, or a run that is cut short, loses none of them.
+Each write of a bug's file, the bug and the restore, lands in a later whole second than the one before, waiting up
+to a second if needed, so that no cache that trusts a file's time serves the bug's code once the file is restored.
+The exit code is 0 only if every bug was applied and caught; 130 if interrupted; otherwise 1.
 
 The failing tests' names come from test reports written or changed during the bug's run (JUnit XML, which most
 test runners can write, and .NET's TRX), searched under the repository or only under --results globs, and otherwise
@@ -341,6 +342,17 @@ def run(args):
     bash = find_bash()
     out = pathlib.Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
+    results = open(out / "results.txt", "w", encoding="utf-8", errors="replace", newline="\n")
+
+    def record(line):
+        """Adds a line to results.txt at once, so a run that is cut short leaves what it had (TE-14)."""
+        results.write(line + "\n")
+        results.flush()
+
+    def say(line):
+        record(line)
+        print(line, flush=True)
+
     # The file a bug changed, its original bytes, and the whole second of its last write.
     current = {"file": None, "original": None, "second": None}
 
@@ -358,7 +370,7 @@ def run(args):
 
     def interrupted(*_):
         state = restore()
-        print(f"deliberate_bugs.py: interrupted, {state}", flush=True)
+        say(f"deliberate_bugs.py: interrupted, {state}")
         sys.exit(130)
 
     signal.signal(signal.SIGINT, interrupted)
@@ -370,21 +382,21 @@ def run(args):
     began = time.monotonic()
     code = run_command(bash, args.command, first_log)
     if code != 0:
-        print(f"first run: FAILED (exit {code}): the tests must pass before any bug; see {first_log}", flush=True)
+        say(f"first run: FAILED (exit {code}): the tests must pass before any bug; see {first_log}")
         return 1
-    print(f"first run: passed (exit 0, {round(time.monotonic() - began)} s)", flush=True)
+    say(f"first run: passed (exit 0, {round(time.monotonic() - began)} s)")
 
     caught = 0
     for bug in bugs:
         target = root / bug["file"]
         log_path = out / f"{bug['id']}.log"
         if not target.is_file():
-            print(f"{bug['id']}: not applied (no file {bug['file']}); restored", flush=True)
+            say(f"{bug['id']}: not applied (no file {bug['file']}); restored")
             continue
         original = target.read_bytes()
         mutated, problem = apply(bug)
         if problem:
-            print(f"{bug['id']}: not applied ({problem}); restored", flush=True)
+            say(f"{bug['id']}: not applied ({problem}); restored")
             continue
         (out / f"{bug['id']}.original").write_bytes(original)
         current.update(file=target, original=original, second=whole_second(target))
@@ -404,21 +416,22 @@ def run(args):
                 tests.setdefault(failure.name, failure.first)
         files = list(dict.fromkeys(failure.name for failure in failures if failure.file))
         if code == 0:
-            print(f"{bug['id']}: NOT CAUGHT; {state}", flush=True)
+            say(f"{bug['id']}: NOT CAUGHT; {state}")
         elif args.by_exit_code or tests:
             caught += 1
             how = f"the exit code (exit {code})" if args.by_exit_code else "; ".join(tests)
-            print(f"{bug['id']}: caught by {how}; {state}", flush=True)
+            say(f"{bug['id']}: caught by {how}; {state}")
             for name, first in tests.items():
-                print(f"  {name}: {(first or '(no message)')[:FIRST_LINE_MAX]}", flush=True)
+                say(f"  {name}: {(first or '(no message)')[:FIRST_LINE_MAX]}")
         else:
             unloaded = f"; {'a file' if len(files) == 1 else 'files'} didn't load: {', '.join(files)}" if files else ""
-            print(f"{bug['id']}: failed with no failing test found (exit {code}{unloaded}; see {log_path}); {state}",
-                  flush=True)
+            say(f"{bug['id']}: failed with no failing test found (exit {code}{unloaded}; see {log_path}); {state}")
         if state != "restored":
-            sys.exit(f"deliberate_bugs.py: {bug['file']} NOT RESTORED: stopping; its original is {out / (bug['id'] + '.original')}")
+            stopping = f"deliberate_bugs.py: {bug['file']} NOT RESTORED: stopping; its original is {out / (bug['id'] + '.original')}"
+            record(stopping)
+            sys.exit(stopping)
         (out / f"{bug['id']}.original").unlink()
-    print(f"caught {caught} of {len(bugs)}")
+    say(f"caught {caught} of {len(bugs)}")
     return 0 if caught == len(bugs) else 1
 
 
