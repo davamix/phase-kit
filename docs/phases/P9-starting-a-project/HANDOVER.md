@@ -29,9 +29,9 @@ Every try of SPEC §4.3.5 passes, in new sessions that loaded this branch's kit 
 
 None for P9.
 
-P10 can start now: P6, the one phase it depends on, is `Done`. Its documents aren't written yet: `phase-docs` writes them. P11 waits for P10.
+P10 can start now: P6, P8 and P9, which it depends on, are `Done`. Its documents aren't written yet: `phase-docs` writes them. P11 waits for P10.
 
-Before P10's documents, the triage of `FB-115` to `FB-125`, from P9's tries and its close: Daniel's, with `doc-review`. What it accepts for 0.3.0 (plan PQ-6) changes the scope of P10 or P11.
+The findings of P9's tries and its close, `FB-115` to `FB-125`, are triaged: P10 settles the nine accepted, and two are rejected (specification v0.21, plan v0.20).
 
 ## Tasks
 
@@ -77,7 +77,7 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 
 | For | What | Where |
 |---|---|---|
-| P10 | P9's lines in CONTRACT.md, to keep: §1 (a change log's order), §3 (the Source column), §9 ("For later phases") and §10 (planning a release; a change, or an assumption, for a release not planned yet). P10 changes §10 too. | [SPEC.md §4.2](SPEC.md#42-interfaces-and-data) |
+| P10 | P9's lines in CONTRACT.md, to keep: §1 (a change log's order), §3 (the Source column), §9 ("For later phases") and §10 (planning a release; a change, or an assumption, for a release not planned yet). P10 changes §9 and §10 too. | [SPEC.md §4.2](SPEC.md#42-interfaces-and-data) |
 | P10 | An assumption that the user left for a later release's planning stays `Assumed`, with a line in specification §10 (`GT-7`). So `--list-assumed` lists it at every release until that one is planned, and `release`, which is to show the user everything it lists (`RL-10`), would show it beside what nobody has looked at. Only its line in §10 tells the two apart. | [SPEC.md §4.3.2](SPEC.md#432-doc-review), "Reviewing the assumptions"; CONTRACT.md §10 |
 | P11 | For the CHANGELOG: `project-init` works with nobody to answer; a requirement's Source says who decided its numbers; `doc-review` adds a requirement for a confirmed behaviour, and a change for a release not planned yet waits in §10; a review also searches the plan and the handovers; `plan-draft` keeps the phases that the specification fixes, and asks about each that breaks a rule or is at its limit; `phase-close` keeps fewer rows for later phases, and carries on those that still hold. | "Current state", above; CONTRACT.md §3, §9 and §10 |
 | P11 | Template wording that P9 changed, for the CHANGELOG's list of what an existing project may want to copy (`DS-2`): the specification's Source list, §10's introduction and §6's word on a project without screens; the plan's examples of shared files; "Newest first." under a change log that goes that way; the handover's text of "For later phases"; the line above CLAUDE.md's Commands. | `templates/` |
