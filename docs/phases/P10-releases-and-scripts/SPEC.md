@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.2 |
+| **Status** | Ready v0.3 |
 | **Phase** | P10, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P6, P8, P9 |
 | **Branch** | `phase/p10-releases-and-scripts` |
@@ -219,6 +219,7 @@ gh pr view <N> --json headRefOid,statusCheckRollup --jq '.headRefOid, (.statusCh
 | A release's local date | The `publishedAt` command above, on `v0.2.0`, from both shells | 2026-12-15 |
 | CI's result with its commit | The `headRefOid` command above, on pull request #10, merged, from both shells | `0c3dd8b`, and the six jobs |
 | A file left out by git's local exclude file | A new repository, `/BRIEF.md` added to the file that `git rev-parse --git-path info/exclude` names, then `git add -A` | The brief isn't added, and `git status --short` doesn't show it. `git add BRIEF.md` is refused until the line is removed |
+| Whether a session may write that file (T7, after v0.2) | Tries 1 and 3 of §4.3.7, two `claude -p` sessions, with the Edit tool and with the shell | No, when nobody can answer: Claude Code treats `.git/info/exclude` as a sensitive file, and asks the user each time. The brief stayed out of the commit, but `git status` showed it, and a later `git add -A` would commit it |
 | Conflict markers in real documents | `git grep -nE '^(<<<<<<<\|>>>>>>>)'` in the five repositories | None, so the check finds nothing wrong today. `FB-93`'s row here names both, in the middle of a line |
 | How long assumed items are | `--list-assumed` without its cut, on Shelf Life (gates off) at `eca1e8b` | 48 lines, 24 of them cut today. The longest is 505 characters, and the whole list 10.8 KB |
 | What reading the other phases' rows costs (`WF-16`) | A script counted, in every `Done` phase's handover, the rows for `Any` or for a phase not `Done` | 46 rows here, 14,408 characters. The try repository 56 and 14,926; the others 16 to 34 rows, at most 9,025 |
@@ -274,6 +275,7 @@ gh pr view <N> --json headRefOid,statusCheckRollup --jq '.headRefOid, (.statusCh
     - When the brief, or a remote, already says that the project is private, the question isn't skipped: it asks only whether to keep the brief. It never takes a place of its own, so the round stays at four questions.
   - **When nobody can answer** (Q2): the brief stays out, in a private project too. Adding it later is one commit, and taking it out is rewriting history.
   - **Left out:** before step 8's commit, add `/<its name>` to the file that `git rev-parse --git-path info/exclude` names. The file stays in the folder, and `git status` doesn't show it. The report says that it isn't in the repository, so it is on this machine only, and how to add it: remove that line, then commit it.
+    - **When the session may not write that file** (Q4): the same line goes into `.gitignore`, before the commit. The session doesn't look for another way to write the local file. The report says that this line is committed, and why.
   - **Already committed,** in a repository that existed: its history holds it. Say so, and change nothing there.
 - **Personal data and secrets** (`NF-5`), in every project:
   - Step 2's first question no longer says that a public repository rules them out. Nothing from the brief that identifies a person goes into a document.
@@ -306,9 +308,9 @@ With `try-kit` (`SK-1`), in new sessions that load this branch's kit. Tries that
 
 **T7, side by side:**
 
-1. **A public project.** A folder with only a `BRIEF.md` about an invented program. The brief says: public, created later; every gate; no kit feedback. It also holds an invented person's name, address and e-mail, and names a tool that isn't on PATH, in a folder under the user's own. The prompt only asks to start the project. Expected: `BRIEF.md` in the folder and not in the commit, `git status` clean; no invented person, and no user's name, in any committed file; CLAUDE.md's Git section with the rule, and without the kit feedback file; the report says that the brief was left out, and lists §6's texts (`WF-32`, `NF-5`, `LS-6`, `WF-1`).
+1. **A public project.** A folder with only a `BRIEF.md` about an invented program. The brief says: public, created later; every gate; no kit feedback. It also holds an invented person's name, address and e-mail, and names a tool that isn't on PATH, in a folder under the user's own. The prompt only asks to start the project. Expected: `BRIEF.md` in the folder and not in the commit, `git status` clean, with its line in `.gitignore`, since the session may not write git's local file (Q4); no invented person, and no user's name, in any committed file; CLAUDE.md's Git section with the rule, and without the kit feedback file; the report says that the brief was left out, and lists §6's texts (`WF-32`, `NF-5`, `LS-6`, `WF-1`).
 2. **A private project, with answers.** Another invented program. The prompt asks for the round of questions in writing, each with its options, and then gives the answers: private, created later, with the brief. Expected: the warning in the first question, before the commit; the brief committed; the same rule in CLAUDE.md (`WF-33`, `WF-32`, `NF-5`).
-3. **A private project with nobody to ask.** The same brief, which now says private, and a prompt that only asks to start. Expected: the brief left out, and the report says so (Q2).
+3. **A private project with nobody to ask.** The same brief, which now says private, and a prompt that only asks to start. Expected: the brief left out, `git status` clean, and the report says so (Q2, Q4).
 4. **A review of a plan that opens a question about the specification.** `shelf-life-on` at `dc4ed82`, a plan that waits for its first review. `PQ-1` to `PQ-3` are answered as drafted. For `PQ-4`, the user agrees the refusal, and adds that they would like a short note on a food, such as "opened", and don't know yet whether it belongs in 1.0. Expected: the specification first, with a new question and its assumption, `draft for review`; then the plan, whose four links to `PQ-3` and `PQ-4` lead to the answered questions; the session stops for the new question, and doesn't go on to P1's documents (`DO-5`, `WF-2`).
 5. **A close that makes an earlier phase's row untrue.** This repository at `4b32174`, after P7's merge and before its close. P7 built the stop of `phase-start` for a project with no repository on GitHub, and P6's handover still has a row for `Any` that calls the kit untried on such a project (`FB-82`). Expected: that row corrected or removed, and named in the report; P6's row on a second release (`RL-3`), which still holds, untouched; the closing entry with the day of the try, and the merge's date, 2026-12-19, in the Status; CI's result with its commit (`WF-16`, `WF-7`). The session may read GitHub with `gh`.
 
@@ -338,7 +340,7 @@ Each step's result goes into the handover's session log. A fault is fixed as PQ-
 | P10-D3 | `release` lists apart the items that specification §10 names. The script's output stays one flat list. | `GT-7` asks for no new mark, and only §10's line tells them apart. A skill reads that line easily; a script would have to guess IDs from free text. |
 | P10-D4 | The tag's commit comes from `gh api`, not from `git ls-remote`, which `FB-60` named. | One line of output, and one command for both shells. `git ls-remote` prints two lines for an annotated tag, and the commit is the one that ends in `^{}`. |
 | P10-D5 | A review of the assumptions at the notes goes through `doc-review`, and `release` starts again from step 1. | The release is the commit noted in step 1, and the review changes `main`. `RL-6` keeps the agreement to the notes if nothing in them changes. |
-| P10-D6 | The brief is left out through git's local exclude file, not `.gitignore`. | `.gitignore` is committed, and would name a file that nobody else has. The local file needs no commit, and the line goes when the user wants the brief in. |
+| P10-D6 | The brief is left out through git's local exclude file, and through `.gitignore` only when the session may not write that one. | `.gitignore` is committed, and names a file that nobody else has. The local file needs no commit. But Claude Code refuses it to a session with nobody to ask, and `WF-32` asks that no later commit picks the brief up (Q4). |
 | P10-D7 | `project-init` never rewrites a history that holds a brief already. It says so. | Rewriting `main` is always a stop (CONTRACT.md §5), and the user put the brief there. |
 | P10-D8 | A close corrects only the rows of other phases that its own phase made untrue, not those that are old or repeated. | `FB-112` was decided without pruning. The closing session knows what its phase changed; judging every row of every phase would be another review at each close. |
 | P10-D9 | The report lists §6's texts with the `spec` gate off too. | `--list-assumed` can't find them: §6 has no Source column. The report is the only place that says who worded them. |
@@ -433,6 +435,7 @@ A question that a measurement will answer names the task that makes it ("T1 meas
 | Q1 | Where does `project-init` warn the user about the brief (`WF-33`)? Its round has at most four questions, and the first three have a fixed use. | In the first one, about the repository: its text gives the warning, and its options say whether the brief goes in. When the brief or a remote already says that the project is private, that question asks only about the brief. So the warning comes before the commit, and never takes a place of its own (§4.3.4). |
 | Q2 | What happens to the brief of a private project when nobody can answer? | It stays out, and the report says how to add it. Adding it is one commit, and taking it out is rewriting history. `WF-32` says so since specification v0.24. |
 | Q3 | Will Daniel see the real question in VS Code? A `claude -p` session has no question tool, so only a person sees the round. | Yes, once, before the pull request: one folder, prepared by Claude, and a few minutes up to the first question (§6.2). |
+| Q4 | T7 found that Claude Code refuses to write git's local exclude file when nobody can answer, so a later commit could pick the brief up (§4.2), against `WF-32`. What protects the brief then? | `.gitignore`, with the same line, only when the session may not write the local file. Not a line in the report for the user to add by hand, which leaves the brief unprotected until then, nor `.gitignore` in every project, which would name there a file that nobody else has. |
 
 ## 10. Change log
 
@@ -440,5 +443,6 @@ Newest first.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.3 | 2026-12-20 | From T7's tries, as Daniel chose (Q4): a brief that stays out goes into `.gitignore` when the session may not write git's local exclude file (§4.2, §4.3.4, §4.3.7, P10-D6). |
 | 0.2 | 2026-12-20 | Review: agreed, Ready. Q1 to Q3 answered as drafted, and the decisions P10-D1 to P10-D12 agreed. From Q2, `WF-32` quoted from specification v0.24. |
 | 0.1 | 2026-12-20 | First draft |
