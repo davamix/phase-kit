@@ -25,11 +25,11 @@ Start or continue phase P10 (Releases, and the scripts) of phase-kit.
 
 ## Current state
 
-T1 and T2 are done: CONTRACT.md and the four templates say the new rules, and `check_docs.py` finds a merge's conflict markers and lists each assumed item whole. `deliberate_bugs.py` and the skills are still to change. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
+T1 to T3 are done: CONTRACT.md and the four templates say the new rules, `check_docs.py` finds a merge's conflict markers and lists each assumed item whole, and `deliberate_bugs.py` writes its results to a file too, which the `deliberate-bugs` skill names. The other skills are still to change. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
 
 ## Next steps
 
-1. T3: `deliberate_bugs.py` writes `results.txt` (SPEC §4.3.2), with its tests, deliberate bugs and an interrupted run by hand. Then the `deliberate-bugs` skill.
+1. T4: `release` (SPEC §4.3.3), and a release's date in `phase-close` steps 1 and 3 (SPEC §4.3.6). Then a new session, or `/reload-plugins`.
 
 ## Tasks
 
@@ -39,7 +39,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 |---|---|---|
 | T1 | Done | CONTRACT.md §6, §9 and §10, and the templates of the acceptance record, CLAUDE.md, the specification and the brief, with the wording of SPEC §4.2. Every check passes, 79 of 79 tests. |
 | T2 | Done | `check_docs.py`: `check_conflicts`, before every other check, and `--list-assumed` without its cut. 9 new tests, 18 deliberate bugs, all caught. Every check passes, 88 of 88 tests, from Git Bash and from PowerShell 7. |
-| T3 | To do | |
+| T3 | Done | `deliberate_bugs.py` writes `results.txt`, and the `deliberate-bugs` skill names it. 7 new tests, 15 deliberate bugs, all caught, and a run interrupted by a real Ctrl+C. Every check passes, 95 of 95 tests, from Git Bash and from PowerShell 7. |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
@@ -96,6 +96,17 @@ Newest first.
     - C13, the marker's line not cut: `test_a_long_marker_is_cut_at_40_characters`.
     - C14, `--templates` without CONTRACT.md; C15, only the first level of `templates/`; C16, only the templates with a contract pattern: `test_a_marker_in_the_kits_own_files`.
     - C17, an item cut at 600 characters; C18, an item on two lines: `Passes`, `test_list_assumed_lists_a_long_item_whole`.
+- **T3:** `deliberate_bugs.py`, and the `deliberate-bugs` skill. The tests were written first: on the unchanged runner, all failed but the one that expects no file.
+  - Deliberate bugs, 15 of 15 caught, in `ResultsFile`. They ran in three clones of this repository side by side, each with the changed files, in a third of the time: a runner's bugs stay in its own clone.
+    - R1, nothing written; R15, the first run's line missing: every test that reads a whole run.
+    - R2, not written at once: `test_each_line_is_there_as_soon_as_it_is_printed`.
+    - R3, added to the last run's file: `test_a_second_run_starts_it_again`.
+    - R4, Windows line ends; R5, cp1252 instead of UTF-8: `test_it_is_utf_8_with_lf_line_endings`.
+    - R6, R7, R9, R10, R12 and R14, one kind of line missing (under a caught bug, the total, no such file, no such old text, no failing test found, not caught): `test_it_holds_what_the_console_showed`.
+    - R8, the line of a first run that fails: `test_it_is_there_after_a_first_run_that_fails`.
+    - R11, the message of a file not restored: `test_a_file_that_was_not_restored`.
+    - R13, made before a refused bugs file: `test_list_and_a_refused_run_write_nothing`.
+  - **An interrupted run (SPEC §6.2):** on Windows, a script in a hidden console of its own sent a real Ctrl+C to a run during its second bug. `results.txt` ends with "deliberate_bugs.py: interrupted, restored", as the console does, after the first bug's lines. The file was as before, byte for byte, and the exit code 130. The runner acted once the bug's command had ended, as it did before this phase.
 
 ### 2026-12-20, SPEC
 
