@@ -99,11 +99,11 @@ Newest first.
 
 ### 2026-12-20 (close)
 
-- Pull request [#10](https://github.com/davamix/phase-kit/pull/10) is merged and the phase closed. Daniel merged it. It listed no decision `To review`, so the merge agreed none: P9-D17 to P9-D20 keep their `—` (`GT-6`). The phase left no pending wiring. CLAUDE.md's Code structure needed no correction: P9 added, moved and removed no file.
+- Pull request [#10](https://github.com/davamix/phase-kit/pull/10) is merged and the phase closed. Daniel merged it. It listed no decision `To review`, so the merge agreed none: P9-D17 to P9-D20 keep their `—` (`GT-6`). He has made the three readings of SPEC §6.2: CONTRACT.md §9 and §10, and the report of T6's first project. The phase left no pending wiring. CLAUDE.md's Code structure needed no correction: P9 added, moved and removed no file.
 - **For later phases,** the first close by `WF-16` as P9 wrote it: one new row, for P10, and more in three of P11's. Nothing from SPEC §2.2 needed carrying on: each item there comes from a row for `Any`, or one that names P10 or P11 too, or is said by now in CONTRACT.md, the skills or `try-kit`.
-- **Skills review,** two proposals, waiting for Daniel:
-  1. `try-kit` (`SK-1`), step 3: a line on the account's 5-hour usage limit. About eight sessions, with the work around them, reached it in P4 and in P9, and sixteen did in P8. So: say it before starting that many, start first the tries that others wait for, and keep room to try the fixes again. In P9, all five repeats stopped before they wrote anything, and the work waited three and a half hours. Only rows for P6 and P11 say it now, and P10 has tries of its own.
-  2. The five rows for `Any` of `FB-125` corrected, or removed, in the handovers of P3, P5 and P6. `phase-docs` reads them next, for P10, and one asks for a check of the runner's logs that a fixed fault no longer needs.
+- **Skills review,** two proposals, both agreed by Daniel and made:
+  1. `try-kit` (`SK-1`), step 3: a line on the account's 5-hour usage limit. About eight sessions, with the work around them, reached it in P4 and in P9, and sixteen did in P8. In P9, all five repeats stopped before they wrote anything, and the work waited three and a half hours. Only rows for P6 and P11 said it, and P10 has tries of its own.
+  2. The five rows for `Any` of `FB-125`, which `phase-docs` reads next, for P10. Four are removed, since what still holds of them is in CLAUDE.md, the skills or `try-kit`: P3's on the installed 0.1.0, P5's on `FB-29`, and P6's on a project with no GitHub remote and on the try repository. P6's on a second release is corrected, and is for P11 now.
 - Nothing for CLAUDE.md, 10.3 KB of its 12 KB, or for the user level.
 - **Found in the kit:** `FB-125`, in the register.
 - **The other phases:** P10 and P11 have no SPEC yet, so the close brought none up to date. No other phase closed while P9 was being built, so there was nothing to compare.
