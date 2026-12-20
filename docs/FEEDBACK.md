@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Every item to FB-108 is triaged and agreed; FB-109 to FB-112, from P8's tries, to triage. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, and of FB-99 to FB-108, from P7's tries |
-| **Last updated** | 2026-12-19 |
+| **Status** | Every item to FB-108 is triaged and agreed; FB-109 to FB-113, from P8's tries and its close, to triage. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, and of FB-99 to FB-108, from P7's tries |
+| **Last updated** | 2026-12-20 |
 | **Rounds** | R1 |
 
 This register takes every problem that projects find in the kit ([specification](SPECIFICATION.md) `KD-2`). Items arrive from projects' kit feedback files (`LS-5`), from issues on this repository, or from work on the kit itself. Each gets an ID, `FB-n`, which is never reused, and is triaged here: its group, the decision, the requirements it becomes, and the release that delivers it. Accepted items become requirements in the specification through `doc-review`, and the plan's phases cover them (`KD-3`).
@@ -141,6 +141,7 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-110 | phase-kit, P8 T6 and T7 (P6's documents, P5's close) | `phase-docs` takes lessons from phases that are `Done` or merged, and doesn't read what one in progress has already measured or decided, though its SPEC is on `main`. In the try, P7's SPEC chose commas after P5's had measured that they fail. `WF-26` puts it right only at the other phase's close. | Process gap | To triage | — | — |
 | FB-111 | phase-kit, P8 T6 (P6's review) | Nothing says in which order a document's change log goes. In the try repository, one SPEC has the oldest version first, and the others the newest. | Wording | To triage | — | — |
 | FB-112 | phase-kit, P8 T5 and T7 | A close adds many "For later phases" rows for `Any`: 12 in one try, 15 and 8 in two others. Every later phase's documents, and since `WF-26` every close beside an open phase, read all of them, and a plan with many phases collects them all. | Idea | To triage | — | — |
+| FB-113 | phase-kit, P8's close | A decision that the user's merge agreed before 0.3.0 stays `To review`: `phase-close` sets only those of the phase it closes (`GT-6`), so a project that moves from 0.2.0 keeps the marks of its earlier phases. This repository's P4 has seven, P4-D9 to P4-D15, all listed in pull request #4, which Daniel merged. From P10 on, `release` shows them before each go-ahead (`RL-10`). `doc-review` can settle them, on request; nothing says that it is needed. | Process gap | To triage | — | — |
 
 ## 3. Outside the kit
 
