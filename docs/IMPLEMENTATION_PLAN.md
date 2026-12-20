@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.22, agreed |
+| **Status** | v0.23, agreed |
 | **Last updated** | 2026-12-20 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.23 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.24 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -307,7 +307,7 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
   - `deliberate-bugs`: where the handover records the bugs, and an exception that the bug itself causes.
   - CONTRACT.md §10, and the ACCEPTANCE template: a check still to come, and a discarded requirement.
   - `release`: which steps the go-ahead is for; the version against the notes; the items still to review shown with the notes; notes shown again in a new session; a first release; the tag's commit and the published notes checked; the acceptance record linked on `main`; the Releases row and the handover's next step; `check_docs.py` before the record is committed.
-  - `project-init`: the brief of a public project left out of the commit; the warning about the brief before the first commit, whose place in the round of questions, and what a private project does when nobody can answer, its SPEC settles; a tool's path only when it isn't on PATH, with no user's name in it; the interface texts that Claude worded, in the report. The CLAUDE.md template's Git section without the kit feedback file.
+  - `project-init`: the brief of a public project left out of the commit; the warning about the brief before the first commit, in the question about the repository; a private project's brief left out too when nobody can answer; a tool's path only when it isn't on PATH, with no user's name in it; the interface texts that Claude worded, in the report. The CLAUDE.md template's Git section without the kit feedback file.
   - Personal data and secrets, for every project: the rule, and where they go instead, in CONTRACT.md §6 and the CLAUDE.md template's Git section, so `project-init` no longer adds it only to a public one. Each place in the kit that limits it to a public project: its question about the repository, the ACCEPTANCE template, and the notes that `release` writes.
   - `doc-review`: the search for an answered question's ID; a question about the specification that a review of the plan opens.
   - `phase-close`: the rows of other `Done` phases that the closed phase's work makes untrue, with CONTRACT.md §9; the closing entry's date; CI's result and its commit, from one command.
@@ -401,6 +401,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.23 | 2026-12-20 | From the P10 spec review, based on specification v0.24: P10's scope says where the warning about the brief goes (P10 Q1), and what happens to a private project's brief when nobody can answer (P10 Q2). |
 | 0.22 | 2026-12-20 | Based on specification v0.23: P10 also settles `FB-126`, the rule on personal data and secrets for every project (`NF-5`). |
 | 0.21 | 2026-12-20 | Based on specification v0.22: P10 also covers `WF-33`, the warning about the brief before the first commit. |
 | 0.20 | 2026-12-20 | Based on specification v0.21, from the triage of what P9's tries and its close found, with Daniel's go-ahead for 0.3.0 (PQ-6): P10 also covers `WF-32` and parts of `DO-5`, `WF-1`, `WF-2`, `WF-7`, `WF-16`, `LS-6` and `NF-5`, with changes to `project-init`, `doc-review`, `phase-close` and the CLAUDE.md template, so it depends on P8 and P9 too. It settles `FB-115` to `FB-117`, `FB-119` to `FB-122`, `FB-124` and `FB-125`. |
