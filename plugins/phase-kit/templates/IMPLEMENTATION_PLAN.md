@@ -91,7 +91,7 @@ flowchart LR
 
 **Rules that make parallel work safe:**
 
-- **Ownership.** Each phase owns the packages and files its SPEC lists. Shared files (build files, the dependency container, navigation, the manifest, …) are created in P1 with a place for each later phase, which then fills in only its own.
+- **Ownership.** Each phase owns the packages and files its SPEC lists. Shared files (the build's files, the configuration, the program's entry point, the README, …) are created in P1 with a place for each later phase, which then fills in only its own.
 - **Interfaces and fakes.** Phases code against interfaces from earlier phases, with fakes while the real implementation isn't merged.
 - **Pending wiring.** A connection left for later goes into §5.4.
 - **Branches.** Each phase works on its own branch, in its own git worktree when phases run in parallel.
@@ -148,6 +148,8 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 |---|---|---|
 
 ## 9. Change log
+
+Newest first.
 
 | Version | Date | Changes |
 |---|---|---|
