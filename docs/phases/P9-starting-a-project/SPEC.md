@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P9, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P6, P8 |
 | **Branch** | `phase/p9-starting-a-project` |
@@ -16,7 +16,7 @@ What Claude chose stands out from what the user asked for: in the specification'
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.19). This phase settles the feedback items `FB-40` to `FB-46`, `FB-70`, `FB-72`, `FB-73`, `FB-82`, `FB-91`, `FB-109`, `FB-111` and `FB-112`, and `FB-114` if Q2 says so; §2.1 says what each one found.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.20). This phase settles the feedback items `FB-40` to `FB-46`, `FB-70`, `FB-72`, `FB-73`, `FB-82`, `FB-91`, `FB-109`, `FB-111`, `FB-112` and `FB-114`; §2.1 says what each one found.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
@@ -53,11 +53,11 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
   - `FB-109`: a "For later phases" row that names one phase is read only when that phase's documents are written. Shelf Life's P1 left nine rows for P2, one of them about PowerShell 5.1's `>`, which holds for any release. The close of P2 goes through P2's SPEC §2.2, and writes a new row for what still holds.
   - `FB-111`: nothing says in which order a document's change log goes. Newest first, and a document that already has an order keeps it.
   - `FB-112`: a close adds many rows for `Any`, and every later phase reads them all. No limit, but a row holds only what a later phase couldn't learn from the code, the tests, CLAUDE.md or a project skill, and it names the phases when the plan has them.
-  - `FB-114`, found while this SPEC was written, not triaged yet (Q2): `project-init` step 3 names `adb`, and the CLAUDE.md template's Commands row names Gradle.
+  - `FB-114`, found while this SPEC was written (Q2): `project-init` step 3 names `adb`, and the CLAUDE.md template's Commands row names Gradle. "Both lose the name, and keep the example without it."
 - **Specification §4.3,** the rules this phase applies:
   - Rule 1: "A piece belongs in the core kit only if it would read the same in a project on any stack, on any machine. It names no language, framework, build tool, test runner, device or vendor tool." Test report formats, and the console formats that the bug runner reads, are fine.
   - Rule 5: "A core skill may say "the project's device skill, if there is one", but never names one."
-- **Plan v0.18:**
+- **Plan v0.19:**
   - D-10: "0.3.0 adds no skill, script or template. Each new rule is written once, in CONTRACT.md or in the skill that applies it, and the contract stays at version 2."
   - Ownership in 0.3.0: P9 owns "`project-init`, `doc-review` and `plan-draft`, and in `phase-close` what `WF-16` still needs". "CONTRACT.md is shared: each SPEC lists the sections it changes."
   - Order (PQ-5): "one phase at a time, in the order of their numbers."
@@ -306,7 +306,7 @@ Each step's result goes into the handover's session log. A fault is fixed as PQ-
 | P9-D8 | Removing an `Assumed:` mark from a phase SPEC needs no new version, and the text stays, even when the user wants it otherwise later. | As when a merge agrees a decision (P8-D3). The SPEC says what was built, and that hasn't changed. |
 | P9-D9 | `phase-close` carries on only what later phases wouldn't read anyway: it looks at the row the item came from (Q3). | Rows for `Any` are read from where they are. Copying them at each close would multiply them, which is `FB-112`'s complaint. |
 | P9-D10 | Once the skills review's changes are made, a "For later phases" row that CLAUDE.md or a project skill now says goes. | `WF-16`: an item holds what they don't say. Step 3 writes its rows before step 6 adds those lines. |
-| P9-D11 | "Newest first." stands under the change log's heading in the three templates, as under the handover's session log. The phase SPEC's template has it too, though plan §5.2 doesn't name that one. | The session that adds the second row sees the document, not CONTRACT.md §1. `FB-111` was found in a phase SPEC. Documents written before have no such line, so `doc-review` says it too. |
+| P9-D11 | "Newest first." stands under the change log's heading in the three templates, as under the handover's session log. The phase SPEC's template has it too (plan v0.19). | The session that adds the second row sees the document, not CONTRACT.md §1. `FB-111` was found in a phase SPEC. Documents written before have no such line, so `doc-review` says it too. |
 | P9-D12 | The `handover` skill doesn't change. | Its bullet cites CONTRACT.md §9, and the handover's own text says what a row is for. |
 | P9-D13 | P9 changes no script and adds no test, so it has no deliberate bugs to run. The contract stays at version 2, and §12's table gets no row. | No required section, column or ID changes. `check_docs.py` doesn't read a change log's order, or a column that a project renames in §6. |
 | P9-D14 | The sample project's P2 stays as it is. | The tests of `--list-assumed`, the wiring, the tasks and "For later phases" rest on its rows, `try-kit` names it, and no try of P9 uses it. |
@@ -378,13 +378,13 @@ A question that a measurement will answer names the task that makes it ("T1 meas
 | # | Question | Draft assumption |
 |---|---|---|
 | Q1 | What does a session get back when it asks with AskUserQuestion and nobody can answer, as in `claude -p`? T1 measures it. | The tool isn't there, or it is refused, so the session knows that it has no answer. The wording of §4.3.1 covers a third case too, a result with no answer in it, which a session could take for "the recommended ones". |
-| Q2 | Does P9 also settle `FB-114`? `project-init` names `adb`, and the CLAUDE.md template names Gradle, which `EX-1` rules out. Both are in files that P9 changes anyway. | Yes. It is accepted as a fault against `EX-1`, with no new requirement: specification §4.8 and the plan's P9 name it first, and then this SPEC. |
-| Q3 | How does `phase-close` know that a later phase reads an item anyway? A phase's SPEC §2.2 names the handover that an item came from, but not whom its row was for. `FB-109`'s decision said that no older handover would be opened again. | It looks up the row in that handover's "For later phases": 7 KB at most, of a file of up to 43 KB (§4.2). It works for every SPEC already written. The other way, with no look-up, is to have `phase-docs` write whom each row was for in §2.2, as this SPEC does: that changes a skill P7 owns, and helps only the SPECs written from then on. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q2 | Does P9 also settle `FB-114`: `adb` in `project-init`, and Gradle in the CLAUDE.md template, which `EX-1` rules out? | Yes: Daniel, on 2026-12-20. It is accepted as a fault against `EX-1`, with no new requirement (specification v0.20, plan v0.19). |
+| Q3 | How does `phase-close` know that a later phase reads an item anyway? A phase's SPEC §2.2 names the handover that an item came from, but not whom its row was for. | It looks up the row in that handover's "For later phases": 7 KB at most, of a file of up to 43 KB (§4.2). Agreed by Daniel on 2026-12-20, though `FB-109`'s decision said that no older handover would be opened again. The other way, to have `phase-docs` write whom each row was for in §2.2, would help only the SPECs written from then on. |
 
 ## 10. Change log
 
@@ -392,4 +392,5 @@ Newest first.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-20 | Review: agreed, Ready. Q2 and Q3 answered as drafted; Q1 waits for T1. From Q2, quoted from specification v0.20 and plan v0.19, which settle `FB-114` here. |
 | 0.1 | 2026-12-20 | First draft |

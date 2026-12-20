@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Not started |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p9-starting-a-project` |
 | **Last session** | 2026-12-20 |
 
@@ -19,19 +19,17 @@ Start or continue phase P9 (Starting a project, and its documents) of phase-kit.
 1. Use the phase-kit:phase-start skill for P9. Read only docs/phases/P9-starting-a-project/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p9-starting-a-project. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. SPEC.md is a draft: it waits for my review (Q2, Q3 and the decisions P9-D1 to P9-D16). Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P9-D15). P9 changes phase-close, which closes it: after T5, start a new session, or run /reload-plugins, so that the changed skills load. T6 to T8 try the skills with the try-kit project skill, and change nothing on GitHub (P9-D16).
+4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P9-D15). P9 changes phase-close, which closes it: after T5, start a new session, or run /reload-plugins, so that the changed skills load. T6 to T8 try the skills with the try-kit project skill, and change nothing on GitHub (P9-D16).
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
 ```
 
 ## Current state
 
-Nothing is built yet. SPEC.md v0.1 is a draft, waiting for Daniel's review: Q2 and Q3 are open, and T1 measures Q1. The rest of what the design relies on was measured while it was written (SPEC §4.2).
+Nothing is built yet. SPEC.md v0.2 is Ready. One question is open, Q1, which T1 measures. The rest of what the design relies on was measured while it was written (SPEC §4.2).
 
 ## Next steps
 
-1. Daniel's review of SPEC.md: Q1's draft assumption, Q2 (`FB-114`), Q3 (how a close looks up a row) and the decisions P9-D1 to P9-D16.
-2. If Q2 is a yes: `FB-114` is triaged in the feedback register, then specification §4.8 and the plan's P9 name it, with `doc-review`. Then SPEC.md quotes the new versions.
-3. Then T1: Q1's measurement, and CONTRACT.md §1, §3, §9 and §10, with the wording of SPEC §4.2.
+1. T1: Q1's measurement, then CONTRACT.md §1, §3, §9 and §10, with the wording of SPEC §4.2.
 
 ## Tasks
 
@@ -88,3 +86,4 @@ Newest first.
 - Done: SPEC.md v0.1 and this handover, from plan v0.18 and specification v0.19.
 - Measured on clones of the projects built with the kit (SPEC §4.2): whom the "For later phases" rows are for and what they repeat, the order of change logs, and the templates' new lines. Both Shelf Life projects still hold the moments when most of P9's items were found, so the tries start from there.
 - Found meanwhile: two examples in the kit name a stack's tools, `adb` and Gradle (`FB-114`, SPEC Q2). And a behaviour confirmed through a plan question never reached Shelf Life's specification, so `WF-20` holds for those questions too (P9-D3).
+- The review: everything agreed as drafted. Specification v0.20 and plan v0.19 first, for `FB-114` (Q2), then SPEC.md v0.2, Ready.
