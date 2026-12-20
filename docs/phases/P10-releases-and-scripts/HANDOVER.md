@@ -100,6 +100,10 @@ Newest first.
 - **Rows of other `Done` phases that P10 made untrue,** of the 37 for `Any` or P11 in P1 to P9:
   - P7's row for `Any` on `kit-checks` counted 79 tests: P10's tests make 95, in the same 13 seconds. Corrected.
   - P8's row for P11 said that P6 is `Ready` and not started in the try repository. T8 moved P6 to release 1.2, a draft again, and released 1.1.0 through a new P8. Corrected.
+- **Skills review, what it proposes** (the `skills` gate is on, so each waits for Daniel):
+  1. **`kit-bugs` (`SK-2`), step 3:** groups of bugs may run side by side, each in its own clone of this checkout (`git clone -c core.autocrlf=false`), with the changed files copied in, instead of one after another. A runner changes only its own clone's files, so no test loads another's bug. What it saves: T3's 15 bugs on the runner took 80 seconds in three clones, a third of the time one after another; T2's 18 took 57 seconds in one.
+  2. **`try-kit` (`SK-1`), a script beside it, `calls.py`:** it lists the tool calls of a try's session that name a word, with what each returned, from the session's transcript. What it saves: T7's fault showed only there. The report said that the exclude file was refused, and the transcript showed how, twice, and that the session looked for no other way in. `try-kit` step 3 now says where the transcript is; the script would read it in one command.
+  - **No change to CLAUDE.md,** which is 10.3 KB of its 12: nothing that P10 learnt is needed by every session. Kit feedback is off here: what the tries found about the kit is in the register, `FB-127` to `FB-134`. No note for the user level: what refused the exclude file is Claude Code, on any machine, and `try-kit` says it.
 
 ### 2026-12-20, implementation
 
