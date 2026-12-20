@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.19, agreed |
+| **Status** | v0.20, agreed |
 | **Last updated** | 2026-12-20 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`) |
 
@@ -250,7 +250,7 @@ Release 0.2.0 settles every item listed here.
 
 ### 4.8 Known shortfalls of 0.2.0
 
-From P6, which ran the whole lifecycle on invented projects before the release. The [feedback register](FEEDBACK.md) triages each item, as `FB-40` to `FB-98`; `FB-99` to `FB-108` came later, from P7's tries, and `FB-109` to `FB-113` from P8's tries and its close. Most become new requirements, listed in [§2](#2-scope). These fall short of a requirement 0.2.0 already has, and 0.3.0 settles them:
+From P6, which ran the whole lifecycle on invented projects before the release. The [feedback register](FEEDBACK.md) triages each item, as `FB-40` to `FB-98`; `FB-99` to `FB-108` came later, from P7's tries, `FB-109` to `FB-113` from P8's tries and its close, and `FB-114` from P9's SPEC. Most become new requirements, listed in [§2](#2-scope). These fall short of a requirement 0.2.0 already has, and 0.3.0 settles them:
 
 | Requirement | Shortfall | Item |
 |---|---|---|
@@ -270,7 +270,7 @@ From P6, which ran the whole lifecycle on invented projects before the release. 
 | `RL-1` | The acceptance record has no result for a check still to come, and no place for a discarded requirement. | `FB-58` |
 | `RL-2` | `release` doesn't say that its steps before the tag may run before the go-ahead. | `FB-66` |
 | `LS-6` | `phase-close` offers to file issues even when CLAUDE.md's line says to file none. | `FB-77` |
-| `EX-1` | The plan template's and `plan-draft`'s examples of shared files are an app's. | `FB-45` |
+| `EX-1` | The plan template's and `plan-draft`'s examples of shared files are an app's, and two more examples name one stack's tools: `adb` in `project-init`, and Gradle in the CLAUDE.md template. | `FB-45`, `FB-114` |
 | `DS-2` | The CHANGELOG doesn't say which template wording an existing project may want to copy, or what it should do once after updating. | `FB-105`, `FB-113` |
 
 ## 5. Functional requirements
@@ -539,6 +539,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.20 | 2026-12-20 | For 0.3.0, from the P9 spec review (P9 Q2): `FB-114` accepted, with no new requirement: it is a fault against `EX-1` (§4.8). |
 | 0.19 | 2026-12-20 | For 0.3.0, from the triage of what P8's tries and its close found, agreed: `FB-109` and `FB-111` to `FB-113` accepted, each changed, and `FB-110` deferred to §10. Changed `WF-16`, `DO-6` and `DS-2`. §4.8 adds what 0.2.0 lacks of them. |
 | 0.18 | 2026-12-19 | For 0.3.0, from the P8 spec review (P8 Q1): each phase closes once it is merged, the SPECs it affects are brought up to date then, and what it learnt is compared with the phases that closed meanwhile. `WF-26` changed: which phases it finds, when a phase in progress takes the new version, and the comparison. `WF-16` changed: `phase-docs` offers to close a phase that is merged but not closed. |
 | 0.17 | 2026-12-19 | For 0.3.0, from the triage of the other nine items of P7's tries, agreed: `FB-100`, `FB-102` to `FB-105`, `FB-107` and `FB-108` accepted, `FB-99` deferred to §10 and `FB-106` rejected. Added `WF-30`, `WF-31` and `GT-8`. Changed `WF-16`, `WF-26` and `DS-2`. §4.8 adds what 0.2.0 lacks of `CT-1`, `TE-1`, `WF-16` and `DS-2`. |
