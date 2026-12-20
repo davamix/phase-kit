@@ -420,13 +420,13 @@ In order. Each task takes one working session or less. What the design relies on
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] CONTRACT.md §7 and the skills say what `WF-26` says: what a close updates, when a phase in progress takes it, and the comparison
-- [ ] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
-- [ ] Each changed skill was tried in a new session with the kit being built, as §4.3.5 says, and the handover says how
-- [ ] The manual checks of §6.2 pass, those before the pull request
-- [ ] CLAUDE.md is within its budget
-- [ ] HANDOVER.md is up to date, with every decision, the pending wiring and the "For later phases" items
+- [x] All tasks done
+- [x] CONTRACT.md §7 and the skills say what `WF-26` says: what a close updates, when a phase in progress takes it, and the comparison
+- [x] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
+- [x] Each changed skill was tried in a new session with the kit being built, as §4.3.5 says, and the handover says how
+- [x] The manual checks of §6.2 pass, those before the pull request
+- [x] CLAUDE.md is within its budget
+- [x] HANDOVER.md is up to date, with every decision, the pending wiring and the "For later phases" items
 
 ## 9. Open questions
 
