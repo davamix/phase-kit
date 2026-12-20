@@ -103,10 +103,10 @@ Newest first.
 ### 2026-12-20 (close)
 
 - Pull request [#9](https://github.com/davamix/phase-kit/pull/9) is merged and the phase closed, with the `phase-close` that P8 wrote: its first real use. Daniel merged it. It listed no decision `To review`, so the merge agreed none: P8-D15 to P8-D17 keep their `—` (`GT-6`). The phase left no pending wiring. CLAUDE.md's Code structure needed no correction: P8 added, moved and removed no file.
-- **Skills review,** one proposal, for Daniel to answer:
-  1. `try-kit` (`SK-1`): a script `copy.py`, beside `session.py`, which makes a local copy of a GitHub repository, at a chosen commit and with chosen branches, whose pushes stay on the PC. The skill's step 3 gives the commands now. P8 ran them for twelve copies, from scripts written on the spot, and rebuilt two of them, whose files had been committed with CRLF and then conflicted. P10's tries of `release` need a project at a given moment too. The skill would also say that `gh` still changes the real repository from such a copy.
+- **Skills review,** one proposal, agreed by Daniel and made:
+  1. `try-kit` (`SK-1`): a script `copy.py`, beside `session.py`, which makes a local copy of a GitHub repository, at a chosen commit and with chosen branches, whose pushes stay on the PC. The skill's step 3 gave the commands. P8 ran them for twelve copies, from scripts written on the spot, and rebuilt two of them, whose files had been committed with CRLF and then conflicted. P10's tries of `release` need a project at a given moment too. The skill also says that `gh` still changes the real repository from such a copy. Tried from Git Bash and from PowerShell, on `phase-kit-try` at #5's merge and on `shelf-life-on` before its P2 closed: LF files, a push to GitHub refused, and exit code 2, with the reason, for an existing folder, one inside this repository, an unknown commit, branch or repository.
 - Nothing for CLAUDE.md, 10.3 KB of its 12 KB, or for the user level.
-- **A question for Daniel:** P4-D9 to P4-D15 are still `To review`, though #4, which he merged, listed them. By `GT-6` they would be `Agreed`: set them so? The general case is `FB-113`. Kit feedback is off here, so the register has it.
+- **P4-D9 to P4-D15** were still `To review`, though #4, which Daniel merged, listed them. He answered that they are `Agreed` (`GT-6`). The general case is `FB-113`. Kit feedback is off here, so the register has it.
 - **The other phases:** P9, P10 and P11 have no SPEC yet, so the close brought none up to date. No other phase closed while P8 was being built, so there was nothing to compare.
 
 ### 2026-12-19, T1 to T8

@@ -368,7 +368,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | ID | Skill | What it does | Status |
 |---|---|---|---|
-| SK-1 | `try-kit` | Builds a scratch project from the kit's templates in a temporary folder, and runs the kit being built on it: the checker, a skill's steps, a deliberate-bugs run. `session.py` starts a try in a new session (P7). Every phase that changes a skill or a script uses it. | Done (P1) |
+| SK-1 | `try-kit` | Builds a scratch project from the kit's templates in a temporary folder, and runs the kit being built on it: the checker, a skill's steps, a deliberate-bugs run. `session.py` starts a try in a new session (P7). `copy.py` makes a local copy of a GitHub repository, at a chosen moment, whose pushes stay on the PC (P8). Every phase that changes a skill or a script uses it. | Done (P1) |
 | SK-2 | `kit-bugs` | Runs deliberate bugs on this repository's own tests. Until P2, it needs a `unittest` wrapper that prints `FAILED <test id>` (`FB-26`) and, on Windows, a runner that starts Git Bash; P2 removes both. | Done (P1) |
 | SK-3 | `kit-checks` | Runs CLAUDE.md's Checks at once, side by side, from any shell, with the slow test file split, and counts the tests run against those defined. | Done (P7) |
 
