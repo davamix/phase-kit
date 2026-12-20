@@ -82,7 +82,6 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | P5 | The CLAUDE.md template's Kit line says contract 2, and `check_docs.py`'s `check_claude` reads it through `check_version`. P5's check of the `Kit feedback` line goes beside it. | [SPEC.md §4.3.3](SPEC.md#433-check_docspy) |
 | P6 | exam-practice-simulator moves with CONTRACT.md §12's steps, on a `contract-2` branch merged through a pull request. | CONTRACT.md §12; [SPEC.md Q2](SPEC.md#91-answered-questions) |
 | P6 | The specification's §4.2 still describes 0.1.0's contract and checker. P3 added contract 2 and CONTRACT.md §12, and changed `check_docs.py`. | [SPEC.md, Out of scope](SPEC.md#out-of-scope) |
-| Any | A session whose skills came from the installed 0.1.0, or that loaded them before its folder was switched, stops on this repository's contract 2. Start a new session in a switched folder, or follow the checkout's SKILL.md in the session. | P3-D7; [Session log](#session-log), T7 |
 | Any | The `phase-kit-dev` junction disappeared once between sessions. If a session in the main checkout lists no `phase-kit` skills, check the junction first. | [Session log](#session-log), T1 |
 | Any | A `claude -p` session trying the kit being built on a scratch project can't read the kit's files outside its folder: start it with `--plugin-dir` and `--add-dir`, both `<checkout>/plugins/phase-kit`. | [Session log](#session-log), T6 |
 

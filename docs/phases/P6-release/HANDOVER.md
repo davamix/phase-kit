@@ -148,11 +148,9 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | For | What | Where |
 |---|---|---|
 | Any | The findings of P6's runs and tries are triaged (2026-12-19): what is accepted of `FB-40` to `FB-98` is 0.3.0's requirements, and the specification's §10 holds what waits for later. | [FEEDBACK.md](../../FEEDBACK.md) §2; [SPECIFICATION.md](../../SPECIFICATION.md) §2, §4.8 |
-| Any | The kit is still untried on a second release of a project (`RL-3`), and P6's runs showed the gaps there: changing a requirement for a release not planned yet, and an item left for its planning. | `FB-70`, `FB-72` |
-| Any | It is untried, too, on a project with no GitHub remote: most skills need pull requests and `gh`. | `FB-82` |
+| P11 | The kit is still untried on a second release of a project (`RL-3`). P9 filled the two gaps that P6's runs showed there: changing a requirement for a release not planned yet, and an item left for its planning. | `FB-70`, `FB-72`; CONTRACT.md §10 |
 | Any | A `claude -p` session started in the background ends with the session that started it, and leaves no report. Its commits stay, and `claude -c -p` in its folder carries on from there. | Session log, try-a |
 | Any | Trying each fix again found a fault in three of the ten: wording that seemed complete left out a case. A changed skill needs a session that reads it fresh. | Session log, "The fixes": `122d13e`, `6633e7d`, `7747fa9` |
-| Any | `davamix/phase-kit-try` holds Plant Water at 1.0.1. Its P4, set up by hand, is released and still `In progress`: a try of `phase-close` on a release's last phase can start there. | Session log, try-d |
 | Any | P6's two runs are the model for a release's acceptance: an invented program small enough that the sessions spend their time on the process, one run with every gate on and one with them off. They took about 12 sessions over four days, with the account's usage limits. | SPEC.md §4.3.4 to §4.3.6, P6-D3, P6-D4; ACCEPTANCE.md |
 | Any | Findings left for the end pile up: 73 came from the runs and the tries, and ten had to be fixed and tried again in the release's last phase. A skill tried on a whole lifecycle earlier leaves less for it. | Session log, "The fixes" |
 | Any | The CHANGELOG entry's date is the release's day. It is set on the last phase's branch, and changed there if the merge comes later, since a change after the merge needs another pull request. | P6-D5 |
