@@ -25,11 +25,12 @@ Start or continue phase P10 (Releases, and the scripts) of phase-kit.
 
 ## Current state
 
-T1 to T5 are done: CONTRACT.md and the four templates say the new rules, `check_docs.py` finds a merge's conflict markers and lists each assumed item whole, `deliberate_bugs.py` writes its results to a file too, `release` shows and checks what SPEC §4.3.3 asks, and `project-init` keeps personal data out of every project and a brief out of a public one. `doc-review` and the rest of `phase-close` are still to change. No changed skill is tried yet. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
+T1 to T6 are done: CONTRACT.md and the four templates say the new rules, `check_docs.py` finds a merge's conflict markers and lists each assumed item whole, `deliberate_bugs.py` writes its results to a file too, `release` shows and checks what SPEC §4.3.3 asks, `project-init` keeps personal data out of every project and a brief out of a public one, `doc-review` puts a question about the specification there first, and `phase-close` puts right the rows of earlier phases. No changed skill is tried yet. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
 
 ## Next steps
 
-1. T6: `doc-review` and the rest of `phase-close` (SPEC §4.3.5, §4.3.6). Then a new session, or `/reload-plugins`, so that this session's own skills are the changed ones.
+1. T7: the five tries of SPEC §4.3.7, side by side, with `try-kit`. Then the folder for Daniel's check (SPEC §6.2).
+2. A session that goes on from here and started before T6 needs `/reload-plugins`, so that its own skills are the changed ones. The tries' sessions load the checkout's.
 
 ## Tasks
 
@@ -42,7 +43,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T3 | Done | `deliberate_bugs.py` writes `results.txt`, and the `deliberate-bugs` skill names it. 7 new tests, 15 deliberate bugs, all caught, and a run interrupted by a real Ctrl+C. Every check passes, 95 of 95 tests, from Git Bash and from PowerShell 7. |
 | T4 | Done | `release`: the introduction, "Before", steps 4, 6, 7 and 8, and the notes template. `phase-close`: the release's local date, in steps 1 and 3. The date's command gives 2026-12-15 for `v0.2.0` from both shells. Every check passes, 95 of 95 tests. Tried in T8. |
 | T5 | Done | `project-init`: steps 1, 2, 4, 5, 8 and 9. Every check passes, 95 of 95 tests. Tried in T7. |
-| T6 | To do | |
+| T6 | Done | `doc-review`: steps 2, 3 and 8. `phase-close`: "Current state", "For later phases" and "Session log" in step 3, and the report. Every check passes, 95 of 95 tests. Tried in T7 and T8. |
 | T7 | To do | |
 | T8 | To do | |
 | T9 | To do | |
@@ -109,6 +110,7 @@ Newest first.
   - **An interrupted run (SPEC §6.2):** on Windows, a script in a hidden console of its own sent a real Ctrl+C to a run during its second bug. `results.txt` ends with "deliberate_bugs.py: interrupted, restored", as the console does, after the first bug's lines. The file was as before, byte for byte, and the exit code 130. The runner acted once the bug's command had ended, as it did before this phase.
 - **T4:** `release`, and a release's date in `phase-close`, as SPEC §4.3.3 and §4.3.6 say. The command of `phase-close` step 1 gives the tag, whether the release is a draft, its local date and its link in one line, as the one for the merge does.
 - **T5:** `project-init`, as SPEC §4.3.4 says. A brief counts as a file of the project only when it is in the project's folder. When the brief or a remote already says that the project is public, the question about the repository isn't asked, so the session says before the commit that the brief stays out (`WF-33`).
+- **T6:** `doc-review` and the rest of `phase-close`, as SPEC §4.3.5 and §4.3.6 say.
 
 ### 2026-12-20, SPEC
 
