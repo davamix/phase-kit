@@ -40,7 +40,11 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
      - **Decisions and deviations,** when the user merged it: each `To review` that the pull request's description lists (`gh pr view <N> --json body -q .body`) becomes `Agreed`. One that it doesn't list, left out or taken after the merge, stays `To review`. A `—` stays `—`, listed or not. When Claude merged it, change none.
        - **The same decision's marks in SPEC.md go too:** remove `Assumed:` from the row of §4.5 that holds it, which can have another ID that the handover's row names, and from the question of §9.1 that it names, with any other words there that say it waits for a review. This needs no new version. Every other `Assumed:` stays: the merge says nothing about it.
      - **How to verify:** rewrite it for the merged state, on `main`: the commands and steps that check it now. It no longer names the phase's branch, its worktree or its pull request as something to check out, or a step that is gone.
-     - **For later phases:** complete it, here, with everything that the phase's own documents hold. Step 6 adds only what its review finds. Start with SPEC.md's "Out of scope" and §4.5, and the handover's decisions, known issues and session log, then anything else in the phase's documents that a later phase needs. Add a row for each thing the section doesn't have yet. `phase-docs` reads only this section of earlier handovers, so what isn't here is lost to later phases.
+     - **For later phases** (CONTRACT.md §9): complete it, here, from the two places below. Step 6 adds only what its review finds. `phase-docs` reads only this section of earlier handovers, so what isn't here is lost to later phases.
+       - **The phase's own documents:** start with SPEC.md's "Out of scope" and §4.5, and the handover's decisions, known issues and session log, then anything else in them that a later phase needs.
+       - **What the phase took from earlier ones,** in its SPEC §2.2: each item that still holds, now that the phase is built, and that a later phase needs. Find the row it came from, in "For later phases" of the handover that §2.2 names. If that row is for `Any`, or names a later phase too, leave it: `phase-docs` still reads it there. Otherwise nobody would read it again: write a new row here. Its Where leads to the same exact place, with the path that works from this phase's folder.
+       - **What gets a row,** from either place: only what a later phase couldn't learn from the code, the tests, CLAUDE.md or a project skill. Look there before you write one. Its For names the phases of the plan that need it. `Any` is for what every later phase needs, or when the plan has no phase after this one.
+       - **The rows already there** follow the same rule. They were written while the phase was being built: one that the code, the tests, CLAUDE.md or a project skill says by now goes.
      - **Session log:** a new entry at the top, `### <date> (close)`: the pull request is merged and the phase closed.
    - **CLAUDE.md's Code structure:** compare it with what the phase added, moved or removed. `gh pr view <N> --json mergeCommit -q .mergeCommit.oid` gives the merge commit, and `git diff --stat <merge>^1 <merge>` its files. Correct a line that is missing or wrong, as short as its neighbours: phases built in parallel leave this section to their closes.
 4. **Update the pending-wiring register,** plan §5.4 (CONTRACT.md §8):
@@ -54,7 +58,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
      - every session of this project: CLAUDE.md, if it still fits the budget;
      - one layer, one kind of task or a few phases: a project skill in `.claude/skills/<topic>/`, new or existing, whose description says when it applies;
      - how the next phases' documents are written: CLAUDE.md's "Phase rules";
-     - what a named later phase needs to know, or `Any` phase: a row in the handover's "For later phases", unless step 3 wrote it already;
+     - what a later phase needs to know: a row in the handover's "For later phases", by step 3's rule, unless step 3 wrote it already;
      - any project on the same stack: a project skill for now, marked `Stack candidate` in plan §7;
      - every project on this machine, whatever the stack (its shell, its paths, how a tool behaves there): the user level, `~/.claude/CLAUDE.md` (CONTRACT.md §9). Propose the line, unless that file says it already, and add it only with the user's go-ahead, whatever the `skills` gate: the file is outside the project, and loads in every project on the machine;
      - any project, because it is about the process itself: kit feedback, below.
@@ -69,7 +73,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
      - **On:** ask the user which to make with the report (step 9), and make those once they answer. A later session, asked for them, takes them from the session-log entry.
      - **Off:** make the project changes that clearly save time later, and list them in the report as to review. Record each in the handover's "Decisions and deviations" too, with the next `PN-Dn` and Review `To review`, so that `--list-assumed` finds it (CONTRACT.md §5). A note for the user level is listed too, not added.
    - A new project skill gets the next `SK-n` in plan §7, with its row; that needs no new plan version. Keep any shell script in a file next to its SKILL.md: a skill's text has its positional parameters replaced when it loads. Commit with `Skills after PN: <summary>`, and push.
-   - **Once the changes are made,** the closing session-log entry says so: which proposals were made, and which the user turned down. Commit it with the skills, or on its own.
+   - **Once the changes are made,** the closing session-log entry says so: which proposals were made, and which the user turned down. A row of "For later phases" that a new line of CLAUDE.md or a project skill now says goes. Commit these with the skills, or on their own.
 7. **Bring the other phases up to date** (CONTRACT.md §7, "Closing beside other phases"), now that every row and wiring item of this phase is on `main`. Their SPECs were written before this phase closed, and nobody else looks at them again.
    - **Find them.** Among the phases of plan §5.1 that have a SPEC.md on `main` and aren't merged, whatever their status, take each one that:
      - depends on this phase, in plan §5.1's "Depends on"; or
@@ -94,7 +98,7 @@ Check CLAUDE.md's Process line first. If the project follows an older contract t
 
    Whatever the gates, nothing is filed without the user's go-ahead, and nothing about the project's private data goes into an item or an issue.
 9. **Report to the user,** and ask everything in one round, at the end:
-   - **What was closed:** the register changes, and CLAUDE.md's Code structure, if it changed. The decisions that the merge agreed, by their ID and what each says, and those that still wait for a review.
+   - **What was closed:** the register changes, CLAUDE.md's Code structure, if it changed, and the rows for later phases that were carried on from an earlier phase, or removed. The decisions that the merge agreed, by their ID and what each says, and those that still wait for a review.
    - **The other phases:** each SPEC that changed, with its new version and what changed; each phase that is merged but not closed; what the comparison found.
    - **The questions,** numbered, so that one answer settles them: who merged, if nothing said; the skills review's proposals, with the `skills` gate on; any note for the user level; the kit feedback items to file; what `phase-docs` needs agreed for each phase of step 7.
    - **With a gate off,** what was done without asking: the skills review's changes, and each SPEC changed with `Assumed:`.
