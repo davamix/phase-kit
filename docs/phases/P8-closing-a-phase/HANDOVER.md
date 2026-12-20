@@ -79,6 +79,7 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 | P11 | Template wording that P8 changed, for the CHANGELOG's list of what an existing project may want to copy (`DS-2`, `FB-105`): the HANDOVER template's two legends, under "Tasks" and "Decisions and deviations". | `templates/phase/HANDOVER.md` |
 | P11 | `shelf-life-off` is as 0.2.0's acceptance left it: P8's try on Shelf Life ran on a local copy of `shelf-life-on`. P8's tries, about sixteen sessions in an afternoon, reached the account's usage limit once: plan the acceptance run's sessions so. | Session log, T5; `try-kit`, step 3 |
 | P9 | What a merge doesn't agree is left for `doc-review`'s review of the assumptions: an answer taken with the `phase-spec` gate off keeps its `Assumed:` after the user's merge, and a decision that the pull request didn't list stays `To review`. | [SPEC.md §4.5](SPEC.md#45-decisions-made-in-this-phase), P8-D3; CONTRACT.md §5 |
+| P10, P11 | A local copy whose push address leads nowhere stops `git push` only. `gh` still works on the real repository, so a session there that runs `gh pr merge` or `gh release create` changes it: the prompt forbids both, or the try runs on the try repository. | `try-kit`, step 3, "A copy that can't push to GitHub" |
 | P10 | What `--list-assumed` finds, since P8: a decision that the merge agreed has lost its marks in the SPEC too; a change that came from another phase's close is marked only in SPEC §9.1, with no row in the handover until the phase's own session takes it. | [SPEC.md §4.5](SPEC.md#45-decisions-made-in-this-phase), P8-D3, P8-D4 |
 | P10 | No script checks what P8 defined in CONTRACT.md §4, a task's statuses and "merged, not closed yet", and `check_docs.py` reads only the first word of `Kit feedback`. A release's last phase, merged and not released, counts as merged and not closed: `phase-docs` only names it, and `phase-start` sends the user to `release` first. | [SPEC.md §4.5](SPEC.md#45-decisions-made-in-this-phase), P8-D1, P8-D12; [§4.3.3](SPEC.md#433-phase-docs) |
 | P11 | In `phase-kit-try`, P6 is `Ready` and not started, P7 has decisions `To review`, and P4 is released but can't be closed, as it has no pull request. | `.claude/skills/try-kit/SKILL.md`, step 4 |
@@ -102,6 +103,11 @@ Newest first.
 ### 2026-12-20 (close)
 
 - Pull request [#9](https://github.com/davamix/phase-kit/pull/9) is merged and the phase closed, with the `phase-close` that P8 wrote: its first real use. Daniel merged it. It listed no decision `To review`, so the merge agreed none: P8-D15 to P8-D17 keep their `—` (`GT-6`). The phase left no pending wiring. CLAUDE.md's Code structure needed no correction: P8 added, moved and removed no file.
+- **Skills review,** one proposal, for Daniel to answer:
+  1. `try-kit` (`SK-1`): a script `copy.py`, beside `session.py`, which makes a local copy of a GitHub repository, at a chosen commit and with chosen branches, whose pushes stay on the PC. The skill's step 3 gives the commands now. P8 ran them for twelve copies, from scripts written on the spot, and rebuilt two of them, whose files had been committed with CRLF and then conflicted. P10's tries of `release` need a project at a given moment too. The skill would also say that `gh` still changes the real repository from such a copy.
+- Nothing for CLAUDE.md, 10.3 KB of its 12 KB, or for the user level.
+- **A question for Daniel:** P4-D9 to P4-D15 are still `To review`, though #4, which he merged, listed them. By `GT-6` they would be `Agreed`: set them so? The general case is `FB-113`. Kit feedback is off here, so the register has it.
+- **The other phases:** P9, P10 and P11 have no SPEC yet, so the close brought none up to date. No other phase closed while P8 was being built, so there was nothing to compare.
 
 ### 2026-12-19, T1 to T8
 
