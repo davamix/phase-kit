@@ -363,13 +363,13 @@ In order. Each task takes one working session or less. What the design relies on
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] CONTRACT.md, the templates and the skills say the same about the Source column, "For later phases" and what waits in specification §10
-- [ ] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
-- [ ] Each changed skill was tried in a new session with the kit being built, as §4.3.5 says, and the handover says how
-- [ ] The manual checks of §6.2 pass, those before the pull request
-- [ ] CLAUDE.md is within its budget
-- [ ] HANDOVER.md is up to date, with every decision, the pending wiring and the "For later phases" items
+- [x] All tasks done
+- [x] CONTRACT.md, the templates and the skills say the same about the Source column, "For later phases" and what waits in specification §10
+- [x] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
+- [x] Each changed skill was tried in a new session with the kit being built, as §4.3.5 says, and the handover says how
+- [x] The manual checks of §6.2 pass, those before the pull request
+- [x] CLAUDE.md is within its budget
+- [x] HANDOVER.md is up to date, with every decision, the pending wiring and the "For later phases" items
 
 ## 9. Open questions
 
@@ -377,12 +377,12 @@ A question that a measurement will answer names the task that makes it ("T1 meas
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | What does a session get back when it asks with AskUserQuestion and nobody can answer, as in `claude -p`? T1 measures it. | The tool isn't there, or it is refused, so the session knows that it has no answer. The wording of §4.3.1 covers a third case too, a result with no answer in it, which a session could take for "the recommended ones". |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | What does a session get back when it asks with AskUserQuestion and nobody can answer, as in `claude -p`? | It has no such tool, as the draft assumption said, so it knows that it has no answer. It writes the question as text and ends its turn, so `project-init` says to go on with the defaults instead (P9-D17). Measured by T1 on 2026-12-20, with Claude Code 2.1.340 on Windows 11: two `claude -p` sessions, each in an empty folder, were told to ask one question with that tool and to report what came back. One had the tool allowed by name. Both looked for it and found none. |
 | Q2 | Does P9 also settle `FB-114`: `adb` in `project-init`, and Gradle in the CLAUDE.md template, which `EX-1` rules out? | Yes: Daniel, on 2026-12-20. It is accepted as a fault against `EX-1`, with no new requirement (specification v0.20, plan v0.19). |
 | Q3 | How does `phase-close` know that a later phase reads an item anyway? A phase's SPEC §2.2 names the handover that an item came from, but not whom its row was for. | It looks up the row in that handover's "For later phases": 7 KB at most, of a file of up to 43 KB (§4.2). Agreed by Daniel on 2026-12-20, though `FB-109`'s decision said that no older handover would be opened again. The other way, to have `phase-docs` write whom each row was for in §2.2, would help only the SPECs written from then on. |
 

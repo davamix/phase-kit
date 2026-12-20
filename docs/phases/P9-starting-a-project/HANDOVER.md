@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#10](https://github.com/davamix/phase-kit/pull/10) |
+| **Status** | Done. Merged in pull request [#10](https://github.com/davamix/phase-kit/pull/10) on 2026-12-20. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p9-starting-a-project` |
 | **Last session** | 2026-12-20 |
@@ -11,21 +11,11 @@ This document tracks the phase as it's built. Each task's commit updates the tas
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P9 (Starting a project, and its documents) of phase-kit.
-
-1. Use the phase-kit:phase-start skill for P9. Read only docs/phases/P9-starting-a-project/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p9-starting-a-project. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
-3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Every task is done, and pull request #10 waits for my review, or is merged already. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. phase-close is one of the skills that P9 changed: close the phase in a new session, or after /reload-plugins. My answers about FB-115 to FB-124, if I give any, go through doc-review.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-Every task is done, by SPEC.md v0.2. What Claude chose now stands out, and a review reaches every document it touches:
+Merged into `main` in pull request [#10](https://github.com/davamix/phase-kit/pull/10) on 2026-12-20, as `ce70c1e`. SPEC.md v0.2; all done criteria pass. CI's six jobs passed on its last commit, `0c3dd8b`, in one run, [50590303202](https://github.com/davamix/phase-kit/actions/runs/50590303202). What Claude chose now stands out, and a review reaches every document it touches:
 
 - **`project-init`** goes on with the defaults when nobody can answer, and reports them. A number that Claude adds is `Proposed`. The report names what became `Agreed` because the choice was left to Claude, and says that the project needs its repository on GitHub before P1.
 - **`doc-review`** turns a behaviour that no requirement has into one, from a question of the plan too. It searches the whole plan and the handovers' "For later phases". A change, or an assumption, for a release that isn't planned yet waits in specification §10.
@@ -37,9 +27,11 @@ Every try of SPEC §4.3.5 passes, in new sessions that loaded this branch's kit 
 
 ## Next steps
 
-1. If the `pr` gate is on, Daniel reviews and merges [#10](https://github.com/davamix/phase-kit/pull/10), after the three readings of SPEC §6.2. Comments are dealt with first. If it is off, `handover` merges it once CI passes.
-2. Then `phase-close`, in a new session: its step 3 carries on what SPEC §2.2 took from rows for P9 alone, which that section marks.
-3. The triage of `FB-115` to `FB-124`, from the tries: Daniel's, with `doc-review` (plan PQ-6 says what 0.3.0 fixes).
+None for P9.
+
+P10 can start now: P6, the one phase it depends on, is `Done`. Its documents aren't written yet: `phase-docs` writes them. P11 waits for P10.
+
+Before P10's documents, the triage of `FB-115` to `FB-125`, from P9's tries and its close: Daniel's, with `doc-review`. What it accepts for 0.3.0 (plan PQ-6) changes the scope of P10 or P11.
 
 ## Tasks
 
@@ -55,7 +47,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T6 | Done | The three new projects pass. Two showed a gap, fixed and tried again (session log). |
 | T7 | Done | The three reviews pass, and again with `doc-review`'s final wording (session log). |
 | T8 | Done | Both closes pass. One showed a fault in `phase-close`, fixed and tried again (session log). |
-| T9 | In review | `try-kit`: Shelf Life's moments, and that a `-p` session has no question tool. The feedback register: `FB-115` to `FB-124`, on `main`. |
+| T9 | Done | `try-kit`: Shelf Life's moments, and that a `-p` session has no question tool. The feedback register: `FB-115` to `FB-124`, on `main`. |
 
 ## Decisions and deviations
 
@@ -86,20 +78,29 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 | For | What | Where |
 |---|---|---|
 | P10 | P9's lines in CONTRACT.md, to keep: §1 (a change log's order), §3 (the Source column), §9 ("For later phases") and §10 (planning a release; a change, or an assumption, for a release not planned yet). P10 changes §10 too. | [SPEC.md §4.2](SPEC.md#42-interfaces-and-data) |
-| P11 | For the CHANGELOG: `project-init` works with nobody to answer; a requirement's Source says who decided its numbers; `doc-review` adds a requirement for a confirmed behaviour, and a change for a release not planned yet waits in §10; `phase-close` keeps fewer rows for later phases, and carries on those that still hold. | "Current state", above; CONTRACT.md §3, §9 and §10 |
-| P11 | Template wording that P9 changed, for the CHANGELOG's list of what an existing project may want to copy (`DS-2`): the specification's Source list and §10's introduction; "Newest first." under a change log that goes that way; the handover's text of "For later phases"; the line above CLAUDE.md's Commands. | `templates/` |
-| P11 | `shelf-life-off` holds its change and its assumption for 1.1 as they were written before `RL-14` and `GT-7`: `EX-4` is rewritten already, with "From 1.1", under "In 1.1" in its specification §2, and §10 has no line for it, nor for `ST-2` and `Q2`, which stay `Assumed`. So the acceptance run can't show a change that waits in §10, unless it sets one up. | [SPEC.md, Out of scope](SPEC.md#out-of-scope); `davamix/shelf-life-off`, specification v0.3 |
+| P10 | An assumption that the user left for a later release's planning stays `Assumed`, with a line in specification §10 (`GT-7`). So `--list-assumed` lists it at every release until that one is planned, and `release`, which is to show the user everything it lists (`RL-10`), would show it beside what nobody has looked at. Only its line in §10 tells the two apart. | [SPEC.md §4.3.2](SPEC.md#432-doc-review), "Reviewing the assumptions"; CONTRACT.md §10 |
+| P11 | For the CHANGELOG: `project-init` works with nobody to answer; a requirement's Source says who decided its numbers; `doc-review` adds a requirement for a confirmed behaviour, and a change for a release not planned yet waits in §10; a review also searches the plan and the handovers; `plan-draft` keeps the phases that the specification fixes, and asks about each that breaks a rule or is at its limit; `phase-close` keeps fewer rows for later phases, and carries on those that still hold. | "Current state", above; CONTRACT.md §3, §9 and §10 |
+| P11 | Template wording that P9 changed, for the CHANGELOG's list of what an existing project may want to copy (`DS-2`): the specification's Source list, §10's introduction and §6's word on a project without screens; the plan's examples of shared files; "Newest first." under a change log that goes that way; the handover's text of "For later phases"; the line above CLAUDE.md's Commands. | `templates/` |
+| P11 | `shelf-life-off` holds its change and its assumption for 1.1 as they were written before `RL-14` and `GT-7`: `EX-4` is rewritten already, with "From 1.1", under "In 1.1" in its specification §2, and §10 has no line for it, nor for `ST-2` and `Q2`, which stay `Assumed`. So the acceptance run can't show a change that waits in §10, unless it sets one up. It is also the first time that a release is planned from §10: P9 wrote that rule, and no try used it. | [SPEC.md, Out of scope](SPEC.md#out-of-scope); `davamix/shelf-life-off`, specification v0.3 |
 
 ## How to verify
 
+On `main`:
+
 - `python -I .claude/skills/kit-checks/checks.py`: every check in CLAUDE.md, 79 of 79 tests.
 - CONTRACT.md §3, §9 and §10 against specification `DO-12`, `WF-16`, `RL-14` and `GT-7`.
-- `git diff --stat main...phase/p9-starting-a-project`: CONTRACT.md, five templates, four skills, `try-kit`'s text and this handover.
-- For the review: the reports and documents that SPEC §6.2 asks Daniel to read are quoted in the pull request.
+- `git diff --stat ce70c1e^1 ce70c1e`: the twelve files that P9 changed: CONTRACT.md, five templates, four skills, `try-kit`'s text and this handover.
+- The report and the specification §10 that two of the tries wrote: quoted in pull request [#10](https://github.com/davamix/phase-kit/pull/10).
+- This phase's own close, the first made with the `phase-close` that P9 changed: session log, 2026-12-20 (close).
 
 ## Session log
 
 Newest first.
+
+### 2026-12-20 (close)
+
+- Pull request [#10](https://github.com/davamix/phase-kit/pull/10) is merged and the phase closed. Daniel merged it. It listed no decision `To review`, so the merge agreed none: P9-D17 to P9-D20 keep their `—` (`GT-6`). The phase left no pending wiring. CLAUDE.md's Code structure needed no correction: P9 added, moved and removed no file.
+- **For later phases,** the first close by `WF-16` as P9 wrote it: one new row, for P10, and more in three of P11's. Nothing from SPEC §2.2 needed carrying on: each item there comes from a row for `Any`, or one that names P10 or P11 too, or is said by now in CONTRACT.md, the skills or `try-kit`.
 
 ### 2026-12-20, T1 to T8
 
