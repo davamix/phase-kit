@@ -70,5 +70,6 @@ How a release is built and checked, for the `release` skill. Filled in by the fi
 
 - The repository is <public / private / local for now: the user decides when to create it, before P1 starts, and whether it is public>.
 - `main` always builds. Each phase is built on `phase/pN-<name>` and merged through a pull request with green CI.
-- Specification, plan and phase SPEC versions, phase status changes, the pending-wiring register and the kit feedback file go straight to `main`. HANDOVER.md updates go on the phase branch.
+- Specification, plan and phase SPEC versions, phase status changes and the pending-wiring register go straight to `main`. HANDOVER.md updates go on the phase branch.
+- Never commit personal data or secrets (names, addresses, device serial numbers, keys, passwords, local configuration), in this file or any other. Secrets go in <the stack's own file for them, such as `.env`: P1 says which>, and personal data that the project needs in a file of its own, created when the user asks. Git ignores both. Examples and test data use specification §4.4.
 - Tag and release only with the user's go-ahead.

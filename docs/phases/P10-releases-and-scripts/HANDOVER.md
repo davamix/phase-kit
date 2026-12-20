@@ -25,11 +25,11 @@ Start or continue phase P10 (Releases, and the scripts) of phase-kit.
 
 ## Current state
 
-Nothing is built yet. SPEC.md v0.2 is agreed and ready, with no open question. What the design relies on was measured while it was written (SPEC §4.2).
+T1 is done: CONTRACT.md and the four templates say the new rules. The scripts and the skills don't yet. The pull request is open as a draft: [#11](https://github.com/davamix/phase-kit/pull/11).
 
 ## Next steps
 
-1. T1: CONTRACT.md §6, §9 and §10, and the four templates, with the wording of SPEC §4.2.
+1. T2: `check_docs.py`, with the conflict markers and `--list-assumed` whole (SPEC §4.3.1), its tests and deliberate bugs.
 
 ## Tasks
 
@@ -37,7 +37,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | CONTRACT.md §6, §9 and §10, and the templates of the acceptance record, CLAUDE.md, the specification and the brief, with the wording of SPEC §4.2. Every check passes, 79 of 79 tests. |
 | T2 | To do | |
 | T3 | To do | |
 | T4 | To do | |

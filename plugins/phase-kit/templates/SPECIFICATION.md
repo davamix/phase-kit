@@ -86,7 +86,7 @@ The rules that decide the project's behaviour, numbered, each precise enough to 
 
 ### 4.4 Example
 
-One worked example with invented data, using the rules above, with its numbers worked out. Tests and documentation reuse it, and a public repository shows only this data.
+One worked example with invented data, using the rules above, with its numbers worked out. Tests and documentation reuse it, and the repository shows only this data.
 
 ## 5. Functional requirements
 
