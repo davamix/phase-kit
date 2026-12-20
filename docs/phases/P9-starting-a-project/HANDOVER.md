@@ -29,7 +29,8 @@ Nothing is built yet. SPEC.md v0.2 is Ready. One question is open, Q1, which T1 
 
 ## Next steps
 
-1. T6 to T8: the tries of SPEC §4.3.5, with `try-kit`. They don't depend on each other, so they can run side by side.
+1. T6 to T8: the five tries that run again (session log), on new copies. Check the files they wrote against SPEC §4.3.5.
+2. T9: the feedback register, on `main`, for what the tries found outside P9's lines. `try-kit`'s text is written. Then the handover.
 
 ## Tasks
 
@@ -42,9 +43,9 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T3 | Done | `project-init` steps 2 to 5, 8 and 9. What step 9 says about the repository and the defaults, it says whatever the `spec` gate. |
 | T4 | Done | `doc-review` steps 2 to 5 and 8, "Rounds with a gate off" and "Reviewing the assumptions". The rule on a release not planned yet stands in step 2, where the answer is applied, rather than in step 4. The review of a phase's assumptions also gets a commit message. |
 | T5 | Done | `plan-draft` step 6. `phase-close` steps 3 and 6, and its report names the rows carried on or removed. |
-| T6 | To do | |
-| T7 | To do | |
-| T8 | To do | |
+| T6 | In progress | Try 1 passes. Tries 2 and 3 showed a gap each, fixed; both run again. |
+| T7 | In progress | The three tries pass. Small gaps in `doc-review`'s wording fixed; tries 1 and 3 run again. |
+| T8 | In progress | Try 2 passes. Try 1 showed a fault in `phase-close`, fixed; it runs again. |
 | T9 | To do | |
 
 ## Decisions and deviations
@@ -81,6 +82,21 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 ## Session log
 
 Newest first.
+
+### 2026-12-20, T1 to T8
+
+- Done: T1 to T5. The draft pull request is [#10](https://github.com/davamix/phase-kit/pull/10).
+- **The tries of T6 to T8,** all eight side by side, each in a new `claude -p` session that loads this checkout's kit, in new folders or on local copies:
+  - **T6, try 1, `project-init` with nobody to ask:** passes. Every gate on, kit feedback on, a local repository treated as public; who uses the program became `Q1`. "Quick" became `NF-3`, under 0.5 seconds, `Proposed`. §6's first column is "Command or file". The report lists the defaults, and says that a repository on GitHub is needed before P1 (`WF-18`, `WF-19`, `DO-12`, `DO-13`).
+  - **T6, try 2, `project-init` with answers:** passes. What its recommendation named is `Agreed`, the ranges it added are `Proposed`, and the brief's points `Requested` (`DO-12`). **A gap:** nothing asked the report to list what became `Agreed` because the choice was left to Claude. Fixed in steps 2 and 9.
+  - **T6, try 3, `plan-draft` with one phase fixed:** it kept the phase, and the plan names no app's shared files (`DO-13`, `EX-1`). **A gap:** no question about the phase. The session judged that one at the size limit, both the foundation and the release, breaks no rule, and wrote about a split only in §5.1. Step 6 now says that such a phase gets its question (`WF-23`).
+  - **T7, try 1, the first review of a specification:** passes. Cheddar cheese moved to 5 days away and Hummus to 6, so the example still shows the limit from both sides (`WF-21`). `Q6` gave two requirements, `CL-6` and `NF-13`, both `Agreed`, and the report names them (`WF-20`).
+  - **T7, try 2, the first review of a plan:** passes. The specification got its version first: `NF-14` from `PQ-1`'s answer, and the unknown key in `ST-5` from `PQ-4`, which the real review never added (`WF-20`, P9-D3). Then the plan: D-4, D-8, D-9, D-12, D-14, §2, §3, §4, P1 and the coverage (`WF-22`).
+  - **T7, try 3, a review after the release:** passes. `EX-4` is unchanged and waits in §10, with no part for 1.1 in §2; `ST-2` and `Q2` stay `Assumed`, with their line (`RL-14`, `GT-7`). No phase SPEC changed version. The three handover rows that said an assumption waits for a review are corrected (`WF-22`), and the change logs keep the oldest version first (`DO-6`).
+  - **T8, try 1, the close of a plan's last phase:** 5 rows, against 13 in the real close. **A fault:** P1's row about PowerShell 5.1's `>` wasn't carried on, because the README says it. `WF-16` doesn't count the README. `phase-close` step 3 now says so.
+  - **T8, try 2, the close of a phase with another after it:** passes. 6 rows, against 10 in the real close; what only P4 needs names `P4`; nothing carried on that the tests or CLAUDE.md say (`WF-16`).
+- **Wording of `doc-review` fixed after them:** an answer other than the draft assumption, a `Requested` requirement that rests on a confirmed one, the documentation as part of what a project delivers, the marks of a phase SPEC, and which commit holds the handover rows.
+- **The usage limit:** the five sessions that tried the fixes hit the account's 5-hour limit before they wrote anything. They started again once it had reset.
 
 ### 2026-12-20
 

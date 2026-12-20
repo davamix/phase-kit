@@ -27,7 +27,7 @@ Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §1–§5 first: the docum
    4. **Who uses it,** and the platform and devices it runs on.
    5. **The one open point that changes the scope most,** if there is one.
 
-   The user's answers count as part of the brief: a requirement one of them asks for has Source `Requested`. An answer that leaves the choice to you, such as "whatever you recommend", gives `Agreed`. A requirement that comes only from a draft assumption, taken without the user's answer, stays `Proposed`. When more than four are open, the last ones become questions in specification §8, with their draft assumptions, like every other open point. The first three have no place in the specification, so they always fit in the round. Don't ask about the tech stack: `plan-draft` settles it once the specification is agreed. A stack the brief asks for becomes a constraint in §7, with Source `Requested`.
+   The user's answers count as part of the brief: a requirement one of them asks for has Source `Requested`. An answer that leaves the choice to you, such as "whatever you recommend", gives `Agreed` to what you recommended, and to no detail that you add while writing it down. A requirement that comes only from a draft assumption, taken without the user's answer, stays `Proposed`. When more than four are open, the last ones become questions in specification §8, with their draft assumptions, like every other open point. The first three have no place in the specification, so they always fit in the round. Don't ask about the tech stack: `plan-draft` settles it once the specification is agreed. A stack the brief asks for becomes a constraint in §7, with Source `Requested`.
 
    **When the round can't be asked:** this session has no question tool, the tool is refused, or it comes back without the user's answer, as in a session that runs on its own. Don't end the session with the questions in text: go on to the first commit. For what the brief leaves open, take these defaults:
    - **The review gates:** every gate on.
@@ -80,6 +80,7 @@ Read [CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md) §1–§5 first: the docum
    Never create the kit's own repository, or push to it.
 9. **Report, then go on by the `spec` gate.** Whatever the gate, say:
    - **What was taken by default,** if the round couldn't be asked: each default, and how to change it: CLAUDE.md's `Review gates` and `Kit feedback` lines, and the repository, below.
+   - **What became `Agreed`** because the user left the choice to you: each requirement, and what you recommended. They may not have seen it.
    - **The repository,** if the project has none on GitHub yet: it needs one before P1 starts, since pull requests, CI and releases are made there (CONTRACT.md §6). The specification and the plan can be written before that. When the user is ready, they give the address of one that exists, or a name and whether it is public, and you create it.
    - **Kit feedback,** on or off, and any note proposed for the user level.
 
