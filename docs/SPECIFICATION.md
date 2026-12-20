@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.22, agreed |
+| **Status** | v0.23, agreed |
 | **Last updated** | 2026-12-20 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`) |
 
@@ -79,6 +79,7 @@ The kit is the process, not the technology: it knows nothing about a language, a
 - **What P7's tries found,** triaged as `FB-99` to `FB-108`: a branch that is missing and an answer that contradicts CLAUDE.md (`WF-30`, `WF-31`), and which gate a SPEC's change follows (`GT-8`).
 - **What P8's tries and its close found,** triaged as `FB-109` to `FB-113`: which rows "For later phases" holds, and which a close carries on (`WF-16`), the order of a change log (`DO-6`), and what a project does once after updating (`DS-2`).
 - **What P9's tries and its close found,** triaged as `FB-115` to `FB-125`: what happens to a brief given as a file (`WF-32`, `WF-33`), the interface texts that Claude words (`WF-1`), and the rows for later phases that a phase's work makes untrue (`WF-16`).
+- **Personal data and secrets,** from Daniel's review of `WF-32`, as `FB-126`: the rule against them holds for private projects too, and says where they go instead (`NF-5`).
 - **What the kit needs,** said in the README before its install steps (`DS-4`).
 - **0.2.0's shortfalls,** against requirements it already has ([§4.8](#48-known-shortfalls-of-020)).
 - **The contract stays at version 2:** no section, column or ID that existing projects would have to add.
@@ -251,7 +252,7 @@ Release 0.2.0 settles every item listed here.
 
 ### 4.8 Known shortfalls of 0.2.0
 
-From P6, which ran the whole lifecycle on invented projects before the release. The [feedback register](FEEDBACK.md) triages each item, as `FB-40` to `FB-98`; `FB-99` to `FB-108` came later, from P7's tries, `FB-109` to `FB-113` from P8's tries and its close, `FB-114` from P9's SPEC, and `FB-115` to `FB-125` from P9's tries and its close. Most become new requirements, listed in [§2](#2-scope). These fall short of a requirement 0.2.0 already has, and 0.3.0 settles them:
+From P6, which ran the whole lifecycle on invented projects before the release. The [feedback register](FEEDBACK.md) triages each item, as `FB-40` to `FB-98`; `FB-99` to `FB-108` came later, from P7's tries, `FB-109` to `FB-113` from P8's tries and its close, `FB-114` from P9's SPEC, `FB-115` to `FB-125` from P9's tries and its close, and `FB-126` from Daniel's review of `WF-32`. Most become new requirements, listed in [§2](#2-scope). These fall short of a requirement 0.2.0 already has, and 0.3.0 settles them:
 
 | Requirement | Shortfall | Item |
 |---|---|---|
@@ -276,7 +277,7 @@ From P6, which ran the whole lifecycle on invented projects before the release. 
 | `LS-6` | `phase-close` offers to file issues even when CLAUDE.md's line says to file none. With kit feedback off, the CLAUDE.md template's Git section still names the file. | `FB-77`, `FB-119` |
 | `EX-1` | The plan template's and `plan-draft`'s examples of shared files are an app's, and two more examples name one stack's tools: `adb` in `project-init`, and Gradle in the CLAUDE.md template. | `FB-45`, `FB-114` |
 | `DS-2` | The CHANGELOG doesn't say which template wording an existing project may want to copy, or what it should do once after updating. | `FB-105`, `FB-113` |
-| `NF-5` | `project-init` commits the brief as it is, and can write a tool's path that holds the user's name into CLAUDE.md, in a public project too. | `FB-115`, `FB-116` |
+| `NF-5` | `project-init` commits the brief as it is, and can write a tool's path that holds the user's name into CLAUDE.md, in a public project too. Only a public project gets the rule against personal data and secrets, and nothing says where they go instead. | `FB-115`, `FB-116`, `FB-126` |
 
 ## 5. Functional requirements
 
@@ -498,7 +499,7 @@ The files the user writes: the brief, the review answers ("Q1: yes. XX-7: discar
 | NF-2 | The scripts need only Python 3.9 or later with its standard library, git, and the GitHub CLI for pull requests, CI and releases. | Agreed | 0.1.0 |
 | NF-3 | GitHub is the code host: pull requests, GitHub Actions, releases and issues, through `gh`. | Agreed | 0.1.0 |
 | NF-4 | The kit's scripts have automated tests, run in CI on Windows and on Linux before each release. | Agreed | 0.2.0 |
-| NF-5 | A public project gets no personal data or secrets. Examples and test data use its specification's example. | Agreed | 0.1.0, partly |
+| NF-5 | No project's repository, public or private, gets personal data or secrets: not in CLAUDE.md, nor in any other committed file. Secrets go where the project's stack keeps them, such as a `.env` file. Personal data that the project needs goes into a file of its own, which a session creates when the user asks. Git ignores both. Examples and test data use the specification's example. The one exception is a brief that the user chooses to keep in a private project (`WF-33`). | Requested | 0.1.0, partly |
 | NF-6 | The kit's documents, and the documents it produces, use plain, short sentences in British English. | Agreed | 0.1.0 |
 | NF-7 | Skills cite the kit's files through `${CLAUDE_PLUGIN_ROOT}`, keep shell code in scripts, and contain no positional parameter such as a dollar sign followed by a digit. | Agreed | 0.1.0 |
 | NF-8 | The kit's own scripts and text files keep LF line endings in every checkout, Windows included. | Agreed | 0.2.0 |
@@ -546,6 +547,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.23 | 2026-12-20 | For 0.3.0, from Daniel's review of `WF-32`: `FB-126` accepted. `NF-5` rewritten, requested: no personal data or secrets in any project's repository, private ones included, and where they go instead. §4.8 adds what 0.2.0 lacks of it. |
 | 0.22 | 2026-12-20 | For 0.3.0, from Daniel's review of `WF-32`: added `WF-33`, requested: `project-init` warns the user about the brief before its first commit, in a private project above all. `WF-32` changed to match. |
 | 0.21 | 2026-12-20 | For 0.3.0, from the triage of what P9's tries and its close found, agreed: `FB-115` to `FB-117`, `FB-119` to `FB-122`, `FB-124` and `FB-125` accepted, `FB-118` and `FB-123` rejected. Added `WF-32`. Changed `WF-1` and `WF-16`. §4.8 adds what 0.2.0 lacks of them, and of `DO-5`, `WF-2`, `WF-7`, `LS-6` and `NF-5`. |
 | 0.20 | 2026-12-20 | For 0.3.0, from the P9 spec review (P9 Q2): `FB-114` accepted, with no new requirement: it is a fault against `EX-1` (§4.8). |
