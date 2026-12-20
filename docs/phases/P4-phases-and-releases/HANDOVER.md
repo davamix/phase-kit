@@ -5,7 +5,7 @@
 | **Status** | Done. Merged in pull request [#4](https://github.com/davamix/phase-kit/pull/4) on 2026-12-11. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p4-phases-and-releases` |
-| **Last session** | 2026-12-11 |
+| **Last session** | 2026-12-20 |
 
 This document tracks the phase as it's built. Update it at the end of every session, so the next one can continue from here.
 
@@ -55,13 +55,13 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
-| P4-D9 | 2026-12-11 | When the user's checks before the pull request wait, `handover` still saves the session: it updates and pushes the handover, naming the checks that wait, and leaves the pull request as it is. | T6's first session met step 3's "stop until they report" beside "if it isn't complete, go on to step 4", and had to guess. SPEC §4.3.3 says only that it waits. | To review |
-| P4-D10 | 2026-12-11 | With the `pr` gate off, `handover` asks for the user's checks for the review, and waits for them, before it merges. CONTRACT.md §7 says so too. | With the gate off there is no reviewer, and the merge needs every done criterion, manual checks included. SPEC §4.3.3 left it open. | To review |
-| P4-D11 | 2026-12-11 | `handover`'s next steps for a complete phase say who merges as a condition of the `pr` gate, as the prompt does. | T6's second session: P2's handover assumed the gate was on, and that session's prompt turned it off. `DO-9`'s reason holds for the next steps too. | To review |
-| P4-D12 | 2026-12-11 | In a release's last phase, `phase-docs` replaces the end of the prompt's point 5, instead of adding to it: "…if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close." | T6's third session: added to the template's "…merges it once CI passes, and closes the phase", it contradicted itself. SPEC §4.2's wording is a suggestion; this one says what `RL-4` needs. | To review |
-| P4-D13 | 2026-12-11 | `phase-start` gives a kit template's path in the conversation only, and never writes it into the project's files. | T6's fourth session wrote the template's absolute path into P3's handover. With an installed kit, that path is in the user's folder and can hold their name (`NF-5`), which Q2 meant to keep out of the repository. | To review |
-| P4-D14 | 2026-12-11 | `release`'s "Before" allows the `Open` wiring items the release's last phase completes: its `phase-close`, after the release, marks them `Done`. | T7: under `RL-4`'s order, "no `Open` item for this release" can't hold before `phase-close` runs, so the two skills blocked each other (`W-2` in Plant Water). | To review |
-| P4-D15 | 2026-12-11 | A release's record goes straight to `main` with no new version (CONTRACT.md §1, §6), and `release` gives the Releases row's form, `X.Y.Z (<date>, tag vX.Y.Z, commit <short sha>)`. | T7: once the record comes after the merge (`RL-4`), the contract said neither where it goes nor whether it raises the specification's version. | To review |
+| P4-D9 | 2026-12-11 | When the user's checks before the pull request wait, `handover` still saves the session: it updates and pushes the handover, naming the checks that wait, and leaves the pull request as it is. | T6's first session met step 3's "stop until they report" beside "if it isn't complete, go on to step 4", and had to guess. SPEC §4.3.3 says only that it waits. | Agreed |
+| P4-D10 | 2026-12-11 | With the `pr` gate off, `handover` asks for the user's checks for the review, and waits for them, before it merges. CONTRACT.md §7 says so too. | With the gate off there is no reviewer, and the merge needs every done criterion, manual checks included. SPEC §4.3.3 left it open. | Agreed |
+| P4-D11 | 2026-12-11 | `handover`'s next steps for a complete phase say who merges as a condition of the `pr` gate, as the prompt does. | T6's second session: P2's handover assumed the gate was on, and that session's prompt turned it off. `DO-9`'s reason holds for the next steps too. | Agreed |
+| P4-D12 | 2026-12-11 | In a release's last phase, `phase-docs` replaces the end of the prompt's point 5, instead of adding to it: "…if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close." | T6's third session: added to the template's "…merges it once CI passes, and closes the phase", it contradicted itself. SPEC §4.2's wording is a suggestion; this one says what `RL-4` needs. | Agreed |
+| P4-D13 | 2026-12-11 | `phase-start` gives a kit template's path in the conversation only, and never writes it into the project's files. | T6's fourth session wrote the template's absolute path into P3's handover. With an installed kit, that path is in the user's folder and can hold their name (`NF-5`), which Q2 meant to keep out of the repository. | Agreed |
+| P4-D14 | 2026-12-11 | `release`'s "Before" allows the `Open` wiring items the release's last phase completes: its `phase-close`, after the release, marks them `Done`. | T7: under `RL-4`'s order, "no `Open` item for this release" can't hold before `phase-close` runs, so the two skills blocked each other (`W-2` in Plant Water). | Agreed |
+| P4-D15 | 2026-12-11 | A release's record goes straight to `main` with no new version (CONTRACT.md §1, §6), and `release` gives the Releases row's form, `X.Y.Z (<date>, tag vX.Y.Z, commit <short sha>)`. | T7: once the record comes after the merge (`RL-4`), the contract said neither where it goes nor whether it raises the specification's version. | Agreed |
 
 ## Known issues
 
@@ -105,6 +105,10 @@ What this phase leaves for a later one: a decision, a limit, something left out 
 ## Session log
 
 Newest first.
+
+### 2026-12-20 (the decisions to review)
+
+- P4-D9 to P4-D15 are `Agreed`, as Daniel answered at P8's close. Pull request [#4](https://github.com/davamix/phase-kit/pull/4), which he merged, listed all seven, and since P8 such a merge agrees them (`GT-6`). The general case is `FB-113`.
 
 ### 2026-12-11 (close)
 
