@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.3 |
+| **Status** | Ready v0.4 |
 | **Phase** | P10, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P6, P8, P9 |
 | **Branch** | `phase/p10-releases-and-scripts` |
@@ -16,7 +16,7 @@ Before a release is published, the user sees what nobody has reviewed yet, and w
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.24). This phase settles the feedback items `FB-52`, `FB-58`, `FB-60`, `FB-66` to `FB-69`, `FB-74`, `FB-93` to `FB-98`, `FB-107`, `FB-115` to `FB-117`, `FB-119` to `FB-122` and `FB-124` to `FB-126`; §2.1 says what each one found.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.24). This phase settles the feedback items `FB-52`, `FB-58`, `FB-60`, `FB-66` to `FB-69`, `FB-74`, `FB-93` to `FB-98`, `FB-107`, `FB-115` to `FB-117`, `FB-119` to `FB-122` and `FB-124` to `FB-127`; §2.1 says what each one found.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
@@ -73,8 +73,9 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
   - `FB-124`: `gh pr checks` doesn't say which commit the checks ran on. `gh pr view <N> --json headRefOid,statusCheckRollup` gives both.
   - `FB-125`: nobody corrects a "For later phases" row that a later phase's work makes untrue. `phase-close` reads that section in the handovers of the other `Done` phases, and corrects or removes each row that its phase made untrue.
   - `FB-126`: only a public project gets the rule against personal data and secrets, and nothing says where they go instead. The rule holds for every project. "The stack's entries in `.gitignore` stay with P1 or a stack kit, as now."
+  - `FB-127`, found by this phase's T7: Claude Code refuses git's local exclude file to a session with nobody to ask, so the brief isn't protected. Then its line goes into `.gitignore` (Q4).
 - **Specification §4.3,** rule 1: "A piece belongs in the core kit only if it would read the same in a project on any stack, on any machine." Test report formats, and the console formats that the bug runner reads, are fine.
-- **Plan v0.23:**
+- **Plan v0.24:**
   - D-2: "Every script is Python with its standard library only."
   - D-7: the kit feedback rule lives in CLAUDE.md's `Kit feedback` line.
   - D-10: "0.3.0 adds no skill, script or template. Each new rule is written once, in CONTRACT.md or in the skill that applies it, and the contract stays at version 2."
@@ -443,6 +444,7 @@ Newest first.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.4 | 2026-12-20 | Names `FB-127`, the register's item for what v0.3 settled (§2, §2.1). Quotes plan v0.24. Nothing else changes. |
 | 0.3 | 2026-12-20 | From T7's tries, as Daniel chose (Q4): a brief that stays out goes into `.gitignore` when the session may not write git's local exclude file (§4.2, §4.3.4, §4.3.7, P10-D6). |
 | 0.2 | 2026-12-20 | Review: agreed, Ready. Q1 to Q3 answered as drafted, and the decisions P10-D1 to P10-D12 agreed. From Q2, `WF-32` quoted from specification v0.24. |
 | 0.1 | 2026-12-20 | First draft |
