@@ -27,7 +27,7 @@ Every try of SPEC §4.3.5 passes, in new sessions that loaded this branch's kit 
 
 None for P8.
 
-P9 and P10 can start now: every phase they depend on is `Done`. They are built one at a time, in the order of their numbers (PQ-5), so P9 comes next. Neither has its documents yet: `phase-docs` writes them. P11 waits for both. First comes the triage of the register's open findings, from `FB-109` on.
+P9 and P10 can start now: every phase they depend on is `Done`. They are built one at a time, in the order of their numbers (PQ-5), so P9 comes next. Neither has its documents yet: `phase-docs` writes them. P11 waits for both. The findings of P8's tries and its close, `FB-109` to `FB-113`, are triaged: P9 settles three and P11 one (specification v0.19, plan v0.18).
 
 ## Tasks
 
