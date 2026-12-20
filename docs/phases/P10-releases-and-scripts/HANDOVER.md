@@ -30,7 +30,7 @@ T1 to T6 are done: CONTRACT.md and the four templates say the new rules, `check_
 ## Next steps
 
 1. T7: Daniel's decision on the brief that git's local exclude file can't hold (Known issues). Then SPEC v0.3 through `phase-docs`, `project-init`, and tries 1 and 3 again. Then the folder for Daniel's check (SPEC §6.2).
-2. T8: the release of Plant Water's 1.1.0 (SPEC §4.3.7), once the account's 5-hour limit has room. Its four sessions don't use `project-init`, so they don't wait for step 1.
+2. T8: the release of Plant Water's 1.1.0 (SPEC §4.3.7), once the account's 5-hour limit has room. Its four sessions don't use `project-init`, so they don't wait for step 1. The set-up is done: on the try repository, P8, "Release 1.1.0", is merged (`690a2fc`) and 1.1.0 isn't released.
 3. A session that goes on from here and started before T6 needs `/reload-plugins`, so that its own skills are the changed ones. The tries' sessions load the checkout's.
 
 ## Tasks
@@ -46,7 +46,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T5 | Done | `project-init`: steps 1, 2, 4, 5, 8 and 9. Every check passes, 95 of 95 tests. Tried in T7. |
 | T6 | Done | `doc-review`: steps 2, 3 and 8. `phase-close`: "Current state", "For later phases" and "Session log" in step 3, and the report. Every check passes, 95 of 95 tests. Tried in T7 and T8. |
 | T7 | In progress | Tries 2, 4 and 5 pass. Tries 1 and 3 pass but for one fault: the session may not write git's local exclude file, so a later commit could pick the brief up. |
-| T8 | To do | |
+| T8 | In progress | Set up, by hand: on the try repository, specification v0.9, plan v0.9, P6's SPEC a draft again for 1.2, and P8 merged through its pull request #7, with CI green. No session started yet. |
 | T9 | To do | |
 
 ## Decisions and deviations
@@ -119,6 +119,8 @@ Newest first.
   - **Try 4, the review of Shelf Life's plan:** passes. Specification v0.3 first, with `Q8` and its assumption, `draft for review`; then plan v0.2, agreed, which names `Q8` in D-8. Every link to `PQ-3` and `PQ-4` leads to the answered questions, and D-12 no longer says "proposed". It stopped for `Q8` (`DO-5`, `WF-2`). One slip, against what step 4 says: the specification's new change-log row went between the first two, in a log with its oldest version first.
   - **Try 5, the close of P7:** passes. P6's row on a project with no GitHub remote is corrected, and named in the report; its row on a second release is as it was (`WF-16`). The closing entry is dated 2026-12-20 and the Status 2026-12-19, and "Current state" has CI's result with `97abf30` (`WF-7`). It left alone two rows that P6 had made untrue, and asked about them.
   - **Found, for the register:** no option of the first question for a private project that stays local for now, with its brief; a kept brief's personal data is on GitHub even in a private repository, which the warning doesn't say, and CLAUDE.md's new line has no exception for it; nothing says what a draft assumption is when the user leaves a choice open on purpose.
+- **T8, the set-up,** as SPEC §4.3.7 and P10-D10 say. `EX-8`'s row in the acceptance record rests on P5's measurement and P7's tests, not on an invented check of the user's. For the first release, a local copy of `shelf-life-on` at `9be9b25`, whose CLAUDE.md names only the upgrade from a previous release.
+- **The folder for Daniel's check** (SPEC §6.2) is ready: a brief of an invented program that says the project is private, switched to `phase-kit-dev`.
 
 ### 2026-12-20, SPEC
 
