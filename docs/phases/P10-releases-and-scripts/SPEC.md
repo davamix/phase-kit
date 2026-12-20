@@ -413,14 +413,14 @@ In order. Each task takes one working session or less. What the design relies on
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] CONTRACT.md, the templates and the skills say the same about personal data and secrets, "For later phases" and the acceptance record
-- [ ] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
-- [ ] Each new test is shown able to fail, and the handover lists the bugs
-- [ ] Each changed skill was tried in a new session with the kit being built, as §4.3.7 says, and the handover says how
-- [ ] The manual checks of §6.2 pass, those before the pull request
-- [ ] CLAUDE.md is within its budget
-- [ ] HANDOVER.md is up to date, with every decision, the pending wiring and the "For later phases" items
+- [x] All tasks done
+- [x] CONTRACT.md, the templates and the skills say the same about personal data and secrets, "For later phases" and the acceptance record
+- [x] The checks in CLAUDE.md pass locally, and CI's six jobs pass on the pull request
+- [x] Each new test is shown able to fail, and the handover lists the bugs
+- [x] Each changed skill was tried in a new session with the kit being built, as §4.3.7 says, and the handover says how
+- [x] The manual checks of §6.2 pass, those before the pull request
+- [x] CLAUDE.md is within its budget
+- [x] HANDOVER.md is up to date, with every decision, the pending wiring and the "For later phases" items
 
 ## 9. Open questions
 

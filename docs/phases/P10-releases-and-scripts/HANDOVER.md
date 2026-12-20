@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#11](https://github.com/davamix/phase-kit/pull/11) |
+| **Status** | Done. Merged in pull request [#11](https://github.com/davamix/phase-kit/pull/11) on 2026-12-20. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.4 |
 | **Branch** | `phase/p10-releases-and-scripts` |
 | **Last session** | 2026-12-20 |
@@ -11,21 +11,11 @@ This document tracks the phase as it's built. Each task's commit updates the tas
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P10 (Releases, and the scripts) of phase-kit.
-
-1. Use the phase-kit:phase-start skill for P10. Read only docs/phases/P10-releases-and-scripts/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p10-releases-and-scripts. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
-3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Every task is done, and pull request #11 is open for review. First check whether I have merged it (then use phase-kit:phase-close for P10) or left review comments: deal with each on the branch, run the checks, update the handover, push, and wait for CI. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes, and closes the phase.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-All nine tasks are done, on SPEC.md v0.4, and every done criterion before the merge passes.
+Merged into `main` on 2026-12-20, at `b556f09`. Pull request [#11](https://github.com/davamix/phase-kit/pull/11) passed CI's six jobs on its last commit, `2ae08ef`: Ubuntu, and Windows in Git Bash and in PowerShell, each with Python 3.9 and the latest. CI passed again on `main` at the merge. Daniel merged it; no decision was `To review`. Both of his checks for the review passed (session log). All nine tasks are done, on SPEC.md v0.4.
 
 - **What was built:** CONTRACT.md §6, §9 and §10 and the four templates say the new rules. `check_docs.py` finds a merge's conflict markers, and lists each assumed item whole. `deliberate_bugs.py` writes its results to `results.txt` too. `release` shows whether the version fits and what nobody has reviewed, checks the tag and the published notes, and has a first release's case. `project-init` keeps personal data out of every project, and a brief out of a public one. `doc-review` puts a question about the specification there first. `phase-close` gives a release's local date, CI's result with its commit, and puts right the rows of earlier phases.
 - **Checks,** on Windows 11 with Python 3.12.8: the templates and the documents with no error or warning, contract 2; both plugin validations; no positional parameter; 95 of 95 tests, from Git Bash and from PowerShell 7.6.11. CLAUDE.md didn't change: 10.3 KB of its 12.
@@ -35,9 +25,9 @@ All nine tasks are done, on SPEC.md v0.4, and every done criterion before the me
 
 ## Next steps
 
-1. The review of pull request [#11](https://github.com/davamix/phase-kit/pull/11), with Daniel's two checks of SPEC §6.2. If the `pr` gate is on, Daniel merges it, and review comments are dealt with first. If it is off, `handover` merges it once CI passes.
-2. After the merge, `phase-close` for P10: the first real use of what P10 changed there (SPEC §4.4).
-3. Before P11's SPEC, the triage of `FB-128` to `FB-134`, with `doc-review`.
+None for P10.
+
+P11, "Release 0.3.0", can start now: P8, P9 and P10, on which it depends, are `Done`. It has no SPEC.md or HANDOVER.md yet: `phase-docs` writes them. Before that, `FB-128` to `FB-134`, from P10's tries, wait for their triage, with `doc-review`.
 
 ## Tasks
 
@@ -53,7 +43,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T6 | Done | `doc-review`: steps 2, 3 and 8. `phase-close`: "Current state", "For later phases" and "Session log" in step 3, and the report. Every check passes, 95 of 95 tests. Tried in T7 and T8. |
 | T7 | Done | The five tries pass: 2, 4 and 5 at once, 1 and 3 in their repeat, after the fix of their one fault (SPEC v0.3, P10-D13). Daniel's check is made. |
 | T8 | Done | Plant Water 1.1.0 is released on the try repository, and P8 closed there. The first release, beside it, passes too. No fault, and nothing to try again. |
-| T9 | In review | `try-kit`'s text; the search of SPEC §6.2; `FB-127` to `FB-134` in the register, plan v0.24 and SPEC v0.4, on `main`. |
+| T9 | Done | `try-kit`'s text; the search of SPEC §6.2; `FB-127` to `FB-134` in the register, plan v0.24 and SPEC v0.4, on `main`. Daniel merged the pull request. |
 
 ## Decisions and deviations
 
@@ -81,22 +71,35 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 | For | What | Where |
 |---|---|---|
 | P11 | Template wording that P10 changes, for the CHANGELOG's list of what an existing project may want to copy (`DS-2`): CLAUDE.md's Git section, with the rule on personal data and secrets for every project and without the kit feedback file; the acceptance record's `Waits for An` and its line for discarded requirements. | [SPEC.md §4.2](SPEC.md#42-interfaces-and-data) |
-| P11 | The README's "Start a project" offers to save the brief as `BRIEF.md`, and doesn't say what becomes of it: it stays out of a public project's repository, and a private one's user is asked. | [SPEC.md §4.3.4](SPEC.md#434-project-init); README.md |
+| P11 | The README's "Start a project" offers to save the brief as `BRIEF.md`, and doesn't say what becomes of it: it stays out of a public project's repository, and a private one's user is asked. Git's local exclude file keeps it out, or `.gitignore` when the session may not write that file (P10-D13). | [SPEC.md §4.3.4](SPEC.md#434-project-init); README.md |
 | P11 | `FB-128` to `FB-134`, from P10's tries, wait for their triage before P11's SPEC. `FB-129` touches what 0.3.0 adds (`NF-5`, `WF-33`): CLAUDE.md's new line contradicts a brief that the user keeps. | [FEEDBACK.md](../../FEEDBACK.md) §2 |
+| P11 | If P11 changes CONTRACT.md or a skill, for `FB-128` to `FB-134`, keep the lines that the phases of 0.3.0 wrote there. P8's: CONTRACT.md §4, §5, §7, §9, §11 and §12. P9's: §1, §3, §9 and §10. P10's: §6, §9 and §10, and the parts of `release`, `project-init`, `doc-review`, `phase-close` and `deliberate-bugs` that its SPEC lists. | [SPEC.md §2.2](SPEC.md#22-from-earlier-phases), [§4.1](SPEC.md#41-packages-and-files-owned) |
+| P11 | What `release` shows as unreviewed is `--list-assumed`'s list. It leaves out a question that waits for a measurement, on purpose. An item that the user left for a later release's planning is told apart only by its line in specification §10, so `release` reads that line, and the script's list stays flat (P10-D3). | [SPEC.md §4.5](SPEC.md#45-decisions-made-in-this-phase), P10-D3; P8 and P9 handovers |
+| Any | `release` has no case for a release made only of small fixes, with no phase and so no acceptance record, and no requirement asks for one. A try that meets it goes into the register. | [SPEC.md §3, Out of scope](SPEC.md#out-of-scope) |
 | P11 | What no try showed of `release` and `project-init`: a tag or published notes that don't match; a review of the assumed items at the notes, and the new start from step 1; a release whose UTC day isn't the local one; a brief that the repository's history holds already; a project whose repository is created with the first commit. | [Session log](#session-log), T7 and T8 |
 
 ## How to verify
 
-On `phase/p10-releases-and-scripts`:
+On `main`, from the repository's root:
 
 - `python -I .claude/skills/kit-checks/checks.py`: every check passes, with 95 of 95 tests.
 - `python -I plugins/phase-kit/scripts/check_docs.py --list-assumed`, in a project built with gates off, such as a clone of `davamix/shelf-life-off`: each item whole, on one line.
 - A line that starts with `<<<<<<<` added to a document: `check_docs.py` names it first. Put the document back afterwards.
-- The skills: the tries in the session log.
+- The skills: the tries in the session log, and release 1.1.0 of `davamix/phase-kit-try`, with its P8 closed there.
 
 ## Session log
 
 Newest first.
+
+### 2026-12-20 (close)
+
+- **Merged:** Daniel merged pull request [#11](https://github.com/davamix/phase-kit/pull/11) on 2026-12-20, as `b556f09`. CI passed on its last commit, `2ae08ef`, in its six jobs, and on `main` at the merge. No decision was `To review`, so the merge agreed none; P10-D13 was `Agreed` already, as Daniel chose it.
+- **Daniel's checks for the review (SPEC §6.2):** both pass. Of the notes and the 16 items that T8's first release session showed: "publish as 1.1.0 as shown", so he could decide from them. Of CONTRACT.md §6: it says what he decided.
+- **Closed:** P10 `Done` in plan §5.1; SPEC §8's criteria ticked; no question open in SPEC §9. Plan §5.4 unchanged: P10 has no wiring, and none was for it. CLAUDE.md's Code structure unchanged: the merge added, moved and removed no file, and `results.txt` is the runner's output, outside the repository.
+- **For later phases:** three new rows, two for P11 and one for `Any`. From SPEC §2.2, the lines that P8 and P9 asked to keep, for P9 and P10 only, are carried on with P10's for P11, and what `--list-assumed` lists, which rows of P8 and P9 named for P10 only. The rest of §2.2 is done (a release's date) or still in rows for `Any` or P11.
+- **Rows of other `Done` phases that P10 made untrue,** of the 37 for `Any` or P11 in P1 to P9:
+  - P7's row for `Any` on `kit-checks` counted 79 tests: P10's tests make 95, in the same 13 seconds. Corrected.
+  - P8's row for P11 said that P6 is `Ready` and not started in the try repository. T8 moved P6 to release 1.2, a draft again, and released 1.1.0 through a new P8. Corrected.
 
 ### 2026-12-20, implementation
 
