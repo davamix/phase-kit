@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P11, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P8, P9, P10 |
 | **Branch** | `phase/p11-release` |
@@ -255,7 +255,7 @@ What building and releasing 0.2.0 showed: the steps that nobody had defined, tri
 - **The header:** the first version in the header's Status (`v0.4, agreed`, `Ready v0.2`) must be the log's newest. Either way round is an error, a forgotten row included.
 - **Nothing to check:** a log with one version has no order to check, but its version is checked against the header. A log with none, or a document without its change log, is left to the structure check, as now.
 - **The templates** have one row, `0.1`, and header v0.1: `--templates` is unchanged.
-- **Measured** on 2026-12-22, on Windows 11 with Python 3.12.8, with a throwaway script in the scratch folder that reads each change log's Version column: the four projects built with the kit (this repository, exam-practice-simulator, pills-reminder and workout-timer, in their local checkouts) and the three try repositories (fresh clones made with `gh repo clone`). Their 59 change logs hold 256 rows, each with a version. 34 run oldest first, 19 newest first, and 6 have one row. In every one, the header's version is the newest row's. No project gets a new error.
+- **Measured** on 2026-12-22, on Windows 11 with Python 3.12.8, with a throwaway script in the scratch folder that reads each change log's Version column: this repository and exam-practice-simulator, built with the kit, and pills-reminder and workout-timer, built before it, in their local checkouts and the three try repositories (fresh clones made with `gh repo clone`). Their 59 change logs hold 256 rows, each with a version. 34 run oldest first, 19 newest first, and 6 have one row. In every one, the header's version is the newest row's. No project gets a new error.
 
 #### 4.3.2 `DO-17` and `WF-22`: CONTRACT.md §11 and `doc-review`
 
@@ -482,4 +482,5 @@ Newest first.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-22 | §4.3.1 names the projects measured rightly: pills-reminder and workout-timer were built before the kit. The measurement and the design don't change. |
 | 0.1 | 2026-12-22 | First draft |
