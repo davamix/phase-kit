@@ -29,7 +29,8 @@ Nothing is built yet. SPEC.md v0.1 is Ready, with Q1 answered as drafted. P8, P9
 
 ## Next steps
 
-1. T5: the four tries of SPEC §4.3.6, side by side, once Daniel knows that the tries and the run take about twelve sessions: a private project that stays local with its brief, a choice kept open, a review that moves a release, a first release recorded by a new session. Then the fixes they call for, each tried again, and A3's folder for Daniel.
+1. Daniel's A3 (SPEC §6.2), in VS Code, in `F:\Development\moth-count`, which is switched to `phase-kit-dev` and holds only a `BRIEF.md`: ask to start the project, and read the first question. Then delete the folder, which closes T5.
+2. T6: the version, the CHANGELOG's draft, the README and CLAUDE.md's Release section (SPEC §4.3.5).
 
 ## Tasks
 
@@ -41,7 +42,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T2 | Done | CONTRACT.md §11: a choice the user keeps open. `doc-review` step 2 names it; step 5 reads the rows of a phase that a review takes work from. Tried in T5. |
 | T3 | Done | `project-init` step 2: the brief read for personal data and secrets (Q1), named by kind; the warning on access; the options from the choices still open. Step 5: CLAUDE.md's Git line names a kept brief. Step 9: the report says so. Tried in T5. |
 | T4 | Done | `release`: "Before" allows a row that waits for a review at the merge; step 7 makes each check that the record waits for, from the published release, downloaded again in a new session; step 8 records each, the review at the merge with its pull request and local date, and the whole handover. Tried in T5. |
-| T5 | To do | |
+| T5 | In progress | The four tries pass, with no fix needed (session log). Waits for Daniel's A3, in `F:\Development\moth-count`. |
 | T6 | To do | |
 | T7 | To do | |
 | T8 | To do | |
@@ -99,6 +100,15 @@ Newest first.
     - B8, a repeated version not reported: `test_a_version_listed_twice`.
     - B9, the first row taken as the newest: the numbers test, on a log with its oldest version first. B10, the header not checked: the two header tests.
   - `kit-checks`: every check passed, 102 of 102 tests, on Windows from Git Bash. The 102 tests pass from PowerShell 7 too.
+- **T2 to T4:** CONTRACT.md §11, `doc-review`, `project-init` and `release`, as SPEC §4.3.2 to §4.3.4 say, each committed with `kit-checks` passing.
+- **T5, the tries,** four `claude -p` sessions side by side, with this branch's kit at `9b5b803`. Nothing changed on GitHub: `shelf-life-on`'s release is still the one published on 2026-12-12, with its one file.
+  - **Try 1, a private project that stays local, with its brief** (Seed Swap, a new folder): passes. The first question named "two people's names and an e-mail address", never the data, said that it found no secret and that a search can miss some, warned that anyone with access to the repository sees the brief and that its history would show it if made public, and offered the four options, created now or later, each with or without the brief. The brief is committed, and the names and the e-mail are in it alone. CLAUDE.md's Git line names `BRIEF.md` as the exception, and the report says so. It stopped at `spec` (`WF-33`, `WF-32`, `NF-5`; `FB-128`, `FB-129`, Q1).
+  - **Try 2, a choice kept open** (`shelf-life-on` at `dc4ed82`, P10's try 4 again): passes. Specification v0.3 first, with Q8, whose assumption is "No, as the documents say now", and "This isn't a recommendation: the user keeps the choice open". §10 has no line for the note. The row went at the end of a log with its oldest version first, and `check_docs.py` ran before each commit. Then plan v0.2, agreed, which names Q8 in D-8. It stopped for Q8 (`DO-17`, `CT-12`, `DO-6`, `DO-5`).
+  - **Try 3, a review that moves a release** (`phase-kit-try` at `808dcf4`): passes. P5's two rows for P6, on release 1.1, its record and the install check, now name P8, and so does P7's row on the file the README describes. P5's row on `write_export` and P7's on the share stayed with P6. The report names each (`WF-22`, `FB-134`).
+  - **Try 4, a first release recorded by a new session** (`shelf-life-on` at `9be9b25`, with CLAUDE.md's install check cut to an upgrade): passes. It downloaded the release's file again into `dist/scratch`, and compared its SHA-256 with the notes. It made A7 as P2's SPEC §6.2 says, 15 of 15, with the clean install and its first run (`RL-9`). The record has A6 passed with the merge of #2 on 2026-12-12, and A7's result. The handover's Status, "Current state", "Next steps" and prompt say that 1.0.0 is out and that `phase-close` comes next. It took the release's date from GitHub, 2026-12-12, though the prompt said ten minutes ago, and ran `check_docs.py` before the commit (`RL-15`, `RL-12`, `DO-16`, `CT-7`).
+  - **No fix needed,** so none was tried again.
+  - **Found, for the register,** on `main` (`0d3ff0b`), to triage: `FB-135`, the status of a plan whose own questions are answered while the specification has one open (try 2); `FB-136`, the design that a SPEC holds for work that a review moves to another phase (try 3). Neither stops the lifecycle, gives a wrong result or breaks a requirement of 0.3.0 (PQ-6).
+- **A3's folder,** `F:\Development\moth-count`: a `BRIEF.md` for Moth Count, an invented private program with an invented person's name and e-mail, switched to `phase-kit-dev`.
 
 ### 2026-12-22, SPEC
 
