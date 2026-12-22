@@ -1,7 +1,7 @@
 """Tests for check_docs.py: the templates and the sample project pass, each kind of error and warning is found, and
 --list-assumed lists what was taken without review. P1 SPEC §4.3.2 lists 0.1.0's checks; P3 SPEC §6.1 adds
 contract 2's; P5 SPEC §6.1 adds the Kit feedback line's; P10 SPEC §6.1 adds a merge's conflict markers, and assumed
-items listed whole."""
+items listed whole; P11 SPEC §6.1 adds a change log's order and its newest version."""
 import pathlib
 import re
 import shutil
@@ -431,6 +431,78 @@ class FindsAMergesConflictMarkers(CheckDocsTest):
                                         cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                                         encoding="utf-8", timeout=120)
                 self.assert_names(result, where, numbers)
+
+
+def set_change_log(path, heading, versions):
+    """Rewrites the rows of the change log under `## heading` with one row per version, in the order given, keeping
+    the file's line endings. Returns {version: line number}, counted from 1."""
+    path = pathlib.Path(path)
+    text = path.read_bytes().decode("utf-8")
+    newline = "\r\n" if "\r\n" in text else "\n"
+    lines = text.split(newline)
+    start = lines.index(f"## {heading}")
+    header = next(i for i in range(start, len(lines)) if lines[i].startswith("| Version |"))
+    end = header + 2
+    while end < len(lines) and lines[end].startswith("|"):
+        end += 1
+    rows = [f"| {version} | 2026-01-0{n % 9 + 1} | Changes of {version}. |" for n, version in enumerate(versions)]
+    lines[header + 2:end] = rows
+    path.write_bytes(newline.join(lines).encode("utf-8"))
+    return {version: header + 3 + n for n, version in enumerate(versions)}
+
+
+class FindsInTheChangeLog(CheckDocsTest):
+    """CT-12: a change log runs one way, newest first or oldest first, and its newest version is the header's
+    (P11 SPEC §4.3.1)."""
+
+    def test_a_row_between_the_first_two_in_a_log_oldest_first(self):
+        """FB-131: the new row went between the first two, in a specification whose log has its oldest version first."""
+        root = self.project()
+        lines = set_change_log(root / SPEC, "11. Change log", ["0.1", "0.3", "0.2"])
+        self.error(root, f"{SPEC}:{lines['0.2']}", f"change log: 0.2 (line {lines['0.2']}) comes after 0.3 "
+                   f"(line {lines['0.3']})", "run oldest first")
+
+    def test_a_row_out_of_place_in_a_log_newest_first_in_the_plan(self):
+        root = self.project()
+        edit(root / PLAN, "| **Status** | v0.2, agreed |", "| **Status** | v0.4, agreed |")
+        lines = set_change_log(root / PLAN, "9. Change log", ["0.4", "0.2", "0.3", "0.1"])
+        self.error(root, f"{PLAN}:{lines['0.3']}", "change log: 0.3", "comes after 0.2", "run newest first")
+
+    def test_a_row_out_of_place_in_a_phase_spec(self):
+        root = self.project()
+        edit(root / P1_SPEC, "| **Status** | Ready v0.2 |", "| **Status** | Ready v0.3 |")
+        lines = set_change_log(root / P1_SPEC, "10. Change log", ["0.3", "0.1", "0.2"])
+        self.error(root, f"{P1_SPEC}:{lines['0.2']}", "change log: 0.2", "comes after 0.1")
+
+    def test_a_version_listed_twice(self):
+        root = self.project()
+        lines = set_change_log(root / SPEC, "11. Change log", ["0.3", "0.2", "0.2", "0.1"])
+        second = lines["0.2"]  # the dict keeps the last row of a repeated version
+        self.error(root, f"{SPEC}:{second}", f"change log: 0.2 is listed twice (lines {second - 1} and {second})")
+
+    def test_a_header_newer_than_the_newest_row(self):
+        """A version whose row was forgotten."""
+        root = self.project()
+        edit(root / SPEC, "| **Status** | v0.3, draft for review |", "| **Status** | v0.4, draft for review |")
+        self.error(root, SPEC, "header Status says v0.4, but the change log's newest version is 0.3")
+
+    def test_a_header_older_than_the_newest_row(self):
+        root = self.project()
+        lines = set_change_log(root / SPEC, "11. Change log", ["0.4", "0.3", "0.2", "0.1"])
+        self.error(root, SPEC, f"header Status says v0.3, but the change log's newest version is 0.4 "
+                   f"(line {lines['0.4']})")
+
+    def test_versions_as_numbers_with_a_v_in_a_log_oldest_first(self):
+        """0.9 comes before 0.10, and `v0.10` is read as 0.10, the header's version (P11-D3): no error, with Windows
+        line endings too."""
+        for crlf in (False, True):
+            with self.subTest(crlf=crlf):
+                root = self.project(crlf=crlf)
+                edit(root / SPEC, "| **Status** | v0.3, draft for review |", "| **Status** | v0.10, draft for review |")
+                set_change_log(root / SPEC, "11. Change log", ["0.1", "0.8", "0.9", "v0.10"])
+                result = self.check(root)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn(CLEAN, result.stdout)
 
 
 if __name__ == "__main__":

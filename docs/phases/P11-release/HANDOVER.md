@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | In progress |
-| **Spec** | [SPEC.md](SPEC.md), version v0.1 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
 | **Branch** | `phase/p11-release` |
 | **Last session** | 2026-12-22 |
 
@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.1 is Ready, with Q1 answered as drafted. P8, P9
 
 ## Next steps
 
-1. T1: the change log's check in `check_docs.py`, its tests in `FindsInTheChangeLog`, and the deliberate bugs (SPEC §4.3.1, §6.1).
+1. T2: CONTRACT.md §11's sentence on a choice the user keeps open, then `doc-review` step 2 (`DO-17`) and step 5, the rows of a phase that a review takes work from (`WF-22`) (SPEC §4.2, §4.3.2).
 
 ## Tasks
 
@@ -37,7 +37,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | To do | |
+| T1 | Done | `check_change_log` in `check_docs.py`, run for the specification, the plan and each phase SPEC; 7 tests in `FindsInTheChangeLog`; 10 of 10 deliberate bugs caught. Draft pull request [#12](https://github.com/davamix/phase-kit/pull/12). |
 | T2 | To do | |
 | T3 | To do | With Q1's decision (SPEC §9.1): a secret in the brief is named with the personal data, never quoted. |
 | T4 | To do | |
@@ -85,9 +85,24 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 
 Newest first.
 
+### 2026-12-22
+
+- **Started:** SPEC.md v0.1 Ready, and P11 in progress, in one commit on `main` (`140bc3b`). The branch, and draft pull request [#12](https://github.com/davamix/phase-kit/pull/12) (P11-D1).
+- **SPEC v0.2,** on `main` (`ae9be2a`), merged into the branch: §4.3.1 called pills-reminder and workout-timer projects built with the kit, which they aren't. The register's `FB-131` said the same, and is corrected with it. The measurement and the design don't change. Both projects fail `check_docs.py` for reasons of their own, and the new check adds no error there.
+- **T1:** `check_change_log`, as SPEC §4.3.1 says. On this repository, exam-practice-simulator and the three try repositories, `check_docs.py` still gives no error or warning; so do the templates.
+  - Deliberate bugs, 10 of 10 caught, with plain `unittest` filtered to `FindsInTheChangeLog`, in about 20 seconds:
+    - B1, the specification not checked: the two header tests, the row between the first two, the version listed twice.
+    - B2, the plan not checked: `test_a_row_out_of_place_in_a_log_newest_first_in_the_plan`. B3, a phase SPEC not checked: `test_a_row_out_of_place_in_a_phase_spec`.
+    - B4, versions compared as text, so 0.10 comes before 0.9: `test_versions_as_numbers_with_a_v_in_a_log_oldest_first`.
+    - B5, `v0.10` not read: the same test, whose newest row has its `v` for that reason (the first draft of the test put it on an earlier row, where leaving it out changes nothing).
+    - B6, the order taken the wrong way round: the three order tests and the numbers test. B7, the order not checked: the three order tests.
+    - B8, a repeated version not reported: `test_a_version_listed_twice`.
+    - B9, the first row taken as the newest: the numbers test, on a log with its oldest version first. B10, the header not checked: the two header tests.
+  - `kit-checks`: every check passed, 102 of 102 tests, on Windows from Git Bash. The 102 tests pass from PowerShell 7 too.
+
 ### 2026-12-22, SPEC
 
 - Done: SPEC.md v0.1 and this handover, from plan v0.26 and specification v0.25, after the triage of `FB-128` to `FB-134`.
-- Measured, on Windows 11 with Python 3.12.8 (SPEC §4.3.1 and §2.2): the change logs of the four projects built with the kit and of the three try repositories, 59 logs and 256 rows, each running one way, each header matching its newest row; this checkout's `check_docs.py` on the three try repositories, with no error or warning; `shelf-life-off`'s state and its three assumed items; and the moments where the tries start.
+- Measured, on Windows 11 with Python 3.12.8 (SPEC §4.3.1 and §2.2): the change logs of this repository, exam-practice-simulator, pills-reminder and workout-timer, and of the three try repositories, 59 logs and 256 rows, each running one way, each header matching its newest row; this checkout's `check_docs.py` on the three try repositories, with no error or warning; `shelf-life-off`'s state and its three assumed items; and the moments where the tries start.
 - Found meanwhile: CONTRACT.md §6 has held `NF-5`'s exception for a kept brief since P10's T1, which the triage of `FB-129` and plan v0.25 had missed. Plan v0.26 and the register say so; only CLAUDE.md's line in a project that keeps its brief still lacks it.
 - The review: Q1 agreed as drafted, and nothing else changed: SPEC.md v0.1, Ready. Daniel asked to start P11 in the same answer.
