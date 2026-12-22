@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.1 |
 | **Phase** | P11, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P8, P9, P10 |
 | **Branch** | `phase/p11-release` |
@@ -469,12 +469,12 @@ The checks that must all pass before the phase is merged.
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | A brief can hold a secret, such as a key or a password, not only personal data. What does `project-init`'s question say about it? | It names it with the personal data it found, as "a key", never quoting it, and the choice stays the user's, as `NF-5`'s one exception says. A brief with a secret is rare, and the warning covers it. |
 
 ### 9.1 Answered questions
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | A brief can hold a secret, such as a key or a password, not only personal data. What does `project-init`'s question say about it? | It names it with the personal data it found, as "a key", never quoting it, and the choice stays the user's, as `NF-5`'s one exception says. A brief with a secret is rare, and the warning covers it. |
 
 ## 10. Change log
 
