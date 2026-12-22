@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.1 is Ready, with Q1 answered as drafted. P8, P9
 
 ## Next steps
 
-1. T4: `release`'s "Before", step 7 (the checks that the record waits for, from the published release) and step 8 (their results, a review at the merge included; the whole handover) (SPEC §4.3.4).
+1. T5: the four tries of SPEC §4.3.6, side by side, once Daniel knows that the tries and the run take about twelve sessions: a private project that stays local with its brief, a choice kept open, a review that moves a release, a first release recorded by a new session. Then the fixes they call for, each tried again, and A3's folder for Daniel.
 
 ## Tasks
 
@@ -40,7 +40,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T1 | Done | `check_change_log` in `check_docs.py`, run for the specification, the plan and each phase SPEC; 7 tests in `FindsInTheChangeLog`; 10 of 10 deliberate bugs caught. Draft pull request [#12](https://github.com/davamix/phase-kit/pull/12). |
 | T2 | Done | CONTRACT.md §11: a choice the user keeps open. `doc-review` step 2 names it; step 5 reads the rows of a phase that a review takes work from. Tried in T5. |
 | T3 | Done | `project-init` step 2: the brief read for personal data and secrets (Q1), named by kind; the warning on access; the options from the choices still open. Step 5: CLAUDE.md's Git line names a kept brief. Step 9: the report says so. Tried in T5. |
-| T4 | To do | |
+| T4 | Done | `release`: "Before" allows a row that waits for a review at the merge; step 7 makes each check that the record waits for, from the published release, downloaded again in a new session; step 8 records each, the review at the merge with its pull request and local date, and the whole handover. Tried in T5. |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
