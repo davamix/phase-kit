@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.1 is Ready, with Q1 answered as drafted. P8, P9
 
 ## Next steps
 
-1. T2: CONTRACT.md §11's sentence on a choice the user keeps open, then `doc-review` step 2 (`DO-17`) and step 5, the rows of a phase that a review takes work from (`WF-22`) (SPEC §4.2, §4.3.2).
+1. T3: `project-init` step 2, the options from the choices still open, the personal data it sees, the warning; step 5, CLAUDE.md's Git line for a kept brief; step 9, the report (SPEC §4.2, §4.3.3, Q1).
 
 ## Tasks
 
@@ -38,7 +38,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | `check_change_log` in `check_docs.py`, run for the specification, the plan and each phase SPEC; 7 tests in `FindsInTheChangeLog`; 10 of 10 deliberate bugs caught. Draft pull request [#12](https://github.com/davamix/phase-kit/pull/12). |
-| T2 | To do | |
+| T2 | Done | CONTRACT.md §11: a choice the user keeps open. `doc-review` step 2 names it; step 5 reads the rows of a phase that a review takes work from. Tried in T5. |
 | T3 | To do | With Q1's decision (SPEC §9.1): a secret in the brief is named with the personal data, never quoted. |
 | T4 | To do | |
 | T5 | To do | |

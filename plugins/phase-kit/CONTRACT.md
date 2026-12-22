@@ -394,6 +394,7 @@ Each phase runs in fresh sessions, so a lesson not written down is lost. Where i
 
 - **One behaviour per requirement:** testable, in the present tense ("The app shows …"), with numbers rather than "soon" or "a few".
 - **Every open point is a question** with the assumption the document uses meanwhile, so the user can just confirm it. Never settle an open point silently.
+  - **When the user keeps a choice open on purpose,** the assumption is what the documents say now, and the question says that it isn't a recommendation. The idea waits in the question, and goes to specification §10 only if the user puts it off to a later release.
 - **UI text** quoted in the specification is fixed wording. Elsewhere it is a suggestion: the project's resource files hold the final wording, and changing it needs no new SPEC version.
 - **Keep the structure:** the headings and tables of §2, and rows in their order rather than sorted by ID.
 - **Dates** are the user's local ones. GitHub gives the time of a merge or a release in UTC: convert it before writing it down.
