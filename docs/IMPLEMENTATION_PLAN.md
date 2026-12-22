@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.25, agreed |
+| **Status** | v0.26, agreed |
 | **Last updated** | 2026-12-22 |
 | **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.25 |
 | **Kit** | phase-kit, contract 2 |
@@ -320,7 +320,7 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 - **Scope:**
   - First, what P10's tries found:
     - `project-init`: the question's options are the choices still open, so a private project that stays local can keep its brief; the kinds of personal data seen in the brief, named before the question, and the warning that anyone with access to the repository sees it; CLAUDE.md's Git line naming a kept brief as the exception.
-    - CONTRACT.md §6: `NF-5`'s exception for a brief that the user keeps. §11: the draft assumption of a choice that the user keeps open, which `doc-review` step 2 names too.
+    - CONTRACT.md §11: the draft assumption of a choice that the user keeps open, which `doc-review` step 2 names too. §6 has held `NF-5`'s exception for a brief that the user keeps since P10.
     - `doc-review`: the handover rows for a phase that a review takes work from.
     - `check_docs.py`: a change log's order, and its newest version against the header. Tests for each.
     - `release`: the checks that the acceptance record waits for, made from the published release, downloaded again in a new session; their results recorded, a review whose result is the merge included; the handover's Status, current state, next step and prompt once the release is out.
@@ -408,6 +408,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.26 | 2026-12-22 | A correction to v0.25, found while writing P11's SPEC: CONTRACT.md §6 has held `NF-5`'s exception for a brief that the user keeps since P10's T1, so P11 changes only §11 there. For `FB-129`, only CLAUDE.md's line in a project that keeps its brief still lacks it. |
 | 0.25 | 2026-12-22 | Based on specification v0.25, from the triage of what P10's tries found, with Daniel's go-ahead for 0.3.0 (PQ-6): P11 first covers `CT-12`, `DO-17`, `RL-15` and what `WF-22`, `WF-32`, `WF-33`, `RL-12` and `NF-5` still lack, with changes to `project-init`, `doc-review`, `release`, `check_docs.py` and CONTRACT.md §6 and §11. It settles `FB-128` to `FB-134`. |
 | 0.24 | 2026-12-20 | P10 also settles `FB-127`, found by its own tries (P10 Q4). |
 | 0.23 | 2026-12-20 | From the P10 spec review, based on specification v0.24: P10's scope says where the warning about the brief goes (P10 Q1), and what happens to a private project's brief when nobody can answer (P10 Q2). |
