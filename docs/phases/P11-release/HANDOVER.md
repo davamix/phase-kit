@@ -29,8 +29,7 @@ Nothing is built yet. SPEC.md v0.1 is Ready, with Q1 answered as drafted. P8, P9
 
 ## Next steps
 
-1. Daniel's A3 (SPEC §6.2), in VS Code, in `F:\Development\moth-count`, which is switched to `phase-kit-dev` and holds only a `BRIEF.md`: ask to start the project, and read the first question. Then delete the folder, which closes T5.
-2. T6: the version, the CHANGELOG's draft, the README and CLAUDE.md's Release section (SPEC §4.3.5).
+1. T6: the version, the CHANGELOG's draft, the README and CLAUDE.md's Release section (SPEC §4.3.5).
 
 ## Tasks
 
@@ -42,7 +41,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T2 | Done | CONTRACT.md §11: a choice the user keeps open. `doc-review` step 2 names it; step 5 reads the rows of a phase that a review takes work from. Tried in T5. |
 | T3 | Done | `project-init` step 2: the brief read for personal data and secrets (Q1), named by kind; the warning on access; the options from the choices still open. Step 5: CLAUDE.md's Git line names a kept brief. Step 9: the report says so. Tried in T5. |
 | T4 | Done | `release`: "Before" allows a row that waits for a review at the merge; step 7 makes each check that the record waits for, from the published release, downloaded again in a new session; step 8 records each, the review at the merge with its pull request and local date, and the whole handover. Tried in T5. |
-| T5 | In progress | The four tries pass, with no fix needed (session log). Waits for Daniel's A3, in `F:\Development\moth-count`. |
+| T5 | Done | The four tries pass, with no fix needed; Daniel's A3 passes (session log). |
 | T6 | To do | |
 | T7 | To do | |
 | T8 | To do | |
@@ -109,6 +108,7 @@ Newest first.
   - **No fix needed,** so none was tried again.
   - **Found, for the register,** on `main` (`0d3ff0b`), to triage: `FB-135`, the status of a plan whose own questions are answered while the specification has one open (try 2); `FB-136`, the design that a SPEC holds for work that a review moves to another phase (try 3). Neither stops the lifecycle, gives a wrong result or breaks a requirement of 0.3.0 (PQ-6).
 - **A3's folder,** `F:\Development\moth-count`: a `BRIEF.md` for Moth Count, an invented private program with an invented person's name and e-mail, switched to `phase-kit-dev`.
+- **Daniel's A3 (SPEC §6.2, User, before the pull request),** made on 2026-12-22 in VS Code, in that folder: passes. The first question said: "BRIEF.md asks for a private GitHub repository that doesn't exist yet. When should I create it, and should BRIEF.md go into it? I found person's name and e-mail address in BRIEF.md. Anyone with access to the repository would see it, even a private one, and the history would still show it if you made the repository public later." Its options: "Create now, leave brief out (Recommended)", "Create now, keep the brief", "Local for now, keep brief" and "Local for now", besides the tool's own "Other". So it names the kinds of personal data and not the data, gives both warnings, and covers creating the repository now or later, each with or without the brief (`WF-33`; `FB-128`, `FB-129`). Seen, not a fault: the fourth option's label doesn't say that the brief stays out, which only its pairing with the third shows; the skill gives it as "local for now, without it". The folder held only the brief, its settings and an empty repository, and is deleted.
 
 ### 2026-12-22, SPEC
 
