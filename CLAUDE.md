@@ -89,6 +89,7 @@ Rules `phase-docs` applies when it writes a phase's SPEC.md, on top of the kit's
 How a release of the kit is made, for the `release` skill.
 
 - **Version:** `version` in `plugins/phase-kit/.claude-plugin/plugin.json`, raised on the release's last phase branch, with the release's entry in CHANGELOG.md.
+- **CHANGELOG:** the release's entry names the template wording that an existing project may want to copy, and anything it should do once after updating (`DS-2`).
 - **Build:** none: the release is the tagged commit on `main`.
 - **Checks:** every check in Checks above, on `main`.
 - **Tag:** `vX.Y.Z` on `main`, and a GitHub release. Its notes are the CHANGELOG entry as "What's new", then how to install and update, as the README says, and how the release was checked. Cloud sessions can't push tags: Daniel pushes the tag from his PC.

@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.1 is Ready, with Q1 answered as drafted. P8, P9
 
 ## Next steps
 
-1. T6: the version, the CHANGELOG's draft, the README and CLAUDE.md's Release section (SPEC §4.3.5).
+1. T7, in a new usage window: the run's set-up in `shelf-life-off`, specification v0.4 as 0.3.0 would write it (P11-D4); then the sessions a1 and a2, the planning of 1.1 with every gate on, and b1, the new project with no repository, beside them (SPEC §4.3.7, §4.3.8).
 
 ## Tasks
 
@@ -42,7 +42,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T3 | Done | `project-init` step 2: the brief read for personal data and secrets (Q1), named by kind; the warning on access; the options from the choices still open. Step 5: CLAUDE.md's Git line names a kept brief. Step 9: the report says so. Tried in T5. |
 | T4 | Done | `release`: "Before" allows a row that waits for a review at the merge; step 7 makes each check that the record waits for, from the published release, downloaded again in a new session; step 8 records each, the review at the merge with its pull request and local date, and the whole handover. Tried in T5. |
 | T5 | Done | The four tries pass, with no fix needed; Daniel's A3 passes (session log). |
-| T6 | To do | |
+| T6 | Done | `plugin.json` at 0.3.0; the CHANGELOG's draft entry, dated `YYYY-MM-DD` until T11, with the template wording from `git diff v0.2.0 -- plugins/phase-kit/templates/` (P11-D8); the README's tag and its sentence on `BRIEF.md`; CLAUDE.md's Release section asks for both parts of the entry (`DS-2`). |
 | T7 | To do | |
 | T8 | To do | |
 | T9 | To do | |

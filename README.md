@@ -49,7 +49,7 @@ In VS Code you can also type `/plugins`, add `davamix/phase-kit` on the **Market
 - **Install for you**: in every project on this machine. Projects that have their own copies of these skills should turn it off for themselves: `claude plugin disable phase-kit@phase-kit --scope local` in each.
 - **Install for this project**: recorded in the project's `.claude/settings.json`, so the repository says it uses the kit.
 
-To stay on one version, add the marketplace with a tag: `/plugin marketplace add davamix/phase-kit#v0.2.0`.
+To stay on one version, add the marketplace with a tag: `/plugin marketplace add davamix/phase-kit#v0.3.0`.
 
 **Check it.** Adding the marketplace doesn't install the kit: install **phase-kit** from it too. Then start a new session, type `/phase-kit`, and see the kit's skills listed, such as `/phase-kit:project-init`. In VS Code, if none is listed, restart VS Code.
 
@@ -58,7 +58,7 @@ To stay on one version, add the marketplace with a tag: `/plugin marketplace add
 ## Start a project
 
 1. Create an empty folder or repository, and open it in Claude Code.
-2. Write a brief: paste it in the chat, or save it as `BRIEF.md` from [the brief template](plugins/phase-kit/templates/BRIEF.md). A few paragraphs are enough: what it is, who uses it and where, what the first release must have, and any constraints.
+2. Write a brief: paste it in the chat, or save it as `BRIEF.md` from [the brief template](plugins/phase-kit/templates/BRIEF.md). A few paragraphs are enough: what it is, who uses it and where, what the first release must have, and any constraints. A brief saved as `BRIEF.md` stays out of a public project's repository; a private project keeps it only if you say so, once Claude has told you what personal data it holds.
 3. Ask: *"Start a new project with phase-kit from BRIEF.md"*, or run `/phase-kit:project-init`.
 
 Claude asks what the brief leaves open, in one round: where the repository lives, which review gates you want, whether to keep a kit feedback file, and what most changes the scope. Then it writes specification v0.1, CLAUDE.md, a README and a `.gitattributes`, and lists the open questions. Answer them in one message, for example *"Q1: yes. Q3: 10 minutes. XX-7: discard."*. From there:
