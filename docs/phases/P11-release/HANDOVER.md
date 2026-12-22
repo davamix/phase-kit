@@ -19,17 +19,24 @@ Start or continue phase P11 (Release 0.3.0) of phase-kit.
 1. Use the phase-kit:phase-start skill for P11. Read only docs/phases/P11-release/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p11-release. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. The pull request opens early, as a draft (P11-D1). The tries and the acceptance run take about twelve new sessions over three usage windows (SPEC §4.3.7): tell me before starting them. A3 is mine, in VS Code, before the pull request.
+4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. Draft pull request #12 is the phase's (P11-D1). The acceptance run is half done: a4, a5 and a6 are left, in F:\Development\shelf-life-off, in a usage window of their own, about an hour of sessions in all; tell me before starting them. A3 is done; A9 and A11 are mine, at the review and after the merge.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
 ```
 
 ## Current state
 
-Nothing is built yet. SPEC.md v0.1 is Ready, with Q1 answered as drafted. P8, P9 and P10, on which P11 depends, are `Done`. Plan §5.4 has no `Open` item. What the design relies on was measured while it was written (SPEC §4.3.1, §2.2).
+T1 to T7 are done, and T8 is half done, on SPEC.md v0.3.
+
+- **The fixes of `FB-128` to `FB-134`** are in: the change log's check in `check_docs.py`, CONTRACT.md §11, `doc-review`, `project-init` and `release`. The four tries of SPEC §4.3.6 pass with no fix, and so does Daniel's A3.
+- **0.3.0's documents:** `plugin.json` says 0.3.0. The CHANGELOG's draft entry waits for T11's final text and date. The README and CLAUDE.md's Release section are done.
+- **The acceptance run,** in `davamix/shelf-life-off`: the set-up (specification v0.4), a1 and a2, which planned 1.1 from §10 with every gate on, and a3, which built and closed P5 with no gate, all pass. P6, "Release 1.1.0", is `Ready v0.1` there, not started. b1, Tea Timer with no repository on GitHub, passes.
+- **Found and registered, to triage:** `FB-135` to `FB-138`, none for 0.3.0 under PQ-6.
+- **Checks,** at the session's end on Windows 11 with Python 3.12.8 in Git Bash: `kit-checks` passes, both document checks with no error or warning, both plugin validations, no positional parameter, and 102 of 102 tests. The tests last ran in PowerShell 7 at T1, the last change to a script, and passed there too. CI passed on every push to #12.
 
 ## Next steps
 
 1. T8's a4, in `F:\Development\shelf-life-off`, with the `pr` gate: "Start P6", to its pull request, then Claude's merge in the user's place, after following the pull request's links (SPEC §4.3.7). P6's SPEC has no check by the user (Shelf Life's `NF-7`).
+2. T9: a5, "Release 1.1.0", where the user reviews one of the items nobody has reviewed at the notes, so the release starts again from step 1, and stops for the go-ahead; then a6, a new session that shows the notes again, publishes with "publish as shown", records the release, and closes P6 (SPEC §4.3.7). A session there may use `.scratch/` for its scratch folder.
 
 ## Tasks
 
@@ -60,7 +67,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 ## Known issues
 
-None yet.
+- **Two folders beside this checkout stay until the run is recorded:** `F:\Development\shelf-life-off`, the run's clone, where git's local exclude file ignores `/.scratch/`, the sessions' scratch folder; and `F:\Development\tea-timer`, b1's project, local only, kept until ACCEPTANCE.md records A7 (T11). Neither holds a junction.
 
 ## Pending wiring
 
@@ -80,7 +87,9 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 ## How to verify
 
 - `python -I .claude/skills/kit-checks/checks.py`: every check of CLAUDE.md at once.
-- `python -I -m unittest discover -s tests -p 'test_check_docs.py' -k FindsInTheChangeLog`: the change log's check, once T1 is done.
+- `python -I -m unittest discover -s tests -p 'test_check_docs.py' -k FindsInTheChangeLog`: the change log's check.
+- `python -I plugins/phase-kit/scripts/check_docs.py --root ../shelf-life-off`, and `--list-assumed`: the run's project, with this branch's kit. At the session's end: no error or warning, and 13 items taken without review.
+- `gh pr view 5 -R davamix/shelf-life-off --json state,mergedAt`: P5's pull request, merged on 2026-12-22.
 
 ## Session log
 
@@ -124,6 +133,7 @@ Newest first.
   - `handover` merged #5 once CI passed, `pr` gate off. The close: "merged … on 2026-12-22, merge commit `7a1f7fc`, by Claude", CI's result on `551d58c` (`DO-16`, `WF-7`); the decisions still `To review`, since Claude's merge agrees none (`GT-6`); CLAUDE.md's Code structure and Checks corrected (`WF-27`); two rows of P3 and P4 that P5 made untrue corrected (`WF-16`).
   - P6's SPEC `Ready v0.1`, with assumptions: §2 lists what 1.1 adds with what shows it, §4.1 names the acceptance record's template, and §8 has the group "After the merge" (`RL-5`). It stopped there, as asked. 14 CI runs, all passed. `check_docs.py` passes; 13 items wait for a review.
   - **Found, for the register:** `FB-138` (`6dcf1cd`): `deliberate-bugs` says nothing of a bug that only a test skipped on this machine can catch. PQ-6: no fix in 0.3.0.
+- **The session ends here,** for the account's usage window, as Daniel asked: a4 to a6 in a new session and window. `kit-checks` passes at its end (Current state). What it left behind: the two folders under Known issues, and the prompts of the tries and of a1 to a3 in its own scratch folder, which the next session doesn't need. Nothing else changed on a device or a service; on GitHub, only `shelf-life-off`, which Claude manages.
 
 ### 2026-12-22, SPEC
 
