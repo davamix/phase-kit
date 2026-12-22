@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Every item to FB-134 is triaged and agreed; FB-135 to FB-137, from P11's tries and its acceptance run, to triage. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, of FB-99 to FB-108, from P7's tries, of FB-109 to FB-113, from P8's tries and its close, FB-114, from P9's SPEC, of FB-115 to FB-125, from P9's tries and its close, FB-126, from Daniel's review of `WF-32`, and FB-127 to FB-134, from P10's tries |
+| **Status** | Every item to FB-134 is triaged and agreed; FB-135 to FB-138, from P11's tries and its acceptance run, to triage. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, of FB-99 to FB-108, from P7's tries, of FB-109 to FB-113, from P8's tries and its close, FB-114, from P9's SPEC, of FB-115 to FB-125, from P9's tries and its close, FB-126, from Daniel's review of `WF-32`, and FB-127 to FB-134, from P10's tries |
 | **Last updated** | 2026-12-22 |
 | **Rounds** | R1 |
 
@@ -166,6 +166,7 @@ This register takes every problem that projects find in the kit ([specification]
 | FB-135 | phase-kit, P11 T5 (try 2) | `doc-review` step 4 gives a document's status from its own questions and proposals. It doesn't say what status a plan takes when its own questions are all answered but it relies on a question still open in the specification (`DO-5`). The session chose `agreed`, as step 8 implies, and said that nothing settles it. | Wording | To triage | — | — |
 | FB-136 | phase-kit, P11 T5 (try 3) | When a review moves work from a phase that isn't `Done`, such as a release and its acceptance record from P6 to a new P8, nothing carries the design that the first phase's SPEC already holds for that work to the phase that takes it: `phase-docs` reads only the "For later phases" rows of `Done` phases. The session pointed to P6's SPEC from P8's summary in the plan. | Process gap | To triage | — | — |
 | FB-137 | phase-kit, P11 T7 (b1, its kit feedback file) | `check_docs.py` keeps a pipe inside a code span as part of its table cell (`split_row`). GitHub's table rule splits the cell at that pipe unless it is escaped as `\|`, inside a code span too. So the checker passes a table that GitHub shows with a cell more, and reads its columns otherwise than GitHub does. | Core fault | To triage | — | — |
+| FB-138 | phase-kit, P11 T8 (a3) | `deliberate-bugs` doesn't say what to do with a bug that only a test skipped on this machine can catch, such as one for letter case on Linux, run on Windows: the runner reports it `NOT CAUGHT`, though CI runs that test. The session ran the two tests on Windows with their skip taken out, saw both fail, and recorded it as a decision of its own (Shelf Life's P5-D5). | Process gap | To triage | — | — |
 
 ## 3. Outside the kit
 
