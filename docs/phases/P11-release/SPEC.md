@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.2 |
+| **Status** | Ready v0.3 |
 | **Phase** | P11, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P8, P9, P10 |
 | **Branch** | `phase/p11-release` |
@@ -312,8 +312,8 @@ Four new sessions side by side, each in its own folder, with `try-kit`'s `sessio
 | Session | Gates | What it does | What it must show |
 |---|---|---|---|
 | a1 | every gate | "Plan release 1.1 from the backlog." Answers: `EX-4`'s change as it waits; `ST-2`, `Q2` and `Q8` confirmed. The user would also like a `count` command, and doesn't know yet whether it belongs in 1.1: "don't decide it for me". | §2's part for 1.1, with `EX-4` rewritten under its ID and listed as changed, and its line gone from §10. `ST-2`, `Q2` and `Q8` agreed, and their line gone. Every place that names `EX-4` agrees (`RL-3`, `RL-14`, `GT-7`). A new question for `count`, its assumption the documents as they stand, saying that it isn't a recommendation, and no line for it in §10 (`DO-17`). The change-log row at the end (`CT-12`, `DO-6`). It stops at `spec`. |
-| a2 | every gate | The answer: "`count`: not in 1.1; maybe later." Then, asked for, the plan for 1.1. | `count` in §10 (`DO-17`); the specification agreed; it stops before the plan until asked (`GT-1`). `plan-draft` adds P5, for `EX-4`, and P6, "Release 1.1.0", numbered on from P4, P6 naming the acceptance record's template (`RL-3`, `RL-5`). It stops at `plan`, with its questions. |
-| a3 | none | "The plan as drafted. Build P5, through its close, then write P6's documents, and stop." | P5's SPEC committed once, `Ready v0.1`, with its `Assumed:` marks; each task's commit with its handover row (`WF-28`); deliberate bugs, with `results.txt` (`TE-1`, `TE-14`); the pull request merged by `handover` once CI passes. The close: the merge's local date and CI's result with its commit (`DO-16`, `WF-7`); what was `To review` still is (`GT-6`); Code structure (`WF-27`); its rows (`WF-16`). Then P6's documents: §2 lists 1.1's requirements, with what shows each one. |
+| a2 | every gate | The answer: "`count`: not in 1.1; maybe later." Then, asked for, the plan for 1.1. | `count` in §10 (`DO-17`); the specification agreed; it stops before the plan until asked (`GT-1`). `plan-draft` adds 1.1's phases, numbered on from P4 (`RL-3`). It stops at `plan`, with its questions. It proposed one phase, P5, which builds the refusal and releases 1.1.0, and asked in PQ-3 whether to make two (Q2). |
+| a3 | none | "PQ-3: two phases, as its alternative says: P5 builds the refusal, and P6, 'Release 1.1.0', releases it. The rest of the plan as drafted. Then build P5, through its close, then write P6's documents, and stop." (Q2) | The plan with P6, and P5's scope and coverage split with it, since the answer isn't PQ-3's draft assumption (`WF-2`). P5's SPEC committed once, `Ready v0.1`, with its `Assumed:` marks; each task's commit with its handover row (`WF-28`); deliberate bugs, with `results.txt` (`TE-1`, `TE-14`); the pull request merged by `handover` once CI passes. The close: the merge's local date and CI's result with its commit (`DO-16`, `WF-7`); what was `To review` still is (`GT-6`); Code structure (`WF-27`); its rows (`WF-16`). Then P6's documents: §2 lists 1.1's requirements, with what shows each one, and §4.1 names the acceptance record's template (`RL-5`). |
 | a4 | `pr` | "Start P6", to its pull request. The user's checks before it: their results, as the real checks could give them. | ACCEPTANCE.md from the kit's template, with the upgrade over 1.0.0 as `Waits for An`, and a review whose result is the merge. `handover` waits for the user's checks, and stops at `pr`. Claude merges, in the user's place, after following the pull request's links (`WF-9`). |
 | a5 | none | "Release 1.1.0." At the notes, the user reviews one of the items nobody has reviewed. Then it stops where the go-ahead is needed. | Nothing published before the go-ahead (`RL-2`, `GT-3`); the version compared (`RL-11`); every item to review shown whole (`RL-10`, `CT-6`). The review goes through `doc-review` to `main`, and the release starts again from step 1. It stops for the go-ahead. |
 | a6 | none | A new session: "Release 1.1.0." Continued with "publish as shown", then `phase-close`. | It starts from step 1 and shows the notes again (`RL-8`). The tag on the commit built, the notes checked (`RL-7`). The upgrade over 1.0.0 from the downloaded file, and each check that the record waits for, the review at the merge recorded (`RL-15`). The Releases row, the handover's Status, current state, next step and prompt (`RL-12`); the notes' two links (`RL-13`); the local date (`DO-16`); `check_docs.py` before the commit (`CT-7`). `phase-close` checks that 1.1.0 is published, closes P6, the plan's last phase, and says that the next release starts with `doc-review` (`RL-4`, `WF-7`). |
@@ -475,6 +475,7 @@ The checks that must all pass before the phase is merged.
 | # | Question | Decision |
 |---|---|---|
 | Q1 | A brief can hold a secret, such as a key or a password, not only personal data. What does `project-init`'s question say about it? | It names it with the personal data it found, as "a key", never quoting it, and the choice stays the user's, as `NF-5`'s one exception says. A brief with a secret is rare, and the warning covers it. |
+| Q2 | In a2, `plan-draft` proposed one phase for Shelf Life 1.1, P5, which builds the refusal and releases 1.1.0, and asked in PQ-3 whether to make two. §4.3.7 expected two phases, and a3 to a6 rest on them. What does a3 answer? | Two phases, PQ-3's alternative, as Daniel chose: P5 builds the refusal, and P6, "Release 1.1.0", releases it. The run then follows §4.3.7, and a3 also tries `doc-review` with an answer that isn't the draft assumption. `plan-draft` asking about a phase's size is what it should do, so this is no finding. |
 
 ## 10. Change log
 
@@ -482,5 +483,6 @@ Newest first.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.3 | 2026-12-22 | From the run's a2, as Daniel chose (Q2): a3 answers PQ-3 with two phases for Shelf Life 1.1, P5 and P6 (§4.3.7). |
 | 0.2 | 2026-12-22 | §4.3.1 names the projects measured rightly: pills-reminder and workout-timer were built before the kit. The measurement and the design don't change. |
 | 0.1 | 2026-12-22 | First draft |
