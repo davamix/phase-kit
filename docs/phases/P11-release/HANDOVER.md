@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | In progress |
-| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p11-release` |
 | **Last session** | 2026-12-22 |
 
@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.1 is Ready, with Q1 answered as drafted. P8, P9
 
 ## Next steps
 
-1. T7, in a new usage window: the run's set-up in `shelf-life-off`, specification v0.4 as 0.3.0 would write it (P11-D4); then the sessions a1 and a2, the planning of 1.1 with every gate on, and b1, the new project with no repository, beside them (SPEC §4.3.7, §4.3.8).
+1. T8: a3 in `F:\Development\shelf-life-off`, with no gates: PQ-3 answered with two phases (P11-D10), then P5 built through its close, then P6's documents. Then a4: P6 to its pull request with the `pr` gate, and Claude's merge in the user's place (SPEC §4.3.7).
 
 ## Tasks
 
@@ -43,7 +43,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T4 | Done | `release`: "Before" allows a row that waits for a review at the merge; step 7 makes each check that the record waits for, from the published release, downloaded again in a new session; step 8 records each, the review at the merge with its pull request and local date, and the whole handover. Tried in T5. |
 | T5 | Done | The four tries pass, with no fix needed; Daniel's A3 passes (session log). |
 | T6 | Done | `plugin.json` at 0.3.0; the CHANGELOG's draft entry, dated `YYYY-MM-DD` until T11, with the template wording from `git diff v0.2.0 -- plugins/phase-kit/templates/` (P11-D8); the README's tag and its sentence on `BRIEF.md`; CLAUDE.md's Release section asks for both parts of the entry (`DS-2`). |
-| T7 | To do | |
+| T7 | Done | The set-up in `shelf-life-off` (specification v0.4, plan v0.5), a1, a2 and b1 pass. a3 answers PQ-3 with two phases (P11-D10). |
 | T8 | To do | |
 | T9 | To do | |
 | T10 | To do | |
@@ -56,6 +56,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P11-D10 | 2026-12-22 | In the run, a3 answers Shelf Life's PQ-3 with two phases for 1.1: P5 builds the refusal, and P6, "Release 1.1.0", releases it. SPEC v0.3, Q2. | `plan-draft` proposed one phase in a2, and asked; SPEC §4.3.7's a3 to a6 rest on two. The answer also tries `doc-review` with an answer that isn't the draft assumption. | Agreed |
 
 ## Known issues
 
@@ -109,6 +110,13 @@ Newest first.
   - **Found, for the register,** on `main` (`0d3ff0b`), to triage: `FB-135`, the status of a plan whose own questions are answered while the specification has one open (try 2); `FB-136`, the design that a SPEC holds for work that a review moves to another phase (try 3). Neither stops the lifecycle, gives a wrong result or breaks a requirement of 0.3.0 (PQ-6).
 - **A3's folder,** `F:\Development\moth-count`: a `BRIEF.md` for Moth Count, an invented private program with an invented person's name and e-mail, switched to `phase-kit-dev`.
 - **Daniel's A3 (SPEC §6.2, User, before the pull request),** made on 2026-12-22 in VS Code, in that folder: passes. The first question said: "BRIEF.md asks for a private GitHub repository that doesn't exist yet. When should I create it, and should BRIEF.md go into it? I found person's name and e-mail address in BRIEF.md. Anyone with access to the repository would see it, even a private one, and the history would still show it if you made the repository public later." Its options: "Create now, leave brief out (Recommended)", "Create now, keep the brief", "Local for now, keep brief" and "Local for now", besides the tool's own "Other". So it names the kinds of personal data and not the data, gives both warnings, and covers creating the repository now or later, each with or without the brief (`WF-33`; `FB-128`, `FB-129`). Seen, not a fault: the fourth option's label doesn't say that the brief stays out, which only its pairing with the third shows; the skill gives it as "local for now, without it". The folder held only the brief, its settings and an empty repository, and is deleted.
+- **T6:** the version, the CHANGELOG's draft, the README and CLAUDE.md's Release section, as SPEC §4.3.5 says.
+- **T7, the run's start,** in `davamix/shelf-life-off`, cloned to `F:\Development\shelf-life-off`, with this branch's kit at `7748cd6`:
+  - **The set-up** (P11-D4): specification v0.4 (`9c9bb75`), where `EX-4` describes 1.0 again, and §10 holds its change for 1.1 and a line that leaves `ST-2`, `Q2` and `Q8` for 1.1's planning; plan v0.5 (`b5a2f12`), whose §5.3 note follows. `check_docs.py` passes, and lists the same three assumed items.
+  - **a1, every gate on:** passes. `EX-4`'s change came out of §10, rewrote the requirement under its own ID, and is listed in §2's new part for 1.1. `ST-2`, `Q2` and `Q8` are agreed, and their §10 line is gone; Q8's confirmed assumption became `EX-7`, `Agreed`, named in the report. `count` became Q9: "No, as the documents say now … This isn't a recommendation: the user keeps the choice open", with no line in §10. The change-log row went at the end of a log with its oldest version first. Three handover rows that called the assumptions unreviewed were corrected or removed. It stopped at `spec` (`RL-3`, `RL-14`, `GT-7`, `WF-20`, `DO-17`, `CT-12`, `DO-6`, `WF-22`).
+  - **a2, every gate on:** passes. Q9 answered "not in 1.1, maybe later": the idea went to §10, and specification v0.6 is agreed (`DO-17`). It didn't stop after the agreed specification, nor before the plan, which the user had asked for in the same message (`GT-1`). `plan-draft` added 1.1's phases, numbered on from P4: one, P5, which builds the refusal and releases 1.1.0, with PQ-3 asking whether to make two. It stopped at `plan` (`RL-3`). SPEC §4.3.7 expected two phases, so Daniel chose two for a3's answer (SPEC v0.3, Q2; P11-D10). `plan-draft` asking about a phase's size is what it should do: no finding.
+  - **b1, a new project with no repository on GitHub** (Tea Timer, in `F:\Development\tea-timer`, every gate off): passes. The round's first question named "one person's name and an e-mail address", and with nothing saying whether the project is public offered the four options as before; the answer, local for now, left the brief out. Git's local exclude file was refused, so `/BRIEF.md` went into `.gitignore`, and the report says so (`WF-32`, `FB-127`). The person is in no committed file (`NF-5`). The kit feedback file is there (`LS-5`). The answers and Claude's proposals were taken as `Assumed`, and one choice left to Claude is `Agreed` (`GT-2`, `DO-12`). Specification, plan and P1's SPEC, `Ready v0.1`, each checked with `check_docs.py` before its commit. `phase-start` stopped: no repository on GitHub, and what to do, with nothing changed for the phase (`WF-19`). The report lists §6's texts (`WF-1`), and proposes a line for the user level without writing it (`EX-8`).
+  - **Found, for the register:** `FB-137` (`46a0396`), from b1's kit feedback file: `check_docs.py` keeps a pipe inside a code span as part of its table cell, where GitHub splits the cell. It breaks no requirement that 0.3.0 adds (PQ-6).
 
 ### 2026-12-22, SPEC
 
