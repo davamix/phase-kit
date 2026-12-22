@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | v0.24, agreed |
-| **Last updated** | 2026-12-20 |
+| **Status** | v0.25, agreed |
+| **Last updated** | 2026-12-22 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`) |
 
 This document describes *what* phase-kit is and does: its current state, its parts and their purpose, and the line between what belongs in the kit and what belongs in a stack kit, a project or one machine. Once it is agreed, it is the base for how the kit changes from one release to the next ([§4.6](#46-lifecycle-of-a-kit-change)).
@@ -80,6 +80,7 @@ The kit is the process, not the technology: it knows nothing about a language, a
 - **What P8's tries and its close found,** triaged as `FB-109` to `FB-113`: which rows "For later phases" holds, and which a close carries on (`WF-16`), the order of a change log (`DO-6`), and what a project does once after updating (`DS-2`).
 - **What P9's tries and its close found,** triaged as `FB-115` to `FB-125`: what happens to a brief given as a file (`WF-32`, `WF-33`), the interface texts that Claude words (`WF-1`), and the rows for later phases that a phase's work makes untrue (`WF-16`).
 - **Personal data and secrets,** from Daniel's review of `WF-32`, as `FB-126`: the rule against them holds for private projects too, and says where they go instead (`NF-5`).
+- **What P10's tries found,** triaged as `FB-128` to `FB-134`: the personal data in a brief that a private project keeps (`WF-33`), a choice that the user keeps open (`DO-17`), the order of a change log, checked (`CT-12`), what a release checks and records once it is published (`RL-12`, `RL-15`), and the handover rows of a phase that a review takes work from (`WF-22`).
 - **What the kit needs,** said in the README before its install steps (`DS-4`).
 - **0.2.0's shortfalls,** against requirements it already has ([§4.8](#48-known-shortfalls-of-020)).
 - **The contract stays at version 2:** no section, column or ID that existing projects would have to add.
@@ -311,6 +312,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | CT-9 | When a project follows an older contract than the installed kit's, the skills stop and offer to move it to the current one, and do so only with the user's go-ahead. CONTRACT.md lists what each contract version changed and how a project moves to it. For contract 2, each HANDOVER.md gets its "For later phases" section, filled for `Done` phases from what their documents leave for later. | Agreed | 0.2.0 |
 | CT-10 | `check_docs.py` reports an error for each line that starts with a merge's conflict marker, `<<<<<<<` or `>>>>>>>`. | Agreed | — |
 | CT-11 | A project's move to any newer contract runs CLAUDE.md's Checks before its pull request opens, and is merged only once the newer kit is installed where the project is worked on. Its stop before the commit shows the user what the move writes, so it holds even when a go-ahead given before included the commit. | Agreed | — |
+| CT-12 | `check_docs.py` reports an error when a change log's versions don't run one way throughout, newest first or oldest first, or when its newest version isn't the one in the document's header. | Agreed | — |
 
 ### 5.2 Documents and templates
 
@@ -332,6 +334,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | DO-14 | A measured result in a phase SPEC says how it was observed: the command or the steps, the environment and the date. | Agreed | — |
 | DO-15 | The commands in a project's CLAUDE.md run from the repository's root, unless their row names another folder. The template says so. | Agreed | — |
 | DO-16 | A date in a project's documents is the user's local date, a merge's and a release's included, though GitHub gives those in UTC. | Agreed | — |
+| DO-17 | When the user keeps a choice open on purpose, its question's draft assumption is what the documents say now, and the question says that it isn't a recommendation. The idea waits in the question, and goes to specification §10 only if the user puts it off to a later release. | Agreed | — |
 
 ### 5.3 Workflow skills
 
@@ -369,7 +372,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | WF-30 | When plan §5.1 says that a phase is `In progress` and its branch exists neither locally nor on GitHub, `phase-start` stops, whatever the gates, and looks for the phase's pull request. If that is merged, it says that the phase is to be closed. Otherwise it asks the user where the branch is. It never starts the phase again on its own. | Agreed | — |
 | WF-31 | When an agreed answer about a phase SPEC contradicts a line of CLAUDE.md, `phase-docs` corrects that line on `main`, with the review. | Agreed | — |
 | WF-32 | In a public project, or one treated as public, `project-init` leaves a brief given as a file out of its commit, and its report says so. The file stays in the folder, where no later commit picks it up, until the user asks to commit it. In a private project, it is committed with the rest, unless the user asks to leave it out (`WF-33`) or nobody can answer: then it stays out too, and the report says how to add it. | Agreed | — |
-| WF-33 | Before its first commit, `project-init` tells the user what it does with a brief given as a file (`WF-32`). In a private project, it warns that the repository's history would show the brief if the repository is made public later, and offers to leave it out. | Requested | — |
+| WF-33 | Before its first commit, `project-init` tells the user what it does with a brief given as a file (`WF-32`). In a private project, it offers to leave the brief out. It names the kinds of personal data it sees in the brief, without quoting them, and warns that anyone with access to the repository sees the brief, and that its history would show it if the repository is made public later. | Requested | — |
 
 ### 5.4 Review gates
 
@@ -418,9 +421,10 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | RL-9 | A project's first release, with no earlier one to install it over, is tried as a clean install, its first run included. | Agreed | — |
 | RL-10 | Before the go-ahead, `release` shows the user, with the notes, every item taken without review, as `--list-assumed` gives them. | Agreed | — |
 | RL-11 | `release` compares the version asked for with what the notes say is new: a minor version for new features, a patch for fixes only. It says when they don't fit, and the user decides. | Agreed | — |
-| RL-12 | `release` adds the release to the specification's Releases row after the earlier entries, separated by a comma, and leaves those as they are. In the last phase's handover, the next step becomes `phase-close`. | Agreed | — |
+| RL-12 | `release` adds the release to the specification's Releases row after the earlier entries, separated by a comma, and leaves those as they are. In the last phase's handover, the Status, the current state, the next step and the prompt say that the release is out, and that `phase-close` comes next. | Agreed | — |
 | RL-13 | The release notes link the acceptance record at the release's tag, and on `main` too, where the results of the checks made after publishing are. | Agreed | — |
 | RL-14 | After a release, a change to one of its requirements for a release not planned yet waits in specification §10, as an idea that names the requirement. The requirement is rewritten when that release is planned. The SPECs of `Done` phases keep their versions. | Agreed | — |
+| RL-15 | `release` makes each check that the acceptance record waits for, as the last phase's SPEC says, from the published release, and records each result there, a review whose result is the merge included. | Agreed | — |
 
 ### 5.7 Lessons and context
 
@@ -547,6 +551,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.25 | 2026-12-22 | For 0.3.0, from the triage of what P10's tries found, agreed: `FB-128` to `FB-134` accepted, each but `FB-133` changed. Added `CT-12`, `DO-17` and `RL-15`. Changed `WF-33` and `RL-12`. `FB-128` and `FB-134` are faults against `WF-32`, `WF-33` and `WF-22`, and `FB-129` against `NF-5` too, with no change to them. |
 | 0.24 | 2026-12-20 | For 0.3.0, from the P10 spec review (P10 Q2): `WF-32` changed: a private project's brief stays out of the commit when nobody can answer. |
 | 0.23 | 2026-12-20 | For 0.3.0, from Daniel's review of `WF-32`: `FB-126` accepted. `NF-5` rewritten, requested: no personal data or secrets in any project's repository, private ones included, and where they go instead. §4.8 adds what 0.2.0 lacks of it. |
 | 0.22 | 2026-12-20 | For 0.3.0, from Daniel's review of `WF-32`: added `WF-33`, requested: `project-init` warns the user about the brief before its first commit, in a private project above all. `WF-32` changed to match. |
