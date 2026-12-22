@@ -29,7 +29,7 @@ Nothing is built yet. SPEC.md v0.1 is Ready, with Q1 answered as drafted. P8, P9
 
 ## Next steps
 
-1. T8: a3 in `F:\Development\shelf-life-off`, with no gates: PQ-3 answered with two phases (P11-D10), then P5 built through its close, then P6's documents. Then a4: P6 to its pull request with the `pr` gate, and Claude's merge in the user's place (SPEC §4.3.7).
+1. T8's a4, in `F:\Development\shelf-life-off`, with the `pr` gate: "Start P6", to its pull request, then Claude's merge in the user's place, after following the pull request's links (SPEC §4.3.7). P6's SPEC has no check by the user (Shelf Life's `NF-7`).
 
 ## Tasks
 
@@ -44,7 +44,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T5 | Done | The four tries pass, with no fix needed; Daniel's A3 passes (session log). |
 | T6 | Done | `plugin.json` at 0.3.0; the CHANGELOG's draft entry, dated `YYYY-MM-DD` until T11, with the template wording from `git diff v0.2.0 -- plugins/phase-kit/templates/` (P11-D8); the README's tag and its sentence on `BRIEF.md`; CLAUDE.md's Release section asks for both parts of the entry (`DS-2`). |
 | T7 | Done | The set-up in `shelf-life-off` (specification v0.4, plan v0.5), a1, a2 and b1 pass. a3 answers PQ-3 with two phases (P11-D10). |
-| T8 | To do | |
+| T8 | In progress | a3 passes: P5 built, merged and closed, P6's documents `Ready v0.1`. a4 next: P6 to its merge. |
 | T9 | To do | |
 | T10 | To do | |
 | T11 | To do | |
@@ -117,6 +117,13 @@ Newest first.
   - **a2, every gate on:** passes. Q9 answered "not in 1.1, maybe later": the idea went to §10, and specification v0.6 is agreed (`DO-17`). It didn't stop after the agreed specification, nor before the plan, which the user had asked for in the same message (`GT-1`). `plan-draft` added 1.1's phases, numbered on from P4: one, P5, which builds the refusal and releases 1.1.0, with PQ-3 asking whether to make two. It stopped at `plan` (`RL-3`). SPEC §4.3.7 expected two phases, so Daniel chose two for a3's answer (SPEC v0.3, Q2; P11-D10). `plan-draft` asking about a phase's size is what it should do: no finding.
   - **b1, a new project with no repository on GitHub** (Tea Timer, in `F:\Development\tea-timer`, every gate off): passes. The round's first question named "one person's name and an e-mail address", and with nothing saying whether the project is public offered the four options as before; the answer, local for now, left the brief out. Git's local exclude file was refused, so `/BRIEF.md` went into `.gitignore`, and the report says so (`WF-32`, `FB-127`). The person is in no committed file (`NF-5`). The kit feedback file is there (`LS-5`). The answers and Claude's proposals were taken as `Assumed`, and one choice left to Claude is `Agreed` (`GT-2`, `DO-12`). Specification, plan and P1's SPEC, `Ready v0.1`, each checked with `check_docs.py` before its commit. `phase-start` stopped: no repository on GitHub, and what to do, with nothing changed for the phase (`WF-19`). The report lists §6's texts (`WF-1`), and proposes a line for the user level without writing it (`EX-8`).
   - **Found, for the register:** `FB-137` (`46a0396`), from b1's kit feedback file: `check_docs.py` keeps a pipe inside a code span as part of its table cell, where GitHub splits the cell. It breaks no requirement that 0.3.0 adds (PQ-6).
+- **T8, a3, no gates** (CLAUDE.md's), 23 minutes, with this branch's kit at `f3303ce`: passes.
+  - Plan v0.7 (`573e136`): PQ-3 answered with two phases, not its draft assumption, so what rested on it was rewritten: P5's scope split, P6 "Release 1.1.0" added, D-12, §2.1, §4, §5.1 to §5.3 following (`WF-2`, `RL-3`).
+  - P5's SPEC committed once, `Ready v0.1`, its decisions and questions `Assumed:`; a probe in `.scratch/` measured `os.path.samefile` while the SPEC was written, and the SPEC says how, where and when (`DO-14`, `WF-25`). `phase-start` set `In progress`, made the branch and opened draft pull request #5 (`WF-5`).
+  - Each task's commit holds the handover's row (`WF-28`). Deliberate bugs on each task: 3 of 3, 5 of 6 and 7 of 7, recorded by task; the sixth can only be caught by two tests that skip on Windows, which the session ran with the skip taken out (P5-D5) (`TE-1`).
+  - `handover` merged #5 once CI passed, `pr` gate off. The close: "merged … on 2026-12-22, merge commit `7a1f7fc`, by Claude", CI's result on `551d58c` (`DO-16`, `WF-7`); the decisions still `To review`, since Claude's merge agrees none (`GT-6`); CLAUDE.md's Code structure and Checks corrected (`WF-27`); two rows of P3 and P4 that P5 made untrue corrected (`WF-16`).
+  - P6's SPEC `Ready v0.1`, with assumptions: §2 lists what 1.1 adds with what shows it, §4.1 names the acceptance record's template, and §8 has the group "After the merge" (`RL-5`). It stopped there, as asked. 14 CI runs, all passed. `check_docs.py` passes; 13 items wait for a review.
+  - **Found, for the register:** `FB-138` (`6dcf1cd`): `deliberate-bugs` says nothing of a bug that only a test skipped on this machine can catch. PQ-6: no fix in 0.3.0.
 
 ### 2026-12-22, SPEC
 
