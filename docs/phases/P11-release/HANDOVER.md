@@ -96,6 +96,9 @@ Newest first.
 - Pull request #12 is merged, by Daniel, 0.3.0 is released, and P11 is closed. No decision waited for a review.
 - **Rows for later phases:** one added, on the acceptance run. P7's row on `kit-checks` gave 95 tests, and P11 made them 102: corrected. Nothing that P11 took from earlier phases needs a new row: `try-kit`, `release` or CONTRACT.md says what still holds.
 - CLAUDE.md's Code structure, compared with what #12 changed: nothing to correct. Plan §5.4 has no `Open` item.
+- **Skills review, one proposal,** which waits for Daniel:
+  - **CLAUDE.md, Release, "Install or upgrade check":** before the new session, `claude plugin list` in that folder must show `phase-kit@phase-kit` at the new version and enabled, and `phase-kit@phase-kit-dev` disabled. Both copies are called `phase-kit` in `/plugins`, and once the release is merged both give its version, so the list of skills can't tell them apart. It saves a check that passes on the wrong copy, as A11's first try did, and projects that go on loading this checkout's branch instead of the release. About 250 bytes; CLAUDE.md is at 10.7 KB of its 12.
+  - Nothing else: `kit-checks`, `try-kit` and `kit-bugs` covered the rest of the phase's repeated work.
 
 ### 2026-12-23, release 0.3.0
 
