@@ -99,6 +99,7 @@ Newest first.
 - **Skills review, one proposal,** which waits for Daniel:
   - **CLAUDE.md, Release, "Install or upgrade check":** before the new session, `claude plugin list` in that folder must show `phase-kit@phase-kit` at the new version and enabled, and `phase-kit@phase-kit-dev` disabled. Both copies are called `phase-kit` in `/plugins`, and once the release is merged both give its version, so the list of skills can't tell them apart. It saves a check that passes on the wrong copy, as A11's first try did, and projects that go on loading this checkout's branch instead of the release. About 250 bytes; CLAUDE.md is at 10.7 KB of its 12.
   - Nothing else: `kit-checks`, `try-kit` and `kit-bugs` covered the rest of the phase's repeated work.
+- **The other phases:** none to bring up to date, since every phase of the plan is `Done`; and none to compare with, since no other closed while P11 was built.
 
 ### 2026-12-23, release 0.3.0
 
