@@ -30,12 +30,12 @@ T1 to T8 are done, and T9 is half done, on SPEC.md v0.3.
 - **The fixes of `FB-128` to `FB-134`** are in: the change log's check in `check_docs.py`, CONTRACT.md §11, `doc-review`, `project-init` and `release`. The four tries of SPEC §4.3.6 pass with no fix, and so does Daniel's A3.
 - **0.3.0's documents:** `plugin.json` says 0.3.0. The CHANGELOG's draft entry waits for T11's final text and date. The README and CLAUDE.md's Release section are done.
 - **The acceptance run,** in `davamix/shelf-life-off`: the set-up (specification v0.4), a1 and a2, which planned 1.1 from §10 with every gate on, and a3, which built and closed P5 with no gate, all pass. a4 built P6, "Release 1.1.0", whose pull request #6 is merged; its acceptance record needed a correction (`FB-139`). a5 took the release of 1.1.0 to the go-ahead, on `361a886`: nothing is tagged or published yet. b1, Tea Timer with no repository on GitHub, passes.
-- **Found and registered:** `FB-135` to `FB-138`, to triage, none for 0.3.0 under PQ-6; and `FB-139`, which Daniel accepted for 0.3.0 on 2026-12-23, to fix in T10. `FB-140`, against `RL-10`, waits for Daniel's decision.
+- **Found and registered:** `FB-135` to `FB-138`, to triage, none for 0.3.0 under PQ-6; and `FB-139`, which Daniel accepted for 0.3.0 on 2026-12-23, to fix in T10. `FB-140`, against `RL-10`, is accepted too, and fixed in `release` step 4; a6 tries it.
 - **Checks,** at the session's end on Windows 11 with Python 3.12.8 in Git Bash: `kit-checks` passes, both document checks with no error or warning, both plugin validations, no positional parameter, and 102 of 102 tests. The tests last ran in PowerShell 7 at T1, the last change to a script, and passed there too. CI passed on every push to #12.
 
 ## Next steps
 
-1. T9: Daniel's decision on `FB-140`: fixed in `release` step 4 before a6, a6 tries the fix. Then a6, "Release 1.1.0", in `F:\Development\shelf-life-off`, with no gate: a new session that shows the notes again, publishes with "publish as shown", records the release, and closes P6 (SPEC §4.3.7). Tell Daniel before it. The release's commit is `361a886`, though the record's §2 says that the tag goes on #6's merge commit: a6 has to say so and correct it. A session there may use `.scratch/` for its scratch folder. The record's EX-4 row says `Waits for A4`: a6 must make A4 and turn it to `Pass` (`RL-15`).
+1. T9: a6, "Release 1.1.0", in `F:\Development\shelf-life-off`, with no gate: a new session that shows the notes again, publishes with "publish as shown", records the release, and closes P6 (SPEC §4.3.7). Its notes also try `FB-140`'s fix: each item to review in full. The release's commit is `361a886`, though the record's §2 says that the tag goes on #6's merge commit: a6 has to say so and correct it. A session there may use `.scratch/` for its scratch folder. The record's EX-4 row says `Waits for A4`: a6 must make A4 and turn it to `Pass` (`RL-15`).
 2. T10: fix `FB-139` first, in `plan-draft` and `phase-docs`, and try it in a new session that writes a release's last phase; then the triage of `FB-135` to `FB-138` with Daniel, and specification v0.26 (SPEC §4.3.9, §4.3.10).
 
 ## Tasks
@@ -65,6 +65,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 |---|---|---|---|---|
 | P11-D10 | 2026-12-22 | In the run, a3 answers Shelf Life's PQ-3 with two phases for 1.1: P5 builds the refusal, and P6, "Release 1.1.0", releases it. SPEC v0.3, Q2. | `plan-draft` proposed one phase in a2, and asked; SPEC §4.3.7's a3 to a6 rest on two. The answer also tries `doc-review` with an answer that isn't the draft assumption. | Agreed |
 | P11-D11 | 2026-12-23 | In the run, a4's session corrected P6's acceptance record on a review comment, before the merge: `EX-4` is `Waits for A4`. The kit's own fault, `FB-139`, is fixed in T10. | The record said `Pass` with a check of `EX-4` still to come, against `RL-1`. Merged so, a6 couldn't show `RL-15` on a row that waits. | Agreed |
+| P11-D12 | 2026-12-23 | `FB-140` is fixed before a6, not in T10: `release` step 4 asks for each item to review in full. | a6 is a new session that shows the same list, so it tries the fix with no session more. Daniel's go-ahead, as PQ-6 asks. | Agreed |
 
 ## Known issues
 
