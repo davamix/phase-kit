@@ -11,7 +11,7 @@
 It looks for the conflict markers that a merge leaves in CLAUDE.md, README.md and every Markdown file under docs/.
 Then it reads the required headings, header rows and table columns from the fenced blocks in CONTRACT.md, and checks
 IDs, statuses, phase folders, requirement coverage, the pending-wiring register, questions left open in Done
-phases, the contract version and the CLAUDE.md budget. It prints one ERROR or WARN line per finding, then a summary,
+phases, the order of each change log, the contract version and the CLAUDE.md budget. It prints one ERROR or WARN line per finding, then a summary,
 and exits 1 if there is an error.
 Standard library only; Python 3.9 or later.
 """
@@ -39,6 +39,7 @@ EMPTY = ("", "—", "-")
 FENCE = re.compile(r"^\s{0,3}(```|~~~)")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 CONFLICT_MARKERS = ("<<<<<<<", ">>>>>>>")  # not "=======": it also underlines a heading
+VERSION = re.compile(r"v?(\d+)\.(\d+)")
 RANGE = re.compile(r"\b([A-Z]{2,3})-(\d+)`?\s*[–—]\s*`?([A-Z]{2,3})-(\d+)\b")
 REQ_ID = re.compile(r"\b([A-Z]{2,3})-(\d+)\b")
 
@@ -321,6 +322,45 @@ def expand(cell):
     return ids
 
 
+def check_change_log(doc, heading, report):
+    """The versions of the change log under heading run one way, newest first or oldest first, and the newest is the
+    header Status's version (CT-12). Versions compare as numbers, so 0.9 comes before 0.10. A row whose Version isn't
+    X.Y or vX.Y is left out, and a log with no version isn't checked (P11 SPEC, P11-D3)."""
+    table = table_at(doc, heading)
+    if not table:
+        return
+    rows = []
+    for line, cell, _ in rows_with(table, "Version"):
+        match = VERSION.fullmatch(cell)
+        if match:
+            rows.append((line, (int(match.group(1)), int(match.group(2))), f"{match.group(1)}.{match.group(2)}"))
+    if not rows:
+        return
+    seen = {}
+    for line, number, text in rows:
+        if number in seen:
+            report.error(doc.where(line), f"change log: {text} is listed twice (lines {seen[number]} and {line})")
+        seen.setdefault(number, line)
+    rising = None  # True once the rows run oldest first, False once newest first
+    for (above_line, above, above_text), (line, number, text) in zip(rows, rows[1:]):
+        if number == above:
+            continue  # reported above
+        if rising is None:
+            rising = number > above
+        elif (number > above) != rising:
+            order = "oldest" if rising else "newest"
+            report.error(doc.where(line), f"change log: {text} (line {line}) comes after {above_text} (line {above_line}), "
+                         f"while the rows above it run {order} first: the versions run one way, newest first or oldest "
+                         f"first, throughout")
+    header = VERSION.search(doc.header_value("Status") or "")
+    if header:
+        stated = (int(header.group(1)), int(header.group(2)))
+        newest_line, newest, newest_text = max(rows, key=lambda row: row[1])
+        if stated != newest:
+            report.error(doc.where(), f"header Status says v{header.group(1)}.{header.group(2)}, but the change log's "
+                         f"newest version is {newest_text} (line {newest_line})")
+
+
 def check_version(where, text, contract, report, what):
     match = re.search(r"contract\s+(\d+)", text or "")
     if not match:
@@ -393,6 +433,7 @@ def check_spec(doc, report):
         for line, value in first_cells(doc, discarded, "ID"):
             if value in active:
                 report.error(doc.where(line), f"{value} is discarded in §9.2 and still listed as a requirement")
+    check_change_log(doc, "11. Change log", report)
     return active
 
 
@@ -401,6 +442,7 @@ def check_plan(doc, root, contract, report):
     if not re.match(r"v\d+\.\d+", status):
         report.error(doc.where(), f"header Status '{status}' should start with its version, e.g. 'v0.2, agreed'")
     check_version(doc.where(), doc.header_value("Kit"), contract, report, "The plan's Kit row")
+    check_change_log(doc, "9. Change log", report)
     decisions = table_at(doc, "1.1 Technical decisions")
     if decisions:
         unique(doc, first_cells(doc, decisions, "ID"), "decision", report, r"D-\d+")
@@ -483,6 +525,7 @@ def check_phase_spec(doc, report, phases=None):
     status = doc.header_value("Status") or ""
     if not re.fullmatch(r"(Draft|Ready),? v\d+\.\d+.*", status):
         report.error(doc.where(), f"header Status '{status}' should be 'Draft vX.Y' or 'Ready vX.Y'")
+    check_change_log(doc, "10. Change log", report)
     tasks = table_at(doc, "7. Tasks")
     if tasks:
         unique(doc, first_cells(doc, tasks, "ID"), "task", report, r"T\d+")
