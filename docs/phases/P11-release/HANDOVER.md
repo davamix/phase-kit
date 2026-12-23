@@ -25,10 +25,10 @@ Start or continue phase P11 (Release 0.3.0) of phase-kit.
 
 ## Current state
 
-T1 to T10 are done, on SPEC.md v0.3.
+T1 to T11 are done, on SPEC.md v0.3.
 
 - **The fixes of `FB-128` to `FB-134`** are in: the change log's check in `check_docs.py`, CONTRACT.md §11, `doc-review`, `project-init` and `release`. The four tries of SPEC §4.3.6 pass with no fix, and so does Daniel's A3.
-- **0.3.0's documents:** `plugin.json` says 0.3.0. The CHANGELOG's draft entry waits for T11's final text and date. The README and CLAUDE.md's Release section are done.
+- **0.3.0's documents:** `plugin.json` says 0.3.0. The CHANGELOG entry has its final text and date. The README and CLAUDE.md's Release section are done.
 - **The acceptance run,** in `davamix/shelf-life-off`: the set-up (specification v0.4), a1 and a2, which planned 1.1 from §10 with every gate on, and a3, which built and closed P5 with no gate, all pass. a4 built P6, "Release 1.1.0", whose pull request #6 is merged; its acceptance record needed a correction (`FB-139`). a5 and a6 released Shelf Life 1.1.0, tag `v1.1.0` on `361a886`, and closed P6. b1, Tea Timer with no repository on GitHub, passes.
 - **The run's findings,** all triaged: `FB-139` and `FB-140` are for 0.3.0. `FB-140`'s fix, in `release` step 4, passed its try in a6. `FB-139`'s, in CONTRACT.md §10, `plan-draft` and `phase-docs`, passed its own in T10. `FB-135` to `FB-138` and `FB-141` to `FB-143` wait for the release after 0.3.0, as Daniel decided on 2026-12-23.
 - **The specification** is at v0.26, release 0.3.0's (`4a6f1cf`, on `main`).
@@ -36,8 +36,7 @@ T1 to T10 are done, on SPEC.md v0.3.
 
 ## Next steps
 
-1. **T11:** ACCEPTANCE.md, the CHANGELOG entry's final text and date, and `try-kit`. Then the run's folders go (Known issues). Daniel's answer on Shelf Life's draft skill, on 2026-12-23: let it go; its description stays in that project's P6 session log.
-2. **T12,** the handover.
+1. **T12,** the handover: pull request #12 updated and marked ready, with CI on its last commit.
 
 ## Tasks
 
@@ -55,7 +54,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T8 | Done | a3 passes: P5 built, merged and closed. a4: P6 built and merged, after a correction of its acceptance record, the fault `FB-139` (P11-D11). |
 | T9 | Done | a5 passes, apart from `FB-140`, fixed before a6 (P11-D12). a6 passes: 1.1.0 published, recorded, and P6 closed. |
 | T10 | Done | `FB-139`: CONTRACT.md §10, `plan-draft` and `phase-docs` (P11-D13), tried, and passes. Every finding is triaged, `FB-143` from that try included. Specification v0.26. |
-| T11 | To do | |
+| T11 | Done | [ACCEPTANCE.md](ACCEPTANCE.md): 64 requirements in 35 rows; A1 to A8 pass, and three rows wait for A9, A10 or A11. The CHANGELOG entry's final text, dated 2026-12-23. `try-kit` says what `shelf-life-off` holds. The run's folders are deleted. |
 | T12 | To do | |
 
 ## Decisions and deviations
@@ -71,7 +70,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 ## Known issues
 
-- **Two folders beside this checkout stay until the run is recorded:** `F:\Development\shelf-life-off`, the run's clone, where git's local exclude file ignores `/.scratch/`, the sessions' scratch folder; and `F:\Development\tea-timer`, b1's project, local only, kept until ACCEPTANCE.md records A7 (T11). Neither holds a junction.
+- **The CHANGELOG entry's date,** 2026-12-23, is the release's day: if the merge comes later, change it on the branch first (P6-D5).
 
 ## Pending wiring
 
@@ -92,7 +91,7 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 
 - `python -I .claude/skills/kit-checks/checks.py`: every check of CLAUDE.md at once.
 - `python -I -m unittest discover -s tests -p 'test_check_docs.py' -k FindsInTheChangeLog`: the change log's check.
-- `python -I plugins/phase-kit/scripts/check_docs.py --root ../shelf-life-off`, and `--list-assumed`: the run's project, with this branch's kit. At the session's end: no error or warning, and 12 items taken without review.
+- The run's project: `gh repo clone davamix/shelf-life-off <folder>`, then `python -I plugins/phase-kit/scripts/check_docs.py --root <folder>`, and `--list-assumed`: no error or warning, and 12 items taken without review.
 - `gh pr view 5 -R davamix/shelf-life-off --json state,mergedAt`: P5's pull request, merged on 2026-12-22; `gh pr view 6`, P6's, on 2026-12-23; `gh release view v1.1.0 -R davamix/shelf-life-off`, the release.
 
 ## Session log
@@ -107,6 +106,7 @@ Newest first.
   - Checked here: the files say what the report quotes, and `check_docs.py` gives no error or warning there. Nothing reached GitHub.
   - **Found, for the register:** `FB-143`, `plan-draft`'s "Adding a release", which sends a later release to steps written for a first plan. Daniel's decision: for the release after 0.3.0.
 - **Specification v0.26,** on `main` (`4a6f1cf`), as SPEC §4.3.10 says, with the seven findings that wait in its §10. The In column: 41 requirements that 0.3.0 adds and 22 that earlier releases met partly say `0.3.0`, and `RL-3` says `0.1.0`.
+- **T11:** the acceptance record, from SPEC §4.2's table and the session logs; the CHANGELOG entry, compared with `git diff v0.2.0 -- plugins/phase-kit/templates/`; A8's searches, which find nothing to change. Daniel let Shelf Life's draft skill go: its description stays in that project's P6 session log. Deleted, once checked for links and unpushed work: `F:\Development\shelf-life-off`, `F:\Development\tea-timer` and the try's copy.
 
 ### 2026-12-23
 
