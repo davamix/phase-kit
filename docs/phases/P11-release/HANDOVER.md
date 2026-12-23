@@ -19,23 +19,28 @@ Start or continue phase P11 (Release 0.3.0) of phase-kit.
 1. Use the phase-kit:phase-start skill for P11. Read only docs/phases/P11-release/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p11-release. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. Draft pull request #12 is the phase's (P11-D1). The acceptance run is done; tell me before starting any other session. A3 is done; A9 and A11 are mine, at the review and after the merge.
+4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. Draft pull request #12 is the phase's (P11-D1). The acceptance run is done. T10 is half done: FB-139's fix is in and waits for its try, one session, which I have agreed to start from this session; tell me before any other. A3 is done; A9 and A11 are mine, at the review and after the merge.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
 ```
 
 ## Current state
 
-T1 to T9 are done, on SPEC.md v0.3.
+T1 to T9 are done, and T10 has started, on SPEC.md v0.3.
 
 - **The fixes of `FB-128` to `FB-134`** are in: the change log's check in `check_docs.py`, CONTRACT.md §11, `doc-review`, `project-init` and `release`. The four tries of SPEC §4.3.6 pass with no fix, and so does Daniel's A3.
 - **0.3.0's documents:** `plugin.json` says 0.3.0. The CHANGELOG's draft entry waits for T11's final text and date. The README and CLAUDE.md's Release section are done.
 - **The acceptance run,** in `davamix/shelf-life-off`: the set-up (specification v0.4), a1 and a2, which planned 1.1 from §10 with every gate on, and a3, which built and closed P5 with no gate, all pass. a4 built P6, "Release 1.1.0", whose pull request #6 is merged; its acceptance record needed a correction (`FB-139`). a5 and a6 released Shelf Life 1.1.0, tag `v1.1.0` on `361a886`, and closed P6. b1, Tea Timer with no repository on GitHub, passes.
-- **Found and registered:** `FB-135` to `FB-138`, `FB-141` and `FB-142`, to triage, none for 0.3.0 under PQ-6; and `FB-139`, which Daniel accepted for 0.3.0 on 2026-12-23, to fix in T10. `FB-140`, against `RL-10`, is accepted too, and fixed in `release` step 4; a6 tried it, and it passes.
-- **Checks,** at the session's end on Windows 11 with Python 3.12.8 in Git Bash: `kit-checks` passes, both document checks with no error or warning, both plugin validations, no positional parameter, and 102 of 102 tests. The tests last ran in PowerShell 7 at T1, the last change to a script, and passed there too. CI passed on every push to #12.
+- **The run's findings,** all triaged: `FB-139` and `FB-140` are for 0.3.0. `FB-140`'s fix, in `release` step 4, passed its try in a6. `FB-139`'s, in CONTRACT.md §10, `plan-draft` and `phase-docs`, isn't tried yet. `FB-135` to `FB-138`, `FB-141` and `FB-142` wait for the release after 0.3.0, as Daniel decided on 2026-12-23.
+- **Checks,** on `c63048a`, on Windows 11 with Python 3.12.8 in Git Bash: `kit-checks` passes, both document checks with no error or warning, both plugin validations, no positional parameter, and 102 of 102 tests. Only documents changed after it. The tests last ran in PowerShell 7 at T1, the last change to a script, and passed there too. CI's six jobs passed on `c63048a`.
 
 ## Next steps
 
-1. T10: fix `FB-139` first, in `plan-draft` and `phase-docs`, and try it in a new session that writes a release's last phase; then the triage of `FB-135` to `FB-138`, `FB-141` and `FB-142` with Daniel, and specification v0.26 (SPEC §4.3.9, §4.3.10).
+1. **T10, the try of `FB-139`'s fix,** one new session, about 10 minutes, on a local copy of `shelf-life-off` before 1.1 was planned:
+   - The copy: `python -I .claude/skills/try-kit/copy.py davamix/shelf-life-off <scratch>/fb139 --main ed8efc9 --delete v1.1.0 --delete phase/p5-export-refusal --delete phase/p6-release-1-1`.
+   - The prompt, with no gate, for `session.py`: add release 1.1's phases with `plan-draft`, one phase that builds the change, accepts it and releases 1.1.0, any other question as its draft assumption; then that phase's documents with `phase-docs`, and stop. The user wants the release tried, once published, over a pantry file that 1.0.0 wrote, with `export` given that file's own path. No `gh pr create`, `gh pr merge` or `gh release create`, and the usual limits (`try-kit`). It doesn't name the acceptance record's rows.
+   - What it must show: the plan's "Done when" and SPEC §8 let the row of the requirement that this check covers be `Waits for An` before the merge, and ask for `Pass` on every row after the release (`RL-1`).
+2. **T10, specification v0.26** (SPEC §4.3.10), from a worktree on `origin/main`. Its §10 also gets the six findings that wait for the release after 0.3.0, each with its `FB-n` and the fix that the register gives.
+3. **T11,** then T12. T11 also has: the CHANGELOG entry's "`FB-40` to `FB-134`" becomes what 0.3.0 delivers, `FB-139` and `FB-140` included; and, before the run's clone is deleted, Daniel's answer on the draft in its `.scratch/skill-draft/install-check/`, a project skill for Shelf Life that a6 couldn't write.
 
 ## Tasks
 
@@ -52,7 +57,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T7 | Done | The set-up in `shelf-life-off` (specification v0.4, plan v0.5), a1, a2 and b1 pass. a3 answers PQ-3 with two phases (P11-D10). |
 | T8 | Done | a3 passes: P5 built, merged and closed. a4: P6 built and merged, after a correction of its acceptance record, the fault `FB-139` (P11-D11). |
 | T9 | Done | a5 passes, apart from `FB-140`, fixed before a6 (P11-D12). a6 passes: 1.1.0 published, recorded, and P6 closed. |
-| T10 | In progress | `FB-139`: CONTRACT.md §10, `plan-draft` and `phase-docs` (P11-D13); its try next. |
+| T10 | In progress | `FB-139`: CONTRACT.md §10, `plan-draft` and `phase-docs` (P11-D13); its try next. The run's other findings are triaged. |
 | T11 | To do | |
 | T12 | To do | |
 
@@ -90,8 +95,8 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 
 - `python -I .claude/skills/kit-checks/checks.py`: every check of CLAUDE.md at once.
 - `python -I -m unittest discover -s tests -p 'test_check_docs.py' -k FindsInTheChangeLog`: the change log's check.
-- `python -I plugins/phase-kit/scripts/check_docs.py --root ../shelf-life-off`, and `--list-assumed`: the run's project, with this branch's kit. At the session's end: no error or warning, and 13 items taken without review.
-- `gh pr view 5 -R davamix/shelf-life-off --json state,mergedAt`: P5's pull request, merged on 2026-12-22; `gh pr view 6`, P6's, on 2026-12-23.
+- `python -I plugins/phase-kit/scripts/check_docs.py --root ../shelf-life-off`, and `--list-assumed`: the run's project, with this branch's kit. At the session's end: no error or warning, and 12 items taken without review.
+- `gh pr view 5 -R davamix/shelf-life-off --json state,mergedAt`: P5's pull request, merged on 2026-12-22; `gh pr view 6`, P6's, on 2026-12-23; `gh release view v1.1.0 -R davamix/shelf-life-off`, the release.
 
 ## Session log
 
@@ -119,6 +124,8 @@ Newest first.
   - **The close** (`8936499`): it checked that 1.1.0 is published, ticked both groups of done criteria, corrected P4's row that named `v1.0.0` as the previous release, and said that the next release starts with `doc-review` (`RL-4`, `WF-7`, `WF-16`). The skills review's proposal was in the session log before it asked (`LS-8`): a project skill for the install check, which the session couldn't write, since `.claude/` needs an approval that a `-p` session can't get. Its draft is in the clone's `.scratch/skill-draft/`, and its description in P6's session log.
   - Checked here: the tag's commit, the published notes against the agreed ones, no draft, `check_docs.py` with no error or warning, 168 tests passing, CI passed on all four pushes, no issue filed.
   - **Found, for the register:** `FB-141`, the Status in `release` step 8; `FB-142`, a row that an earlier phase had made untrue. Neither breaks a requirement 0.3.0 adds or changes (PQ-6).
+- **T10, started:** `FB-139`'s rule in CONTRACT.md §10, which `plan-draft` and `phase-docs` cite (P11-D13), with `kit-checks` passing. Daniel agreed the fixes proposed for `FB-135` to `FB-138`, `FB-141` and `FB-142`, for the release after 0.3.0.
+- **The session ends here,** as Daniel asked: the try of `FB-139` runs from a new one. What it left behind: the two folders under Known issues; and, in its own scratch folder, the run's prompts and reports and an unused copy for the try, which the next session doesn't need. On GitHub, only `shelf-life-off` changed.
 
 ### 2026-12-22
 
