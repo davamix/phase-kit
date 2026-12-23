@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#12](https://github.com/davamix/phase-kit/pull/12) |
+| **Status** | In progress: 0.3.0 is released (2026-12-23); `phase-close` comes next |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p11-release` |
 | **Last session** | 2026-12-23 |
@@ -19,27 +19,25 @@ Start or continue phase P11 (Release 0.3.0) of phase-kit.
 1. Use the phase-kit:phase-start skill for P11. Read only docs/phases/P11-release/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p11-release. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. All tasks are done, and pull request #12 waits for my review (A9 is the CHANGELOG entry); I may have merged it, or left comments. The CHANGELOG entry is dated 2026-12-23: if the merge comes on a later day, change the date on the branch first. After the merge, on this PC: the release skill, which waits for my go-ahead, then A11, which is mine, then phase-close.
+4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. Pull request #12 is merged, by me, and 0.3.0 is released and recorded (2026-12-23, tag v0.3.0). Only the phase's close is left: use the phase-kit:phase-close skill for P11, on main.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
 ```
 
 ## Current state
 
-All tasks are done, on SPEC.md v0.3. The done criteria before the merge pass, apart from CI's result on the pull request's last commit, which `phase-close` records.
+0.3.0 is released: tag `v0.3.0` on `921377c`, pull request #12's merge commit, [published](https://github.com/davamix/phase-kit/releases/tag/v0.3.0) on 2026-12-23. `phase-close` comes next. All tasks are done, on SPEC.md v0.3.
 
 - **The fixes of `FB-128` to `FB-134`** are in: the change log's check in `check_docs.py`, CONTRACT.md §11, `doc-review`, `project-init` and `release`. The four tries of SPEC §4.3.6 pass with no fix, and so does Daniel's A3.
 - **0.3.0's documents:** `plugin.json` says 0.3.0. The CHANGELOG entry has its final text and date. The README and CLAUDE.md's Release section are done.
 - **The acceptance run,** in `davamix/shelf-life-off`: the set-up (specification v0.4), a1 and a2, which planned 1.1 from §10 with every gate on, and a3, which built and closed P5 with no gate, all pass. a4 built P6, "Release 1.1.0", whose pull request #6 is merged; its acceptance record needed a correction (`FB-139`). a5 and a6 released Shelf Life 1.1.0, tag `v1.1.0` on `361a886`, and closed P6. b1, Tea Timer with no repository on GitHub, passes.
 - **The run's findings,** all triaged: `FB-139` and `FB-140` are for 0.3.0. `FB-140`'s fix, in `release` step 4, passed its try in a6. `FB-139`'s, in CONTRACT.md §10, `plan-draft` and `phase-docs`, passed its own in T10. `FB-135` to `FB-138` and `FB-141` to `FB-143` wait for the release after 0.3.0, as Daniel decided on 2026-12-23.
 - **The specification** is at v0.26, release 0.3.0's (`4a6f1cf`, on `main`).
-- **The acceptance record,** [ACCEPTANCE.md](ACCEPTANCE.md): 64 requirements. A1 to A8 pass; A9 is the review, and A10 and A11 come after the merge.
+- **The acceptance record,** [ACCEPTANCE.md](ACCEPTANCE.md): all 64 requirements pass, and so do A1 to A11.
 - **Checks,** on 2026-12-23, on Windows 11 with Python 3.12.8: `kit-checks` passes from Git Bash on T11's files, both document checks with no error or warning, both plugin validations, no positional parameter, and 102 of 102 tests. The 102 tests pass from PowerShell 7 too. The kit's last change is `c63048a`, on which CI's six jobs passed. CLAUDE.md is 10,719 bytes, within its 12 KB.
 
 ## Next steps
 
-1. **The review of pull request #12,** with A9: the CHANGELOG entry says what 0.3.0 changes for a user, the template wording that a project may want to copy, and what to do once after updating. Comments are dealt with first. If the `pr` gate is on, Daniel merges; if it is off, `handover` merges once CI passes and A9 is made. A merge on a later day than 2026-12-23 needs the CHANGELOG's date changed on the branch first.
-2. **`release` 0.3.0,** on Daniel's PC: the checks on `main`, the notes, his go-ahead, the tag and the GitHub release, then A10, A11 (Daniel, in VS Code) and the records (SPEC §4.3.12).
-3. **`phase-close`** for P11, the plan's last phase.
+1. **`phase-close`** for P11, the plan's last phase. Daniel merged the pull request.
 
 ## Tasks
 
@@ -73,7 +71,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 ## Known issues
 
-- **The CHANGELOG entry's date,** 2026-12-23, is the release's day: if the merge comes later, change it on the branch first (P6-D5).
+None.
 
 ## Pending wiring
 
@@ -100,6 +98,13 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 ## Session log
 
 Newest first.
+
+### 2026-12-23, release 0.3.0
+
+- **The merge:** Daniel merged #12 on 2026-12-23, merge commit `921377c`. That is A9's result.
+- **`release`,** on Daniel's PC: on `921377c`, every check of CLAUDE.md passes, 102 of 102 tests included, and so does CI; `--list-assumed` gives no item; 0.3.0 fits what the notes say is new. Daniel agreed the notes as shown. He asked for the README to be updated if needed: read against the release, it needed nothing.
+- **A10** passes: published, the tag on `921377c`, the notes those agreed.
+- **A11** passes, the second time (ACCEPTANCE.md §5). The first time, the nine skills came from the development copy: the released kit was disabled for the user, and still 0.2.0, and `phase-kit-dev` was enabled for every folder. `claude plugin list` showed it, not `/phase-kit`, since both copies say 0.3.0 and have the same skills. With Daniel's go-ahead, Claude updated and enabled the released kit for the user, and disabled the development one there. This checkout and `phase-kit-try` keep the development copy, by their local settings.
 
 ### 2026-12-23, second session
 

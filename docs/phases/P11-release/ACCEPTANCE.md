@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Every requirement passes, apart from those that wait for A9, A10 or A11 |
+| **Status** | Every requirement passes, as each row of §4 says (2026-12-23) |
 | **Version** | 0.3.0, with no build: the release is the tagged commit (CLAUDE.md's Release section) |
-| **Commit** | The kit as of `c63048a`; later commits change documents, and this repository's own skill `try-kit`, only |
+| **Commit** | The kit as of `c63048a`; later commits change documents, and this repository's own skill `try-kit`, only. Released from `921377c` |
 | **Specification** | [SPECIFICATION.md](../../SPECIFICATION.md) v0.26 |
 | **How** | [SPEC.md](SPEC.md) §6.2: checks A1–A11 |
 
@@ -75,13 +75,13 @@ None. The release is the commit of `main` that gets the tag `v0.3.0`, and Claude
 | GT-7, RL-14 | P9's tries; A4 | Pass |
 | TE-1, TE-14 | `test_deliberate_bugs.py`, `ResultsFile` (P10); P10's own bugs; A1, A5 | Pass |
 | RL-1, RL-13 | `Passes`, `test_templates_pass` (P10); P10's tries; A2, for `FB-139`; A6; this record | Pass |
-| RL-2, RL-7, RL-8, RL-10, RL-11 | P10's tries; A6; A10 | Waits for A10 |
+| RL-2, RL-7, RL-8, RL-10, RL-11 | P10's tries; A6; A10 | Pass |
 | RL-3 | A4 to A6 | Pass |
 | RL-9 | P10's tries; A2 | Pass |
-| RL-12, RL-15 | P10's tries, for `RL-12`; A2, A6; this release's own record, with A9 and A11 | Waits for A9 and A11 |
+| RL-12, RL-15 | P10's tries, for `RL-12`; A2, A6; this release's own record, with A9 and A11 | Pass |
 | LS-6, LS-8 | `Passes`, `test_templates_pass` (P10); P8's and P10's tries | Pass |
 | EX-1 | P9's and P10's searches; A8 | Pass |
-| DS-2 | A8; A9; A10 | Waits for A9 and A10 |
+| DS-2 | A8; A9; A10 | Pass |
 | DS-4 | P7's review | Pass |
 
 Discarded before the release: none.
@@ -149,14 +149,20 @@ Tea Timer, from its brief, with every gate off. The brief stayed out of the comm
 
 Pass.
 
-### A9. The review of the CHANGELOG entry (Daniel)
+### A9. The review of the CHANGELOG entry (Daniel, 2026-12-23)
 
-To come, during the review of pull request #12. Its result is the merge.
+Daniel reviewed pull request [#12](https://github.com/davamix/phase-kit/pull/12), whose description asked for this check, and merged it on 2026-12-23. Its result is that merge. Pass.
 
-### A10. The published release
+### A10. The published release (2026-12-23)
 
-To come, after the merge.
+[v0.3.0](https://github.com/davamix/phase-kit/releases/tag/v0.3.0): published, neither a draft nor a pre-release, with no file. The annotated tag is on `921377c`, pull request #12's merge commit, where every check of CLAUDE.md and CI passed, and plugin.json says 0.3.0. The published notes are the ones Daniel agreed, and their links open files that exist. Pass.
 
-### A11. The upgrade (Daniel)
+### A11. The upgrade (Daniel, 2026-12-23)
 
-To come, after the release.
+In VS Code, in exam-practice-simulator's folder, with the released kit.
+
+- **A first try didn't count.** The nine skills were listed, at 0.3.0, but from the development copy: `claude plugin list` gave the released kit as 0.2.0 and disabled for the user, and the `phase-kit-dev` one as enabled in every folder. Both have the same name in `/plugins`.
+- **Put right,** with Daniel's go-ahead, by Claude in the terminal: `claude plugin update phase-kit@phase-kit`, from 0.2.0 to 0.3.0, installed from `921377c`; then the released kit enabled for the user, and the development one disabled. `claude plugin list` in that folder then gave 0.3.0, enabled.
+- **The skills:** in a new session there, Daniel typed `/phase-kit`, and it lists all nine.
+
+Pass. The marketplace was refreshed in VS Code, and the update itself made in the terminal, the other way that the README gives.

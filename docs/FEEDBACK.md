@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Every item to FB-143 is triaged and agreed; FB-135 to FB-138 and FB-141 to FB-143, from P11's tries and its acceptance run, wait for the release after 0.3.0. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; 0.3.0 is to deliver what is accepted of FB-40 to FB-98, from P6, of FB-99 to FB-108, from P7's tries, of FB-109 to FB-113, from P8's tries and its close, FB-114, from P9's SPEC, of FB-115 to FB-125, from P9's tries and its close, FB-126, from Daniel's review of `WF-32`, FB-127 to FB-134, from P10's tries, and FB-139 and FB-140, from P11's run |
+| **Status** | Every item to FB-143 is triaged and agreed; FB-135 to FB-138 and FB-141 to FB-143, from P11's tries and its acceptance run, wait for the release after 0.3.0. Release 0.2.0 (2026-12-15) delivers round R1, FB-25 to FB-39 and FB-83; release 0.3.0 (2026-12-23) delivers what is accepted of FB-40 to FB-98, from P6, of FB-99 to FB-108, from P7's tries, of FB-109 to FB-113, from P8's tries and its close, FB-114, from P9's SPEC, of FB-115 to FB-125, from P9's tries and its close, FB-126, from Daniel's review of `WF-32`, FB-127 to FB-134, from P10's tries, and FB-139 and FB-140, from P11's run |
 | **Last updated** | 2026-12-23 |
 | **Rounds** | R1 |
 
