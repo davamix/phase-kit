@@ -5,7 +5,7 @@
 | **Status** | In progress |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p11-release` |
-| **Last session** | 2026-12-22 |
+| **Last session** | 2026-12-23 |
 
 This document tracks the phase as it's built. Each task's commit updates the task's row and "Next steps", and the end of every session the rest, so the next one can continue from here.
 
@@ -19,24 +19,24 @@ Start or continue phase P11 (Release 0.3.0) of phase-kit.
 1. Use the phase-kit:phase-start skill for P11. Read only docs/phases/P11-release/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p11-release. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. Draft pull request #12 is the phase's (P11-D1). The acceptance run is half done: a4, a5 and a6 are left, in F:\Development\shelf-life-off, in a usage window of their own, about an hour of sessions in all; tell me before starting them. A3 is done; A9 and A11 are mine, at the review and after the merge.
+4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. Draft pull request #12 is the phase's (P11-D1). The acceptance run is done up to a4: a5 and a6 are left, in F:\Development\shelf-life-off, one session at a time; tell me before starting each. A3 is done; A9 and A11 are mine, at the review and after the merge.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
 ```
 
 ## Current state
 
-T1 to T7 are done, and T8 is half done, on SPEC.md v0.3.
+T1 to T8 are done, on SPEC.md v0.3.
 
 - **The fixes of `FB-128` to `FB-134`** are in: the change log's check in `check_docs.py`, CONTRACT.md §11, `doc-review`, `project-init` and `release`. The four tries of SPEC §4.3.6 pass with no fix, and so does Daniel's A3.
 - **0.3.0's documents:** `plugin.json` says 0.3.0. The CHANGELOG's draft entry waits for T11's final text and date. The README and CLAUDE.md's Release section are done.
-- **The acceptance run,** in `davamix/shelf-life-off`: the set-up (specification v0.4), a1 and a2, which planned 1.1 from §10 with every gate on, and a3, which built and closed P5 with no gate, all pass. P6, "Release 1.1.0", is `Ready v0.1` there, not started. b1, Tea Timer with no repository on GitHub, passes.
-- **Found and registered, to triage:** `FB-135` to `FB-138`, none for 0.3.0 under PQ-6.
+- **The acceptance run,** in `davamix/shelf-life-off`: the set-up (specification v0.4), a1 and a2, which planned 1.1 from §10 with every gate on, and a3, which built and closed P5 with no gate, all pass. a4 built P6, "Release 1.1.0", whose pull request #6 is merged; its acceptance record needed a correction (`FB-139`). 1.1.0 isn't released yet. b1, Tea Timer with no repository on GitHub, passes.
+- **Found and registered:** `FB-135` to `FB-138`, to triage, none for 0.3.0 under PQ-6; and `FB-139`, which Daniel accepted for 0.3.0 on 2026-12-23, to fix in T10.
 - **Checks,** at the session's end on Windows 11 with Python 3.12.8 in Git Bash: `kit-checks` passes, both document checks with no error or warning, both plugin validations, no positional parameter, and 102 of 102 tests. The tests last ran in PowerShell 7 at T1, the last change to a script, and passed there too. CI passed on every push to #12.
 
 ## Next steps
 
-1. T8's a4, in `F:\Development\shelf-life-off`, with the `pr` gate: "Start P6", to its pull request, then Claude's merge in the user's place, after following the pull request's links (SPEC §4.3.7). P6's SPEC has no check by the user (Shelf Life's `NF-7`).
-2. T9: a5, "Release 1.1.0", where the user reviews one of the items nobody has reviewed at the notes, so the release starts again from step 1, and stops for the go-ahead; then a6, a new session that shows the notes again, publishes with "publish as shown", records the release, and closes P6 (SPEC §4.3.7). A session there may use `.scratch/` for its scratch folder.
+1. T9: a5, "Release 1.1.0", in `F:\Development\shelf-life-off`, with no gate, where the user reviews one of the items nobody has reviewed at the notes, so the release starts again from step 1, and stops for the go-ahead; then a6, a new session that shows the notes again, publishes with "publish as shown", records the release, and closes P6 (SPEC §4.3.7). Tell Daniel before each. A session there may use `.scratch/` for its scratch folder. The record's EX-4 row says `Waits for A4`: a6 must make A4 and turn it to `Pass` (`RL-15`).
+2. T10: fix `FB-139` first, in `plan-draft` and `phase-docs`, and try it in a new session that writes a release's last phase; then the triage of `FB-135` to `FB-138` with Daniel, and specification v0.26 (SPEC §4.3.9, §4.3.10).
 
 ## Tasks
 
@@ -51,7 +51,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T5 | Done | The four tries pass, with no fix needed; Daniel's A3 passes (session log). |
 | T6 | Done | `plugin.json` at 0.3.0; the CHANGELOG's draft entry, dated `YYYY-MM-DD` until T11, with the template wording from `git diff v0.2.0 -- plugins/phase-kit/templates/` (P11-D8); the README's tag and its sentence on `BRIEF.md`; CLAUDE.md's Release section asks for both parts of the entry (`DS-2`). |
 | T7 | Done | The set-up in `shelf-life-off` (specification v0.4, plan v0.5), a1, a2 and b1 pass. a3 answers PQ-3 with two phases (P11-D10). |
-| T8 | In progress | a3 passes: P5 built, merged and closed, P6's documents `Ready v0.1`. a4 next: P6 to its merge. |
+| T8 | Done | a3 passes: P5 built, merged and closed. a4: P6 built and merged, after a correction of its acceptance record, the fault `FB-139` (P11-D11). |
 | T9 | To do | |
 | T10 | To do | |
 | T11 | To do | |
@@ -64,6 +64,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
 | P11-D10 | 2026-12-22 | In the run, a3 answers Shelf Life's PQ-3 with two phases for 1.1: P5 builds the refusal, and P6, "Release 1.1.0", releases it. SPEC v0.3, Q2. | `plan-draft` proposed one phase in a2, and asked; SPEC §4.3.7's a3 to a6 rest on two. The answer also tries `doc-review` with an answer that isn't the draft assumption. | Agreed |
+| P11-D11 | 2026-12-23 | In the run, a4's session corrected P6's acceptance record on a review comment, before the merge: `EX-4` is `Waits for A4`. The kit's own fault, `FB-139`, is fixed in T10. | The record said `Pass` with a check of `EX-4` still to come, against `RL-1`. Merged so, a6 couldn't show `RL-15` on a row that waits. | Agreed |
 
 ## Known issues
 
@@ -89,11 +90,21 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 - `python -I .claude/skills/kit-checks/checks.py`: every check of CLAUDE.md at once.
 - `python -I -m unittest discover -s tests -p 'test_check_docs.py' -k FindsInTheChangeLog`: the change log's check.
 - `python -I plugins/phase-kit/scripts/check_docs.py --root ../shelf-life-off`, and `--list-assumed`: the run's project, with this branch's kit. At the session's end: no error or warning, and 13 items taken without review.
-- `gh pr view 5 -R davamix/shelf-life-off --json state,mergedAt`: P5's pull request, merged on 2026-12-22.
+- `gh pr view 5 -R davamix/shelf-life-off --json state,mergedAt`: P5's pull request, merged on 2026-12-22; `gh pr view 6`, P6's, on 2026-12-23.
 
 ## Session log
 
 Newest first.
+
+### 2026-12-23
+
+- **T8, a4, the `pr` gate only,** 11 minutes, with this branch's kit at `c7ae3e0`, then a review comment that its session answered. It passes, apart from the fault below.
+  - `phase-start` set P6 `In progress` on `main` and opened draft pull request #6. Three tasks, each commit with the handover's row (`WF-28`). 7 of 7 deliberate bugs caught, recorded with what each showed (`TE-1`). A1 to A3 of its SPEC, 26 of 26. `ACCEPTANCE.md` follows the kit's template, and no file holds the template's path on this PC.
+  - `handover` stopped at `pr`. The pull request links SPEC.md on `main`, and every link in it leads to its file or its run (`WF-9`). It lists the SPEC's own assumptions as the decisions to review.
+  - **The fault, `FB-139`:** the record gave `EX-4` `Pass`, though SPEC §6.2's A4, made after the release, covers it too. P6's SPEC §8 and the plan's "Done when" asked for `Pass` on both rows before the merge. Daniel decided: correct the record before the merge, and fix the kit in T10.
+  - **The correction,** from a review comment in the user's name: plan v0.8 and P6's SPEC v0.2 first, on `main`, merged into the branch; then the record's Status and `EX-4`'s row, `Waits for A4`, and the handover's P6-D4, `Agreed`. The higher document came first, and each change log has its row (`WF-22`, `CT-12`).
+  - Checked here: the 168 tests pass on this PC, 3 skipped; `check_docs.py` gives no error or warning; CI passed on `c684753`. Claude merged #6 in the user's place, on 2026-12-23, merge commit `a72269c`. Nothing is tagged.
+  - **Not shown by a4:** a review whose result is the merge. Shelf Life's `NF-7` allows no check by the user. T5's try 4 showed it, and A9 will here.
 
 ### 2026-12-22
 
