@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: 0.3.0 is released (2026-12-23); `phase-close` comes next |
+| **Status** | Done. Merged in pull request [#12](https://github.com/davamix/phase-kit/pull/12) on 2026-12-23. Released as v0.3.0 on 2026-12-23. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p11-release` |
 | **Last session** | 2026-12-23 |
@@ -11,21 +11,11 @@ This document tracks the phase as it's built. Each task's commit updates the tas
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Start or continue phase P11 (Release 0.3.0) of phase-kit.
-
-1. Use the phase-kit:phase-start skill for P11. Read only docs/phases/P11-release/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p11-release. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
-3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. Work in the main checkout, F:\Development\phase-kit, whose folder loads the kit being built. Pull request #12 is merged, by me, and 0.3.0 is released and recorded (2026-12-23, tag v0.3.0). Only the phase's close is left: use the phase-kit:phase-close skill for P11, on main.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-0.3.0 is released: tag `v0.3.0` on `921377c`, pull request #12's merge commit, [published](https://github.com/davamix/phase-kit/releases/tag/v0.3.0) on 2026-12-23. `phase-close` comes next. All tasks are done, on SPEC.md v0.3.
+0.3.0 is released: tag `v0.3.0` on `921377c`, pull request #12's merge commit, [published](https://github.com/davamix/phase-kit/releases/tag/v0.3.0) on 2026-12-23. P11 is merged into `main`, by Daniel, in [#12](https://github.com/davamix/phase-kit/pull/12); CI's six jobs passed on its last commit, `f52ae8b`, and on the merge. All tasks are done, on SPEC.md v0.3.
 
 - **The fixes of `FB-128` to `FB-134`** are in: the change log's check in `check_docs.py`, CONTRACT.md §11, `doc-review`, `project-init` and `release`. The four tries of SPEC §4.3.6 pass with no fix, and so does Daniel's A3.
 - **0.3.0's documents:** `plugin.json` says 0.3.0. The CHANGELOG entry has its final text and date. The README and CLAUDE.md's Release section are done.
@@ -37,7 +27,7 @@ Start or continue phase P11 (Release 0.3.0) of phase-kit.
 
 ## Next steps
 
-1. **`phase-close`** for P11, the plan's last phase. Daniel merged the pull request.
+None for P11. Every phase of the plan is `Done`: the next release starts with `doc-review`, which turns ideas of specification §10 into requirements, then `plan-draft` adds its phases.
 
 ## Tasks
 
@@ -56,7 +46,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T9 | Done | a5 passes, apart from `FB-140`, fixed before a6 (P11-D12). a6 passes: 1.1.0 published, recorded, and P6 closed. |
 | T10 | Done | `FB-139`: CONTRACT.md §10, `plan-draft` and `phase-docs` (P11-D13), tried, and passes. Every finding is triaged, `FB-143` from that try included. Specification v0.26. |
 | T11 | Done | [ACCEPTANCE.md](ACCEPTANCE.md): 64 requirements in 35 rows; A1 to A8 pass, and three rows wait for A9, A10 or A11. The CHANGELOG entry's final text, dated 2026-12-23. `try-kit` says what `shelf-life-off` holds. The run's folders are deleted. |
-| T12 | In review | Pull request [#12](https://github.com/davamix/phase-kit/pull/12), ready for review. |
+| T12 | Done | Pull request [#12](https://github.com/davamix/phase-kit/pull/12), merged. |
 
 ## Decisions and deviations
 
@@ -87,17 +77,25 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 | For | What | Where |
 |---|---|---|
 | Any | Still untried after P11's run: a tag or published notes that don't match; a release whose UTC day isn't the local one; a brief that git's history holds already; a repository created with the first commit, with 0.3.0's handling of the brief. | [SPEC.md §3, Out of scope](SPEC.md#out-of-scope) |
+| Any | P11's run is the model for accepting a release against a project that exists already, beside P6's two runs from a brief: its next release, from the backlog to the close, in six sessions, with the gates changed between them. A fault that a run finds is best fixed before the run's next session that meets it, which then tries the fix with no session more. A faulty record that a session wrote is corrected there first, so that the sessions after it can show what they should. | [SPEC.md §4.3.7](SPEC.md#437-the-acceptance-run-shelf-life-110-pq-4); P11-D5, P11-D11, P11-D12 |
 
 ## How to verify
 
 - `python -I .claude/skills/kit-checks/checks.py`: every check of CLAUDE.md at once.
 - `python -I -m unittest discover -s tests -p 'test_check_docs.py' -k FindsInTheChangeLog`: the change log's check.
 - The run's project: `gh repo clone davamix/shelf-life-off <folder>`, then `python -I plugins/phase-kit/scripts/check_docs.py --root <folder>`, and `--list-assumed`: no error or warning, and 12 items taken without review.
-- `gh pr view 5 -R davamix/shelf-life-off --json state,mergedAt`: P5's pull request, merged on 2026-12-22; `gh pr view 6`, P6's, on 2026-12-23; `gh release view v1.1.0 -R davamix/shelf-life-off`, the release.
+- `gh release view v0.3.0`, and `gh release view v1.1.0 -R davamix/shelf-life-off`: the two releases.
+- `claude plugin list`, from a folder not switched to `phase-kit-dev`: `phase-kit@phase-kit` at 0.3.0, enabled, and `phase-kit@phase-kit-dev` disabled.
 
 ## Session log
 
 Newest first.
+
+### 2026-12-23 (close)
+
+- Pull request #12 is merged, by Daniel, 0.3.0 is released, and P11 is closed. No decision waited for a review.
+- **Rows for later phases:** one added, on the acceptance run. P7's row on `kit-checks` gave 95 tests, and P11 made them 102: corrected. Nothing that P11 took from earlier phases needs a new row: `try-kit`, `release` or CONTRACT.md says what still holds.
+- CLAUDE.md's Code structure, compared with what #12 changed: nothing to correct. Plan §5.4 has no `Open` item.
 
 ### 2026-12-23, release 0.3.0
 

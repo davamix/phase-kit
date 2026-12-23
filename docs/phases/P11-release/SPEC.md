@@ -447,23 +447,23 @@ In order. Each task takes one working session or less. Nothing needs measuring f
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] The checks in CLAUDE.md pass locally, in both Windows shells, and CI's six jobs pass on the pull request
-- [ ] The new tests are shown able to fail with deliberate bugs, and the handover records which tests caught each bug
-- [ ] A1 to A8 pass, Daniel's A3 included
-- [ ] ACCEPTANCE.md gives every requirement of §4.2's table a result, with A9 to A11 waiting for the release
-- [ ] Every finding of the tries and the run is fixed and tried again, or in the feedback register with Daniel's decision
-- [ ] The specification is at 0.3.0 (§4.3.10)
-- [ ] The run's folders are deleted, once everything in them is pushed, and the tries' folders too
-- [ ] CLAUDE.md is within its budget
-- [ ] HANDOVER.md is up to date, with every decision and the "For later phases" items
+- [x] All tasks done
+- [x] The checks in CLAUDE.md pass locally, in both Windows shells, and CI's six jobs pass on the pull request
+- [x] The new tests are shown able to fail with deliberate bugs, and the handover records which tests caught each bug
+- [x] A1 to A8 pass, Daniel's A3 included
+- [x] ACCEPTANCE.md gives every requirement of §4.2's table a result, with A9 to A11 waiting for the release
+- [x] Every finding of the tries and the run is fixed and tried again, or in the feedback register with Daniel's decision
+- [x] The specification is at 0.3.0 (§4.3.10)
+- [x] The run's folders are deleted, once everything in them is pushed, and the tries' folders too
+- [x] CLAUDE.md is within its budget
+- [x] HANDOVER.md is up to date, with every decision and the "For later phases" items
 
 **After the merge** (`phase-close` checks them before it marks the phase `Done`):
 
-- [ ] `release` published `v0.3.0`, and checked what was published (A10)
-- [ ] The upgrade check in CLAUDE.md's Release section passes (A11)
-- [ ] CLAUDE.md, the specification, the register, ACCEPTANCE.md and the handover record the release, A9 included
-- [ ] Plan §5.4 has no `Open` item
+- [x] `release` published `v0.3.0`, and checked what was published (A10)
+- [x] The upgrade check in CLAUDE.md's Release section passes (A11)
+- [x] CLAUDE.md, the specification, the register, ACCEPTANCE.md and the handover record the release, A9 included
+- [x] Plan §5.4 has no `Open` item
 
 ## 9. Open questions
 

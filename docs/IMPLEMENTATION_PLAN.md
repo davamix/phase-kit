@@ -148,7 +148,7 @@ The seams the skills read, with what 0.2.0 adds:
 | P8 | Closing a phase | `docs/phases/P8-closing-a-phase/` | 0.3.0 | P7 | Done |
 | P9 | Starting a project, and its documents | `docs/phases/P9-starting-a-project/` | 0.3.0 | P6, P8 | Done |
 | P10 | Releases, and the scripts | `docs/phases/P10-releases-and-scripts/` | 0.3.0 | P6, P8, P9 | Done |
-| P11 | Release 0.3.0 | `docs/phases/P11-release/` | 0.3.0 | P8, P9, P10 | In progress |
+| P11 | Release 0.3.0 | `docs/phases/P11-release/` | 0.3.0 | P8, P9, P10 | Done |
 
 ```mermaid
 flowchart LR
