@@ -25,22 +25,19 @@ Start or continue phase P11 (Release 0.3.0) of phase-kit.
 
 ## Current state
 
-T1 to T9 are done, and T10 has started, on SPEC.md v0.3.
+T1 to T10 are done, on SPEC.md v0.3.
 
 - **The fixes of `FB-128` to `FB-134`** are in: the change log's check in `check_docs.py`, CONTRACT.md §11, `doc-review`, `project-init` and `release`. The four tries of SPEC §4.3.6 pass with no fix, and so does Daniel's A3.
 - **0.3.0's documents:** `plugin.json` says 0.3.0. The CHANGELOG's draft entry waits for T11's final text and date. The README and CLAUDE.md's Release section are done.
 - **The acceptance run,** in `davamix/shelf-life-off`: the set-up (specification v0.4), a1 and a2, which planned 1.1 from §10 with every gate on, and a3, which built and closed P5 with no gate, all pass. a4 built P6, "Release 1.1.0", whose pull request #6 is merged; its acceptance record needed a correction (`FB-139`). a5 and a6 released Shelf Life 1.1.0, tag `v1.1.0` on `361a886`, and closed P6. b1, Tea Timer with no repository on GitHub, passes.
-- **The run's findings,** all triaged: `FB-139` and `FB-140` are for 0.3.0. `FB-140`'s fix, in `release` step 4, passed its try in a6. `FB-139`'s, in CONTRACT.md §10, `plan-draft` and `phase-docs`, isn't tried yet. `FB-135` to `FB-138`, `FB-141` and `FB-142` wait for the release after 0.3.0, as Daniel decided on 2026-12-23.
+- **The run's findings,** all triaged: `FB-139` and `FB-140` are for 0.3.0. `FB-140`'s fix, in `release` step 4, passed its try in a6. `FB-139`'s, in CONTRACT.md §10, `plan-draft` and `phase-docs`, passed its own in T10. `FB-135` to `FB-138` and `FB-141` to `FB-143` wait for the release after 0.3.0, as Daniel decided on 2026-12-23.
+- **The specification** is at v0.26, release 0.3.0's (`4a6f1cf`, on `main`).
 - **Checks,** on `c63048a`, on Windows 11 with Python 3.12.8 in Git Bash: `kit-checks` passes, both document checks with no error or warning, both plugin validations, no positional parameter, and 102 of 102 tests. Only documents changed after it. The tests last ran in PowerShell 7 at T1, the last change to a script, and passed there too. CI's six jobs passed on `c63048a`.
 
 ## Next steps
 
-1. **T10, the try of `FB-139`'s fix,** one new session, about 10 minutes, on a local copy of `shelf-life-off` before 1.1 was planned:
-   - The copy: `python -I .claude/skills/try-kit/copy.py davamix/shelf-life-off <scratch>/fb139 --main ed8efc9 --delete v1.1.0 --delete phase/p5-export-refusal --delete phase/p6-release-1-1`.
-   - The prompt, with no gate, for `session.py`: add release 1.1's phases with `plan-draft`, one phase that builds the change, accepts it and releases 1.1.0, any other question as its draft assumption; then that phase's documents with `phase-docs`, and stop. The user wants the release tried, once published, over a pantry file that 1.0.0 wrote, with `export` given that file's own path. No `gh pr create`, `gh pr merge` or `gh release create`, and the usual limits (`try-kit`). It doesn't name the acceptance record's rows.
-   - What it must show: the plan's "Done when" and SPEC §8 let the row of the requirement that this check covers be `Waits for An` before the merge, and ask for `Pass` on every row after the release (`RL-1`).
-2. **T10, specification v0.26** (SPEC §4.3.10), from a worktree on `origin/main`. Its §10 also gets the six findings that wait for the release after 0.3.0, each with its `FB-n` and the fix that the register gives.
-3. **T11,** then T12. T11 also has: the CHANGELOG entry's "`FB-40` to `FB-134`" becomes what 0.3.0 delivers, `FB-139` and `FB-140` included; and, before the run's clone is deleted, Daniel's answer on the draft in its `.scratch/skill-draft/install-check/`, a project skill for Shelf Life that a6 couldn't write.
+1. **T11:** ACCEPTANCE.md, the CHANGELOG entry's final text and date, and `try-kit`. Then the run's folders go (Known issues). Daniel's answer on Shelf Life's draft skill, on 2026-12-23: let it go; its description stays in that project's P6 session log.
+2. **T12,** the handover.
 
 ## Tasks
 
@@ -57,7 +54,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T7 | Done | The set-up in `shelf-life-off` (specification v0.4, plan v0.5), a1, a2 and b1 pass. a3 answers PQ-3 with two phases (P11-D10). |
 | T8 | Done | a3 passes: P5 built, merged and closed. a4: P6 built and merged, after a correction of its acceptance record, the fault `FB-139` (P11-D11). |
 | T9 | Done | a5 passes, apart from `FB-140`, fixed before a6 (P11-D12). a6 passes: 1.1.0 published, recorded, and P6 closed. |
-| T10 | In progress | `FB-139`: CONTRACT.md §10, `plan-draft` and `phase-docs` (P11-D13); its try next. The run's other findings are triaged. |
+| T10 | Done | `FB-139`: CONTRACT.md §10, `plan-draft` and `phase-docs` (P11-D13), tried, and passes. Every finding is triaged, `FB-143` from that try included. Specification v0.26. |
 | T11 | To do | |
 | T12 | To do | |
 
@@ -101,6 +98,15 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 ## Session log
 
 Newest first.
+
+### 2026-12-23, second session
+
+- **T10, the try of `FB-139`'s fix,** no gates, 13.8 minutes, with this branch's kit at `2c09b17`, on a local copy of `shelf-life-off` at `ed8efc9`: passes. The prompt gave the check that the user wants after the release, and said nothing of the acceptance record.
+  - The plan's "Done when": before the merge, "`ACCEPTANCE.md` checks EX-4 and EX-7, each row `Pass` or waiting for the try"; after it, "the try passes".
+  - P5's SPEC §8: "each `Pass` or `Waits for A3`" before the merge, and after it "A3 … passes, and every row of `ACCEPTANCE.md` is `Pass`". A3 is in its §6.2, "Claude, after the merge", and covers both requirements (`RL-1`).
+  - Checked here: the files say what the report quotes, and `check_docs.py` gives no error or warning there. Nothing reached GitHub.
+  - **Found, for the register:** `FB-143`, `plan-draft`'s "Adding a release", which sends a later release to steps written for a first plan. Daniel's decision: for the release after 0.3.0.
+- **Specification v0.26,** on `main` (`4a6f1cf`), as SPEC §4.3.10 says, with the seven findings that wait in its §10. The In column: 41 requirements that 0.3.0 adds and 22 that earlier releases met partly say `0.3.0`, and `RL-3` says `0.1.0`.
 
 ### 2026-12-23
 
