@@ -52,7 +52,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T7 | Done | The set-up in `shelf-life-off` (specification v0.4, plan v0.5), a1, a2 and b1 pass. a3 answers PQ-3 with two phases (P11-D10). |
 | T8 | Done | a3 passes: P5 built, merged and closed. a4: P6 built and merged, after a correction of its acceptance record, the fault `FB-139` (P11-D11). |
 | T9 | Done | a5 passes, apart from `FB-140`, fixed before a6 (P11-D12). a6 passes: 1.1.0 published, recorded, and P6 closed. |
-| T10 | To do | |
+| T10 | In progress | `FB-139`: CONTRACT.md §10, `plan-draft` and `phase-docs` (P11-D13); its try next. |
 | T11 | To do | |
 | T12 | To do | |
 
@@ -65,6 +65,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P11-D10 | 2026-12-22 | In the run, a3 answers Shelf Life's PQ-3 with two phases for 1.1: P5 builds the refusal, and P6, "Release 1.1.0", releases it. SPEC v0.3, Q2. | `plan-draft` proposed one phase in a2, and asked; SPEC §4.3.7's a3 to a6 rest on two. The answer also tries `doc-review` with an answer that isn't the draft assumption. | Agreed |
 | P11-D11 | 2026-12-23 | In the run, a4's session corrected P6's acceptance record on a review comment, before the merge: `EX-4` is `Waits for A4`. The kit's own fault, `FB-139`, is fixed in T10. | The record said `Pass` with a check of `EX-4` still to come, against `RL-1`. Merged so, a6 couldn't show `RL-15` on a row that waits. | Agreed |
 | P11-D12 | 2026-12-23 | `FB-140` is fixed before a6, not in T10: `release` step 4 asks for each item to review in full. | a6 is a new session that shows the same list, so it tries the fix with no session more. Daniel's go-ahead, as PQ-6 asks. | Agreed |
+| P11-D13 | 2026-12-23 | `FB-139`'s rule is in CONTRACT.md §10, and `plan-draft` and `phase-docs` cite it. SPEC §4.1 names neither skill among P11's files. | In the run, `doc-review` wrote the criterion that was wrong, when PQ-3's answer added P6: every skill that writes a done criterion follows CONTRACT.md. The fix is Daniel's decision of 2026-12-23 (`FB-139`). | Agreed |
 
 ## Known issues
 

@@ -28,7 +28,7 @@ The plan says *how* the project is built. Every phase's SPEC.md expands its summ
    - **Platform risk early,** with its measurements first: a design that depends on unmeasured platform behaviour starts with a task that measures it (CONTRACT.md §7).
    - **Size:** a phase holds at most about ten tasks, each one session or less. Split anything bigger, by layer or by feature.
    - **Parallel work:** after the foundation and the core, independent phases can run at the same time. Say which, name the critical path and the riskiest phase, and keep the rules that make it safe from the template.
-   - **The release's last phase** integrates and accepts: no `Open` item left in §5.4 for the release, an end-to-end test, the acceptance record (`ACCEPTANCE.md`) and the `release` skill.
+   - **The release's last phase** integrates and accepts: no `Open` item left in §5.4 for the release, an end-to-end test, the acceptance record (`ACCEPTANCE.md`) and the `release` skill. Its **Done when** lets a row of the record wait for a check made after the merge, such as the install or upgrade check (CONTRACT.md §10).
    - Each row in §5.1: ID, name, folder `docs/phases/PN-<short-name>/` (lower case, hyphens), release, dependencies, status `Planned`. Draw the dependencies as a Mermaid flowchart.
    - Each summary in §5.2: **Goal**, **Covers** (requirement IDs), **Scope**, **Done when**.
 7. **Coverage** (§5.3): every active requirement in the specification belongs to at least one phase, by ID, with what each phase does for it when several share it. `check_docs.py` warns about any it can't find.
