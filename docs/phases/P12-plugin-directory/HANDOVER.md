@@ -29,8 +29,8 @@ T1 and T2 are done: the licence, `plugin.json`'s `license`, a first README in th
 
 ## Next steps
 
-1. T9: A3 and A4 on the final files, ACCEPTANCE.md, then the handover and the pull request.
-2. Daniel, before the pull request (A6): private vulnerability reports turned on in the repository's settings. `SECURITY.md` relies on it, and it is still off.
+1. Daniel, before the pull request (A6): private vulnerability reports turned on in the repository's settings. `SECURITY.md` relies on it, and it is still off.
+2. T9: A6's result in ACCEPTANCE.md, then `handover`, which marks the draft pull request ready.
 
 ## Tasks
 
@@ -45,7 +45,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T5 | Done | A5 passed on 2026-12-24, in 26 short `claude -p` sessions, each in a scratch folder of its own (session log). They found two faults, each fixed and tried again: `release` started in a project that isn't the kit's, on "release version 1.2" (P12-D13), and `deliberate-bugs` added its row to such a project's CLAUDE.md (P12-D14). |
 | T6 | Done | `tests/test_plugin_files.py`: 10 tests, shown able to fail with 19 deliberate bugs, all caught (session log). `kit-checks` and CLAUDE.md validate the plugin with `--profile directory --strict`. 112 tests in all. |
 | T7 | Done | Version 0.4.0 in `plugin.json`, the CHANGELOG entry, the README's Install, licence, privacy and security, CLAUDE.md's Release line, and specification v0.30 on `main`. The CHANGELOG entry is dated 2026-12-24: it takes the merge's day if that comes later (P6-D5). |
-| T9 | To do | |
+| T9 | In progress | [ACCEPTANCE.md](ACCEPTANCE.md) is written: A1 to A5 pass, `WF-34` passes, and `DS-6` waits for A8. Left: Daniel's A6, then the handover and the pull request. |
 
 ## Decisions and deviations
 
