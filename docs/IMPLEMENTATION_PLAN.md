@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.28, agreed |
+| **Status** | v0.29, agreed |
 | **Last updated** | 2026-12-24 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.28 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.29 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -176,7 +176,7 @@ flowchart LR
 
 **Running phases in parallel, in 0.3.0:** P10 could run beside P7, P8 and P9, since it owned whole skills, until the triage of P9's findings gave it changes to the skills of P8 and P9 (v0.20). So could P9, until the triage of P8's findings gave it a change to `phase-close` (v0.18). They are built one at a time, in the order of their numbers (PQ-5). P7 and P8 come first because this repository is built with the kit being built (§6.1): the rest of 0.3.0 is then written, built and closed with the skills they change. The critical path is P7, P8, P9, P10, P11. The riskiest phase is P8: closing a phase then changes the SPECs of other phases, one of which may be in progress on its own branch.
 
-**0.4.0 has one phase,** P12, so nothing runs in parallel. Its risk lies outside this repository: Anthropic reviews the plugin, in a time that isn't fixed, and can refuse it.
+**0.4.0 has one phase,** P12, so nothing runs in parallel. Its risk lay outside this repository, and came true: the directory takes scripts only from a Verified organization. The submission is frozen (P12 Q10), and 0.4.0 doesn't wait for it.
 
 **Rules that make parallel work safe:**
 
@@ -336,17 +336,16 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 
 #### P12 — Plugin directory
 
-- **Goal:** 0.4.0 is released, and `phase-kit` is published in Anthropic's plugin directory, so that a user can add it to their Claude account.
-- **Covers:** `DS-5`, `DS-6`, `WF-34`, and the acceptance of every requirement 0.4.0 adds. Settles `FB-144` and `FB-145`.
+- **Goal:** 0.4.0 is released, with a licence and what else Anthropic's plugin directory asks of a plugin, all but having no scripts. Publishing it there (`DS-5`) is frozen (P12 Q10).
+- **Covers:** `DS-6`, `WF-34`, and the acceptance of every requirement 0.4.0 adds. Settles `FB-144` and `FB-145`.
 - **Scope:**
   - What the directory's checks ask for and the plugin lacks: a licence, an icon, and a README in the plugin's folder.
   - The Software Directory Policy, clause by clause: what the kit does already, and what has to change in the skills, the documents and the repository's settings.
   - The skills in a project that isn't built with the kit: CONTRACT.md says how to tell, the seven skills that need a phase-kit project stop, and each description says when its skill applies.
   - The directory's local checks, run with this repository's own from then on.
-  - The developer portal's validation, on the phase's branch, before anything is released.
-  - `ACCEPTANCE.md`, and the release, in the order `RL-4` sets: pull request, merge, `release`, then `phase-close`. The submission comes between the last two, from the released tag.
-  - CLAUDE.md's Release section: what each later release does in the portal.
-- **Done when:** the directory's checks pass, on this PC and in the portal; every clause of the policy that applies to the kit has its answer; the changed skills are tried in new sessions; `v0.4.0` is tagged and published; the directory lists the plugin, and it loads in Claude Code from a Claude account (User); and the phase is closed.
+  - The developer portal's validation, once, on the phase's branch. It found the limit on scripts.
+  - `ACCEPTANCE.md`, and the release, in the order `RL-4` sets: pull request, merge, `release`, then `phase-close`.
+- **Done when:** the directory's local checks pass; every clause of the policy that applies to the kit has its answer; the changed skills are tried in new sessions; `v0.4.0` is tagged and published; and the phase is closed.
 
 ### 5.3 Requirement coverage
 
@@ -374,7 +373,8 @@ Every requirement in the specification is assigned to a phase, to release 0.1.0,
 | `CT-10`, `TE-14`, `RL-7`–`RL-13`, `WF-32`, `WF-33` | P10; `WF-32`, `WF-33` and `RL-12` also P11 (`FB-128`, `FB-129`, `FB-133`) |
 | `RL-3` | P11: tried with the acceptance run's project, which plans its second release (PQ-4) |
 | `CT-12`, `DO-17`, `RL-15` | P11 |
-| `DS-5`, `DS-6`, `WF-34` | P12 |
+| `DS-6`, `WF-34` | P12 |
+| `DS-5` | No phase yet: frozen (P12 Q10). P12 prepares it: the licence, the icon, the README, and the policy's answers |
 | `EX-3`–`EX-7` | No phase yet: the first stack kit, when the next Android project starts (Q3) |
 
 ### 5.4 Pending wiring
@@ -427,6 +427,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.29 | 2026-12-24 | From P12's measurement in the developer portal, based on specification v0.29: the submission to the directory is frozen (P12 Q10). `DS-5` has no phase for now, and P12 ends with 0.4.0's release. |
 | 0.28 | 2026-12-24 | From the P12 spec review, based on specification v0.28: P12 also covers `DS-6` and `WF-34`, and settles `FB-145` (P12 Q1 and Q2). |
 | 0.27 | 2026-12-24 | For 0.4.0, based on specification v0.27, as Daniel asked: one phase, P12, which publishes the plugin in Anthropic's plugin directory. It covers `DS-5` and settles `FB-144`. |
 | 0.26 | 2026-12-22 | A correction to v0.25, found while writing P11's SPEC: CONTRACT.md §6 has held `NF-5`'s exception for a brief that the user keeps since P10's T1, so P11 changes only §11 there. For `FB-129`, only CLAUDE.md's line in a project that keeps its brief still lacks it. |
