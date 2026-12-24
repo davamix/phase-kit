@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.28, agreed |
+| **Status** | v0.29, agreed |
 | **Last updated** | 2026-12-24 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`), 0.3.0 (2026-12-23, tag `v0.3.0`, commit `921377c`) |
 
@@ -88,14 +88,14 @@ The kit is the process, not the technology: it knows nothing about a language, a
 
 ### Planned for 0.4.0
 
-- **Publishing in Anthropic's plugin directory** (`DS-5`), at Daniel's request, with what the directory asks for and the plugin lacks, triaged in the [feedback register](FEEDBACK.md) as `FB-144`. The plugin still installs from this marketplace (`DS-1`).
-- **A licence** (`DS-6`), which the directory asks for.
+- **A licence** (`DS-6`), and what else the plugin lacks by the checks and the policy of Anthropic's plugin directory: an icon, a README in its own folder, a privacy statement and a security contact. Triaged in the [feedback register](FEEDBACK.md) as `FB-144`. The plugin installs from this marketplace (`DS-1`): publishing it in the directory (`DS-5`) waits ([§10](#10-future-ideas)).
 - **A project that isn't built with the kit** (`WF-34`), triaged as `FB-145`: a plugin on a user's Claude account loads in every project.
 
 ### Out of scope
 
 Until a release plans it here:
 
+- Publishing in Anthropic's plugin directory (`DS-5`), frozen on 2026-12-24 ([§10](#10-future-ideas)).
 - Anything that names a stack in the core: it goes to a stack kit, the project or the user level (`EX-1`).
 - Version control systems other than git, code hosts other than GitHub, projects with no repository there (`WF-19`), and coding agents other than Claude Code.
 - Migrating the projects built before the kit (workout-timer, pills-reminder): they keep their own skills.
@@ -551,6 +551,7 @@ Each question lists the assumption this version uses until it is answered.
 
 The backlog: ideas no release plans yet.
 
+- **Publishing in Anthropic's plugin directory** (`DS-5`), frozen by Daniel on 2026-12-24. The directory takes scripts only from a Verified organization, and the kit has three. It needs either that status, which Anthropic grants on request, to an account with a paid plan and a proven domain, or a kit that works without its scripts, which would change `CT-5` to `CT-7` and eight of the nine skills. P12's documents hold what the directory asks for and what its portal said.
 - End-to-end runs with one subagent per phase, in parallel worktrees, each started from its handover's prompt. With the gates off, nothing writes the documents of every phase that can start at the same time yet (`FB-62`).
 - A lighter path for small projects (`KF-18`): fewer documents, or a shorter phase SPEC.
 - A skill that moves a project built before the kit onto the contract.
@@ -570,6 +571,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.29 | 2026-12-24 | For 0.4.0, from P12's measurement in the developer portal (P12 Q10), requested by Daniel: publishing in the directory is frozen. `DS-5` keeps its text, and moves from "Planned for 0.4.0" to §10. `DS-6` and `WF-34` stay in 0.4.0. |
 | 0.28 | 2026-12-24 | For 0.4.0, from the P12 spec review (P12 Q1, Q2 and Q7), agreed: added `DS-6`, the licence, and `WF-34`, a skill in a project that isn't built with the kit, from `FB-145`, accepted. The seven items of §10 that waited for the release after 0.3.0 wait for the one after 0.4.0. |
 | 0.27 | 2026-12-24 | For 0.4.0, requested by Daniel: added `DS-5`: `phase-kit` is published in Anthropic's plugin directory. `FB-144` accepted, for it. §2 gets "Planned for 0.4.0". |
 | 0.26 | 2026-12-23 | Release 0.3.0's specification (P11): §2's "Planned for 0.3.0" becomes "In 0.3.0", with `FB-139` and `FB-140` from P11's acceptance run, faults against `RL-1` and `RL-10` with no change to them; §4.2 lists 0.3.0's parts; §4.8 says that 0.3.0 settles every item there; §6 gives the runner's `results.txt`. The In column gives `0.3.0` to the 41 requirements that 0.3.0 adds and to the 22 that earlier releases met partly, and `0.1.0` to `RL-3`, which P11 tried (P11-D7); the reading guide follows. `FB-135` to `FB-138` and `FB-141` to `FB-143` join §10, for the release after 0.3.0. |
