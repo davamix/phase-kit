@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: all tasks done; pull request [#13](https://github.com/davamix/phase-kit/pull/13) |
+| **Status** | In progress: merged in pull request [#13](https://github.com/davamix/phase-kit/pull/13) on 2026-12-24; 0.4.0 isn't released yet |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p12-plugin-directory` |
 | **Last session** | 2026-12-24 |
@@ -14,23 +14,23 @@ This document tracks the phase as it's built. Each task's commit updates the tas
 Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
 
 ```text
-Start or continue phase P12 (Plugin directory) of phase-kit.
+Continue phase P12 (Plugin directory) of phase-kit: release 0.4.0, then close the phase.
 
-1. Use the phase-kit:phase-start skill for P12. Read only docs/phases/P12-plugin-directory/HANDOVER.md and SPEC.md; they contain everything needed.
-2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p12-plugin-directory. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
-3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. The submission to Anthropic's plugin directory is frozen (SPEC.md Q10): nothing goes to the developer portal in this phase. Never write my contact address or account details into a file. The pull request, #13, is ready for my review: it may be merged already, or have review comments.
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
+1. Read docs/phases/P12-plugin-directory/HANDOVER.md, SPEC.md and ACCEPTANCE.md. The phase is built, and I merged its pull request, #13, on 2026-12-24. Don't start it again: phase-kit:phase-start isn't needed.
+2. Use the phase-kit:release skill for 0.4.0, from main. I haven't given my go-ahead yet: show me the release notes first, and tag and publish nothing before I agree.
+3. After publishing, make A9, and ask me for A10 with its steps. I have made A8 already: I read the four documents before I merged.
+4. Then use phase-kit:phase-close. I merged the pull request myself. The review gates are those in CLAUDE.md's Process section. The skills review starts from the notes in the handover's session log, "after the merge". FB-146 and FB-147 are to triage: ask me about them with the report's other questions.
+5. The submission to Anthropic's plugin directory is frozen (SPEC.md Q10): nothing goes to the developer portal. Never write my contact address, my domain or any account detail into a file.
 ```
 
 ## Current state
 
-0.4.0 is built, in pull request [#13](https://github.com/davamix/phase-kit/pull/13), ready for review. A1 to A6 pass. It has:
+0.4.0 is on `main`, not released: Daniel merged pull request [#13](https://github.com/davamix/phase-kit/pull/13) on 2026-12-24, as `ee2c645`, with no comments. CI's six jobs passed on its last commit, `fd93453`, and on the merge. A1 to A6 and A8 pass; A9 and A10 come with the release. It has:
 
 - **The licence** (`DS-6`), MIT, at the root and in the plugin's folder, and in both READMEs whose the written documents are.
 - **The stop** (`WF-34`): CONTRACT.md's introduction says how to tell a phase-kit project, seven skills stop in any other, and the nine descriptions say which projects they are for.
 - **What the directory asks for:** the icon, the plugin's own README, with what the kit runs, writes and sends, `PRIVACY.md`, `SECURITY.md`, and `plugin.json`'s addresses. Its local checks run in `kit-checks`.
-- **0.4.0's documents:** the version, the CHANGELOG entry, CLAUDE.md, specification v0.30, and [ACCEPTANCE.md](ACCEPTANCE.md): `WF-34` passes, and `DS-6` waits for A8, Daniel's reading during the review.
+- **0.4.0's documents:** the version, the CHANGELOG entry, CLAUDE.md, specification v0.30, and [ACCEPTANCE.md](ACCEPTANCE.md): `WF-34` passes. `DS-6` still says that it waits for A8, which passed with the merge: `release` records it there (its step 8).
 
 The submission to the directory (`DS-5`) is frozen: the developer portal takes scripts only from Verified organizations (SPEC.md Q10, [PORTAL.md](PORTAL.md)). Q8 and Q9 are measured, and both assumptions hold.
 
@@ -38,9 +38,12 @@ Every check of CLAUDE.md passes at `014d08e`, with 112 tests from Git Bash and f
 
 ## Next steps
 
-1. **The review and the merge:** if the `pr` gate is on, Daniel reads the four texts of A8 (the plugin's README, `PRIVACY.md`, `SECURITY.md` and the CHANGELOG entry), reviews and merges; comments are dealt with first. If it is off, `handover` merges once CI passes and Daniel has made A8. If the merge comes after 2026-12-24, the CHANGELOG entry's date changes first, on the branch.
-2. **`release` 0.4.0,** with Daniel's go-ahead (A9, A10).
-3. **`phase-close`.**
+1. **`release` 0.4.0,** from `main`, with Daniel's go-ahead on the notes, which they haven't seen yet.
+   - The version is in `plugin.json`, and the CHANGELOG entry has the day of the merge, 2026-12-24: if the release comes on a later day, ask Daniel whether to change it, which takes a pull request (P6-D5).
+   - The tag goes on the last commit of `main` that passed CI. There is no build.
+   - A9, by Claude: `gh release view v0.4.0`, and the tag's commit. A10, by Daniel: the upgrade check of CLAUDE.md's Release section, in a folder not switched to `phase-kit-dev`.
+   - Its record: ACCEPTANCE.md (A8, A9, A10, `DS-6` and the Status), CLAUDE.md's status line, the specification's Releases row, and this handover.
+2. **`phase-close`.** Daniel merged it. In the feedback register, `FB-144` and `FB-145` get Release 0.4.0. `FB-146` and `FB-147` are to triage.
 
 ## Tasks
 
@@ -55,7 +58,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T5 | Done | A5 passed on 2026-12-24, in 26 short `claude -p` sessions, each in a scratch folder of its own (session log). They found two faults, each fixed and tried again: `release` started in a project that isn't the kit's, on "release version 1.2" (P12-D13), and `deliberate-bugs` added its row to such a project's CLAUDE.md (P12-D14). |
 | T6 | Done | `tests/test_plugin_files.py`: 10 tests, shown able to fail with 19 deliberate bugs, all caught (session log). `kit-checks` and CLAUDE.md validate the plugin with `--profile directory --strict`. 112 tests in all. |
 | T7 | Done | Version 0.4.0 in `plugin.json`, the CHANGELOG entry, the README's Install, licence, privacy and security, CLAUDE.md's Release line, and specification v0.30 on `main`. The CHANGELOG entry is dated 2026-12-24: it takes the merge's day if that comes later (P6-D5). |
-| T9 | In review | [ACCEPTANCE.md](ACCEPTANCE.md): A1 to A6 pass, `WF-34` passes, and `DS-6` waits for A8, whose result is the merge. |
+| T9 | In review | [ACCEPTANCE.md](ACCEPTANCE.md): A1 to A6 pass, and `WF-34`. The pull request is merged; `phase-close` sets this task to `Done`. |
 
 ## Decisions and deviations
 
@@ -107,6 +110,16 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 ## Session log
 
 Newest first.
+
+### 2026-12-24 (after the merge)
+
+- Daniel read the plugin's README, `PRIVACY.md`, `SECURITY.md` and the CHANGELOG entry, then merged #13: A8 passes.
+- `FB-146` and `FB-147` registered, both found while building P12, to triage.
+- Nothing is tagged or published. The release starts in a new session, as Daniel asked.
+- **Notes for the skills review,** which `phase-close` makes. Nothing here is proposed or agreed yet:
+  - **`try-kit`, to see which skill a phrase starts.** T5 did it with a throwaway script that isn't in the repository: `claude -p` with `session.py`'s options and `--max-turns` (4 or 5 when only the skill's start matters, 12 to 15 to see it stop, 30 for `deliberate-bugs`). Each try had a folder of its own, five ran at a time, and the prompt was only the user's words. The script then listed the `Skill` calls in the folder's transcript, and compared `git status`, the last commit and the tags with those before. 26 sessions took from 9 to 68 seconds each, and didn't reach the account's usage limit. `session.py` has no `--max-turns`, and `try-kit` has no project that isn't the kit's, such as Tally: a CLAUDE.md with no Kit line, a module, a test and a change log, in one commit.
+  - **`kit-bugs`, for a file that isn't text.** The runner edits text only. The icon's bugs were made by a small script in a clone, which wrote the changed bytes, ran the test file, and put the original back.
+  - **A new description is tried where the skill must not start,** not only where it must: P12-D13 shows why. "For later phases" has it for now.
 
 ### 2026-12-24 (T1 to T9)
 
