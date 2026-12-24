@@ -25,12 +25,12 @@ Start or continue phase P12 (Plugin directory) of phase-kit.
 
 ## Current state
 
-T1 is under way: the licence, `plugin.json`'s `license` and a first README in the plugin's folder are in the branch, and the icon waits for Daniel (A1). SPEC.md v0.2 is ready: Daniel agreed Q1 to Q7 as drafted on 2026-12-24 ([answers](SPEC.md#91-answered-questions)). Q8 and Q9 stay [open](SPEC.md#9-open-questions) until T2 measures them. Without the icon, the directory's local checks pass with one warning, `ICON_MISSING`. With one, they find nothing to report, as a throwaway clone showed on 2026-12-24 (SPEC §4.3.1). What the developer portal says about `.gitattributes` and the name isn't known yet: T2 finds out.
+T1 is done: the licence, `plugin.json`'s `license`, a first README in the plugin's folder and the icon are in the branch. SPEC.md v0.2 is ready: Daniel agreed Q1 to Q7 as drafted on 2026-12-24 ([answers](SPEC.md#91-answered-questions)). Q8 and Q9 stay [open](SPEC.md#9-open-questions) until T2 measures them. The directory's local checks find nothing to report, `--strict` included. What the developer portal says about `.gitattributes` and the name isn't known yet: T2 finds out.
 
 ## Next steps
 
-1. T1: Daniel picks the icon (A1). The one picked goes to `plugins/phase-kit/.claude-plugin/icon.png`, 1024 px. The designs are in the session's temporary folder: a session that no longer has them draws three again. `claude plugin validate ./plugins/phase-kit --profile directory --strict` then passes.
-2. T2, with Daniel, in the developer portal. Not before the icon is in the branch.
+1. T2, with Daniel, in the developer portal (SPEC §4.3.6). Everything it needs is in the branch, the icon included.
+2. T3: the plugin's README, `PRIVACY.md` and `SECURITY.md`.
 
 ## Tasks
 
@@ -38,7 +38,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 
 | Task | Status | Notes |
 |---|---|---|
-| T1 | In progress | Done: the licence in its two files, `plugin.json`'s `license`, a first README in the plugin's folder, the draft pull request. Three designs of the icon are drawn. Left: Daniel's pick (A1), then `icon.png`. |
+| T1 | Done | The licence in its two files, `plugin.json`'s `license`, a first README in the plugin's folder, the icon and the draft pull request, #13. A1 passed on 2026-12-24: Daniel picked design B of three, the green one, seen large, at 64 px and at 32 px, on light and on dark. |
 | T2 | To do | Needs Daniel, in the portal. |
 | T3 | To do | |
 | T4 | To do | |
@@ -54,6 +54,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
+| P12-D6 | 2026-12-24 | The icon's source is kept as [icon.svg](icon.svg), beside this handover, not in the plugin. | A later change to the icon starts from it, since the PNG can't be edited. The directory accepts no SVG, and an install doesn't need it. | — |
 
 ## Known issues
 
@@ -75,7 +76,7 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 
 ## How to verify
 
-- `claude plugin validate ./plugins/phase-kit --profile directory --strict`: it fails on `ICON_MISSING` until the icon is in, and passes from the end of T1 on.
+- `claude plugin validate ./plugins/phase-kit --profile directory --strict`: passes, with nothing to report.
 - `python -I .claude/skills/kit-checks/checks.py`: every check of CLAUDE.md.
 
 ## Session log
