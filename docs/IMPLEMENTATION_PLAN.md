@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.26, agreed |
-| **Last updated** | 2026-12-22 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.25 |
+| **Status** | v0.27, agreed |
+| **Last updated** | 2026-12-24 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.27 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -149,6 +149,7 @@ The seams the skills read, with what 0.2.0 adds:
 | P9 | Starting a project, and its documents | `docs/phases/P9-starting-a-project/` | 0.3.0 | P6, P8 | Done |
 | P10 | Releases, and the scripts | `docs/phases/P10-releases-and-scripts/` | 0.3.0 | P6, P8, P9 | Done |
 | P11 | Release 0.3.0 | `docs/phases/P11-release/` | 0.3.0 | P8, P9, P10 | Done |
+| P12 | Plugin directory | `docs/phases/P12-plugin-directory/` | 0.4.0 | P11 | Planned |
 
 ```mermaid
 flowchart LR
@@ -168,11 +169,14 @@ flowchart LR
     P8 --> P11["P11 Release 0.3.0"]
     P9 --> P11
     P10 --> P11
+    P11 --> P12["P12 Plugin directory"]
 ```
 
 **Running phases in parallel, in 0.2.0:** after P1, P2 can run beside P3, P4 and P5: it owns the scripts other than the checker, while those three change the contract, the templates and the skills. P3, P4 and P5 run one after the other, because they change the same skills and sections of the contract. As it turned out, P2 starts once P3 is merged, and P4 waits for P2 to be done (§6.1). The critical path is P1, P3, P4, P5, P6. The riskiest phase is P3: it changes the contract every project follows, and moves this repository first.
 
 **Running phases in parallel, in 0.3.0:** P10 could run beside P7, P8 and P9, since it owned whole skills, until the triage of P9's findings gave it changes to the skills of P8 and P9 (v0.20). So could P9, until the triage of P8's findings gave it a change to `phase-close` (v0.18). They are built one at a time, in the order of their numbers (PQ-5). P7 and P8 come first because this repository is built with the kit being built (§6.1): the rest of 0.3.0 is then written, built and closed with the skills they change. The critical path is P7, P8, P9, P10, P11. The riskiest phase is P8: closing a phase then changes the SPECs of other phases, one of which may be in progress on its own branch.
+
+**0.4.0 has one phase,** P12, so nothing runs in parallel. Its risk lies outside this repository: Anthropic reviews the plugin, in a time that isn't fixed, and can refuse it.
 
 **Rules that make parallel work safe:**
 
@@ -330,6 +334,19 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
   - `ACCEPTANCE.md`, and the release, in the order `RL-4` sets: pull request, merge, `release`, then `phase-close`.
 - **Done when:** the new tests pass in CI on both systems and both Windows shells, and are shown able to fail; `project-init` and `doc-review` are tried in new sessions on what P10's tries found, and `release` in the phase's own release; `v0.3.0` is tagged and published, the upgrade check passes in VS Code (User), and the phase is closed.
 
+#### P12 — Plugin directory
+
+- **Goal:** 0.4.0 is released, and `phase-kit` is published in Anthropic's plugin directory, so that a user can add it to their Claude account.
+- **Covers:** `DS-5`, and the acceptance of every requirement 0.4.0 adds. Settles `FB-144`.
+- **Scope:**
+  - What the directory's checks ask for and the plugin lacks: a licence, an icon, and a README in the plugin's folder.
+  - The Software Directory Policy, clause by clause: what the kit does already, and what has to change in the skills, the documents and the repository's settings.
+  - The directory's local checks, run with this repository's own from then on.
+  - The developer portal's validation, on the phase's branch, before anything is released.
+  - `ACCEPTANCE.md`, and the release, in the order `RL-4` sets: pull request, merge, `release`, then `phase-close`. The submission comes between the last two, from the released tag.
+  - CLAUDE.md's Release section: what each later release does in the portal.
+- **Done when:** the directory's checks pass, on this PC and in the portal; every clause of the policy that applies to the kit has its answer; `v0.4.0` is tagged and published; the directory lists the plugin, and it loads in Claude Code from a Claude account (User); and the phase is closed.
+
 ### 5.3 Requirement coverage
 
 Every requirement in the specification is assigned to a phase, to release 0.1.0, or to no phase yet.
@@ -356,6 +373,7 @@ Every requirement in the specification is assigned to a phase, to release 0.1.0,
 | `CT-10`, `TE-14`, `RL-7`–`RL-13`, `WF-32`, `WF-33` | P10; `WF-32`, `WF-33` and `RL-12` also P11 (`FB-128`, `FB-129`, `FB-133`) |
 | `RL-3` | P11: tried with the acceptance run's project, which plans its second release (PQ-4) |
 | `CT-12`, `DO-17`, `RL-15` | P11 |
+| `DS-5` | P12 |
 | `EX-3`–`EX-7` | No phase yet: the first stack kit, when the next Android project starts (Q3) |
 
 ### 5.4 Pending wiring
@@ -408,6 +426,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.27 | 2026-12-24 | For 0.4.0, based on specification v0.27, as Daniel asked: one phase, P12, which publishes the plugin in Anthropic's plugin directory. It covers `DS-5` and settles `FB-144`. |
 | 0.26 | 2026-12-22 | A correction to v0.25, found while writing P11's SPEC: CONTRACT.md §6 has held `NF-5`'s exception for a brief that the user keeps since P10's T1, so P11 changes only §11 there. For `FB-129`, only CLAUDE.md's line in a project that keeps its brief still lacks it. |
 | 0.25 | 2026-12-22 | Based on specification v0.25, from the triage of what P10's tries found, with Daniel's go-ahead for 0.3.0 (PQ-6): P11 first covers `CT-12`, `DO-17`, `RL-15` and what `WF-22`, `WF-32`, `WF-33`, `RL-12` and `NF-5` still lack, with changes to `project-init`, `doc-review`, `release`, `check_docs.py` and CONTRACT.md §6 and §11. It settles `FB-128` to `FB-134`. |
 | 0.24 | 2026-12-20 | P10 also settles `FB-127`, found by its own tries (P10 Q4). |
