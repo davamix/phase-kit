@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: 0.4.0 is released (2026-12-24); `phase-close` comes next |
+| **Status** | Done. Merged in pull request [#13](https://github.com/davamix/phase-kit/pull/13) on 2026-12-24. Released as v0.4.0 on 2026-12-24. |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p12-plugin-directory` |
 | **Last session** | 2026-12-24 |
@@ -11,19 +11,11 @@ This document tracks the phase as it's built. Each task's commit updates the tas
 
 ## Prompt to start or continue
 
-Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
-
-```text
-Close phase P12 (Plugin directory) of phase-kit.
-
-1. Read docs/phases/P12-plugin-directory/HANDOVER.md, SPEC.md and ACCEPTANCE.md. The phase is built, I merged its pull request, #13, and 0.4.0 is released and recorded (2026-12-24, tag v0.4.0). Don't start it again: phase-kit:phase-start isn't needed.
-2. Use the phase-kit:phase-close skill for P12, on main. I merged the pull request myself. The review gates are those in CLAUDE.md's Process section. The skills review starts from the notes in the handover's session log, "after the merge". FB-146 and FB-147 are to triage: ask me about them with the report's other questions.
-3. The submission to Anthropic's plugin directory is frozen (SPEC.md Q10): nothing goes to the developer portal. Never write my contact address, my domain or any account detail into a file.
-```
+Phase done: no prompt needed.
 
 ## Current state
 
-0.4.0 is released: tag `v0.4.0` on `8f833da`, [published](https://github.com/davamix/phase-kit/releases/tag/v0.4.0) on 2026-12-24. `phase-close` comes next. Daniel merged pull request [#13](https://github.com/davamix/phase-kit/pull/13) the same day, as `ee2c645`, with no comments. CI's six jobs passed on its last commit, `fd93453`, on the merge, and on the released commit. A1 to A6 and A8 to A10 pass. The release has:
+0.4.0 is released: tag `v0.4.0` on `8f833da`, [published](https://github.com/davamix/phase-kit/releases/tag/v0.4.0) on 2026-12-24. P12 is merged into `main`, by Daniel, in [#13](https://github.com/davamix/phase-kit/pull/13), as `ee2c645`. CI's six jobs passed on its last commit, `fd93453`, on the merge, and on the released commit. A1 to A6 and A8 to A10 pass. The release has:
 
 - **The licence** (`DS-6`), MIT, at the root and in the plugin's folder, and in both READMEs whose the written documents are.
 - **The stop** (`WF-34`): CONTRACT.md's introduction says how to tell a phase-kit project, seven skills stop in any other, and the nine descriptions say which projects they are for.
@@ -36,7 +28,7 @@ Every check of CLAUDE.md passes on the released commit, with 112 tests from Git 
 
 ## Next steps
 
-1. **`phase-close`.** Daniel merged the pull request. In the feedback register, `FB-144` and `FB-145` get Release 0.4.0. `FB-146` and `FB-147` are to triage.
+None for P12. Every phase of the plan is `Done`: the next release starts with `doc-review`, which turns ideas of specification §10 into requirements, then `plan-draft` adds its phases. `FB-146` and `FB-147` are to triage.
 
 ## Tasks
 
@@ -51,7 +43,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T5 | Done | A5 passed on 2026-12-24, in 26 short `claude -p` sessions, each in a scratch folder of its own (session log). They found two faults, each fixed and tried again: `release` started in a project that isn't the kit's, on "release version 1.2" (P12-D13), and `deliberate-bugs` added its row to such a project's CLAUDE.md (P12-D14). |
 | T6 | Done | `tests/test_plugin_files.py`: 10 tests, shown able to fail with 19 deliberate bugs, all caught (session log). `kit-checks` and CLAUDE.md validate the plugin with `--profile directory --strict`. 112 tests in all. |
 | T7 | Done | Version 0.4.0 in `plugin.json`, the CHANGELOG entry, the README's Install, licence, privacy and security, CLAUDE.md's Release line, and specification v0.30 on `main`. The CHANGELOG entry is dated 2026-12-24: it takes the merge's day if that comes later (P6-D5). |
-| T9 | In review | [ACCEPTANCE.md](ACCEPTANCE.md): A1 to A6 pass, and `WF-34`. The pull request is merged; `phase-close` sets this task to `Done`. |
+| T9 | Done | [ACCEPTANCE.md](ACCEPTANCE.md), and pull request [#13](https://github.com/davamix/phase-kit/pull/13), merged. |
 
 ## Decisions and deviations
 
@@ -91,18 +83,30 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 
 | For | What | Where |
 |---|---|---|
-| Any | Publishing in Anthropic's plugin directory (`DS-5`) is frozen, with its design written: the portal's steps, the submission, the install from there, and a refusal. It needs a Verified organization or a kit without scripts, and the local `--profile directory --strict` doesn't show that. The portal may keep the first icon it sees for good. | [SPEC.md](SPEC.md) §4.3.6, §4.3.8 and §4.3.9; [PORTAL.md](PORTAL.md) |
+| Any | Publishing in Anthropic's plugin directory (`DS-5`) is frozen, with its design written: the portal's steps, the submission, the install from there, and a refusal. It needs a Verified organization or a kit without scripts, and the local `--profile directory --strict` doesn't show that. The portal may keep the first icon it sees for good. A false alarm about a credential would need an appeal, and Daniel reads the Software Directory Terms first: nobody has yet. | [SPEC.md](SPEC.md) §4.3.2 (3.D, 3.H, 3.I), §4.3.6, §4.3.8 and §4.3.9; [PORTAL.md](PORTAL.md); [Known issues](#known-issues) |
+| Any | The icon's source is `icon.svg`, beside this handover. The plugin holds only the PNG made from it, so a change to the icon starts from the SVG. | [icon.svg](icon.svg); P12-D6 |
 | Any | A skill whose description has the very words a user says starts even where "Use when, in a phase-kit project" doesn't hold: "release version 1.2" started `release` in another project. An opening that says "Never use it in …" stopped it. A changed description is worth a try in a project that isn't the kit's. | P12-D13; the session log, A5 |
 
 ## How to verify
 
+On `main`:
+
 - `python -I .claude/skills/kit-checks/checks.py`: every check of CLAUDE.md, the directory's included, with 112 tests.
+- `gh release view v0.4.0`: the release.
+- `claude plugin list`, from a folder not switched to `phase-kit-dev`: `phase-kit@phase-kit` at 0.4.0, enabled, and `phase-kit@phase-kit-dev` disabled.
 - `gh api repos/davamix/phase-kit/private-vulnerability-reporting`: `"enabled":true`.
 - In a project whose CLAUDE.md has no Kit line, a session with this checkout's kit: `/phase-kit:handover` says that the project isn't built with phase-kit, and changes nothing.
 
 ## Session log
 
 Newest first.
+
+### 2026-12-24 (close)
+
+- Pull request #13 is merged, by Daniel, 0.4.0 is released, and P12 is closed. No decision waited for a review.
+- **Rows for later phases:** one added, on the icon's source, and the directory's row says what else a submission needs. P7's row on `kit-checks` gave 102 tests and 15 seconds, and P12 made them 112 and 20: corrected. What P12 took from earlier phases stays in their own rows, which are for `Any`.
+- **CLAUDE.md's Code structure:** the line on `tests/` now covers `test_plugin_files.py`, which tests the plugin's files, not a script. Plan §5.4 has no `Open` item.
+- **The feedback register:** `FB-144` and `FB-145` have Release 0.4.0.
 
 ### 2026-12-24 (release 0.4.0)
 

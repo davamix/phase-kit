@@ -341,22 +341,22 @@ T8, the portal's validation of the final commit and the answers for the submissi
 
 The checks that must all pass before the phase is merged.
 
-- [ ] All tasks done
-- [ ] The checks in CLAUDE.md pass locally, the directory's included, in both Windows shells, and CI's six jobs pass on the pull request
-- [ ] The new tests are shown able to fail with deliberate bugs, and the handover records which tests caught each bug
-- [ ] A1 to A6 pass
-- [ ] ACCEPTANCE.md gives `DS-6` and `WF-34` a result: `Pass`, or `Waits for An` for a check made after the merge
-- [ ] The specification is at 0.4.0 (§4.3.7), and the feedback register names what 0.4.0 settles
-- [ ] CLAUDE.md is within its budget
-- [ ] No contact address or account detail is in the repository
-- [ ] HANDOVER.md is up to date, with every decision and the "For later phases" items
+- [x] All tasks done
+- [x] The checks in CLAUDE.md pass locally, the directory's included, in both Windows shells, and CI's six jobs pass on the pull request
+- [x] The new tests are shown able to fail with deliberate bugs, and the handover records which tests caught each bug
+- [x] A1 to A6 pass
+- [x] ACCEPTANCE.md gives `DS-6` and `WF-34` a result: `Pass`, or `Waits for An` for a check made after the merge
+- [x] The specification is at 0.4.0 (§4.3.7), and the feedback register names what 0.4.0 settles
+- [x] CLAUDE.md is within its budget
+- [x] No contact address or account detail is in the repository
+- [x] HANDOVER.md is up to date, with every decision and the "For later phases" items
 
 **After the merge** (`phase-close` checks them before it marks the phase `Done`):
 
-- [ ] `release` published `v0.4.0`, and checked what was published (A9)
-- [ ] The upgrade check in CLAUDE.md's Release section passes (A10)
-- [ ] CLAUDE.md, the specification, the register, ACCEPTANCE.md and the handover record the release
-- [ ] Every row of ACCEPTANCE.md is `Pass`
+- [x] `release` published `v0.4.0`, and checked what was published (A9)
+- [x] The upgrade check in CLAUDE.md's Release section passes (A10)
+- [x] CLAUDE.md, the specification, the register, ACCEPTANCE.md and the handover record the release
+- [x] Every row of ACCEPTANCE.md is `Pass`
 
 ## 9. Open questions
 
@@ -364,8 +364,6 @@ A question that a measurement will answer names the task that makes it, and stay
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q8 | Does `* text=auto eol=lf` in `.gitattributes` pass the portal's validation? T2 measures it. | Yes. If it doesn't, `* -text` is tried first (§4.3.6). |
-| Q9 | Is the name `phase-kit` free in the directory? T2 measures it. A published plugin's name can't change. | Yes. If it is taken, or held as too like another, Daniel decides on a name before anything else is built: every skill's name starts with it. |
 
 ### 9.1 Answered questions
 
@@ -378,6 +376,8 @@ A question that a measurement will answer names the task that makes it, and stay
 | Q5 | Whether the directory follows release tags or `main`, and whether later versions publish by themselves | Release tags: the portal's tag changes at each release, since `main` gets document commits all the time. Publishing by itself stays on: setting the tag is already the decision to publish. |
 | Q6 | When the phase closes, if Anthropic's review takes weeks | Once the plugin is `Published` and installs (A13). 0.4.0 itself is out from the merge on. Meanwhile, the phase stays `In progress`, and another phase can be planned and built. |
 | Q7 | Whether the seven small items accepted for the release after 0.3.0 come into 0.4.0 (`FB-135` to `FB-138`, `FB-141` to `FB-143`) | No: they wait in specification §10 for the release after 0.4.0, and the register says so. |
+| Q8 | Does `* text=auto eol=lf` in `.gitattributes` pass the portal's validation? | Yes. T2 measured it on 2026-12-24, in the developer portal, on the branch at `e13ffa9`, which has it: "Fetch source" and "Unpack and size limits" passed, and no finding names it (P12-D8). |
+| Q9 | Is the name `phase-kit` free in the directory? | It wasn't taken on 2026-12-24: "Name and publisher checks" passed in the same validation (P12-D9). Nothing reserves it before a submission, and a reviewer can still hold a name that is too like another. |
 | Q10 | T2 measured, on 2026-12-24 in the developer portal, on the branch at `e13ffa9`, that the directory takes scripts only from a Verified organization. The kit has three, which eight of the nine skills use. Ask for that status, make a version without scripts, or go on without the directory? | Go on without it: Daniel froze the submission, since they don't expect an individual developer to be verified. The other tasks go on, and 0.4.0 is released with what they build. `DS-5` waits in specification §10. This takes the place of Q6, and Q4 and Q5 wait with the submission. |
 
 ## 10. Change log
