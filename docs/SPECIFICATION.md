@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.29, agreed |
+| **Status** | v0.30, agreed |
 | **Last updated** | 2026-12-24 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`), 0.3.0 (2026-12-23, tag `v0.3.0`, commit `921377c`) |
 
@@ -86,10 +86,11 @@ The kit is the process, not the technology: it knows nothing about a language, a
 - **0.2.0's shortfalls,** against requirements it already has ([§4.8](#48-known-shortfalls-of-020)).
 - **The contract stays at version 2:** no section, column or ID that existing projects would have to add.
 
-### Planned for 0.4.0
+### In 0.4.0
 
-- **A licence** (`DS-6`), and what else the plugin lacks by the checks and the policy of Anthropic's plugin directory: an icon, a README in its own folder, a privacy statement and a security contact. Triaged in the [feedback register](FEEDBACK.md) as `FB-144`. The plugin installs from this marketplace (`DS-1`): publishing it in the directory (`DS-5`) waits ([§10](#10-future-ideas)).
-- **A project that isn't built with the kit** (`WF-34`), triaged as `FB-145`: a plugin on a user's Claude account loads in every project.
+- **A licence** (`DS-6`), and what else the plugin lacked by the checks and the policy of Anthropic's plugin directory: an icon, a README in its own folder, a privacy statement and a security contact. Triaged in the [feedback register](FEEDBACK.md) as `FB-144`. The plugin installs from this marketplace (`DS-1`): publishing it in the directory (`DS-5`) waits ([§10](#10-future-ideas)).
+- **A project that isn't built with the kit** (`WF-34`), triaged as `FB-145`: a plugin installed for the user, or on their Claude account, loads in every project.
+- **The contract stays at version 2,** and no template changes.
 
 ### Out of scope
 
@@ -154,13 +155,14 @@ User level: one machine
 └── ~/.claude/CLAUDE.md             notes about that machine, for every project on it
 ```
 
-The parts of release 0.3.0:
+The parts of release 0.4.0:
 
 | Part | Files | Purpose |
 |---|---|---|
 | Marketplace manifest | `.claude-plugin/marketplace.json` | Makes this repository a marketplace that Claude Code can add and install from. |
-| Plugin manifest | `plugins/phase-kit/.claude-plugin/plugin.json` | The plugin's name, version and repository. `phase-close` reads the repository to file kit feedback. |
-| Contract | `CONTRACT.md` | The single definition of the documents, their required sections (as blocks the checker reads), IDs, statuses, review gates, git rules, lifecycle, pending wiring, lessons and releases, and how a project on an older contract moves to the current one (its §12). |
+| Plugin manifest | `plugins/phase-kit/.claude-plugin/plugin.json` | The plugin's name, version, licence and repository, and the addresses of its documentation, support and privacy statement. `phase-close` reads the repository to file kit feedback. |
+| The plugin's own files | `plugins/phase-kit/README.md`, `LICENSE`, `.claude-plugin/icon.png` | What an install carries of them: what the kit is and needs, what it runs, writes and sends, the licence (`DS-6`), and the icon. |
+| Contract | `CONTRACT.md` | The single definition of the documents, their required sections (as blocks the checker reads), IDs, statuses, review gates, git rules, lifecycle, pending wiring, lessons and releases, how to tell a phase-kit project from any other (`WF-34`), and how a project on an older contract moves to the current one (its §12). |
 | Brief template | `templates/BRIEF.md` | What a good brief says, for `project-init`. |
 | CLAUDE.md template | `templates/PROJECT_CLAUDE.md` | A project's CLAUDE.md, with the sections the skills read: Process (contract version, gates, kit feedback, budget), Commands, Checks, Phase rules, Release, Environment. Not named CLAUDE.md, so Claude Code doesn't load it as instructions in this repository. |
 | Document templates | `templates/SPECIFICATION.md`, `IMPLEMENTATION_PLAN.md` | The living specification and plan. |
@@ -170,9 +172,9 @@ The parts of release 0.3.0:
 | Document checker | `scripts/check_docs.py` | Checks a project, or the kit's templates, against the contract, its change logs' order and a merge's leftover conflict markers included, and lists what was assumed. |
 | Deliberate-bugs runner | `scripts/deliberate_bugs.py` | Applies one bug at a time, runs the tests, restores the file, and names the tests that caught it, with the first line of each failure. Writes the results to a file too. |
 | CI wait | `scripts/wait_ci.py` | Waits for every GitHub Actions run of one commit. |
-| Repository files | `README.md`, `CHANGELOG.md`, `CLAUDE.md`, `.gitignore`, `.gitattributes` | Install and use; release notes; the guide for working on the kit; LF line endings in every checkout (`NF-8`). |
+| Repository files | `README.md`, `CHANGELOG.md`, `LICENSE`, `PRIVACY.md`, `SECURITY.md`, `CLAUDE.md`, `.gitignore`, `.gitattributes` | Install and use; release notes; the licence, the same as the plugin's; the privacy statement; how to report a vulnerability; the guide for working on the kit; LF line endings in every checkout (`NF-8`). |
 | The kit's documents | `docs/` | This specification, the plan, the feedback register and one folder per phase (`KD-1`, `KD-2`). |
-| Tests | `tests/` | The scripts' tests, run as users run the scripts, and the sample project they check. Outside the plugin, so installs don't carry them. |
+| Tests | `tests/` | The scripts' tests, run as users run the scripts, and the sample project they check. The tests of the plugin's own files, and of what its skills say of other projects. Outside the plugin, so installs don't carry them. |
 | CI | `.github/workflows/ci.yml` | The tests on Linux, and on Windows from Git Bash and from PowerShell, with Python 3.9 and the latest (`NF-1`, `NF-4`). |
 
 ### 4.3 Rules
@@ -382,7 +384,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | WF-31 | When an agreed answer about a phase SPEC contradicts a line of CLAUDE.md, `phase-docs` corrects that line on `main`, with the review. | Agreed | 0.3.0 |
 | WF-32 | In a public project, or one treated as public, `project-init` leaves a brief given as a file out of its commit, and its report says so. The file stays in the folder, where no later commit picks it up, until the user asks to commit it. In a private project, it is committed with the rest, unless the user asks to leave it out (`WF-33`) or nobody can answer: then it stays out too, and the report says how to add it. | Agreed | 0.3.0 |
 | WF-33 | Before its first commit, `project-init` tells the user what it does with a brief given as a file (`WF-32`). In a private project, it offers to leave the brief out. It names the kinds of personal data it sees in the brief, without quoting them, and warns that anyone with access to the repository sees the brief, and that its history would show it if the repository is made public later. | Requested | 0.3.0 |
-| WF-34 | A skill that needs a phase-kit project stops in any other, one whose CLAUDE.md has no Kit line, says so, and changes nothing. | Agreed | — |
+| WF-34 | A skill that needs a phase-kit project stops in any other, one whose CLAUDE.md has no Kit line, says so, and changes nothing. | Agreed | 0.4.0 |
 
 ### 5.4 Review gates
 
@@ -471,7 +473,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | DS-3 | The README's install section ends with a check: in a new session, type `/phase-kit` and see the skills listed. | Agreed | 0.2.0 |
 | DS-4 | The README says what the kit needs, before how to install it: git on the machine, a GitHub account with the GitHub CLI signed in, and Python. It also says that each project needs its own repository on GitHub before its first phase starts. | Requested | 0.3.0 |
 | DS-5 | `phase-kit` is published in Anthropic's plugin directory, from which a user adds it to their Claude account. It meets what the directory asks of a plugin: its submission checks and its Software Directory Policy. | Requested | — |
-| DS-6 | The kit has the MIT licence. The documents it writes in a project belong to that project, and need no notice; the README says so. | Agreed | — |
+| DS-6 | The kit has the MIT licence. The documents it writes in a project belong to that project, and need no notice; the README says so. | Agreed | 0.4.0 |
 
 ### 5.10 Developing the kit
 
@@ -571,6 +573,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.30 | 2026-12-24 | Release 0.4.0's specification (P12): §2's "Planned for 0.4.0" becomes "In 0.4.0", §4.2 lists 0.4.0's parts, and the In column gives `0.4.0` to `DS-6` and `WF-34`. |
 | 0.29 | 2026-12-24 | For 0.4.0, from P12's measurement in the developer portal (P12 Q10), requested by Daniel: publishing in the directory is frozen. `DS-5` keeps its text, and moves from "Planned for 0.4.0" to §10. `DS-6` and `WF-34` stay in 0.4.0. |
 | 0.28 | 2026-12-24 | For 0.4.0, from the P12 spec review (P12 Q1, Q2 and Q7), agreed: added `DS-6`, the licence, and `WF-34`, a skill in a project that isn't built with the kit, from `FB-145`, accepted. The seven items of §10 that waited for the release after 0.3.0 wait for the one after 0.4.0. |
 | 0.27 | 2026-12-24 | For 0.4.0, requested by Daniel: added `DS-5`: `phase-kit` is published in Anthropic's plugin directory. `FB-144` accepted, for it. §2 gets "Planned for 0.4.0". |
