@@ -112,6 +112,7 @@ Newest first.
   - **`kit-bugs`, a file that isn't text:** one line. The runner edits text only, so a bug in a file such as the icon is made by a small script in a clone, which writes the changed bytes, runs the test file, and puts the original back. It saves working that out again for the next image.
   - **CLAUDE.md, Checks, point 4:** the tests in the second Windows shell run with `kit-checks` and `--tests-only`. About 50 bytes; CLAUDE.md holds 11,471 bytes of its 12 KB. The skill says so already, but a session that reads only CLAUDE.md runs them one after another: 100 seconds instead of about 20, as the release of 0.4.0 did.
   - Nothing for `~/.claude/CLAUDE.md`, and no fault of the kit beyond `FB-146` and `FB-147`.
+- **The other phases:** none to bring up to date, since every phase of the plan is `Done`; and none to compare with, since no other closed while P12 was built.
 - **To triage, with what Claude recommends:**
   - `FB-146`: accept, for the release after 0.4.0. CONTRACT.md §10 and `doc-review` say how a planned requirement that no release has yet is put off: it keeps its ID, its text and its row, with `—` in the In column; it moves from "Planned for X.Y.Z" to specification §10; plan §5.3 gives it no phase; and the phase that loses it is brought up to date.
   - `FB-147`: accept, for the release after 0.4.0, as a core fault: `CT-3` asks each skill to stop on another contract. `release` checks the contract's version first, as the other six skills do.
