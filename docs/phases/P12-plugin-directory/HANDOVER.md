@@ -107,6 +107,14 @@ Newest first.
 - **Rows for later phases:** one added, on the icon's source, and the directory's row says what else a submission needs. P7's row on `kit-checks` gave 102 tests and 15 seconds, and P12 made them 112 and 20: corrected. What P12 took from earlier phases stays in their own rows, which are for `Any`.
 - **CLAUDE.md's Code structure:** the line on `tests/` now covers `test_plugin_files.py`, which tests the plugin's files, not a script. Plan §5.4 has no `Open` item.
 - **The feedback register:** `FB-144` and `FB-145` have Release 0.4.0.
+- **Skills review, three proposals,** which wait for Daniel:
+  - **`try-kit`, which skill a phrase starts:** a script that takes a list of phrases, tries each in a new session with a folder of its own, five at a time, and prints which skill started and whether the folder changed. It builds the project too: the sample, or a small one that isn't the kit's, such as T5's Tally. `session.py` gets `--max-turns`, which keeps such a session to a minute. The skill says when to use it: a changed description is tried where its skill must not start, not only where it must. T5 did all this with a throwaway script, which is gone, and only so found that "release version 1.2" started `release` in another project (P12-D13). Our row for later phases on this then goes.
+  - **`kit-bugs`, a file that isn't text:** one line. The runner edits text only, so a bug in a file such as the icon is made by a small script in a clone, which writes the changed bytes, runs the test file, and puts the original back. It saves working that out again for the next image.
+  - **CLAUDE.md, Checks, point 4:** the tests in the second Windows shell run with `kit-checks` and `--tests-only`. About 50 bytes; CLAUDE.md holds 11,471 bytes of its 12 KB. The skill says so already, but a session that reads only CLAUDE.md runs them one after another: 100 seconds instead of about 20, as the release of 0.4.0 did.
+  - Nothing for `~/.claude/CLAUDE.md`, and no fault of the kit beyond `FB-146` and `FB-147`.
+- **To triage, with what Claude recommends:**
+  - `FB-146`: accept, for the release after 0.4.0. CONTRACT.md §10 and `doc-review` say how a planned requirement that no release has yet is put off: it keeps its ID, its text and its row, with `—` in the In column; it moves from "Planned for X.Y.Z" to specification §10; plan §5.3 gives it no phase; and the phase that loses it is brought up to date.
+  - `FB-147`: accept, for the release after 0.4.0, as a core fault: `CT-3` asks each skill to stop on another contract. `release` checks the contract's version first, as the other six skills do.
 
 ### 2026-12-24 (release 0.4.0)
 
