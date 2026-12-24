@@ -85,7 +85,6 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 |---|---|---|
 | Any | Publishing in Anthropic's plugin directory (`DS-5`) is frozen, with its design written: the portal's steps, the submission, the install from there, and a refusal. It needs a Verified organization or a kit without scripts, and the local `--profile directory --strict` doesn't show that. The portal may keep the first icon it sees for good. A false alarm about a credential would need an appeal, and Daniel reads the Software Directory Terms first: nobody has yet. | [SPEC.md](SPEC.md) §4.3.2 (3.D, 3.H, 3.I), §4.3.6, §4.3.8 and §4.3.9; [PORTAL.md](PORTAL.md); [Known issues](#known-issues) |
 | Any | The icon's source is `icon.svg`, beside this handover. The plugin holds only the PNG made from it, so a change to the icon starts from the SVG. | [icon.svg](icon.svg); P12-D6 |
-| Any | A skill whose description has the very words a user says starts even where "Use when, in a phase-kit project" doesn't hold: "release version 1.2" started `release` in another project. An opening that says "Never use it in …" stopped it. A changed description is worth a try in a project that isn't the kit's. | P12-D13; the session log, A5 |
 
 ## How to verify
 
@@ -104,13 +103,13 @@ Newest first.
 ### 2026-12-24 (close)
 
 - Pull request #13 is merged, by Daniel, 0.4.0 is released, and P12 is closed. No decision waited for a review.
-- **Rows for later phases:** one added, on the icon's source, and the directory's row says what else a submission needs. P7's row on `kit-checks` gave 102 tests and 15 seconds, and P12 made them 112 and 20: corrected. What P12 took from earlier phases stays in their own rows, which are for `Any`.
+- **Rows for later phases:** one added, on the icon's source, and the directory's row says what else a submission needs. The one on descriptions went: `try-kit` says it now. P7's row on `kit-checks` gave 102 tests and 15 seconds, and P12 made them 112 and 20: corrected. What P12 took from earlier phases stays in their own rows, which are for `Any`.
 - **CLAUDE.md's Code structure:** the line on `tests/` now covers `test_plugin_files.py`, which tests the plugin's files, not a script. Plan §5.4 has no `Open` item.
 - **The feedback register:** `FB-144` and `FB-145` have Release 0.4.0.
-- **Skills review, three proposals,** which wait for Daniel:
-  - **`try-kit`, which skill a phrase starts:** a script that takes a list of phrases, tries each in a new session with a folder of its own, five at a time, and prints which skill started and whether the folder changed. It builds the project too: the sample, or a small one that isn't the kit's, such as T5's Tally. `session.py` gets `--max-turns`, which keeps such a session to a minute. The skill says when to use it: a changed description is tried where its skill must not start, not only where it must. T5 did all this with a throwaway script, which is gone, and only so found that "release version 1.2" started `release` in another project (P12-D13). Our row for later phases on this then goes.
-  - **`kit-bugs`, a file that isn't text:** one line. The runner edits text only, so a bug in a file such as the icon is made by a small script in a clone, which writes the changed bytes, runs the test file, and puts the original back. It saves working that out again for the next image.
-  - **CLAUDE.md, Checks, point 4:** the tests in the second Windows shell run with `kit-checks` and `--tests-only`. About 50 bytes; CLAUDE.md holds 11,471 bytes of its 12 KB. The skill says so already, but a session that reads only CLAUDE.md runs them one after another: 100 seconds instead of about 20, as the release of 0.4.0 did.
+- **Skills review, three proposals,** all agreed by Daniel and made on 2026-12-24:
+  - **`try-kit`, which skill a phrase starts:** `starts.py`, `--max-turns` in `session.py`, and when to use them. T5 did this with a throwaway script, and only so found that "release version 1.2" started `release` in another project (P12-D13). Tried with five sessions, in 33 seconds: in Tally, "wrap up the session" and "release version 1.2" started nothing, and "show me that the tests in test_tally.py can fail" started `deliberate-bugs`; on the sample project, "hand over" and "release 1.0.0" started `handover` and `release`. It tells a changed file, a commit and a tag apart, and says NOT RUN for a session that doesn't start.
+  - **`kit-bugs`, a file that isn't text:** how to make a bug in one, since the runner edits text only.
+  - **CLAUDE.md, Checks, point 4:** the tests in the second Windows shell run with `kit-checks` and `--tests-only`: about 20 seconds, where one after another they took 100 at 0.4.0's release.
   - Nothing for `~/.claude/CLAUDE.md`, and no fault of the kit beyond `FB-146` and `FB-147`.
 - **The other phases:** none to bring up to date, since every phase of the plan is `Done`; and none to compare with, since no other closed while P12 was built.
 - **Triaged,** as Claude recommended (Daniel, 2026-12-24; specification v0.31):
