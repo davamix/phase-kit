@@ -5,6 +5,8 @@
 
 This is the one place that defines how a phase-kit project is organised: its documents and their sections, the IDs, the statuses, the review gates, the git rules, the pending-wiring register, where lessons go, and how a project moves to a newer contract. The kit's skills and templates follow it, and `scripts/check_docs.py` checks a project against it.
 
+**A phase-kit project** is one whose CLAUDE.md has the Kit line in its "Process" section: `- **Kit:** phase-kit, contract N`. The kit can be installed for every project on a machine, so that it is there says nothing about the project. In a project without that line, or with no CLAUDE.md, every skill but `project-init` and `deliberate-bugs` says that the project isn't built with phase-kit, and stops, changing nothing. `project-init` starts projects, and `deliberate-bugs` works in any project when the user asks for it.
+
 A project records the contract version it follows in two places: CLAUDE.md's "Process" section (`phase-kit, contract 2`) and the plan's header row **Kit**. When a project's version differs from this one, the skills stop: the documents would no longer match what the skills expect. A project on an older version can move to this one, as §12 says, and only with the user's go-ahead. A project on a newer version needs a newer kit.
 
 The skills read only the sections they need. Where a skill says "CONTRACT.md §5", that is this file.

@@ -29,8 +29,8 @@ T1 and T2 are done: the licence, `plugin.json`'s `license`, a first README in th
 
 ## Next steps
 
-1. T4: the policy, clause by clause (SPEC §4.3.2), then CONTRACT.md's introduction, the seven skills' stop and the descriptions (§4.3.3).
-2. T5: the tries of the changed skills (A5).
+1. T5: the tries of the changed skills (A5), with `try-kit`.
+2. T6: `tests/test_plugin_files.py`, its deliberate bugs, and the directory's checks in `kit-checks` and CLAUDE.md.
 3. Daniel, before the pull request (A6): private vulnerability reports turned on in the repository's settings. `SECURITY.md` relies on it, and it is still off.
 
 ## Tasks
@@ -42,7 +42,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T1 | Done | The licence in its two files, `plugin.json`'s `license`, a first README in the plugin's folder, the icon and the draft pull request, #13. A1 passed on 2026-12-24: Daniel picked design B of three, the green one, seen large, at 64 px and at 32 px, on light and on dark. |
 | T2 | Done | The portal validated the branch at `e13ffa9` on 2026-12-24: one blocking finding, one that would be refused, both in [PORTAL.md](PORTAL.md). Q8 and Q9 are measured (P12-D8, P12-D9). A2 is done: Daniel froze the submission (P12-D10). |
 | T3 | Done | The plugin's README in its seven parts, about 700 words, `PRIVACY.md`, `SECURITY.md`, and `plugin.json`'s three addresses. Each line of SPEC §4.3.4 was read against the nine skills and the three scripts: all hold, and the README adds four facts (P12-D11). |
-| T4 | To do | |
+| T4 | Done | Each row of SPEC §4.3.2 read against the files, with searches for permissions, memory and chat history, addresses and downloads, and encoded text: none found, apart from GitHub's addresses and this repository's. Then `WF-34`: CONTRACT.md's introduction, the stop as the first paragraph of the seven skills, and nine descriptions (P12-D12). The Kit line it looks for is the same in the templates of 0.1.0, 0.2.0 and 0.3.0. |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
@@ -60,6 +60,7 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P12-D9 | 2026-12-24 | Q9 measured: the name `phase-kit` isn't taken today. | "Name and publisher checks" passed in the same validation. Nothing reserves the name before the submission, and a reviewer can still hold one that is too like another. | — |
 | P12-D10 | 2026-12-24 | The submission to the directory is frozen, and 0.4.0 is released without it: SPEC v0.3, Q10. T8, A7 and A11 to A13 go with it. | The directory takes scripts only from a Verified organization, and Daniel doesn't expect an individual developer to get that status. | Agreed |
 | P12-D11 | 2026-12-24 | The README says four things that SPEC §4.3.4 doesn't: `project-init` writes a README; a line in git's own exclude file, which no commit holds, can keep a brief out; `release` can install the project's own artifact for its install check; and the project's own commands can contact services of their own. | Found by reading the skills against that list (T3). SPEC §4.3.4 asks for everything to be disclosed, and these contradict nothing in it. | — |
+| P12-D12 | 2026-12-24 | The descriptions of `doc-review`, `phase-docs` and `phase-start` change too, beside the six in SPEC §4.3.3's table. | That section's rule, and the test of §6.1, want "Use when" to name a phase-kit project in each of the nine, and these three didn't. | — |
 
 ## Known issues
 

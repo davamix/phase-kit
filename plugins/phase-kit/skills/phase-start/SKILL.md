@@ -1,9 +1,11 @@
 ---
 name: phase-start
-description: Start or resume implementing a phase of a phase-kit project. It loads only that phase's SPEC.md and HANDOVER.md, checks its dependencies, and sets up the phase branch or worktree. Use at the start of a session that works on a phase, e.g. "start P3" or "continue P2", or when the user pastes a handover's prompt.
+description: Start or resume implementing a phase of a phase-kit project. It loads only that phase's SPEC.md and HANDOVER.md, checks its dependencies, and sets up the phase branch or worktree. Use at the start of a session that works on a phase of a phase-kit project, e.g. "start P3" or "continue P2", or when the user pastes a handover's prompt.
 ---
 
 # Start or resume a phase
+
+**In a phase-kit project only:** first, look in the project's CLAUDE.md for the line that starts with `- **Kit:** phase-kit`, in "Process" ([CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md)'s introduction). If there is no such line, or no CLAUDE.md, stop here, whatever the rest of this skill says: run nothing else, and change nothing. Say that this project isn't built with phase-kit, so this skill doesn't apply. If the folder is new, with no project in it yet, offer `project-init`, which starts one.
 
 Input: a phase ID, e.g. `P3`. The phases and their folders are in plan §5.1 (`docs/IMPLEMENTATION_PLAN.md`).
 

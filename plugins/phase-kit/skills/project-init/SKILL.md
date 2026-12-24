@@ -1,6 +1,6 @@
 ---
 name: project-init
-description: Start a new project with phase-kit. From the user's brief (pasted text or a file), set up the repository's first documents (specification v0.1, CLAUDE.md, a README, .gitattributes and, if the project keeps one, the kit feedback file), make the first commit, and list the specification's open questions for review. Use when the user wants to start, set up or initialise a new project with phase-kit or the phased workflow, or gives a project brief in an empty repository.
+description: Start a new project with phase-kit. From the user's brief (pasted text or a file), set up the repository's first documents (specification v0.1, CLAUDE.md, a README, .gitattributes and, if the project keeps one, the kit feedback file), make the first commit, and list the specification's open questions for review. Use when the user wants to start, set up or initialise a new project with phase-kit or the phased workflow, or gives a project brief and asks for the phased workflow.
 ---
 
 # Start a project

@@ -1,9 +1,11 @@
 ---
 name: doc-review
-description: Apply a review round to a phase-kit project's specification (docs/SPECIFICATION.md) or implementation plan (docs/IMPLEMENTATION_PLAN.md). It handles answered questions, accepted, changed and discarded proposals and new requirements, keeps the rest of the document consistent, raises the version with a change-log entry, then commits and pushes to main. Also lists and reviews what was assumed while a review gate was off. Use when the user answers open questions (Q1, PQ-2, …), accepts or rejects proposals, asks for a change to the specification or the plan, or asks to review the assumptions.
+description: Apply a review round to a phase-kit project's specification (docs/SPECIFICATION.md) or implementation plan (docs/IMPLEMENTATION_PLAN.md). It handles answered questions, accepted, changed and discarded proposals and new requirements, keeps the rest of the document consistent, raises the version with a change-log entry, then commits and pushes to main. Also lists and reviews what was assumed while a review gate was off. Use when, in a phase-kit project, the user answers open questions (Q1, PQ-2, …), accepts or rejects proposals, asks for a change to the specification or the plan, or asks to review the assumptions.
 ---
 
 # Apply a review to the specification or the plan
+
+**In a phase-kit project only:** first, look in the project's CLAUDE.md for the line that starts with `- **Kit:** phase-kit`, in "Process" ([CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md)'s introduction). If there is no such line, or no CLAUDE.md, stop here, whatever the rest of this skill says: run nothing else, and change nothing. Say that this project isn't built with phase-kit, so this skill doesn't apply. If the folder is new, with no project in it yet, offer `project-init`, which starts one.
 
 Input: the user's answers, usually in the conversation ("Q1: yes. Q4: move them. TR-5: discard it. Add …"). Answers about `Qn` or requirement IDs are for the specification; answers about `PQ-n`, `D-n`, `W-n`, phases or skills are for the plan. A phase's SPEC.md is reviewed with the `phase-docs` skill instead.
 

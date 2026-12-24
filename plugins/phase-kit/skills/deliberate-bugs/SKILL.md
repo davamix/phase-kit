@@ -1,6 +1,6 @@
 ---
 name: deliberate-bugs
-description: Show that new tests can fail, as phase-kit asks for tests that pass on their first run. Write the bugs to a file, each a small edit to one source file; the runner checks that the tests pass, applies the bugs one at a time, runs the given test command, puts the file back (checked byte for byte), and prints which tests caught each bug with the first line of each failure, or NOT CAUGHT. Works with any test runner whose command exits non-zero on a failure. Use after writing tests, before committing a task.
+description: Show that new tests can fail, as phase-kit asks for tests that pass on their first run. Write the bugs to a file, each a small edit to one source file; the runner checks that the tests pass, applies the bugs one at a time, runs the given test command, puts the file back (checked byte for byte), and prints which tests caught each bug with the first line of each failure, or NOT CAUGHT. Works with any test runner whose command exits non-zero on a failure. Use in a phase-kit project after writing tests that passed on their first run, before committing the task, or in any project when the user asks to show that its tests can fail.
 ---
 
 # Deliberate bugs
