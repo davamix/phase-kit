@@ -25,12 +25,12 @@ Start or continue phase P12 (Plugin directory) of phase-kit.
 
 ## Current state
 
-T1 is done: the licence, `plugin.json`'s `license`, a first README in the plugin's folder and the icon are in the branch. SPEC.md v0.2 is ready: Daniel agreed Q1 to Q7 as drafted on 2026-12-24 ([answers](SPEC.md#91-answered-questions)). Q8 and Q9 stay [open](SPEC.md#9-open-questions) until T2 measures them. The directory's local checks find nothing to report, `--strict` included. What the developer portal says about `.gitattributes` and the name isn't known yet: T2 finds out.
+T1 is done: the licence, `plugin.json`'s `license`, a first README in the plugin's folder and the icon are in the branch. SPEC.md v0.2 is ready: Daniel agreed Q1 to Q7 as drafted on 2026-12-24 ([answers](SPEC.md#91-answered-questions)). T2 has measured Q8 and Q9, and both assumptions hold. The directory's local checks find nothing to report, `--strict` included, but the portal refuses the plugin: it takes scripts only from Verified organizations. The way forward waits for Daniel.
 
 ## Next steps
 
-1. T2, with Daniel, in the developer portal (SPEC §4.3.6). Everything it needs is in the branch, the icon included.
-2. T3: the plugin's README, `PRIVACY.md` and `SECURITY.md`.
+1. Daniel decides how to go on, now that the directory refuses the kit's scripts (Known issues). It contradicts SPEC.md, so the `deviation` gate applies. Nothing of T3 on starts before it.
+2. T3 to T7 as SPEC.md has them, or as the decision changes them.
 
 ## Tasks
 
@@ -39,7 +39,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | The licence in its two files, `plugin.json`'s `license`, a first README in the plugin's folder, the icon and the draft pull request, #13. A1 passed on 2026-12-24: Daniel picked design B of three, the green one, seen large, at 64 px and at 32 px, on light and on dark. |
-| T2 | To do | Needs Daniel, in the portal. |
+| T2 | Blocked | The portal validated the branch at `e13ffa9` on 2026-12-24: one blocking finding, one that would be refused, both in [PORTAL.md](PORTAL.md). Q8 and Q9 are measured (P12-D8, P12-D9). Blocked on Daniel's decision about the scripts (Known issues). |
 | T3 | To do | |
 | T4 | To do | |
 | T5 | To do | |
@@ -55,9 +55,15 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | ID | Date | Decision | Reason | Review |
 |---|---|---|---|---|
 | P12-D6 | 2026-12-24 | The icon's source is kept as [icon.svg](icon.svg), beside this handover, not in the plugin. | A later change to the icon starts from it, since the PNG can't be edited. The directory accepts no SVG, and an install doesn't need it. | — |
+| P12-D7 | 2026-12-24 | The portal's findings go into [PORTAL.md](PORTAL.md), beside this handover, instead of into it. | SPEC §4.3.6 wants them word for word, and one alone is over 500 words. | — |
+| P12-D8 | 2026-12-24 | Q8 measured: `* text=auto eol=lf` passes. `.gitattributes` stays as it is. | The portal's "Fetch source" and "Unpack and size limits" passed on the branch at `e13ffa9`, which has it, and no finding names it. | — |
+| P12-D9 | 2026-12-24 | Q9 measured: the name `phase-kit` isn't taken today. | "Name and publisher checks" passed in the same validation. Nothing reserves the name before the submission, and a reviewer can still hold one that is too like another. | — |
 
 ## Known issues
 
+- **The directory refuses the kit's three scripts** (`LOCAL_CODE_FILE_TYPE`, [PORTAL.md](PORTAL.md)): it accepts them only from a Verified organization. The local command, `--strict` included, doesn't say so, nor did the documentation read for SPEC §4.3.1. Verified status is asked for in the portal, under "Help and appeals", "Request verified": "A request needs a paid plan and a proven domain, and a person at Anthropic decides it" ([who can publish](https://claude.com/docs/directory/publish), read on 2026-12-24). The page gives no time.
+- **A false alarm would refuse it too** (`MCP_FORWARDS_CREDENTIAL_ENV`, [PORTAL.md](PORTAL.md)). It reads `check_docs.py` as able to send data, so it may go if the scripts do. Otherwise it needs an appeal.
+- **The apps can't be chosen,** as far as the documentation says: "the listing appears in each app that supports what your plugin contains" (same page). The portal's later steps, not opened yet, would show it. Q4's answer covers it: the README's first lines say where the kit works.
 - The Software Directory Terms haven't been read for this phase: a session couldn't open Anthropic's support site on 2026-12-24. Daniel gave the policy's text, and is to read the Terms (A6).
 
 ## Pending wiring
