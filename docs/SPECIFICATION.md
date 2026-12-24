@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.30, agreed |
+| **Status** | v0.31, agreed |
 | **Last updated** | 2026-12-24 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`), 0.3.0 (2026-12-23, tag `v0.3.0`, commit `921377c`), 0.4.0 (2026-12-24, tag `v0.4.0`, commit `8f833da`) |
 
@@ -568,11 +568,14 @@ The backlog: ideas no release plans yet.
 - `release` step 8 giving an example of the last phase's Status once the release is out, which still starts with one of the handover's status words (`FB-141`).
 - `phase-close` correcting any row for later phases that it finds untrue, whichever phase made it so (`FB-142`).
 - `plan-draft`, for a release after the first, giving its own commit message and files, naming that release's first phase as the next, and saying that the rules for phases apply (`FB-143`).
+- CONTRACT.md §10 and `doc-review` saying how to put off a requirement that a release plans and that no release has yet (`FB-146`), as `DS-5` was by hand: it keeps its ID, its text and its row, with `—` in the In column, moves from that release's part of §2 to this section, and has no phase in the plan. The phase that loses it is brought up to date.
+- `release` checking the contract's version first, as the other six skills that need a phase-kit project do (`FB-147`): a fault against `CT-3`.
 
 ## 11. Change log
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.31 | 2026-12-24 | From the triage of what building P12 found, agreed: `FB-146` and `FB-147` accepted, for the release after 0.4.0. Both wait in §10. No requirement changes. |
 | 0.30 | 2026-12-24 | Release 0.4.0's specification (P12): §2's "Planned for 0.4.0" becomes "In 0.4.0", §4.2 lists 0.4.0's parts, and the In column gives `0.4.0` to `DS-6` and `WF-34`. |
 | 0.29 | 2026-12-24 | For 0.4.0, from P12's measurement in the developer portal (P12 Q10), requested by Daniel: publishing in the directory is frozen. `DS-5` keeps its text, and moves from "Planned for 0.4.0" to §10. `DS-6` and `WF-34` stay in 0.4.0. |
 | 0.28 | 2026-12-24 | For 0.4.0, from the P12 spec review (P12 Q1, Q2 and Q7), agreed: added `DS-6`, the licence, and `WF-34`, a skill in a project that isn't built with the kit, from `FB-145`, accepted. The seven items of §10 that waited for the release after 0.3.0 wait for the one after 0.4.0. |
