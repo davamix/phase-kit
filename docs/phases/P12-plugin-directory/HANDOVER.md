@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | In progress |
-| **Spec** | [SPEC.md](SPEC.md), version v0.2 |
+| **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p12-plugin-directory` |
 | **Last session** | 2026-12-24 |
 
@@ -19,18 +19,19 @@ Start or continue phase P12 (Plugin directory) of phase-kit.
 1. Use the phase-kit:phase-start skill for P12. Read only docs/phases/P12-plugin-directory/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p12-plugin-directory. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. SPEC.md §9 has two questions open, Q8 and Q9: T2 measures them in the developer portal. I work in the portal myself: give me each value to enter, and never write my contact address or account details into a file. Don't open the portal before I have agreed the icon (A1).
-5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then the submission to the directory (SPEC.md §4.3.8), then phase-kit:phase-close.
+4. The submission to Anthropic's plugin directory is frozen (SPEC.md Q10): nothing goes to the developer portal in this phase. Never write my contact address or account details into a file.
+5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
 ```
 
 ## Current state
 
-T1 is done: the licence, `plugin.json`'s `license`, a first README in the plugin's folder and the icon are in the branch. SPEC.md v0.2 is ready: Daniel agreed Q1 to Q7 as drafted on 2026-12-24 ([answers](SPEC.md#91-answered-questions)). T2 has measured Q8 and Q9, and both assumptions hold. The directory's local checks find nothing to report, `--strict` included, but the portal refuses the plugin: it takes scripts only from Verified organizations. The way forward waits for Daniel.
+T1 and T2 are done: the licence, `plugin.json`'s `license`, a first README in the plugin's folder and the icon are in the branch, and the directory's local checks find nothing to report, `--strict` included. The developer portal refuses the plugin all the same: it takes scripts only from Verified organizations. So Daniel froze the submission on 2026-12-24, and the phase goes on to 0.4.0's release without it (SPEC.md v0.3, Q10). T2 also measured Q8 and Q9, and both assumptions hold.
 
 ## Next steps
 
-1. Daniel decides how to go on, now that the directory refuses the kit's scripts (Known issues). It contradicts SPEC.md, so the `deviation` gate applies. Nothing of T3 on starts before it.
-2. T3 to T7 as SPEC.md has them, or as the decision changes them.
+1. T4: the policy, clause by clause (SPEC §4.3.2), then CONTRACT.md's introduction, the seven skills' stop and the descriptions (§4.3.3).
+2. T5: the tries of the changed skills (A5).
+3. Daniel, before the pull request (A6): private vulnerability reports turned on in the repository's settings. `SECURITY.md` relies on it, and it is still off.
 
 ## Tasks
 
@@ -39,13 +40,12 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | Task | Status | Notes |
 |---|---|---|
 | T1 | Done | The licence in its two files, `plugin.json`'s `license`, a first README in the plugin's folder, the icon and the draft pull request, #13. A1 passed on 2026-12-24: Daniel picked design B of three, the green one, seen large, at 64 px and at 32 px, on light and on dark. |
-| T2 | Blocked | The portal validated the branch at `e13ffa9` on 2026-12-24: one blocking finding, one that would be refused, both in [PORTAL.md](PORTAL.md). Q8 and Q9 are measured (P12-D8, P12-D9). Blocked on Daniel's decision about the scripts (Known issues). |
-| T3 | To do | |
+| T2 | Done | The portal validated the branch at `e13ffa9` on 2026-12-24: one blocking finding, one that would be refused, both in [PORTAL.md](PORTAL.md). Q8 and Q9 are measured (P12-D8, P12-D9). A2 is done: Daniel froze the submission (P12-D10). |
+| T3 | Done | The plugin's README in its seven parts, about 700 words, `PRIVACY.md`, `SECURITY.md`, and `plugin.json`'s three addresses. Each line of SPEC §4.3.4 was read against the nine skills and the three scripts: all hold, and the README adds four facts (P12-D11). |
 | T4 | To do | |
 | T5 | To do | |
 | T6 | To do | |
 | T7 | To do | |
-| T8 | To do | Needs Daniel, in the portal. |
 | T9 | To do | |
 
 ## Decisions and deviations
@@ -58,13 +58,17 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P12-D7 | 2026-12-24 | The portal's findings go into [PORTAL.md](PORTAL.md), beside this handover, instead of into it. | SPEC §4.3.6 wants them word for word, and one alone is over 500 words. | — |
 | P12-D8 | 2026-12-24 | Q8 measured: `* text=auto eol=lf` passes. `.gitattributes` stays as it is. | The portal's "Fetch source" and "Unpack and size limits" passed on the branch at `e13ffa9`, which has it, and no finding names it. | — |
 | P12-D9 | 2026-12-24 | Q9 measured: the name `phase-kit` isn't taken today. | "Name and publisher checks" passed in the same validation. Nothing reserves the name before the submission, and a reviewer can still hold one that is too like another. | — |
+| P12-D10 | 2026-12-24 | The submission to the directory is frozen, and 0.4.0 is released without it: SPEC v0.3, Q10. T8, A7 and A11 to A13 go with it. | The directory takes scripts only from a Verified organization, and Daniel doesn't expect an individual developer to get that status. | Agreed |
+| P12-D11 | 2026-12-24 | The README says four things that SPEC §4.3.4 doesn't: `project-init` writes a README; a line in git's own exclude file, which no commit holds, can keep a brief out; `release` can install the project's own artifact for its install check; and the project's own commands can contact services of their own. | Found by reading the skills against that list (T3). SPEC §4.3.4 asks for everything to be disclosed, and these contradict nothing in it. | — |
 
 ## Known issues
+
+The first three concern the submission, which is frozen:
 
 - **The directory refuses the kit's three scripts** (`LOCAL_CODE_FILE_TYPE`, [PORTAL.md](PORTAL.md)): it accepts them only from a Verified organization. The local command, `--strict` included, doesn't say so, nor did the documentation read for SPEC §4.3.1. Verified status is asked for in the portal, under "Help and appeals", "Request verified": "A request needs a paid plan and a proven domain, and a person at Anthropic decides it" ([who can publish](https://claude.com/docs/directory/publish), read on 2026-12-24). The page gives no time.
 - **A false alarm would refuse it too** (`MCP_FORWARDS_CREDENTIAL_ENV`, [PORTAL.md](PORTAL.md)). It reads `check_docs.py` as able to send data, so it may go if the scripts do. Otherwise it needs an appeal.
 - **The apps can't be chosen,** as far as the documentation says: "the listing appears in each app that supports what your plugin contains" (same page). The portal's later steps, not opened yet, would show it. Q4's answer covers it: the README's first lines say where the kit works.
-- The Software Directory Terms haven't been read for this phase: a session couldn't open Anthropic's support site on 2026-12-24. Daniel gave the policy's text, and is to read the Terms (A6).
+- The Software Directory Terms haven't been read for this phase: a session couldn't open Anthropic's support site on 2026-12-24. Daniel gave the policy's text. The Terms are to be read before a submission, so they wait with it (SPEC v0.3).
 
 ## Pending wiring
 
