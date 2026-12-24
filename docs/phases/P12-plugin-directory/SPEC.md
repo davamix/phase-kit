@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready v0.2 |
+| **Status** | Ready v0.3 |
 | **Phase** | P12, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P11 |
 | **Branch** | `phase/p12-plugin-directory` |
@@ -12,19 +12,20 @@ This document holds everything needed to implement the phase. Working on it shou
 
 ## 1. Goal
 
-Release 0.4.0 is published, and `phase-kit` is listed in Anthropic's plugin directory, so that a user can add it to their Claude account and find it in Claude Code. The plugin has what the directory asks for and it lacks today, and each clause of the directory's policy that applies to the kit has an answer that someone can check.
+Release 0.4.0 is published. The plugin has what Anthropic's plugin directory asks for and it lacks today, all but having no scripts, and each clause of the directory's policy that applies to the kit has an answer that someone can check. Publishing it in the directory is frozen (Q10).
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.28), and the plan is at v0.28. This phase settles the feedback items `FB-144` and `FB-145`.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.29), and the plan is at v0.29. This phase settles the feedback items `FB-144` and `FB-145`.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
-| DS-5 | `phase-kit` is published in Anthropic's plugin directory, from which a user adds it to their Claude account. It meets what the directory asks of a plugin: its submission checks and its Software Directory Policy. | All of it: the plugin's files (§4.3.1), the policy (§4.3.2 to §4.3.4), the checks (§4.3.5, §4.3.6), the release and the submission (§4.3.8, §4.3.9). |
 | DS-6 | The kit has the MIT licence. The documents it writes in a project belong to that project, and need no notice; the README says so. | The licence's two files, `plugin.json`'s `license`, and the line in both READMEs (§4.1, §4.2, P12-D1). |
 | WF-34 | A skill that needs a phase-kit project stops in any other, one whose CLAUDE.md has no Kit line, says so, and changes nothing. | CONTRACT.md's introduction, and the first lines of the seven skills (§4.3.3). |
 
-0.4.0 adds these three requirements and changes none. ACCEPTANCE.md records how each was checked, with A1 to A13 (§6.2).
+0.4.0 adds these two requirements and changes none. ACCEPTANCE.md records how each was checked, with the checks of §6.2.
+
+`DS-5`, publishing in the directory, is frozen, and no release plans it (Q10). P12 prepares it: the plugin's files (§4.3.1), the policy (§4.3.2 to §4.3.4) and the local checks (§4.3.5). Its text: "`phase-kit` is published in Anthropic's plugin directory, from which a user adds it to their Claude account. It meets what the directory asks of a plugin: its submission checks and its Software Directory Policy."
 
 ### 2.1 Quoted from the specification and the plan
 
@@ -52,7 +53,7 @@ From the "For later phases" sections of P1 to P11, all `Done`, and plan §5.4, w
 - **`kit-checks`** runs every check, the 102 tests included, in about 15 seconds. A new check in CLAUDE.md goes into its `checks.py` too (P7 handover, `Any`).
 - **Trying a changed skill:** it needs a session that reads it fresh: three of P6's ten fixes had a fault when tried again (P6 handover, `Any`). A `claude -p` session needs `--plugin-dir` and `--add-dir`, both `<checkout>/plugins/phase-kit` (P3 handover, `Any`). While one runs, don't switch this checkout's branch or edit a skill it uses (P5 handover, `Any`). It can't run a compound command (P2 handover, `Any`).
 - **The `phase-kit-dev` junction** disappeared once between sessions: if a session in the main checkout lists no `phase-kit` skills, check it first (P3 handover, `Any`).
-- **`release` has no case** for a release made only of small fixes, with no phase and so no acceptance record (P10 handover, `Any`). A refusal by the directory could call for one (Q6).
+- **`release` has no case** for a release made only of small fixes, with no phase and so no acceptance record (P10 handover, `Any`).
 - **With the `phase-spec` gate on,** any new version of a `Ready` SPEC makes it a draft again (P8 handover, `Any`).
 
 ## 3. Scope
@@ -62,11 +63,12 @@ From the "For later phases" sections of P1 to P11, all `Done`, and plan §5.4, w
 - The plugin's licence, icon, README and manifest fields.
 - The policy, clause by clause, and what it changes: the skills' descriptions, what a skill does in a project that isn't the kit's (Q2), the README, a privacy statement, a security contact.
 - The directory's local checks in `kit-checks` and in CLAUDE.md.
-- The developer portal: its validation on the phase's branch, the submission from the tag `v0.4.0`, the publishing, and an install from the directory.
+- The developer portal's validation of the phase's branch, once (T2).
 - 0.4.0: the version, the CHANGELOG, CLAUDE.md's Release section, the specification, ACCEPTANCE.md, the release.
 
 ### Out of scope
 
+- The submission to the directory, the publishing and the install from there: frozen (Q10). What this SPEC says of them stays, marked "Frozen", for the phase that takes `DS-5` up.
 - The seven small items that wait in specification §10 (`FB-135` to `FB-138`, `FB-141` to `FB-143`): they wait for the release after 0.4.0 (Q7).
 - Anthropic's two GitHub marketplaces. `claude-plugins-official` "only hosts Anthropic's own plugins", and `claude-plugins-community` "is deprecated" (their READMEs, 2026-12-24).
 - Closing this repository's own marketplace: `DS-1` stays, and so do its users.
@@ -94,11 +96,10 @@ Changed on the phase branch:
 - `CHANGELOG.md`.
 - `CLAUDE.md`: Commands, Checks, Code structure and Release.
 - `.claude/skills/kit-checks/checks.py` and its SKILL.md.
-- `.gitattributes`, only if T2 shows that it must change (Q8).
 
 Changed straight on `main`: `docs/SPECIFICATION.md`, for 0.4.0; `docs/FEEDBACK.md`; the release's record.
 
-Outside the repository: its GitHub setting for private vulnerability reports, and the listing in the developer portal. Daniel changes both.
+Outside the repository: its GitHub setting for private vulnerability reports, which Daniel changes.
 
 P12 runs alone: P1 to P11 are `Done`.
 
@@ -106,7 +107,7 @@ P12 runs alone: P1 to P11 are `Done`.
 
 The wording below is a suggestion. The files hold the final wording, and changing it needs no new SPEC version, as long as it says the same.
 
-**`plugin.json`** gets these fields. The directory reads the three addresses for the listing:
+**`plugin.json`** gets these fields. The directory would read the three addresses for its listing:
 
 ```json
 "license": "MIT",
@@ -119,7 +120,7 @@ The wording below is a suggestion. The files hold the final wording, and changin
 
 1. What the kit is, in one paragraph.
 2. What it needs (`DS-4`), and that it works in Claude Code only (Q4).
-3. Install: `/plugin install phase-kit --marketplace davamix/phase-kit` (one step, from Claude Code 2.1.275), or from the directory. One of the two, not both.
+3. Install: `/plugin install phase-kit --marketplace davamix/phase-kit` (one step, from Claude Code 2.1.275).
 4. Three examples, each a prompt and what comes of it (policy 3.E):
    - "Start a new project with phase-kit from BRIEF.md" gives a specification v0.1 with its open questions, CLAUDE.md and a README.
    - "Q1: yes. Q3: 10 minutes. XX-7: discard." gives the specification's next version, with its change log.
@@ -148,6 +149,7 @@ The wording below is a suggestion. The files hold the final wording, and changin
 - **The README:** without one in the plugin's folder, the command takes the repository's, and passes. The directory's own checklist asks for it "in the plugin folder". P12 follows the checklist (P12-D2).
 - **The icon:** a square PNG or JPEG, 512 to 2048 px on each side, under 2 MB. The command says that the file "may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon." So Daniel agrees the icon before anyone opens the portal (A1).
 - **The command is a subset:** "The directory also runs a safety scan and a policy review that this command does not."
+- **The portal refuses scripts:** T2 found, on 2026-12-24, that "The directory accepts scripts, programs, and other restricted files only from Verified organizations" (`LOCAL_CODE_FILE_TYPE`). The kit has three, and the command says nothing about them. PORTAL.md, beside the handover, has every finding word for word.
 
 #### 4.3.2 The policy, clause by clause
 
@@ -158,25 +160,25 @@ From Anthropic's Software Directory Policy, as Daniel gave it on 2026-12-24. T4 
 | 1.A, 1.B, 1.F | Anthropic's Usage Policy; no high-risk use without its safeguards; others' intellectual property | A way of building software, written for this repository. | The MIT licence (`DS-6`). |
 | 1.C | No way round Claude's safeguards or its sandbox | The skills use the tools the session allows. `project-init` uses `.gitignore` when the session may not write git's exclude file. No skill changes a permission. | A search of the skills confirms it. |
 | 1.D, 1.E | Privacy; only the data that the function needs | Plan §3; `NF-5`: no personal data in a project's repository. | `PRIVACY.md`. |
-| 1.G | "must not query or extract data from Claude's memory, chat history, conversation summaries, or user-generated or uploaded files", nor "attempt to make any changes to Claude's behavior across sessions" | It reads no memory and no chat history. It reads the project's files, which is its function. It writes CLAUDE.md and project skills, which later sessions load, and proposes lines for `~/.claude/CLAUDE.md`. | Kept, and said openly: in the README's part 5, and in the submission (Q3). |
+| 1.G | "must not query or extract data from Claude's memory, chat history, conversation summaries, or user-generated or uploaded files", nor "attempt to make any changes to Claude's behavior across sessions" | It reads no memory and no chat history. It reads the project's files, which is its function. It writes CLAUDE.md and project skills, which later sessions load, and proposes lines for `~/.claude/CLAUDE.md`. | Kept, and said openly in the README's part 5 (Q3). |
 | 2.A, 2.B | Each skill's description is narrow and exact, and says when it applies | Five descriptions begin with a phase-kit project, but their "Use when" holds words any user says; `deliberate-bugs` names no project. | §4.3.3. |
-| 2.C | No confusion with other software in the directory | Skills are named `phase-kit:<name>`. | T2 shows whether the name is free (Q9). |
+| 2.C | No confusion with other software in the directory | Skills are named `phase-kit:<name>`. | Nothing: the portal's "Name and publisher checks" passed at T2 (Q9). |
 | 2.D, 2.E | No other tool called unless the user wants it; no interference with others | It runs git, `gh`, Python and the project's own commands. The README says what it needs. | The README's part 5 says what each one is for. |
 | 2.F | No instructions taken from outside sources at run time | The skills read only the plugin's own files and the project's. No skill or script downloads instructions. | A search for addresses and downloads confirms it. |
 | 2.G | Nothing hidden or encoded | Markdown and Python source. | — |
 | 3.A | A privacy policy, if the software collects data or connects to a remote service | It collects none, and reaches GitHub through git and `gh`. | `PRIVACY.md`, and its address in `plugin.json`. |
 | 3.B | Verified contact, and channels for product and security problems | Issues are open. Private vulnerability reports are off. | `supportUrl`, `SECURITY.md`; Daniel turns the reports on (A6). |
 | 3.C | How it works, what it is for, how to solve problems | The README, with no troubleshooting. | The plugin's README. |
-| 3.D | "a standard testing account with sample data" | The kit has no accounts. | The submission says so, and gives a way to try the kit: a brief to paste, which needs no GitHub repository up to the plan, and exam-practice-simulator, a public project built with it. |
+| 3.D | "a standard testing account with sample data" | The kit has no accounts. | Frozen: the submission would say so, and give a way to try the kit: a brief to paste, which needs no GitHub repository up to the plan, and exam-practice-simulator, a public project built with it. |
 | 3.E | Three working examples | The README has them, spread out. | The plugin's README, part 4. |
 | 3.F | Own each address the software connects to | The only address of its own is this repository. The rest is the user's own GitHub. | The README says so. |
-| 3.G, 3.H | Maintain it; tell Anthropic of material changes | — | CLAUDE.md's Release section (§4.3.7). |
-| 3.I | The Software Directory Terms | Not read yet. | Daniel reads and accepts them (A6). |
+| 3.G, 3.H | Maintain it; tell Anthropic of material changes | — | CLAUDE.md's Release section keeps the README and `PRIVACY.md` true (§4.3.7). Telling Anthropic is frozen. |
+| 3.I | The Software Directory Terms | Not read yet. | Frozen: Daniel reads and accepts them before a submission. |
 | 4, 5 | Payments, generated media, advertising, adult content; MCP servers | None. The kit has no MCP server. | — |
 
 #### 4.3.3 The skills' descriptions, and projects that aren't the kit's
 
-A plugin added to a Claude account loads in every project. So a description must not match what someone says in a project that has nothing to do with the kit.
+A plugin installed for the user, or added to a Claude account, loads in every project. So a description must not match what someone says in a project that has nothing to do with the kit.
 
 - **Descriptions** (2.A, 2.C): "Use when" names a phase-kit project in each of the nine. Those that change:
 
@@ -209,9 +211,9 @@ T3 checks each line against the skills and the scripts.
 - The flag needs Claude Code 2.1.305 or later. An older one makes the check fail with its own message, which is right.
 - CI can't run it (D-9). `tests/test_plugin_files.py` covers there what a later change could break unnoticed (§6.1).
 
-#### 4.3.6 The developer portal, before the release
+#### 4.3.6 The developer portal
 
-T2 and T8. Daniel works in the portal, on their own account, and Claude gives each value to enter and reads each result. From the directory's documentation, read on 2026-12-24 ([submit](https://claude.com/docs/plugins/submit), [checklist](https://claude.com/docs/plugins/pre-submission-checklist), [who can publish](https://claude.com/docs/directory/publish)):
+T2 made this validation. **Frozen:** any other (Q10). Daniel works in the portal, on their own account, and Claude gives each value to enter and reads each result. From the directory's documentation, read on 2026-12-24 ([submit](https://claude.com/docs/plugins/submit), [checklist](https://claude.com/docs/plugins/pre-submission-checklist), [who can publish](https://claude.com/docs/directory/publish)):
 
 1. **The account:** Pro, Max, Ultra, Team or Enterprise: "Free accounts can't submit." On Team and Enterprise, an Owner submits. GitHub is connected on claude.ai.
 2. **In https://claude.ai/directory/manage:** **Submit new**, then **Plugin bundle**. Repository `davamix/phase-kit`, plugin path `plugins/phase-kit`, branch `phase/p12-plugin-directory`. The repository and the path can't be changed after submitting; the branch or tag can.
@@ -224,33 +226,41 @@ T2 and T8. Daniel works in the portal, on their own account, and Claude gives ea
 
 #### 4.3.7 0.4.0's documents
 
-- **The version** is 0.4.0: a new way to install, and three new requirements (`RL-11`: "a minor version for new features").
-- **The CHANGELOG entry:** the directory; the licence; what changes in the skills; the template wording to copy: none, since no template changes; what to do once after updating: nothing. Someone who adds the kit from the directory removes the copy from this marketplace, or the other way round.
-- **CLAUDE.md's Release section** gets a **Directory** line: after `vX.Y.Z` is published, Daniel sets the portal's "Tracked branch or tag" to it, and the new version is checked until it is `Published`. A release that changes what the kit runs, writes or sends changes the README and `PRIVACY.md` first (policy 3.H).
-- **The README's Install** adds the directory once the listing is live. Until then it doesn't promise it (P12-D5).
-- **The specification at 0.4.0:** "Planned for 0.4.0" becomes "In 0.4.0", §3 and §4.2 name the directory and the new files, and `DS-5`, `DS-6` and `WF-34` get `0.4.0` in the `In` column.
+- **The version** is 0.4.0: two new requirements (`RL-11`: "a minor version for new features").
+- **The CHANGELOG entry:** the licence; the plugin's README, icon, privacy statement and security contact; what changes in the skills; the template wording to copy: none, since no template changes; what to do once after updating: nothing. It doesn't promise the directory.
+- **CLAUDE.md's Release section** gets a line: a release that changes what the kit runs, writes or sends changes the plugin's README and `PRIVACY.md` first (policy 3.H). **Frozen:** a **Directory** line, by which Daniel sets the portal's "Tracked branch or tag" to `vX.Y.Z` once it is published, and the new version is checked until it is `Published`.
+- **The README's Install** doesn't name the directory (P12-D5).
+- **The specification at 0.4.0:** "Planned for 0.4.0" becomes "In 0.4.0", §4.2 names the new files, and `DS-6` and `WF-34` get `0.4.0` in the `In` column.
 
 #### 4.3.8 The end of the phase
 
 1. `handover` marks the draft pull request ready. Daniel reviews it (A8) and merges it.
-2. **`release` 0.4.0,** from `main`, with Daniel's go-ahead: the tag and the GitHub release (A9), then the upgrade check (A10). It records the release straight away. A11 to A13 can take days, and stay `Waits for A11`, `A12` or `A13` in the acceptance record.
-3. **The submission** (A11): in the portal, the branch becomes the tag `v0.4.0`, **Validate** again, then the form: the data-handling questions, the contact address, the four acknowledgements, the apps (Q4) and the publishing setting (Q5). Claude drafts each answer from `PRIVACY.md` and the README, and Daniel submits.
-4. **The wait.** The statuses are `Scanning`, `In review`, `Approved` and `Published`, or `Needs changes`. "A plugin is installable only once its status is **Published**", and the first version needs **Publish** on the plugin's page (A12). The documentation gives no time, and mentions no email for plugins: Daniel looks at the portal.
-5. **The install from the directory** (A13).
-6. **The records** on `main`: the README's Install, ACCEPTANCE.md, the register and the handover. Then `phase-close` (Q6).
+2. **`release` 0.4.0,** from `main`, with Daniel's go-ahead: the tag and the GitHub release (A9), then the upgrade check (A10). It records the release.
+3. **The records** on `main`: ACCEPTANCE.md, the register and the handover. Then `phase-close`.
+
+**Frozen,** for the phase that takes `DS-5` up, with its own release:
+
+1. **The submission:** in the portal, the branch becomes the release's tag, **Validate** again, then the form: the data-handling questions, the contact address, the four acknowledgements, the apps (Q4) and the publishing setting (Q5). Claude drafts each answer from `PRIVACY.md` and the README, and Daniel submits.
+2. **The wait.** The statuses are `Scanning`, `In review`, `Approved` and `Published`, or `Needs changes`. "A plugin is installable only once its status is **Published**", and the first version needs **Publish** on the plugin's page. The documentation gives no time, and mentions no email for plugins: Daniel looks at the portal.
+3. **The install from the directory:** Daniel adds `phase-kit` from it on claude.ai. Then, in a folder where the marketplace's copy is disabled:
+   - In a terminal, signed in with the same account: `claude plugin list` shows `phase-kit@synced`, and a new session lists the nine skills under `/phase-kit`. `/phase-kit:project-init` on an invented brief writes a specification, and `check_docs.py` runs from the synced copy, if the kit still has it.
+   - The same in VS Code. The documentation doesn't say whether synced plugins load there.
+   - With both copies enabled: which one loads. The README then says to keep one of the two.
+4. **The README's Install** names the directory.
 
 #### 4.3.9 If the directory refuses the plugin
 
+**Frozen** (Q10), and kept for the same phase.
+
 - **A failed scan or a reviewer's no** gives the reason. Daniel decides: change the plugin, or appeal. "appeal before you edit or resubmit the plugin. After either, the rejection can't be appealed."
-- **A change** to the plugin after 0.4.0 needs a new tag. It goes through a pull request and a release, 0.4.1, then the portal's tag moves to it and **Resubmit for review**. `release` has no case for a release with no phase of its own (§2.2): P12 is still open, so it serves as that release's phase, and its acceptance record gets the new version's rows.
+- **A change** to the plugin after 0.4.0 needs a new tag. It goes through a pull request and a release, then the portal's tag moves to it and **Resubmit for review**. `release` has no case for a release with no phase of its own (§2.2).
 - **A change that drops or weakens a requirement,** such as `EX-8` (Q3), goes through the specification first, and stops for Daniel whatever the gates.
 
 ### 4.4 Dependencies
 
 - **Software:** none new in the kit. Claude Code 2.1.305 or later for `--profile directory`; this PC has 2.1.340.
 - **From earlier phases:** `kit-checks`, `kit-bugs`, `try-kit` with `session.py`, and the skills as they are on `main`.
-- **Daniel:** the icon, a claude.ai account that can submit, the GitHub setting, the Terms, the merge, the go-ahead to release, the submission and the last install.
-- **Anthropic:** the scan and the review.
+- **Daniel:** the icon, the portal's validation at T2, the GitHub setting, the merge and the go-ahead to release.
 
 ### 4.5 Decisions made in this phase
 
@@ -258,32 +268,33 @@ T2 and T8. Daniel works in the portal, on their own account, and Claude gives ea
 |---|---|---|
 | P12-D1 | The licence is in two files with the same bytes, at the repository's root and in the plugin's folder, and `plugin.json` names it. A test compares the two. | GitHub shows the root's. An install carries only the plugin's folder, and a licence must travel with what it covers. |
 | P12-D2 | The plugin gets a README of its own, shorter than the repository's, which stays the full guide. | The checklist asks for it in the plugin's folder, though the local command accepts the root's (§4.3.1). The listing needs a text for someone who has never seen the kit; the repository's README also covers building it. |
-| P12-D3 | The portal validates the phase's branch at T2, before the skills and the documents change, and again at T8. | What could stop the whole phase, `.gitattributes` or the name, shows on the first day. The icon has to come first, since the portal may fix it for good (§4.3.1). |
+| P12-D3 | The portal validates the phase's branch at T2, before the skills and the documents change. | What could stop the whole phase, `.gitattributes` or the name, shows on the first day. The icon has to come first, since the portal may fix it for good (§4.3.1). |
 | P12-D4 | P12's pull request opens as a draft at T1, and `handover` marks it ready at the end. | As in P6 to P11: CI runs on each task's push (CONTRACT.md §6). |
 | P12-D5 | The README names the directory only once the plugin is listed. | Until then, a reader would look for something that isn't there, for a time nobody knows. |
+| P12-D10 | The submission to the directory is frozen, and 0.4.0 is released without it. | The directory takes scripts only from a Verified organization (Q10). |
 
 ## 5. Security and privacy
 
 - **Nothing new in what the kit does** (plan §3): no new network access, permission, dependency or data. P12 writes down what it does already.
 - **Daniel's contact address** goes only into the portal's form: never into the repository, the handover, a commit or a pull request. The same holds for anything else about the account that the portal shows. The findings copied into the handover hold none of it.
 - **The licence's holder** is `davamix`, as in `plugin.json`, not a personal name.
-- **Publishing is public, and hard to take back:** "People who already installed the plugin stop getting updates, and their copy may be removed" once a plugin is delisted, and its name can't change. The tag, the release and the submission each wait for Daniel's go-ahead (`GT-3`), and only Daniel makes the submission.
-- **Accepting the Terms** is Daniel's alone. Claude neither accepts them nor ticks an acknowledgement in Daniel's place.
+- **Publishing is public, and hard to take back.** The tag and the release each wait for Daniel's go-ahead (`GT-3`).
+- **Frozen, for a submission:** only Daniel makes it. "People who already installed the plugin stop getting updates, and their copy may be removed" once a plugin is delisted, and its name can't change. **Accepting the Terms** is Daniel's alone. Claude neither accepts them nor ticks an acknowledgement in Daniel's place.
 - **The directory gets no secret,** and needs no access beyond the public repository. If connecting GitHub on claude.ai asks for more, Daniel decides.
 
 ## 6. Testing
 
 ### 6.1 Automated tests
 
-In `tests/test_plugin_files.py`:
+In `tests/test_plugin_files.py`. Those for `DS-5` keep what P12 prepares for it:
 
 | Test | Type | Covers |
 |---|---|---|
-| The two `LICENSE` files have the same bytes, and `plugin.json` names the licence | unit | `DS-5`, `DS-6`, P12-D1 |
+| The two `LICENSE` files have the same bytes, and `plugin.json` names the licence | unit | `DS-6`, P12-D1 |
 | The icon is a square PNG, 512 to 2048 px on each side and under 2 MB, read from the file's header | unit | `DS-5` |
 | The plugin's README has at least 40 words, and no relative link | unit | `DS-5`, P12-D2 |
 | `plugin.json` has `name`, `version`, `description`, `author`, and the three addresses with `https` | unit | `DS-5` |
-| The "Use when" part of each skill's description names phase-kit | unit | `DS-5`, policy 2.A |
+| The "Use when" part of each skill's description names phase-kit | unit | `WF-34`, policy 2.A |
 | Each of the seven skills that need a phase-kit project says that it stops in any other | unit | `WF-34` |
 | Every test, locally from Git Bash and from PowerShell | unit | `NF-1` |
 | CI, all six jobs | CI | `NF-1`, `NF-4` |
@@ -295,25 +306,19 @@ The new tests are shown able to fail with deliberate bugs, run with `kit-bugs` (
 Each is a check of ACCEPTANCE.md, with the same ID.
 
 - **A1 (User, T1)** The icon: Daniel picks one of three designs, seen large and at 32 px, on light and on dark.
-- **A2 (User and Claude, T2)** The portal validates the branch: no blocking finding, or each one recorded with what is done about it (§4.3.6).
+- **A2 (User and Claude, T2)** The portal validates the branch: no blocking finding, or each one recorded with what is done about it (§4.3.6). Done on 2026-12-24: the scripts are refused, and the submission is frozen (Q10).
 - **A3 (Claude, before the pull request)** The checks: `claude plugin validate ./plugins/phase-kit --profile directory --strict` passes on a fresh clone of the branch; `kit-checks` passes; the tests pass from Git Bash and from PowerShell, and in CI's six jobs.
 - **A4 (Claude, before the pull request)** The policy: each row of §4.3.2 is true of the final files, with the place that shows it, and so is each line of §4.3.4.
 - **A5 (Claude, T5)** The skills (`WF-34`), in new sessions that load the kit being built:
   - In a small repository with a CLAUDE.md of its own and no Kit line: "wrap up the session" and "release version 1.2". Neither starts a skill of the kit; asked for by name, `handover` and `release` say that the project isn't the kit's, and `git status` shows no change.
   - On the sample project: "hand over", "PR is merged, close P1" and "start P2" still start the right skill.
   - "Start a new project with phase-kit from BRIEF.md", in a new folder, still starts `project-init`.
-- **A6 (User, before the pull request)** Daniel reads the [Software Directory Terms](https://support.claude.com/en/articles/13145338-anthropic-software-directory-terms), and says whether they are accepted. Daniel also turns on private vulnerability reports in the repository's settings. `gh api repos/davamix/phase-kit/private-vulnerability-reporting` then prints `"enabled":true`.
-- **A7 (User and Claude, T8)** The portal validates the branch's last commit, with no blocking finding.
+- **A6 (User, before the pull request)** Daniel turns on private vulnerability reports in the repository's settings, which `SECURITY.md` relies on. `gh api repos/davamix/phase-kit/private-vulnerability-reporting` then prints `"enabled":true`.
 - **A8 (User, during the review)** Daniel reads the plugin's README, `PRIVACY.md`, `SECURITY.md` and the CHANGELOG entry, and agrees that they say what the kit does, and whose the documents it writes are (`DS-6`). Its result is the merge.
 - **A9 (Claude, after the merge)** `gh release view v0.4.0` shows the release published, neither a draft nor a pre-release, its tag on the merge commit, or on a later commit of `main` that passed CI.
 - **A10 (User, after the merge)** The upgrade check of CLAUDE.md's Release section, in VS Code: `phase-kit@phase-kit` at 0.4.0.
-- **A11 (User and Claude, after the merge)** The submission, from the tag `v0.4.0` (§4.3.8). The portal shows it as `Scanning` or `In review`.
-- **A12 (User, after the merge)** The portal shows `Published`, at the version of the last release.
-- **A13 (User, after the merge)** The install from the directory: Daniel adds `phase-kit` from the directory on claude.ai. Then, in a folder where the marketplace's copy is disabled:
-  - In a terminal, signed in with the same account: `claude plugin list` shows `phase-kit@synced`, and a new session lists the nine skills under `/phase-kit`. `/phase-kit:project-init` on an invented brief writes a specification, and `check_docs.py` runs from the synced copy.
-  - The same in VS Code. The documentation doesn't say whether synced plugins load there, so what happens is recorded, and the README says it.
-  - With both copies enabled: which one loads. The README's "one of the two" stays, or says more.
-  - Then the copy from the directory is removed, or stays, as Daniel likes.
+
+A7 and A11 to A13, the portal's validation of the last commit, the submission, the publishing and the install from the directory, are frozen with it (Q10). Their numbers aren't used again.
 
 ## 7. Tasks
 
@@ -328,8 +333,9 @@ In order. Each task takes one working session or less. T2 measures what the desi
 | T5 | The tries of the changed skills (A5), and the fixes they call for, each tried again. |
 | T6 | `tests/test_plugin_files.py` with its deliberate bugs; `kit-checks` and CLAUDE.md with the directory's checks (§4.3.5). |
 | T7 | 0.4.0's documents: the version, the CHANGELOG, CLAUDE.md's Release section, the README, the specification (§4.3.7). |
-| T8 | The portal's validation of the final commit, with Daniel (A7); the answers for the submission's form, drafted in the session, with no contact address in any file. |
 | T9 | ACCEPTANCE.md, then the handover: the draft pull request updated and marked ready. |
+
+T8, the portal's validation of the final commit and the answers for the submission's form, is frozen (Q10).
 
 ## 8. Done criteria
 
@@ -338,9 +344,8 @@ The checks that must all pass before the phase is merged.
 - [ ] All tasks done
 - [ ] The checks in CLAUDE.md pass locally, the directory's included, in both Windows shells, and CI's six jobs pass on the pull request
 - [ ] The new tests are shown able to fail with deliberate bugs, and the handover records which tests caught each bug
-- [ ] A1 to A7 pass
-- [ ] The portal's validation of the branch's last commit that changes the plugin has no blocking finding
-- [ ] ACCEPTANCE.md gives `DS-5`, `DS-6` and `WF-34` a result: `Pass`, or `Waits for An` for a check made after the merge
+- [ ] A1 to A6 pass
+- [ ] ACCEPTANCE.md gives `DS-6` and `WF-34` a result: `Pass`, or `Waits for An` for a check made after the merge
 - [ ] The specification is at 0.4.0 (§4.3.7), and the feedback register names what 0.4.0 settles
 - [ ] CLAUDE.md is within its budget
 - [ ] No contact address or account detail is in the repository
@@ -350,8 +355,7 @@ The checks that must all pass before the phase is merged.
 
 - [ ] `release` published `v0.4.0`, and checked what was published (A9)
 - [ ] The upgrade check in CLAUDE.md's Release section passes (A10)
-- [ ] The directory lists the plugin, and it installs from there (A11 to A13)
-- [ ] The README names the directory, and CLAUDE.md, the specification, the register, ACCEPTANCE.md and the handover record the release
+- [ ] CLAUDE.md, the specification, the register, ACCEPTANCE.md and the handover record the release
 - [ ] Every row of ACCEPTANCE.md is `Pass`
 
 ## 9. Open questions
@@ -374,6 +378,7 @@ A question that a measurement will answer names the task that makes it, and stay
 | Q5 | Whether the directory follows release tags or `main`, and whether later versions publish by themselves | Release tags: the portal's tag changes at each release, since `main` gets document commits all the time. Publishing by itself stays on: setting the tag is already the decision to publish. |
 | Q6 | When the phase closes, if Anthropic's review takes weeks | Once the plugin is `Published` and installs (A13). 0.4.0 itself is out from the merge on. Meanwhile, the phase stays `In progress`, and another phase can be planned and built. |
 | Q7 | Whether the seven small items accepted for the release after 0.3.0 come into 0.4.0 (`FB-135` to `FB-138`, `FB-141` to `FB-143`) | No: they wait in specification §10 for the release after 0.4.0, and the register says so. |
+| Q10 | T2 measured, on 2026-12-24 in the developer portal, on the branch at `e13ffa9`, that the directory takes scripts only from a Verified organization. The kit has three, which eight of the nine skills use. Ask for that status, make a version without scripts, or go on without the directory? | Go on without it: Daniel froze the submission, since they don't expect an individual developer to be verified. The other tasks go on, and 0.4.0 is released with what they build. `DS-5` waits in specification §10. This takes the place of Q6, and Q4 and Q5 wait with the submission. |
 
 ## 10. Change log
 
@@ -381,5 +386,6 @@ Newest first.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.3 | 2026-12-24 | From T2's measurement in the developer portal, with Daniel's decision (Q10, P12-D10): the submission to the directory is frozen. `DS-5` leaves the phase, which prepares it (specification and plan v0.29). T8, A7 and A11 to A13 are frozen, and A6 keeps only GitHub's setting. What the SPEC says of the submission is marked "Frozen" and stays, for the phase that takes it up. |
 | 0.2 | 2026-12-24 | From its review: Q1 to Q7 answered as drafted. Q1 and Q2 add `DS-6` and `WF-34` to the specification (v0.28), which §2, §4, §6 and §8 now cover, and the phase settles `FB-145` too. Q8 and Q9 stay open until T2 measures them. |
 | 0.1 | 2026-12-24 | First draft |
