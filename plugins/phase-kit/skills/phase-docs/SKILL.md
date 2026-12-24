@@ -1,6 +1,6 @@
 ---
 name: phase-docs
-description: Write the SPEC.md and HANDOVER.md of a phase-kit project's phase from the implementation plan and the kit's templates, apply the review of a phase's SPEC.md, change a SPEC.md during implementation, and bring one up to date when another phase closes. Use when, in a phase-kit project, the user asks to write, create or prepare a phase's documents or specification, when the user answers a phase SPEC's questions, when something found while building a phase contradicts its SPEC.md, and when phase-close hands over a phase that its close affects.
+description: Write the SPEC.md and HANDOVER.md of a phase-kit project's phase from the implementation plan and the kit's templates, apply the review of a phase's SPEC.md, change a SPEC.md during implementation, and bring one up to date when another phase closes. Use when, in a phase-kit project (its CLAUDE.md names phase-kit and its contract), the user asks to write, create or prepare a phase's documents or specification, when the user answers a phase SPEC's questions, when something found while building a phase contradicts its SPEC.md, and when phase-close hands over a phase that its close affects.
 ---
 
 # Write a phase's documents

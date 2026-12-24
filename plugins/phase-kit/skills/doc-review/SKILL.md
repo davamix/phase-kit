@@ -1,6 +1,6 @@
 ---
 name: doc-review
-description: Apply a review round to a phase-kit project's specification (docs/SPECIFICATION.md) or implementation plan (docs/IMPLEMENTATION_PLAN.md). It handles answered questions, accepted, changed and discarded proposals and new requirements, keeps the rest of the document consistent, raises the version with a change-log entry, then commits and pushes to main. Also lists and reviews what was assumed while a review gate was off. Use when, in a phase-kit project, the user answers open questions (Q1, PQ-2, …), accepts or rejects proposals, asks for a change to the specification or the plan, or asks to review the assumptions.
+description: Apply a review round to a phase-kit project's specification (docs/SPECIFICATION.md) or implementation plan (docs/IMPLEMENTATION_PLAN.md). It handles answered questions, accepted, changed and discarded proposals and new requirements, keeps the rest of the document consistent, raises the version with a change-log entry, then commits and pushes to main. Also lists and reviews what was assumed while a review gate was off. Use when, in a phase-kit project (its CLAUDE.md names phase-kit and its contract), the user answers open questions (Q1, PQ-2, …), accepts or rejects proposals, asks for a change to the specification or the plan, or asks to review the assumptions.
 ---
 
 # Apply a review to the specification or the plan

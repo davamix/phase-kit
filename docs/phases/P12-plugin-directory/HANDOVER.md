@@ -29,8 +29,8 @@ T1 and T2 are done: the licence, `plugin.json`'s `license`, a first README in th
 
 ## Next steps
 
-1. T5: the tries of the changed skills (A5), with `try-kit`.
-2. T6: `tests/test_plugin_files.py`, its deliberate bugs, and the directory's checks in `kit-checks` and CLAUDE.md.
+1. T6: `tests/test_plugin_files.py`, its deliberate bugs, and the directory's checks in `kit-checks` and CLAUDE.md.
+2. T7: 0.4.0's documents (SPEC §4.3.7).
 3. Daniel, before the pull request (A6): private vulnerability reports turned on in the repository's settings. `SECURITY.md` relies on it, and it is still off.
 
 ## Tasks
@@ -43,7 +43,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T2 | Done | The portal validated the branch at `e13ffa9` on 2026-12-24: one blocking finding, one that would be refused, both in [PORTAL.md](PORTAL.md). Q8 and Q9 are measured (P12-D8, P12-D9). A2 is done: Daniel froze the submission (P12-D10). |
 | T3 | Done | The plugin's README in its seven parts, about 700 words, `PRIVACY.md`, `SECURITY.md`, and `plugin.json`'s three addresses. Each line of SPEC §4.3.4 was read against the nine skills and the three scripts: all hold, and the README adds four facts (P12-D11). |
 | T4 | Done | Each row of SPEC §4.3.2 read against the files, with searches for permissions, memory and chat history, addresses and downloads, and encoded text: none found, apart from GitHub's addresses and this repository's. Then `WF-34`: CONTRACT.md's introduction, the stop as the first paragraph of the seven skills, and nine descriptions (P12-D12). The Kit line it looks for is the same in the templates of 0.1.0, 0.2.0 and 0.3.0. |
-| T5 | To do | |
+| T5 | Done | A5 passed on 2026-12-24, in 26 short `claude -p` sessions, each in a scratch folder of its own (session log). They found two faults, each fixed and tried again: `release` started in a project that isn't the kit's, on "release version 1.2" (P12-D13), and `deliberate-bugs` added its row to such a project's CLAUDE.md (P12-D14). |
 | T6 | To do | |
 | T7 | To do | |
 | T9 | To do | |
@@ -61,6 +61,8 @@ Anything decided during implementation that SPEC.md doesn't say, or that changes
 | P12-D10 | 2026-12-24 | The submission to the directory is frozen, and 0.4.0 is released without it: SPEC v0.3, Q10. T8, A7 and A11 to A13 go with it. | The directory takes scripts only from a Verified organization, and Daniel doesn't expect an individual developer to get that status. | Agreed |
 | P12-D11 | 2026-12-24 | The README says four things that SPEC §4.3.4 doesn't: `project-init` writes a README; a line in git's own exclude file, which no commit holds, can keep a brief out; `release` can install the project's own artifact for its install check; and the project's own commands can contact services of their own. | Found by reading the skills against that list (T3). SPEC §4.3.4 asks for everything to be disclosed, and these contradict nothing in it. | — |
 | P12-D12 | 2026-12-24 | The descriptions of `doc-review`, `phase-docs` and `phase-start` change too, beside the six in SPEC §4.3.3's table. | That section's rule, and the test of §6.1, want "Use when" to name a phase-kit project in each of the nine, and these three didn't. | — |
+| P12-D13 | 2026-12-24 | `release`'s description opens with "For phase-kit projects only. Never use it in a project whose CLAUDE.md doesn't name phase-kit", beside its "Use when". | With "Use when, in a phase-kit project" alone, "release version 1.2" started it in another project, three tries out of three. It stopped there and changed nothing, but A5 asks that it doesn't start. With the new opening, it didn't, in four tries out of four, and it still starts on the sample project. | — |
+| P12-D14 | 2026-12-24 | In a project that isn't the kit's, `deliberate-bugs` changes none of its documents: no row in CLAUDE.md, and the bugs are said to the user, as there is no handover. | SPEC §4.3.3 lets it work anywhere, and its steps 2 and 8 write in documents that only the kit's projects have. | — |
 
 ## Known issues
 
@@ -93,6 +95,17 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 ## Session log
 
 Newest first.
+
+### 2026-12-24 (T1 to T5)
+
+- Done: T1 to T5. SPEC.md v0.3, with specification and plan v0.29, freezes the submission.
+- The user's checks: A1, the icon, design B; A2, the portal's validation, in [PORTAL.md](PORTAL.md).
+- A5, the tries. Each was a new session with this checkout's kit, given only the words quoted here, with few turns: enough to see which skill starts, and what it does first.
+  - **In a small project of its own,** Tally, whose CLAUDE.md has no Kit line. "wrap up the session", "let's end the session, save progress", "PR is merged", "tag and publish 1.2" and "write the implementation plan for a subtract command" started no skill of the kit. "release version 1.2" started `release` until its description changed (P12-D13). Asked for by name, `handover` and `release` said that the project isn't built with phase-kit, and stopped: `git status`, the last commit and the tags were as before.
+  - **On the sample project,** "hand over", "PR is merged, close P1", "start P2", "release 1.0.0" and "tag and publish 1.0.0" started `handover`, `phase-close`, `phase-start` and `release`.
+  - **In a new folder with a BRIEF.md,** "Start a new project with phase-kit from BRIEF.md" started `project-init`.
+  - **In Tally,** "show me that the tests in test_tally.py can fail" started `deliberate-bugs`, which worked, and since P12-D14 leaves the project as it was.
+  - One session quoted the descriptions it was given: they were this checkout's, and each skill was listed once.
 
 ### 2026-12-24
 

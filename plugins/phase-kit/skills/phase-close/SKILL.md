@@ -1,6 +1,6 @@
 ---
 name: phase-close
-description: Close a phase of a phase-kit project once its pull request is merged. On main it marks the phase Done in the plan, ticks its done criteria, finishes its HANDOVER.md, updates the pending-wiring register and corrects CLAUDE.md's Code structure; then it reviews what the phase taught, proposing project skills, CLAUDE.md changes (within its budget) and feedback for the kit itself, and has the SPECs already written for other phases brought up to date. Use when, in a phase-kit project, the user says a phase's pull request is merged, e.g. "PR is merged" or "close P3", after the handover skill merges it with the pr gate off, or, for a release's last phase, once the release skill has published the release.
+description: Close a phase of a phase-kit project once its pull request is merged. On main it marks the phase Done in the plan, ticks its done criteria, finishes its HANDOVER.md, updates the pending-wiring register and corrects CLAUDE.md's Code structure; then it reviews what the phase taught, proposing project skills, CLAUDE.md changes (within its budget) and feedback for the kit itself, and has the SPECs already written for other phases brought up to date. Use when, in a phase-kit project (its CLAUDE.md names phase-kit and its contract), the user says a phase's pull request is merged, e.g. "PR is merged" or "close P3", after the handover skill merges it with the pr gate off, or, for a release's last phase, once the release skill has published the release.
 ---
 
 # Close a merged phase

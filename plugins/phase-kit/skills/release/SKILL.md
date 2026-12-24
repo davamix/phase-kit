@@ -1,6 +1,6 @@
 ---
 name: release
-description: Release a version of a phase-kit project from main, with the user's go-ahead. Build the release artifact as CLAUDE.md's Release section says, run its checks, take its hashes, write the release notes and show them to the user first, then tag vX.Y.Z, publish the GitHub release with the artifacts, check what was published, and try the release over the previous one. Use when, in a phase-kit project, the user asks to release, tag or publish a version, once its changes are merged into main.
+description: For phase-kit projects only. Never use it in a project whose CLAUDE.md doesn't name phase-kit, even when the user asks for a release there. It releases a version of a phase-kit project from main, with the user's go-ahead. Build the release artifact as CLAUDE.md's Release section says, run its checks, take its hashes, write the release notes and show them to the user first, then tag vX.Y.Z, publish the GitHub release with the artifacts, check what was published, and try the release over the previous one. Use when, in a phase-kit project (its CLAUDE.md names phase-kit and its contract), the user asks to release, tag or publish a version, once its changes are merged into main.
 ---
 
 # Release a version
