@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: merged in pull request [#13](https://github.com/davamix/phase-kit/pull/13) on 2026-12-24; 0.4.0 isn't released yet |
+| **Status** | In progress: 0.4.0 is released (2026-12-24); `phase-close` comes next |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p12-plugin-directory` |
 | **Last session** | 2026-12-24 |
@@ -14,36 +14,29 @@ This document tracks the phase as it's built. Each task's commit updates the tas
 Paste this prompt into a new Claude Code session to start or continue the phase. When the phase is done, replace it with "Phase done: no prompt needed."
 
 ```text
-Continue phase P12 (Plugin directory) of phase-kit: release 0.4.0, then close the phase.
+Close phase P12 (Plugin directory) of phase-kit.
 
-1. Read docs/phases/P12-plugin-directory/HANDOVER.md, SPEC.md and ACCEPTANCE.md. The phase is built, and I merged its pull request, #13, on 2026-12-24. Don't start it again: phase-kit:phase-start isn't needed.
-2. Use the phase-kit:release skill for 0.4.0, from main. I haven't given my go-ahead yet: show me the release notes first, and tag and publish nothing before I agree.
-3. After publishing, make A9, and ask me for A10 with its steps. I have made A8 already: I read the four documents before I merged.
-4. Then use phase-kit:phase-close. I merged the pull request myself. The review gates are those in CLAUDE.md's Process section. The skills review starts from the notes in the handover's session log, "after the merge". FB-146 and FB-147 are to triage: ask me about them with the report's other questions.
-5. The submission to Anthropic's plugin directory is frozen (SPEC.md Q10): nothing goes to the developer portal. Never write my contact address, my domain or any account detail into a file.
+1. Read docs/phases/P12-plugin-directory/HANDOVER.md, SPEC.md and ACCEPTANCE.md. The phase is built, I merged its pull request, #13, and 0.4.0 is released and recorded (2026-12-24, tag v0.4.0). Don't start it again: phase-kit:phase-start isn't needed.
+2. Use the phase-kit:phase-close skill for P12, on main. I merged the pull request myself. The review gates are those in CLAUDE.md's Process section. The skills review starts from the notes in the handover's session log, "after the merge". FB-146 and FB-147 are to triage: ask me about them with the report's other questions.
+3. The submission to Anthropic's plugin directory is frozen (SPEC.md Q10): nothing goes to the developer portal. Never write my contact address, my domain or any account detail into a file.
 ```
 
 ## Current state
 
-0.4.0 is on `main`, not released: Daniel merged pull request [#13](https://github.com/davamix/phase-kit/pull/13) on 2026-12-24, as `ee2c645`, with no comments. CI's six jobs passed on its last commit, `fd93453`, and on the merge. A1 to A6 and A8 pass; A9 and A10 come with the release. It has:
+0.4.0 is released: tag `v0.4.0` on `8f833da`, [published](https://github.com/davamix/phase-kit/releases/tag/v0.4.0) on 2026-12-24. `phase-close` comes next. Daniel merged pull request [#13](https://github.com/davamix/phase-kit/pull/13) the same day, as `ee2c645`, with no comments. CI's six jobs passed on its last commit, `fd93453`, on the merge, and on the released commit. A1 to A6 and A8 to A10 pass. The release has:
 
 - **The licence** (`DS-6`), MIT, at the root and in the plugin's folder, and in both READMEs whose the written documents are.
 - **The stop** (`WF-34`): CONTRACT.md's introduction says how to tell a phase-kit project, seven skills stop in any other, and the nine descriptions say which projects they are for.
 - **What the directory asks for:** the icon, the plugin's own README, with what the kit runs, writes and sends, `PRIVACY.md`, `SECURITY.md`, and `plugin.json`'s addresses. Its local checks run in `kit-checks`.
-- **0.4.0's documents:** the version, the CHANGELOG entry, CLAUDE.md, specification v0.30, and [ACCEPTANCE.md](ACCEPTANCE.md): `WF-34` passes. `DS-6` still says that it waits for A8, which passed with the merge: `release` records it there (its step 8).
+- **0.4.0's documents:** the version, the CHANGELOG entry, CLAUDE.md, specification v0.30, and [ACCEPTANCE.md](ACCEPTANCE.md): `DS-6` and `WF-34` pass.
 
 The submission to the directory (`DS-5`) is frozen: the developer portal takes scripts only from Verified organizations (SPEC.md Q10, [PORTAL.md](PORTAL.md)). Q8 and Q9 are measured, and both assumptions hold.
 
-Every check of CLAUDE.md passes at `014d08e`, with 112 tests from Git Bash and from PowerShell 7. Later commits change documents only.
+Every check of CLAUDE.md passes on the released commit, with 112 tests from Git Bash and from PowerShell 7.
 
 ## Next steps
 
-1. **`release` 0.4.0,** from `main`, with Daniel's go-ahead on the notes, which they haven't seen yet.
-   - The version is in `plugin.json`, and the CHANGELOG entry has the day of the merge, 2026-12-24: if the release comes on a later day, ask Daniel whether to change it, which takes a pull request (P6-D5).
-   - The tag goes on the last commit of `main` that passed CI. There is no build.
-   - A9, by Claude: `gh release view v0.4.0`, and the tag's commit. A10, by Daniel: the upgrade check of CLAUDE.md's Release section, in a folder not switched to `phase-kit-dev`.
-   - Its record: ACCEPTANCE.md (A8, A9, A10, `DS-6` and the Status), CLAUDE.md's status line, the specification's Releases row, and this handover.
-2. **`phase-close`.** Daniel merged it. In the feedback register, `FB-144` and `FB-145` get Release 0.4.0. `FB-146` and `FB-147` are to triage.
+1. **`phase-close`.** Daniel merged the pull request. In the feedback register, `FB-144` and `FB-145` get Release 0.4.0. `FB-146` and `FB-147` are to triage.
 
 ## Tasks
 
@@ -110,6 +103,12 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 ## Session log
 
 Newest first.
+
+### 2026-12-24 (release 0.4.0)
+
+- **`release`,** on Daniel's PC, on `8f833da`, `main`'s last commit: every check of CLAUDE.md passes, 112 of 112 tests included, from Git Bash and from PowerShell 7, and so do CI's six jobs. `--list-assumed` gives no item, and 0.4.0 fits what the notes say is new. Daniel agreed the notes as shown.
+- **A9** passes: published, the tag on `8f833da`, the notes those agreed.
+- **A10** passes: Daniel updated the marketplace's copy from 0.3.0 to 0.4.0 in exam-practice-simulator's folder, in VS Code.
 
 ### 2026-12-24 (after the merge)
 

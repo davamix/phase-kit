@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Every requirement passes, apart from `DS-6`, which waits for A8 (2026-12-24) |
+| **Status** | Every requirement passes (2026-12-24) |
 | **Version** | 0.4.0, with no build: the release is the tagged commit (CLAUDE.md's Release section) |
-| **Commit** | The kit as of `51fc670`; later commits change documents only |
+| **Commit** | The kit as of `51fc670`; later commits change documents only. Released from `8f833da` |
 | **Specification** | [SPECIFICATION.md](../../SPECIFICATION.md) v0.30 |
 | **How** | [SPEC.md](SPEC.md) §6.2: checks A1 to A6 and A8 to A10. A7 and A11 to A13 were for the submission to Anthropic's plugin directory, which is frozen (SPEC.md Q10) |
 
@@ -47,7 +47,7 @@ The two that 0.4.0 adds. It changes none. The tests are in `tests/test_plugin_fi
 
 | ID | How it was checked | Result |
 |---|---|---|
-| DS-6 | `Licence`; A4, for the README's line; A8 | Waits for A8 |
+| DS-6 | `Licence`; A4, for the README's line; A8 | Pass |
 | WF-34 | `Skills`; A5 | Pass |
 
 Discarded before the release: none. `DS-5`, publishing in Anthropic's plugin directory, was planned for 0.4.0 and is frozen: it waits in [specification §10](../../SPECIFICATION.md#10-future-ideas).
@@ -69,7 +69,7 @@ Daniel validated the branch at `e13ffa9`. "1 blocking · 1 will be refused": the
 - The tests, from PowerShell 7: 112 of 112.
 - CI's six jobs, on the pull request's last push.
 
-Pass on the PC. CI's result on the last commit is on the pull request.
+Pass. CI's six jobs passed on the pull request's last commit, `fd93453`, too.
 
 ### A4. The policy, clause by clause (2026-12-24)
 
@@ -114,14 +114,14 @@ Pass.
 
 Daniel turned them on in the repository's settings. `gh api repos/davamix/phase-kit/private-vulnerability-reporting` then printed `"enabled":true`. Pass.
 
-### A8. Daniel's reading
+### A8. Daniel's reading (2026-12-24)
 
-During the review of the pull request: the plugin's README, `PRIVACY.md`, `SECURITY.md` and the CHANGELOG entry say what the kit does, and whose the documents it writes are. Its result is the merge.
+During the review of pull request [#13](https://github.com/davamix/phase-kit/pull/13), Daniel read the plugin's README, `PRIVACY.md`, `SECURITY.md` and the CHANGELOG entry: they say what the kit does, and whose the documents it writes are. Daniel then merged it, on 2026-12-24, and that merge is the result. Pass.
 
-### A9. The published release
+### A9. The published release (2026-12-24)
 
-After the merge.
+[v0.4.0](https://github.com/davamix/phase-kit/releases/tag/v0.4.0): published, neither a draft nor a pre-release, with no file. The annotated tag is on `8f833da`, a commit of `main` after pull request #13's merge, where every check of CLAUDE.md and CI's six jobs passed, and `plugin.json` says 0.4.0. The published notes are the ones Daniel agreed, and the files that they link at the tag open. Pass.
 
-### A10. The upgrade
+### A10. The upgrade (Daniel, 2026-12-24)
 
-After the merge, by Daniel.
+In VS Code, in exam-practice-simulator's folder, over 0.3.0: Daniel refreshed the `phase-kit` marketplace and updated the plugin. `claude plugin list` there shows `phase-kit@phase-kit` at 0.4.0, enabled, and `phase-kit@phase-kit-dev` disabled. A new session lists the nine skills. Pass.
