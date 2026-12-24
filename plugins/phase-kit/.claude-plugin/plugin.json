@@ -9,5 +9,6 @@
   },
   "homepage": "https://github.com/davamix/phase-kit",
   "repository": "https://github.com/davamix/phase-kit",
+  "license": "MIT",
   "keywords": ["workflow", "phases", "specification", "planning", "handover", "spec-driven"]
 }
