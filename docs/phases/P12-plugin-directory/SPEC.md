@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft v0.1 |
+| **Status** | Ready v0.2 |
 | **Phase** | P12, see [implementation plan §5](../../IMPLEMENTATION_PLAN.md#5-phases) |
 | **Depends on** | P11 |
 | **Branch** | `phase/p12-plugin-directory` |
@@ -16,18 +16,20 @@ Release 0.4.0 is published, and `phase-kit` is listed in Anthropic's plugin dire
 
 ## 2. Requirements covered
 
-The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.27), and the plan is at v0.27. This phase settles the feedback item `FB-144`, and `FB-145` if Q2 is answered as drafted.
+The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATION.md) (version v0.28), and the plan is at v0.28. This phase settles the feedback items `FB-144` and `FB-145`.
 
 | ID | Requirement (quoted) | What this phase does for it |
 |---|---|---|
 | DS-5 | `phase-kit` is published in Anthropic's plugin directory, from which a user adds it to their Claude account. It meets what the directory asks of a plugin: its submission checks and its Software Directory Policy. | All of it: the plugin's files (§4.3.1), the policy (§4.3.2 to §4.3.4), the checks (§4.3.5, §4.3.6), the release and the submission (§4.3.8, §4.3.9). |
+| DS-6 | The kit has the MIT licence. The documents it writes in a project belong to that project, and need no notice; the README says so. | The licence's two files, `plugin.json`'s `license`, and the line in both READMEs (§4.1, §4.2, P12-D1). |
+| WF-34 | A skill that needs a phase-kit project stops in any other, one whose CLAUDE.md has no Kit line, says so, and changes nothing. | CONTRACT.md's introduction, and the first lines of the seven skills (§4.3.3). |
 
-`DS-5` is the only requirement that 0.4.0 adds, unless an answer in §9 adds another. ACCEPTANCE.md records how it was checked, with A1 to A13 (§6.2).
+0.4.0 adds these three requirements and changes none. ACCEPTANCE.md records how each was checked, with A1 to A13 (§6.2).
 
 ### 2.1 Quoted from the specification and the plan
 
 - **`FB-144`** (docs/FEEDBACK.md): "The plugin has no licence: nothing says that others may use, copy or change it, its templates included, which every project copies from. It has no icon, and no README in its own folder, though that folder is all that an install carries."
-- **`FB-145`**, to triage (Q2): "No skill says what to do in a repository that isn't built with the kit. […] A plugin installed for the user, or added to a Claude account, loads in every project, so these can start in one that has no Process line, no plan and no Checks, and nothing there tells them to stop."
+- **`FB-145`:** "No skill says what to do in a repository that isn't built with the kit. […] A plugin installed for the user, or added to a Claude account, loads in every project, so these can start in one that has no Process line, no plan and no Checks, and nothing there tells them to stop." Decision: "the seven skills that need a phase-kit project say that this isn't one and stop, changing nothing, and the descriptions say when each applies (P12 Q2)."
 - **`DS-1`:** "This repository is a Claude Code plugin marketplace. `phase-kit` installs from it in the VS Code extension or the CLI, for one user or for one project." It stays so.
 - **`DS-2`:** "`phase-kit`'s releases are tagged `vX.Y.Z` […]. A release's CHANGELOG entry names the template wording that an existing project may want to copy, and anything such a project should do once after updating."
 - **`DS-4`:** "The README says what the kit needs, before how to install it: git on the machine, a GitHub account with the GitHub CLI signed in, and Python. It also says that each project needs its own repository on GitHub before its first phase starts."
@@ -47,7 +49,7 @@ The text of each requirement is quoted from [SPECIFICATION.md](../../SPECIFICATI
 From the "For later phases" sections of P1 to P11, all `Done`, and plan §5.4, which has no `Open` item. P12 leaves none.
 
 - **The CHANGELOG entry's date** is the release's day. It is set on the phase's branch, and changed there if the merge comes later, since a change after the merge needs another pull request (P6 handover, `Any`; P6-D5).
-- **`kit-checks`** runs every check, the 102 tests included, in about 15 seconds. "A new check in CLAUDE.md goes there too" (P7 handover, `Any`).
+- **`kit-checks`** runs every check, the 102 tests included, in about 15 seconds. A new check in CLAUDE.md goes into its `checks.py` too (P7 handover, `Any`).
 - **Trying a changed skill:** it needs a session that reads it fresh: three of P6's ten fixes had a fault when tried again (P6 handover, `Any`). A `claude -p` session needs `--plugin-dir` and `--add-dir`, both `<checkout>/plugins/phase-kit` (P3 handover, `Any`). While one runs, don't switch this checkout's branch or edit a skill it uses (P5 handover, `Any`). It can't run a compound command (P2 handover, `Any`).
 - **The `phase-kit-dev` junction** disappeared once between sessions: if a session in the main checkout lists no `phase-kit` skills, check it first (P3 handover, `Any`).
 - **`release` has no case** for a release made only of small fixes, with no phase and so no acceptance record (P10 handover, `Any`). A refusal by the directory could call for one (Q6).
@@ -65,7 +67,7 @@ From the "For later phases" sections of P1 to P11, all `Done`, and plan §5.4, w
 
 ### Out of scope
 
-- The seven small items that wait in specification §10 (`FB-135` to `FB-138`, `FB-141` to `FB-143`), as Q7 drafts.
+- The seven small items that wait in specification §10 (`FB-135` to `FB-138`, `FB-141` to `FB-143`): they wait for the release after 0.4.0 (Q7).
 - Anthropic's two GitHub marketplaces. `claude-plugins-official` "only hosts Anthropic's own plugins", and `claude-plugins-community` "is deprecated" (their READMEs, 2026-12-24).
 - Closing this repository's own marketplace: `DS-1` stays, and so do its users.
 - Making the kit work without git, `gh` or Python, or with a code host other than GitHub (specification §10).
@@ -87,14 +89,14 @@ New, on the phase branch:
 Changed on the phase branch:
 
 - `plugins/phase-kit/.claude-plugin/plugin.json`: the listing's fields (§4.2) and `version`.
-- The skills' descriptions, as §4.3.3 says. With Q2 as drafted, also CONTRACT.md's introduction, and the first lines of `doc-review`, `plan-draft`, `phase-docs`, `phase-start`, `handover`, `phase-close` and `release`.
-- `README.md`: Install, a licence line, and links to the new files.
+- CONTRACT.md's introduction, the skills' descriptions, and the first lines of `doc-review`, `plan-draft`, `phase-docs`, `phase-start`, `handover`, `phase-close` and `release` (§4.3.3).
+- `README.md`: Install, the licence and whose the written documents are (`DS-6`), and links to the new files.
 - `CHANGELOG.md`.
 - `CLAUDE.md`: Commands, Checks, Code structure and Release.
 - `.claude/skills/kit-checks/checks.py` and its SKILL.md.
 - `.gitattributes`, only if T2 shows that it must change (Q8).
 
-Changed straight on `main`: `docs/SPECIFICATION.md`, for 0.4.0 and any requirement that §9's answers add; `docs/FEEDBACK.md`; the release's record.
+Changed straight on `main`: `docs/SPECIFICATION.md`, for 0.4.0; `docs/FEEDBACK.md`; the release's record.
 
 Outside the repository: its GitHub setting for private vulnerability reports, and the listing in the developer portal. Daniel changes both.
 
@@ -104,7 +106,7 @@ P12 runs alone: P1 to P11 are `Done`.
 
 The wording below is a suggestion. The files hold the final wording, and changing it needs no new SPEC version, as long as it says the same.
 
-**`plugin.json`** gets these fields. The directory reads the four addresses for the listing:
+**`plugin.json`** gets these fields. The directory reads the three addresses for the listing:
 
 ```json
 "license": "MIT",
@@ -124,7 +126,7 @@ The wording below is a suggestion. The files hold the final wording, and changin
    - "Start P1" loads one phase, makes its branch, and builds it task by task.
 5. What it runs, writes and sends (§4.3.4).
 6. Troubleshooting (policy 3.C): no skill listed after the install; `python3` that is a Store shortcut on Windows; `gh` not signed in; "the project follows an older contract".
-7. Privacy, support, security and licence, each a line with its link.
+7. Privacy, support, security and licence, each a line with its link. The licence's line adds that the documents the kit writes in a project belong to that project, and need no notice (`DS-6`).
 
 **`PRIVACY.md`:** the kit collects nothing, and has no server and no telemetry. What it reads and writes stays on the user's machine and in the project's repository. git and `gh` talk to GitHub with the user's own account, under GitHub's own privacy statement. A kit feedback issue goes to this public repository only with the user's go-ahead, with no private data from the project. What Claude itself handles is under Anthropic's terms.
 
@@ -153,11 +155,11 @@ From Anthropic's Software Directory Policy, as Daniel gave it on 2026-12-24. T4 
 
 | Clause | What it asks, in short | The kit today | What P12 does |
 |---|---|---|---|
-| 1.A, 1.B, 1.F | Anthropic's Usage Policy; no high-risk use without its safeguards; others' intellectual property | A way of building software, written for this repository. | The licence (Q1). |
+| 1.A, 1.B, 1.F | Anthropic's Usage Policy; no high-risk use without its safeguards; others' intellectual property | A way of building software, written for this repository. | The MIT licence (`DS-6`). |
 | 1.C | No way round Claude's safeguards or its sandbox | The skills use the tools the session allows. `project-init` uses `.gitignore` when the session may not write git's exclude file. No skill changes a permission. | A search of the skills confirms it. |
 | 1.D, 1.E | Privacy; only the data that the function needs | Plan §3; `NF-5`: no personal data in a project's repository. | `PRIVACY.md`. |
-| 1.G | "must not query or extract data from Claude's memory, chat history, conversation summaries, or user-generated or uploaded files", nor "attempt to make any changes to Claude's behavior across sessions" | It reads no memory and no chat history. It reads the project's files, which is its function. It writes CLAUDE.md and project skills, which later sessions load, and proposes lines for `~/.claude/CLAUDE.md`. | Q3. |
-| 2.A, 2.B | Each skill's description is narrow and exact, and says when it applies | Five descriptions begin with a phase-kit project, but their "Use when" holds words any user says; `deliberate-bugs` names no project. | §4.3.3, Q2. |
+| 1.G | "must not query or extract data from Claude's memory, chat history, conversation summaries, or user-generated or uploaded files", nor "attempt to make any changes to Claude's behavior across sessions" | It reads no memory and no chat history. It reads the project's files, which is its function. It writes CLAUDE.md and project skills, which later sessions load, and proposes lines for `~/.claude/CLAUDE.md`. | Kept, and said openly: in the README's part 5, and in the submission (Q3). |
+| 2.A, 2.B | Each skill's description is narrow and exact, and says when it applies | Five descriptions begin with a phase-kit project, but their "Use when" holds words any user says; `deliberate-bugs` names no project. | §4.3.3. |
 | 2.C | No confusion with other software in the directory | Skills are named `phase-kit:<name>`. | T2 shows whether the name is free (Q9). |
 | 2.D, 2.E | No other tool called unless the user wants it; no interference with others | It runs git, `gh`, Python and the project's own commands. The README says what it needs. | The README's part 5 says what each one is for. |
 | 2.F | No instructions taken from outside sources at run time | The skills read only the plugin's own files and the project's. No skill or script downloads instructions. | A search for addresses and downloads confirms it. |
@@ -187,7 +189,7 @@ A plugin added to a Claude account loads in every project. So a description must
 | `project-init` | "or gives a project brief in an empty repository" | "or gives a project brief and asks for the phased workflow" |
 | `deliberate-bugs` | "after writing tests, before committing a task" | "in a phase-kit project, after writing tests that passed on their first run, or when the user asks to show that tests can fail" |
 
-- **A project that isn't the kit's** (Q2, as drafted): CONTRACT.md's introduction says that a project is the kit's when its CLAUDE.md has the Kit line in "Process". Without it, each of the seven skills of the lifecycle that need a project stops, says that this project isn't built with phase-kit, offers `project-init` when the folder is new, and changes nothing. `project-init` starts projects, and `deliberate-bugs` works anywhere when the user asks for it: neither stops.
+- **A project that isn't the kit's** (`WF-34`): CONTRACT.md's introduction says that a project is the kit's when its CLAUDE.md has the Kit line in "Process". Without it, each of the seven skills of the lifecycle that need a project stops, says that this project isn't built with phase-kit, offers `project-init` when the folder is new, and changes nothing. `project-init` starts projects, and `deliberate-bugs` works anywhere when the user asks for it: neither stops.
 
 #### 4.3.4 What the kit runs, writes and sends
 
@@ -209,7 +211,7 @@ T3 checks each line against the skills and the scripts.
 
 #### 4.3.6 The developer portal, before the release
 
-T2 and T8. Daniel works in the portal, since it is his account, and Claude gives each value to enter and reads each result. From the directory's documentation, read on 2026-12-24 ([submit](https://claude.com/docs/plugins/submit), [checklist](https://claude.com/docs/plugins/pre-submission-checklist), [who can publish](https://claude.com/docs/directory/publish)):
+T2 and T8. Daniel works in the portal, on their own account, and Claude gives each value to enter and reads each result. From the directory's documentation, read on 2026-12-24 ([submit](https://claude.com/docs/plugins/submit), [checklist](https://claude.com/docs/plugins/pre-submission-checklist), [who can publish](https://claude.com/docs/directory/publish)):
 
 1. **The account:** Pro, Max, Ultra, Team or Enterprise: "Free accounts can't submit." On Team and Enterprise, an Owner submits. GitHub is connected on claude.ai.
 2. **In https://claude.ai/directory/manage:** **Submit new**, then **Plugin bundle**. Repository `davamix/phase-kit`, plugin path `plugins/phase-kit`, branch `phase/p12-plugin-directory`. The repository and the path can't be changed after submitting; the branch or tag can.
@@ -222,11 +224,11 @@ T2 and T8. Daniel works in the portal, since it is his account, and Claude gives
 
 #### 4.3.7 0.4.0's documents
 
-- **The version** is 0.4.0: a new way to install, and a new requirement (`RL-11`: "a minor version for new features").
-- **The CHANGELOG entry:** the directory; the licence; what changes in the skills; the template wording to copy: none, unless Q2's answer changes a template; what to do once after updating: nothing. Someone who adds the kit from the directory removes the copy from this marketplace, or the other way round.
+- **The version** is 0.4.0: a new way to install, and three new requirements (`RL-11`: "a minor version for new features").
+- **The CHANGELOG entry:** the directory; the licence; what changes in the skills; the template wording to copy: none, since no template changes; what to do once after updating: nothing. Someone who adds the kit from the directory removes the copy from this marketplace, or the other way round.
 - **CLAUDE.md's Release section** gets a **Directory** line: after `vX.Y.Z` is published, Daniel sets the portal's "Tracked branch or tag" to it, and the new version is checked until it is `Published`. A release that changes what the kit runs, writes or sends changes the README and `PRIVACY.md` first (policy 3.H).
 - **The README's Install** adds the directory once the listing is live. Until then it doesn't promise it (P12-D5).
-- **The specification at 0.4.0:** "Planned for 0.4.0" becomes "In 0.4.0", §3 and §4.2 name the directory and the new files, and `DS-5` gets `0.4.0` in the `In` column.
+- **The specification at 0.4.0:** "Planned for 0.4.0" becomes "In 0.4.0", §3 and §4.2 name the directory and the new files, and `DS-5`, `DS-6` and `WF-34` get `0.4.0` in the `In` column.
 
 #### 4.3.8 The end of the phase
 
@@ -265,8 +267,8 @@ T2 and T8. Daniel works in the portal, since it is his account, and Claude gives
 - **Nothing new in what the kit does** (plan §3): no new network access, permission, dependency or data. P12 writes down what it does already.
 - **Daniel's contact address** goes only into the portal's form: never into the repository, the handover, a commit or a pull request. The same holds for anything else about the account that the portal shows. The findings copied into the handover hold none of it.
 - **The licence's holder** is `davamix`, as in `plugin.json`, not a personal name.
-- **Publishing is public, and hard to take back:** "People who already installed the plugin stop getting updates, and their copy may be removed" once a plugin is delisted, and its name can't change. The tag, the release and the submission each wait for Daniel's go-ahead (`GT-3`), and he makes the submission himself.
-- **Accepting the Terms** is Daniel's alone. Claude neither accepts them nor ticks an acknowledgement for him.
+- **Publishing is public, and hard to take back:** "People who already installed the plugin stop getting updates, and their copy may be removed" once a plugin is delisted, and its name can't change. The tag, the release and the submission each wait for Daniel's go-ahead (`GT-3`), and only Daniel makes the submission.
+- **Accepting the Terms** is Daniel's alone. Claude neither accepts them nor ticks an acknowledgement in Daniel's place.
 - **The directory gets no secret,** and needs no access beyond the public repository. If connecting GitHub on claude.ai asks for more, Daniel decides.
 
 ## 6. Testing
@@ -277,11 +279,12 @@ In `tests/test_plugin_files.py`:
 
 | Test | Type | Covers |
 |---|---|---|
-| The two `LICENSE` files have the same bytes, and `plugin.json` names the licence | unit | `DS-5`, P12-D1 |
+| The two `LICENSE` files have the same bytes, and `plugin.json` names the licence | unit | `DS-5`, `DS-6`, P12-D1 |
 | The icon is a square PNG, 512 to 2048 px on each side and under 2 MB, read from the file's header | unit | `DS-5` |
 | The plugin's README has at least 40 words, and no relative link | unit | `DS-5`, P12-D2 |
 | `plugin.json` has `name`, `version`, `description`, `author`, and the three addresses with `https` | unit | `DS-5` |
 | The "Use when" part of each skill's description names phase-kit | unit | `DS-5`, policy 2.A |
+| Each of the seven skills that need a phase-kit project says that it stops in any other | unit | `WF-34` |
 | Every test, locally from Git Bash and from PowerShell | unit | `NF-1` |
 | CI, all six jobs | CI | `NF-1`, `NF-4` |
 
@@ -295,13 +298,13 @@ Each is a check of ACCEPTANCE.md, with the same ID.
 - **A2 (User and Claude, T2)** The portal validates the branch: no blocking finding, or each one recorded with what is done about it (§4.3.6).
 - **A3 (Claude, before the pull request)** The checks: `claude plugin validate ./plugins/phase-kit --profile directory --strict` passes on a fresh clone of the branch; `kit-checks` passes; the tests pass from Git Bash and from PowerShell, and in CI's six jobs.
 - **A4 (Claude, before the pull request)** The policy: each row of §4.3.2 is true of the final files, with the place that shows it, and so is each line of §4.3.4.
-- **A5 (Claude, T5)** The skills, in new sessions that load the kit being built:
+- **A5 (Claude, T5)** The skills (`WF-34`), in new sessions that load the kit being built:
   - In a small repository with a CLAUDE.md of its own and no Kit line: "wrap up the session" and "release version 1.2". Neither starts a skill of the kit; asked for by name, `handover` and `release` say that the project isn't the kit's, and `git status` shows no change.
   - On the sample project: "hand over", "PR is merged, close P1" and "start P2" still start the right skill.
   - "Start a new project with phase-kit from BRIEF.md", in a new folder, still starts `project-init`.
-- **A6 (User, before the pull request)** Daniel reads the [Software Directory Terms](https://support.claude.com/en/articles/13145338-anthropic-software-directory-terms), and says whether he accepts them. He turns on private vulnerability reports in the repository's settings. `gh api repos/davamix/phase-kit/private-vulnerability-reporting` then prints `"enabled":true`.
+- **A6 (User, before the pull request)** Daniel reads the [Software Directory Terms](https://support.claude.com/en/articles/13145338-anthropic-software-directory-terms), and says whether they are accepted. Daniel also turns on private vulnerability reports in the repository's settings. `gh api repos/davamix/phase-kit/private-vulnerability-reporting` then prints `"enabled":true`.
 - **A7 (User and Claude, T8)** The portal validates the branch's last commit, with no blocking finding.
-- **A8 (User, during the review)** Daniel reads the plugin's README, `PRIVACY.md`, `SECURITY.md` and the CHANGELOG entry, and agrees that they say what the kit does. Its result is the merge.
+- **A8 (User, during the review)** Daniel reads the plugin's README, `PRIVACY.md`, `SECURITY.md` and the CHANGELOG entry, and agrees that they say what the kit does, and whose the documents it writes are (`DS-6`). Its result is the merge.
 - **A9 (Claude, after the merge)** `gh release view v0.4.0` shows the release published, neither a draft nor a pre-release, its tag on the merge commit, or on a later commit of `main` that passed CI.
 - **A10 (User, after the merge)** The upgrade check of CLAUDE.md's Release section, in VS Code: `phase-kit@phase-kit` at 0.4.0.
 - **A11 (User and Claude, after the merge)** The submission, from the tag `v0.4.0` (§4.3.8). The portal shows it as `Scanning` or `In review`.
@@ -337,7 +340,7 @@ The checks that must all pass before the phase is merged.
 - [ ] The new tests are shown able to fail with deliberate bugs, and the handover records which tests caught each bug
 - [ ] A1 to A7 pass
 - [ ] The portal's validation of the branch's last commit that changes the plugin has no blocking finding
-- [ ] ACCEPTANCE.md gives `DS-5`, and any requirement that §9's answers added, a result: `Pass`, or `Waits for An` for a check made after the merge
+- [ ] ACCEPTANCE.md gives `DS-5`, `DS-6` and `WF-34` a result: `Pass`, or `Waits for An` for a check made after the merge
 - [ ] The specification is at 0.4.0 (§4.3.7), and the feedback register names what 0.4.0 settles
 - [ ] CLAUDE.md is within its budget
 - [ ] No contact address or account detail is in the repository
@@ -357,13 +360,6 @@ A question that a measurement will answer names the task that makes it, and stay
 
 | # | Question | Draft assumption |
 |---|---|---|
-| Q1 | Which licence? The directory needs one, and today nobody has permission to copy the kit's templates into a project. | MIT, held by `davamix`: short, well known, and it lets anyone use, change and share the kit. The README adds that the documents the kit writes in a project belong to that project, and need no notice. Apache-2.0 would add a patent grant and more to read; a copyleft licence would raise doubts about projects that hold text from the templates. |
-| Q2 | What should a skill do in a project that isn't built with the kit (`FB-145`)? Nothing tells it to stop today, and a copy added to a Claude account loads in every project. | It says so and stops, changing nothing, in the seven skills that need a phase-kit project, and the descriptions say when each applies (§4.3.3). This is new behaviour, so the specification gets it first, as `WF-34`: "A skill that needs a phase-kit project stops in any other, one whose CLAUDE.md has no Kit line, says so, and changes nothing." |
-| Q3 | The policy's 1.G forbids "any changes to Claude's behavior across sessions". The kit writes CLAUDE.md and project skills, which later sessions load, and proposes lines for `~/.claude/CLAUDE.md`, which every project loads. Is that kept? | Kept, and said openly in the README and in the submission. These are files that the user owns and sees, in Claude Code's own places for them, and the clause reads as aimed at memory, chat history and profiles. That is our reading, not Anthropic's. If the review objects, what goes first is the proposal for `~/.claude/CLAUDE.md` (`EX-8`), the only lasting write outside the project, through a change to the specification. |
-| Q4 | In which apps is the plugin listed? The portal's Settings tab can "change which surfaces the plugin is listed on". | Claude Code only. The kit needs git, `gh`, Python and a folder with the project: in chat it can't work, and nobody has tried it in Cowork. T2 shows what the portal offers. If it can't be limited, the README's first lines say where it works. |
-| Q5 | Does the directory follow release tags or `main`? And do later versions publish by themselves? | Release tags: the portal's tag changes at each release. `main` gets document commits all the time, and each would be scanned, or go live between two releases. Publishing by itself stays on, since setting the tag is already the decision to publish. |
-| Q6 | When does the phase close, if Anthropic's review takes weeks? | Once the plugin is `Published` and installs (A13): that is the phase's goal. 0.4.0 itself is out from the merge on. Meanwhile, the phase stays `In progress`, and another phase can be planned and built. The other choice is to close at the submission and leave the rest to a small fix or a later phase, with `DS-5` not met yet. |
-| Q7 | Do the seven small items accepted "for the release after 0.3.0" come into 0.4.0 (`FB-135` to `FB-138`, `FB-141` to `FB-143`)? | No: they go on waiting in specification §10, for the release after this one, and the register says so. They are small fixes to six skills and the checker, and each needs a try of its own. With them, what the directory first reviews would come later and hold more changes. |
 | Q8 | Does `* text=auto eol=lf` in `.gitattributes` pass the portal's validation? T2 measures it. | Yes. If it doesn't, `* -text` is tried first (§4.3.6). |
 | Q9 | Is the name `phase-kit` free in the directory? T2 measures it. A published plugin's name can't change. | Yes. If it is taken, or held as too like another, Daniel decides on a name before anything else is built: every skill's name starts with it. |
 
@@ -371,6 +367,13 @@ A question that a measurement will answer names the task that makes it, and stay
 
 | # | Question | Decision |
 |---|---|---|
+| Q1 | Which licence | MIT, held by `davamix`: short, well known, and it lets anyone use, change and share the kit. The README adds that the documents the kit writes in a project belong to that project, and need no notice (`DS-6`). |
+| Q2 | What a skill does in a project that isn't built with the kit (`FB-145`) | It says so and stops, changing nothing, in the seven skills that need a phase-kit project, and the descriptions say when each applies (`WF-34`, §4.3.3). |
+| Q3 | Whether the kit goes on writing what later sessions load, which the policy's 1.G could forbid: CLAUDE.md, project skills, and lines for `~/.claude/CLAUDE.md` | Yes, said openly in the README and in the submission. These are files that the user owns and sees, in Claude Code's own places for them, and the clause reads as aimed at memory, chat history and profiles. That is our reading, not Anthropic's. If the review objects, what goes first is the proposal for `~/.claude/CLAUDE.md` (`EX-8`), the only lasting write outside the project, through a change to the specification. |
+| Q4 | In which apps the plugin is listed | Claude Code only: the kit needs git, `gh`, Python and a folder with the project, so it can't work in chat, and nobody has tried it in Cowork. T2 shows what the portal offers. If it can't be limited, the README's first lines say where it works. |
+| Q5 | Whether the directory follows release tags or `main`, and whether later versions publish by themselves | Release tags: the portal's tag changes at each release, since `main` gets document commits all the time. Publishing by itself stays on: setting the tag is already the decision to publish. |
+| Q6 | When the phase closes, if Anthropic's review takes weeks | Once the plugin is `Published` and installs (A13). 0.4.0 itself is out from the merge on. Meanwhile, the phase stays `In progress`, and another phase can be planned and built. |
+| Q7 | Whether the seven small items accepted for the release after 0.3.0 come into 0.4.0 (`FB-135` to `FB-138`, `FB-141` to `FB-143`) | No: they wait in specification §10 for the release after 0.4.0, and the register says so. |
 
 ## 10. Change log
 
@@ -378,4 +381,5 @@ Newest first.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2 | 2026-12-24 | From its review: Q1 to Q7 answered as drafted. Q1 and Q2 add `DS-6` and `WF-34` to the specification (v0.28), which §2, §4, §6 and §8 now cover, and the phase settles `FB-145` too. Q8 and Q9 stay open until T2 measures them. |
 | 0.1 | 2026-12-24 | First draft |
