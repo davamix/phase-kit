@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | v0.27, agreed |
+| **Status** | v0.28, agreed |
 | **Last updated** | 2026-12-24 |
 | **Releases** | 0.1.0 (2026-12-07, tag `v0.1.0`, commit `deb130c`), 0.2.0 (2026-12-15, tag `v0.2.0`, commit `955df78`), 0.3.0 (2026-12-23, tag `v0.3.0`, commit `921377c`) |
 
@@ -89,6 +89,8 @@ The kit is the process, not the technology: it knows nothing about a language, a
 ### Planned for 0.4.0
 
 - **Publishing in Anthropic's plugin directory** (`DS-5`), at Daniel's request, with what the directory asks for and the plugin lacks, triaged in the [feedback register](FEEDBACK.md) as `FB-144`. The plugin still installs from this marketplace (`DS-1`).
+- **A licence** (`DS-6`), which the directory asks for.
+- **A project that isn't built with the kit** (`WF-34`), triaged as `FB-145`: a plugin on a user's Claude account loads in every project.
 
 ### Out of scope
 
@@ -380,6 +382,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | WF-31 | When an agreed answer about a phase SPEC contradicts a line of CLAUDE.md, `phase-docs` corrects that line on `main`, with the review. | Agreed | 0.3.0 |
 | WF-32 | In a public project, or one treated as public, `project-init` leaves a brief given as a file out of its commit, and its report says so. The file stays in the folder, where no later commit picks it up, until the user asks to commit it. In a private project, it is committed with the rest, unless the user asks to leave it out (`WF-33`) or nobody can answer: then it stays out too, and the report says how to add it. | Agreed | 0.3.0 |
 | WF-33 | Before its first commit, `project-init` tells the user what it does with a brief given as a file (`WF-32`). In a private project, it offers to leave the brief out. It names the kinds of personal data it sees in the brief, without quoting them, and warns that anyone with access to the repository sees the brief, and that its history would show it if the repository is made public later. | Requested | 0.3.0 |
+| WF-34 | A skill that needs a phase-kit project stops in any other, one whose CLAUDE.md has no Kit line, says so, and changes nothing. | Agreed | — |
 
 ### 5.4 Review gates
 
@@ -468,6 +471,7 @@ Requirements are grouped by area. Each area has its own ID prefix:
 | DS-3 | The README's install section ends with a check: in a new session, type `/phase-kit` and see the skills listed. | Agreed | 0.2.0 |
 | DS-4 | The README says what the kit needs, before how to install it: git on the machine, a GitHub account with the GitHub CLI signed in, and Python. It also says that each project needs its own repository on GitHub before its first phase starts. | Requested | 0.3.0 |
 | DS-5 | `phase-kit` is published in Anthropic's plugin directory, from which a user adds it to their Claude account. It meets what the directory asks of a plugin: its submission checks and its Software Directory Policy. | Requested | — |
+| DS-6 | The kit has the MIT licence. The documents it writes in a project belong to that project, and need no notice; the README says so. | Agreed | — |
 
 ### 5.10 Developing the kit
 
@@ -566,6 +570,7 @@ The backlog: ideas no release plans yet.
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.28 | 2026-12-24 | For 0.4.0, from the P12 spec review (P12 Q1, Q2 and Q7), agreed: added `DS-6`, the licence, and `WF-34`, a skill in a project that isn't built with the kit, from `FB-145`, accepted. The seven items of §10 that waited for the release after 0.3.0 wait for the one after 0.4.0. |
 | 0.27 | 2026-12-24 | For 0.4.0, requested by Daniel: added `DS-5`: `phase-kit` is published in Anthropic's plugin directory. `FB-144` accepted, for it. §2 gets "Planned for 0.4.0". |
 | 0.26 | 2026-12-23 | Release 0.3.0's specification (P11): §2's "Planned for 0.3.0" becomes "In 0.3.0", with `FB-139` and `FB-140` from P11's acceptance run, faults against `RL-1` and `RL-10` with no change to them; §4.2 lists 0.3.0's parts; §4.8 says that 0.3.0 settles every item there; §6 gives the runner's `results.txt`. The In column gives `0.3.0` to the 41 requirements that 0.3.0 adds and to the 22 that earlier releases met partly, and `0.1.0` to `RL-3`, which P11 tried (P11-D7); the reading guide follows. `FB-135` to `FB-138` and `FB-141` to `FB-143` join §10, for the release after 0.3.0. |
 | 0.25 | 2026-12-22 | For 0.3.0, from the triage of what P10's tries found, agreed: `FB-128` to `FB-134` accepted, each but `FB-133` changed. Added `CT-12`, `DO-17` and `RL-15`. Changed `WF-33` and `RL-12`. `FB-128` and `FB-134` are faults against `WF-32`, `WF-33` and `WF-22`, and `FB-129` against `NF-5` too, with no change to them. |
