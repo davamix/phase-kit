@@ -29,8 +29,8 @@ T1 and T2 are done: the licence, `plugin.json`'s `license`, a first README in th
 
 ## Next steps
 
-1. T6: `tests/test_plugin_files.py`, its deliberate bugs, and the directory's checks in `kit-checks` and CLAUDE.md.
-2. T7: 0.4.0's documents (SPEC §4.3.7).
+1. T7: 0.4.0's documents (SPEC §4.3.7).
+2. T9: ACCEPTANCE.md, then the handover and the pull request.
 3. Daniel, before the pull request (A6): private vulnerability reports turned on in the repository's settings. `SECURITY.md` relies on it, and it is still off.
 
 ## Tasks
@@ -44,7 +44,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T3 | Done | The plugin's README in its seven parts, about 700 words, `PRIVACY.md`, `SECURITY.md`, and `plugin.json`'s three addresses. Each line of SPEC §4.3.4 was read against the nine skills and the three scripts: all hold, and the README adds four facts (P12-D11). |
 | T4 | Done | Each row of SPEC §4.3.2 read against the files, with searches for permissions, memory and chat history, addresses and downloads, and encoded text: none found, apart from GitHub's addresses and this repository's. Then `WF-34`: CONTRACT.md's introduction, the stop as the first paragraph of the seven skills, and nine descriptions (P12-D12). The Kit line it looks for is the same in the templates of 0.1.0, 0.2.0 and 0.3.0. |
 | T5 | Done | A5 passed on 2026-12-24, in 26 short `claude -p` sessions, each in a scratch folder of its own (session log). They found two faults, each fixed and tried again: `release` started in a project that isn't the kit's, on "release version 1.2" (P12-D13), and `deliberate-bugs` added its row to such a project's CLAUDE.md (P12-D14). |
-| T6 | To do | |
+| T6 | Done | `tests/test_plugin_files.py`: 10 tests, shown able to fail with 19 deliberate bugs, all caught (session log). `kit-checks` and CLAUDE.md validate the plugin with `--profile directory --strict`. 112 tests in all. |
 | T7 | To do | |
 | T9 | To do | |
 
@@ -96,9 +96,9 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 
 Newest first.
 
-### 2026-12-24 (T1 to T5)
+### 2026-12-24 (T1 to T6)
 
-- Done: T1 to T5. SPEC.md v0.3, with specification and plan v0.29, freezes the submission.
+- Done: T1 to T6. SPEC.md v0.3, with specification and plan v0.29, freezes the submission.
 - The user's checks: A1, the icon, design B; A2, the portal's validation, in [PORTAL.md](PORTAL.md).
 - A5, the tries. Each was a new session with this checkout's kit, given only the words quoted here, with few turns: enough to see which skill starts, and what it does first.
   - **In a small project of its own,** Tally, whose CLAUDE.md has no Kit line. "wrap up the session", "let's end the session, save progress", "PR is merged", "tag and publish 1.2" and "write the implementation plan for a subtract command" started no skill of the kit. "release version 1.2" started `release` until its description changed (P12-D13). Asked for by name, `handover` and `release` said that the project isn't built with phase-kit, and stopped: `git status`, the last commit and the tags were as before.
@@ -106,6 +106,9 @@ Newest first.
   - **In a new folder with a BRIEF.md,** "Start a new project with phase-kit from BRIEF.md" started `project-init`.
   - **In Tally,** "show me that the tests in test_tally.py can fail" started `deliberate-bugs`, which worked, and since P12-D14 leaves the project as it was.
   - One session quoted the descriptions it was given: they were this checkout's, and each skill was listed once.
+- T6's deliberate bugs, in two clones of T4's commit. Each was caught by the test named, and only by it:
+  - With the runner: a licence that differs from the root's (`Licence > test_the_two_files_are_the_same`); another licence in `plugin.json` (`Licence > test_it_is_mit_as_the_manifest_says`); a relative link in the README (`Readme > test_every_link_is_a_full_address`); an `http` address, and none for privacy (`Manifest > test_its_addresses_are_https`); no description, and no author's name (`Manifest > test_it_has_what_a_listing_shows`); `release` for any project (`Skills > test_each_description_says_it_is_for_phase_kit`); `handover` that doesn't stop, and `phase-start` that stops after another paragraph (`Skills > test_each_skill_that_needs_a_project_stops_first_in_any_other`); another Kit line in the CLAUDE.md template, and none in CONTRACT.md's introduction (`Skills > test_the_line_they_look_for_is_the_one_projects_have`).
+  - By hand, since the runner edits text only: an icon that is an SVG, not square, 511 px, 2049 px, or over 2 MB (`Icon > test_it_is_a_square_png_of_the_right_size`); a README of three words (`Readme > test_it_says_enough`); `project-init` with the stop (`Skills > test_each_skill_that_needs_a_project_stops_first_in_any_other`).
 
 ### 2026-12-24
 

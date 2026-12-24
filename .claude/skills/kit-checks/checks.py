@@ -33,11 +33,11 @@ def run(command):
     return done.returncode, done.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
 
 
-def validate(path):
+def validate(path, *options):
     claude = shutil.which("claude")
     if claude is None:
         return 1, "claude isn't on PATH, so the plugin can't be validated"
-    return run([claude, "plugin", "validate", path])
+    return run([claude, "plugin", "validate", path, *options])
 
 
 def positional():
@@ -93,7 +93,7 @@ def main(argv):
         ("the kit's templates", lambda: run(check_docs + ["--templates"])),
         ("this repository's documents", lambda: run(check_docs)),
         ("the marketplace", lambda: validate(".")),
-        ("the plugin", lambda: validate("./plugins/phase-kit")),
+        ("the plugin, as the directory checks it", lambda: validate("./plugins/phase-kit", "--profile", "directory", "--strict")),
         ("positional parameters", positional),
     ]
     ids, errors = test_ids()
