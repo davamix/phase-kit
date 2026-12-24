@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 — 2026-12-24
+
+A licence, and a kit that keeps to its own projects. Triaged in the feedback register as `FB-144` and `FB-145`. Contract version 2, unchanged: existing projects keep working as they are.
+
+- **Licence:** the kit is under the MIT licence. The documents it writes in your project belong to your project, and need no notice.
+- **In a project that isn't built with the kit,** one whose CLAUDE.md has no Kit line, the seven skills that need a phase-kit project say so and stop, changing nothing. Each skill's description says which projects it is for, so that words such as "wrap up the session" or "release version 1.2" no longer start one elsewhere. This matters when the kit is installed for all your projects. `project-init` starts projects, as before. `deliberate-bugs` works in any project when you ask for it, and leaves the documents of one that isn't the kit's alone.
+- **What the kit runs, writes and sends** is listed in [the plugin's own README](plugins/phase-kit/README.md#what-it-runs-writes-and-sends), new in this release, with three examples and what to do when something goes wrong.
+- **[A privacy statement](PRIVACY.md) and [a security contact](SECURITY.md):** the kit collects nothing, and a vulnerability can be reported in private.
+- **An icon** for the plugin.
+- **Template wording you may want to copy** into an existing project: none. No template changed.
+- **Once after updating:** nothing.
+
 ## 0.3.0 — 2026-12-23
 
 What building and releasing 0.2.0 showed, and 0.3.0's own tries: mostly steps that nobody had defined, triaged in the feedback register as `FB-40` to `FB-134`, `FB-139` and `FB-140`. Contract version 2, unchanged: existing projects keep working as they are.
