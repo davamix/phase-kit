@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: every task is done but the end of T9, which waits for Daniel's A6 |
+| **Status** | In progress: all tasks done; pull request [#13](https://github.com/davamix/phase-kit/pull/13) |
 | **Spec** | [SPEC.md](SPEC.md), version v0.3 |
 | **Branch** | `phase/p12-plugin-directory` |
 | **Last session** | 2026-12-24 |
@@ -19,13 +19,13 @@ Start or continue phase P12 (Plugin directory) of phase-kit.
 1. Use the phase-kit:phase-start skill for P12. Read only docs/phases/P12-plugin-directory/HANDOVER.md and SPEC.md; they contain everything needed.
 2. Carry on from "Next steps" in the handover. Work through the tasks in SPEC.md §7 in order, on branch phase/p12-plugin-directory. Commit after each task, once the checks pass, with the handover's row for the task and its "Next steps" updated.
 3. Follow SPEC.md. The review gates are those in CLAUDE.md's Process section, unless this prompt changes them for this session. If something in SPEC.md is wrong or unclear: if the deviation gate is on, stop and ask me before changing course; if it is off, make the smallest change that keeps every requirement, and mark it To review. Record every decision or deviation in the handover.
-4. The submission to Anthropic's plugin directory is frozen (SPEC.md Q10): nothing goes to the developer portal in this phase. Never write my contact address or account details into a file. Before the pull request is marked ready, I turn on private vulnerability reports (A6): `gh api repos/davamix/phase-kit/private-vulnerability-reporting` prints `"enabled":true` once I have. The pull request, #13, may be merged already, or have review comments.
+4. The submission to Anthropic's plugin directory is frozen (SPEC.md Q10): nothing goes to the developer portal in this phase. Never write my contact address or account details into a file. The pull request, #13, is ready for my review: it may be merged already, or have review comments.
 5. Before the session ends, or once all tasks are done, use the phase-kit:handover skill. When the done criteria pass, it opens the pull request. If the pr gate is on, wait for me to merge it; if it is off, the skill merges it once CI passes. After the merge: the phase-kit:release skill, which waits for my go-ahead, then phase-kit:phase-close.
 ```
 
 ## Current state
 
-0.4.0 is built, in the draft pull request [#13](https://github.com/davamix/phase-kit/pull/13), and waits for A6. It has:
+0.4.0 is built, in pull request [#13](https://github.com/davamix/phase-kit/pull/13), ready for review. A1 to A6 pass. It has:
 
 - **The licence** (`DS-6`), MIT, at the root and in the plugin's folder, and in both READMEs whose the written documents are.
 - **The stop** (`WF-34`): CONTRACT.md's introduction says how to tell a phase-kit project, seven skills stop in any other, and the nine descriptions say which projects they are for.
@@ -38,10 +38,9 @@ Every check of CLAUDE.md passes at `014d08e`, with 112 tests from Git Bash and f
 
 ## Next steps
 
-1. **A6, Daniel:** on GitHub, in the repository's Settings, "Advanced Security" (or "Code security"), enable **Private vulnerability reporting**. `SECURITY.md` relies on it. Then its result goes into ACCEPTANCE.md, in A6 and in A4's row 3.B, and into the session log.
-2. **`handover`** marks the draft pull request ready, with its description filled in, once CI passes.
-3. **The review and the merge:** if the `pr` gate is on, Daniel reads the four texts of A8, reviews and merges; if it is off, `handover` merges once CI passes and Daniel has made A8. If the merge comes after 2026-12-24, the CHANGELOG entry's date changes first, on the branch.
-4. **`release` 0.4.0,** with Daniel's go-ahead (A9, A10). Then `phase-close`.
+1. **The review and the merge:** if the `pr` gate is on, Daniel reads the four texts of A8 (the plugin's README, `PRIVACY.md`, `SECURITY.md` and the CHANGELOG entry), reviews and merges; comments are dealt with first. If it is off, `handover` merges once CI passes and Daniel has made A8. If the merge comes after 2026-12-24, the CHANGELOG entry's date changes first, on the branch.
+2. **`release` 0.4.0,** with Daniel's go-ahead (A9, A10).
+3. **`phase-close`.**
 
 ## Tasks
 
@@ -56,7 +55,7 @@ The task IDs come from SPEC.md §7. Status: `To do`, `In progress`, `Blocked`, `
 | T5 | Done | A5 passed on 2026-12-24, in 26 short `claude -p` sessions, each in a scratch folder of its own (session log). They found two faults, each fixed and tried again: `release` started in a project that isn't the kit's, on "release version 1.2" (P12-D13), and `deliberate-bugs` added its row to such a project's CLAUDE.md (P12-D14). |
 | T6 | Done | `tests/test_plugin_files.py`: 10 tests, shown able to fail with 19 deliberate bugs, all caught (session log). `kit-checks` and CLAUDE.md validate the plugin with `--profile directory --strict`. 112 tests in all. |
 | T7 | Done | Version 0.4.0 in `plugin.json`, the CHANGELOG entry, the README's Install, licence, privacy and security, CLAUDE.md's Release line, and specification v0.30 on `main`. The CHANGELOG entry is dated 2026-12-24: it takes the merge's day if that comes later (P6-D5). |
-| T9 | In progress | [ACCEPTANCE.md](ACCEPTANCE.md) is written: A1 to A5 pass, `WF-34` passes, and `DS-6` waits for A8. Left: Daniel's A6, then the handover and the pull request. |
+| T9 | In review | [ACCEPTANCE.md](ACCEPTANCE.md): A1 to A6 pass, `WF-34` passes, and `DS-6` waits for A8, whose result is the merge. |
 
 ## Decisions and deviations
 
@@ -102,7 +101,7 @@ What this phase leaves for a later one, and what that phase couldn't learn from 
 ## How to verify
 
 - `python -I .claude/skills/kit-checks/checks.py`: every check of CLAUDE.md, the directory's included, with 112 tests.
-- `gh api repos/davamix/phase-kit/private-vulnerability-reporting`: `"enabled":true` once A6 is made.
+- `gh api repos/davamix/phase-kit/private-vulnerability-reporting`: `"enabled":true`.
 - In a project whose CLAUDE.md has no Kit line, a session with this checkout's kit: `/phase-kit:handover` says that the project isn't built with phase-kit, and changes nothing.
 
 ## Session log
@@ -111,8 +110,8 @@ Newest first.
 
 ### 2026-12-24 (T1 to T9)
 
-- Done: T1 to T7, and T9 up to A6. SPEC.md v0.3, with specification and plan v0.29, freezes the submission.
-- The user's checks: A1, the icon, design B; A2, the portal's validation, in [PORTAL.md](PORTAL.md). A6 is still to be made.
+- Done: T1 to T7, and T9. SPEC.md v0.3, with specification and plan v0.29, freezes the submission.
+- The user's checks: A1, the icon, design B; A2, the portal's validation, in [PORTAL.md](PORTAL.md); A6, private vulnerability reports turned on, which GitHub confirms.
 - A3, at `014d08e`: every check of CLAUDE.md, the tests from Git Bash and from PowerShell 7.6.11, and the directory's checks on a fresh clone. A4: each clause of the policy, in ACCEPTANCE.md.
 - A5, the tries. Each was a new session with this checkout's kit, given only the words quoted here, with few turns: enough to see which skill starts, and what it does first.
   - **In a small project of its own,** Tally, whose CLAUDE.md has no Kit line. "wrap up the session", "let's end the session, save progress", "PR is merged", "tag and publish 1.2" and "write the implementation plan for a subtract command" started no skill of the kit. "release version 1.2" started `release` until its description changed (P12-D13). Asked for by name, `handover` and `release` said that the project isn't built with phase-kit, and stopped: `git status`, the last commit and the tags were as before.

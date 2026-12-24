@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | In progress: `WF-34` passes, `DS-6` waits for A8, and A6 is still to be made |
+| **Status** | Every requirement passes, apart from `DS-6`, which waits for A8 (2026-12-24) |
 | **Version** | 0.4.0, with no build: the release is the tagged commit (CLAUDE.md's Release section) |
 | **Commit** | The kit as of `51fc670`; later commits change documents only |
 | **Specification** | [SPECIFICATION.md](../../SPECIFICATION.md) v0.30 |
@@ -87,7 +87,7 @@ Each row of SPEC.md §4.3.2, against the files at `51fc670`. "The README" is the
 | 2.F | A search for addresses and downloads: only GitHub's addresses, and no command that fetches instructions. `release` downloads the project's own release, to check it | True |
 | 2.G | Markdown and Python source; a search for encoded text: none | True |
 | 3.A | `PRIVACY.md`, and `privacyPolicyUrl` in `plugin.json` | True |
-| 3.B | `supportUrl`, with the repository's issues on; `SECURITY.md` | True once A6 is made |
+| 3.B | `supportUrl`, with the repository's issues on; `SECURITY.md` | True; private reports are on (A6) |
 | 3.C | The README, "If something goes wrong" | True |
 | 3.D | Frozen with the submission | — |
 | 3.E | The README, "Three examples" | True |
@@ -96,7 +96,7 @@ Each row of SPEC.md §4.3.2, against the files at `51fc670`. "The README" is the
 | 3.I | Frozen with the submission | — |
 | 4, 5 | No payment, generated media, advertising or MCP server in the kit | True |
 
-Each line of SPEC.md §4.3.4 was read against the nine skills and the three scripts at T3, and is in the README, with four facts more (P12-D11). A search of the final skills for the `gh` commands that change something found only those that the README names: pull requests, a release, a new repository, and an issue on the kit's own repository. The README's licence line, and the root README's, say whose the written documents are (`DS-6`). Pass, apart from 3.B, which waits for A6.
+Each line of SPEC.md §4.3.4 was read against the nine skills and the three scripts at T3, and is in the README, with four facts more (P12-D11). A search of the final skills for the `gh` commands that change something found only those that the README names: pull requests, a release, a new repository, and an issue on the kit's own repository. The README's licence line, and the root README's, say whose the written documents are (`DS-6`). Pass.
 
 ### A5. The skills, in projects of each kind (2026-12-24)
 
@@ -110,9 +110,9 @@ Each line of SPEC.md §4.3.4 was read against the nine skills and the three scri
 
 Pass.
 
-### A6. Private vulnerability reports
+### A6. Private vulnerability reports (2026-12-24)
 
-Daniel's, before the pull request: still to be made. On 2026-12-24, `gh api repos/davamix/phase-kit/private-vulnerability-reporting` prints `"enabled":false`.
+Daniel turned them on in the repository's settings. `gh api repos/davamix/phase-kit/private-vulnerability-reporting` then printed `"enabled":true`. Pass.
 
 ### A8. Daniel's reading
 
