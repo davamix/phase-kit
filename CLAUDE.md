@@ -33,7 +33,7 @@ On Windows, `python` instead of `python3`.
 | Run every check at once (`kit-checks`) | `python3 -I .claude/skills/kit-checks/checks.py` |
 | Check the kit's templates against the contract | `python3 -I plugins/phase-kit/scripts/check_docs.py --templates` |
 | Check this repository's documents | `python3 -I plugins/phase-kit/scripts/check_docs.py` |
-| Validate the marketplace and the plugin | `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit` |
+| Validate the marketplace and the plugin | `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit --profile directory --strict` (Claude Code 2.1.305 or later) |
 | Look for positional parameters in skills | `grep -n '\$[0-9]' plugins/phase-kit/skills/*/SKILL.md`, which must print nothing |
 | Run the tests | `python3 -I -m unittest discover -s tests -v` |
 | Run one test file, for deliberate bugs | `python3 -I -m unittest discover -s tests -p 'test_<name>.py'`, whose `FAIL:` and `ERROR:` lines name the tests (`TE-12`) |
@@ -46,7 +46,7 @@ On Windows, `python` instead of `python3`.
 What the `handover` skill runs at the end of a session, in this order. `kit-checks` runs them all at once.
 
 1. Both checks with `check_docs.py`: the templates, then this repository's documents.
-2. Both plugin validations.
+2. Both plugin validations, the plugin's with the plugin directory's local checks.
 3. The search for positional parameters in skills.
 4. The tests. CI runs them on Linux, and on Windows from Git Bash and from PowerShell (`NF-1`). When a script changed, also run them locally in both Windows shells, and say in the handover where each ran.
 
@@ -62,7 +62,8 @@ Rules `phase-docs` applies when it writes a phase's SPEC.md, on top of the kit's
 ## Code structure
 
 - `.claude-plugin/marketplace.json`: the marketplace, listing its plugins.
-- `plugins/phase-kit/.claude-plugin/plugin.json`: the plugin's name, version and repository.
+- `plugins/phase-kit/.claude-plugin/`: `plugin.json`, with the plugin's name, version, licence and addresses, and `icon.png`.
+- `plugins/phase-kit/README.md` and `LICENSE`: what an install carries of them. `LICENSE` is the root's, byte for byte. `PRIVACY.md` and `SECURITY.md` are at the root.
 - `plugins/phase-kit/CONTRACT.md`: the single source of a project's document structure, IDs, statuses, review gates, git rules and where lessons go. Its fenced `headings`, `header`, `columns` and `gates` blocks are read by `check_docs.py`.
 - `plugins/phase-kit/templates/`: a project's documents. `PROJECT_CLAUDE.md` is the template of a project's CLAUDE.md; it isn't named CLAUDE.md, so Claude Code doesn't load it as instructions here.
 - `plugins/phase-kit/skills/<name>/SKILL.md`: the kit's skills, invoked in projects as `phase-kit:<name>`.
@@ -90,6 +91,7 @@ How a release of the kit is made, for the `release` skill.
 
 - **Version:** `version` in `plugins/phase-kit/.claude-plugin/plugin.json`, raised on the release's last phase branch, with the release's entry in CHANGELOG.md.
 - **CHANGELOG:** the release's entry names the template wording that an existing project may want to copy, and anything it should do once after updating (`DS-2`).
+- **What the kit runs, writes or sends:** a release that changes it changes the plugin's README and `PRIVACY.md` first.
 - **Build:** none: the release is the tagged commit on `main`.
 - **Checks:** every check in Checks above, on `main`.
 - **Tag:** `vX.Y.Z` on `main`, and a GitHub release. Its notes are the CHANGELOG entry as "What's new", then how to install and update, as the README says, and how the release was checked. Cloud sessions can't push tags: Daniel pushes the tag from his PC.

@@ -1,6 +1,6 @@
 ---
 name: deliberate-bugs
-description: Show that new tests can fail, as phase-kit asks for tests that pass on their first run. Write the bugs to a file, each a small edit to one source file; the runner checks that the tests pass, applies the bugs one at a time, runs the given test command, puts the file back (checked byte for byte), and prints which tests caught each bug with the first line of each failure, or NOT CAUGHT. Works with any test runner whose command exits non-zero on a failure. Use after writing tests, before committing a task.
+description: Show that new tests can fail, as phase-kit asks for tests that pass on their first run. Write the bugs to a file, each a small edit to one source file; the runner checks that the tests pass, applies the bugs one at a time, runs the given test command, puts the file back (checked byte for byte), and prints which tests caught each bug with the first line of each failure, or NOT CAUGHT. Works with any test runner whose command exits non-zero on a failure. Use in a phase-kit project after writing tests that passed on their first run, before committing the task, or in any project when the user asks to show that its tests can fail.
 ---
 
 # Deliberate bugs
@@ -10,7 +10,7 @@ A test that passes on its first run may be testing nothing. Show it can fail: on
 ## Steps
 
 1. **Check that each test builds its own state,** inside the test, not in shared setup that runs once for a whole file or class. Otherwise one bug can break every test of the file at once, which then reads as a file that didn't load, not as a catch.
-2. **Find the test command:** the one CLAUDE.md's Commands records for deliberate bugs. If there is none yet, add the row: `| Run the tests for deliberate bugs | <command> |`. A test runner whose failure lines `deliberate_bugs.py` reads from the console (step 5) needs no report; for any other, use the runner's option that writes a JUnit XML or TRX report. Filter the command to the new tests' module or class: each bug is a build and a test run.
+2. **Find the test command:** the one CLAUDE.md's Commands records for deliberate bugs. If there is none yet, add the row: `| Run the tests for deliberate bugs | <command> |`. In a project that isn't built with phase-kit, one whose CLAUDE.md has no Kit line, add nothing: work the command out, or ask for it. A test runner whose failure lines `deliberate_bugs.py` reads from the console (step 5) needs no report; for any other, use the runner's option that writes a JUnit XML or TRX report. Filter the command to the new tests' module or class: each bug is a build and a test run.
 3. **Pick the bugs.** One per rule the new tests claim to check, each the smallest change that breaks that rule: a condition dropped, a comparison flipped, a value off by one, a call removed. A bug that breaks compilation proves nothing: prefer edits that still build.
 4. **Write the bugs file** outside the repository, in the session's scratch folder. One or more `old`/`new` pairs per bug:
 
@@ -62,7 +62,7 @@ A test that passes on its first run may be testing nothing. Show it can fail: on
 
    **The exit code** is 0 only when every bug was applied and caught; 1 otherwise, with the reason on its line; 130 when interrupted.
 7. **Check the working tree:** `git status --short` shows only your own changes.
-8. **Record the bugs in the handover,** in the session's entry of its session log, under their task: each bug, and the tests that caught it.
+8. **Record the bugs in the handover,** in the session's entry of its session log, under their task: each bug, and the tests that caught it. A project that isn't built with phase-kit has no handover: say it to the user, and change none of its documents.
 
 ## Notes
 

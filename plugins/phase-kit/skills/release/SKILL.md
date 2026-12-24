@@ -1,9 +1,11 @@
 ---
 name: release
-description: Release a version of a phase-kit project from main, with the user's go-ahead. Build the release artifact as CLAUDE.md's Release section says, run its checks, take its hashes, write the release notes and show them to the user first, then tag vX.Y.Z, publish the GitHub release with the artifacts, check what was published, and try the release over the previous one. Use when the user asks to release, tag or publish a version, once its changes are merged into main.
+description: For phase-kit projects only. Never use it in a project whose CLAUDE.md doesn't name phase-kit, even when the user asks for a release there. It releases a version of a phase-kit project from main, with the user's go-ahead. Build the release artifact as CLAUDE.md's Release section says, run its checks, take its hashes, write the release notes and show them to the user first, then tag vX.Y.Z, publish the GitHub release with the artifacts, check what was published, and try the release over the previous one. Use when, in a phase-kit project (its CLAUDE.md names phase-kit and its contract), the user asks to release, tag or publish a version, once its changes are merged into main.
 ---
 
 # Release a version
+
+**In a phase-kit project only:** first, look in the project's CLAUDE.md for the line that starts with `- **Kit:** phase-kit`, in "Process" ([CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md)'s introduction). If there is no such line, or no CLAUDE.md, stop here, whatever the rest of this skill says: run nothing else, and change nothing. Say that this project isn't built with phase-kit, so this skill doesn't apply. If the folder is new, with no project in it yet, offer `project-init`, which starts one.
 
 Input: the version, `X.Y.Z` (CONTRACT.md §10: minor for new features, patch for fixes only). **Only with the user's go-ahead:** a tag and a release are public, and no review gate changes that. Steps 1 to 4 publish nothing, and may run before it: the go-ahead is for step 5, and the user gives it on the notes that step 4 shows.
 

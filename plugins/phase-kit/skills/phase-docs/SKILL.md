@@ -1,9 +1,11 @@
 ---
 name: phase-docs
-description: Write the SPEC.md and HANDOVER.md of a phase-kit project's phase from the implementation plan and the kit's templates, apply the review of a phase's SPEC.md, change a SPEC.md during implementation, and bring one up to date when another phase closes. Use when asked to write, create or prepare a phase's documents or specification, when the user answers a phase SPEC's questions, when something found while building a phase contradicts its SPEC.md, and when phase-close hands over a phase that its close affects.
+description: Write the SPEC.md and HANDOVER.md of a phase-kit project's phase from the implementation plan and the kit's templates, apply the review of a phase's SPEC.md, change a SPEC.md during implementation, and bring one up to date when another phase closes. Use when, in a phase-kit project (its CLAUDE.md names phase-kit and its contract), the user asks to write, create or prepare a phase's documents or specification, when the user answers a phase SPEC's questions, when something found while building a phase contradicts its SPEC.md, and when phase-close hands over a phase that its close affects.
 ---
 
 # Write a phase's documents
+
+**In a phase-kit project only:** first, look in the project's CLAUDE.md for the line that starts with `- **Kit:** phase-kit`, in "Process" ([CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md)'s introduction). If there is no such line, or no CLAUDE.md, stop here, whatever the rest of this skill says: run nothing else, and change nothing. Say that this project isn't built with phase-kit, so this skill doesn't apply. If the folder is new, with no project in it yet, offer `project-init`, which starts one.
 
 Input: a phase ID, e.g. `P3`. The phases, their folders (`docs/phases/PN-<name>/`) and their dependencies are in plan §5.1. If the plan doesn't exist yet, stop: `plan-draft` writes it once the specification is agreed.
 

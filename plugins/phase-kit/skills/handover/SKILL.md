@@ -1,9 +1,11 @@
 ---
 name: handover
-description: End-of-session routine for a phase of a phase-kit project. It runs the checks CLAUDE.md lists, updates the phase's HANDOVER.md, and commits and pushes; when the done criteria pass, it opens the pull request, or marks ready the draft already open, and waits for CI, and with the pr review gate off it merges the pull request and closes the phase. Use when the user says to wrap up, hand over, end the session or save progress, or when a phase's tasks are all done.
+description: End-of-session routine for a phase of a phase-kit project. It runs the checks CLAUDE.md lists, updates the phase's HANDOVER.md, and commits and pushes; when the done criteria pass, it opens the pull request, or marks ready the draft already open, and waits for CI, and with the pr review gate off it merges the pull request and closes the phase. Use when, in a phase-kit project (its CLAUDE.md names phase-kit and its contract), the user says to wrap up, hand over, end the session or save progress, or when a phase's tasks are all done.
 ---
 
 # Hand over a phase
+
+**In a phase-kit project only:** first, look in the project's CLAUDE.md for the line that starts with `- **Kit:** phase-kit`, in "Process" ([CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md)'s introduction). If there is no such line, or no CLAUDE.md, stop here, whatever the rest of this skill says: run nothing else, and change nothing. Say that this project isn't built with phase-kit, so this skill doesn't apply. If the folder is new, with no project in it yet, offer `project-init`, which starts one.
 
 **Scripts:** `<python>` is Python's command from CLAUDE.md's Environment. [wait_ci.py](${CLAUDE_PLUGIN_ROOT}/scripts/wait_ci.py) waits for CI.
 

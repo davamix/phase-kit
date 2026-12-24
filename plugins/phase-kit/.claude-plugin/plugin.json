@@ -1,7 +1,7 @@
 {
   "name": "phase-kit",
   "displayName": "Phase Kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Build a project with Claude in reviewed phases: a specification, an implementation plan, one SPEC and HANDOVER per phase, review gates you can turn off, and the skills that run it all from the first brief to the release.",
   "author": {
     "name": "davamix",
@@ -9,5 +9,9 @@
   },
   "homepage": "https://github.com/davamix/phase-kit",
   "repository": "https://github.com/davamix/phase-kit",
+  "license": "MIT",
+  "documentationUrl": "https://github.com/davamix/phase-kit#readme",
+  "supportUrl": "https://github.com/davamix/phase-kit/issues",
+  "privacyPolicyUrl": "https://github.com/davamix/phase-kit/blob/main/PRIVACY.md",
   "keywords": ["workflow", "phases", "specification", "planning", "handover", "spec-driven"]
 }

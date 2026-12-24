@@ -1,9 +1,11 @@
 ---
 name: phase-close
-description: Close a phase of a phase-kit project once its pull request is merged. On main it marks the phase Done in the plan, ticks its done criteria, finishes its HANDOVER.md, updates the pending-wiring register and corrects CLAUDE.md's Code structure; then it reviews what the phase taught, proposing project skills, CLAUDE.md changes (within its budget) and feedback for the kit itself, and has the SPECs already written for other phases brought up to date. Use when the user says a phase's pull request is merged, e.g. "PR is merged" or "close P3", after the handover skill merges it with the pr gate off, or, for a release's last phase, once the release skill has published the release.
+description: Close a phase of a phase-kit project once its pull request is merged. On main it marks the phase Done in the plan, ticks its done criteria, finishes its HANDOVER.md, updates the pending-wiring register and corrects CLAUDE.md's Code structure; then it reviews what the phase taught, proposing project skills, CLAUDE.md changes (within its budget) and feedback for the kit itself, and has the SPECs already written for other phases brought up to date. Use when, in a phase-kit project (its CLAUDE.md names phase-kit and its contract), the user says a phase's pull request is merged, e.g. "PR is merged" or "close P3", after the handover skill merges it with the pr gate off, or, for a release's last phase, once the release skill has published the release.
 ---
 
 # Close a merged phase
+
+**In a phase-kit project only:** first, look in the project's CLAUDE.md for the line that starts with `- **Kit:** phase-kit`, in "Process" ([CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md)'s introduction). If there is no such line, or no CLAUDE.md, stop here, whatever the rest of this skill says: run nothing else, and change nothing. Say that this project isn't built with phase-kit, so this skill doesn't apply. If the folder is new, with no project in it yet, offer `project-init`, which starts one.
 
 Input: a phase ID, e.g. `P3`. If none is given, take it from the merged pull request or the current branch. The phases and their folders are in plan §5.1.
 

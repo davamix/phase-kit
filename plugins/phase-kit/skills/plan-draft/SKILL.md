@@ -1,9 +1,11 @@
 ---
 name: plan-draft
-description: Write a phase-kit project's implementation plan (docs/IMPLEMENTATION_PLAN.md) once its specification is agreed, or add a later release's phases to the plan. It settles the tech stack and its decisions, the architecture, security, testing, the phases with their dependencies and parallel work, requirement coverage and the pending-wiring register. Use when the specification is agreed and there is no plan yet, when the user asks for the plan, or when a new release's requirements need phases.
+description: Write a phase-kit project's implementation plan (docs/IMPLEMENTATION_PLAN.md) once its specification is agreed, or add a later release's phases to the plan. It settles the tech stack and its decisions, the architecture, security, testing, the phases with their dependencies and parallel work, requirement coverage and the pending-wiring register. Use when a phase-kit project's specification is agreed and there is no plan yet, when the user asks for that project's plan, or when a new release's requirements need phases.
 ---
 
 # Write the implementation plan
+
+**In a phase-kit project only:** first, look in the project's CLAUDE.md for the line that starts with `- **Kit:** phase-kit`, in "Process" ([CONTRACT.md](${CLAUDE_PLUGIN_ROOT}/CONTRACT.md)'s introduction). If there is no such line, or no CLAUDE.md, stop here, whatever the rest of this skill says: run nothing else, and change nothing. Say that this project isn't built with phase-kit, so this skill doesn't apply. If the folder is new, with no project in it yet, offer `project-init`, which starts one.
 
 The plan says *how* the project is built. Every phase's SPEC.md expands its summary here, and the kit's skills rely on its sections: keep [the template](${CLAUDE_PLUGIN_ROOT}/templates/IMPLEMENTATION_PLAN.md)'s structure exactly (CONTRACT.md §2).
 

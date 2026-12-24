@@ -44,16 +44,20 @@ Other version control systems and code hosts aren't supported yet.
 /plugin install phase-kit@phase-kit
 ```
 
+From Claude Code 2.1.275 on, one line does both: `/plugin install phase-kit --marketplace davamix/phase-kit`.
+
 In VS Code you can also type `/plugins`, add `davamix/phase-kit` on the **Marketplaces** tab, then install **phase-kit** from the **Plugins** tab. Choose a scope:
 
-- **Install for you**: in every project on this machine. Projects that have their own copies of these skills should turn it off for themselves: `claude plugin disable phase-kit@phase-kit --scope local` in each.
+- **Install for you**: in every project on this machine. In one that isn't built with the kit, its skills stop and change nothing. Projects that have their own copies of these skills should turn it off for themselves: `claude plugin disable phase-kit@phase-kit --scope local` in each.
 - **Install for this project**: recorded in the project's `.claude/settings.json`, so the repository says it uses the kit.
 
-To stay on one version, add the marketplace with a tag: `/plugin marketplace add davamix/phase-kit#v0.3.0`.
+To stay on one version, add the marketplace with a tag: `/plugin marketplace add davamix/phase-kit#v0.4.0`.
 
 **Check it.** Adding the marketplace doesn't install the kit: install **phase-kit** from it too. Then start a new session, type `/phase-kit`, and see the kit's skills listed, such as `/phase-kit:project-init`. In VS Code, if none is listed, restart VS Code.
 
 **Update it.** In VS Code, type `/plugins`, refresh the **phase-kit** marketplace, then update the plugin. In the terminal, run `claude plugin marketplace update phase-kit`, then `claude plugin update phase-kit@phase-kit`. Then start a new session. A project on an older contract is offered the move ([Versions](#versions)).
+
+**What it runs, writes and sends** on your machine and to GitHub is in [the plugin's README](plugins/phase-kit/README.md#what-it-runs-writes-and-sends).
 
 ## Start a project
 
@@ -133,4 +137,10 @@ Run the scripts' tests from the repository's root. CI runs them on Linux and on 
 python3 -I -m unittest discover -s tests
 ```
 
-Keep CONTRACT.md, the templates, the skills and `check_docs.py` in step: `check_docs.py --templates` must pass, and `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit` too. Feedback from projects arrives from their kit feedback files, and as issues filed by `phase-close` with the user's go-ahead.
+Keep CONTRACT.md, the templates, the skills and `check_docs.py` in step: `check_docs.py --templates` must pass, and `claude plugin validate .` and `claude plugin validate ./plugins/phase-kit --profile directory --strict` too. Feedback from projects arrives from their kit feedback files, and as issues filed by `phase-close` with the user's go-ahead.
+
+## Licence, privacy and security
+
+- **Licence:** [MIT](LICENSE). The documents that the kit writes in your project belong to your project, and need no notice.
+- **Privacy:** the kit collects nothing. [PRIVACY.md](PRIVACY.md) says what stays on your machine and what goes to GitHub.
+- **Security:** [SECURITY.md](SECURITY.md) says how to report a vulnerability in private.
