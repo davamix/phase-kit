@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | v0.27, agreed |
+| **Status** | v0.28, agreed |
 | **Last updated** | 2026-12-24 |
-| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.27 |
+| **Based on** | [SPECIFICATION.md](SPECIFICATION.md) v0.28 |
 | **Kit** | phase-kit, contract 2 |
 
 [SPECIFICATION.md](SPECIFICATION.md) says *what* the kit does. This plan says *how* it is built: the stack, the technical decisions, the architecture and the phases of work. Each phase gets its own specification and handover documents. Like the specification, it is a living document for every release: release 0.1.0 was built before it, and 0.2.0 is its first release.
@@ -337,15 +337,16 @@ The summaries below are the source for each phase's own SPEC.md, which expands t
 #### P12 — Plugin directory
 
 - **Goal:** 0.4.0 is released, and `phase-kit` is published in Anthropic's plugin directory, so that a user can add it to their Claude account.
-- **Covers:** `DS-5`, and the acceptance of every requirement 0.4.0 adds. Settles `FB-144`.
+- **Covers:** `DS-5`, `DS-6`, `WF-34`, and the acceptance of every requirement 0.4.0 adds. Settles `FB-144` and `FB-145`.
 - **Scope:**
   - What the directory's checks ask for and the plugin lacks: a licence, an icon, and a README in the plugin's folder.
   - The Software Directory Policy, clause by clause: what the kit does already, and what has to change in the skills, the documents and the repository's settings.
+  - The skills in a project that isn't built with the kit: CONTRACT.md says how to tell, the seven skills that need a phase-kit project stop, and each description says when its skill applies.
   - The directory's local checks, run with this repository's own from then on.
   - The developer portal's validation, on the phase's branch, before anything is released.
   - `ACCEPTANCE.md`, and the release, in the order `RL-4` sets: pull request, merge, `release`, then `phase-close`. The submission comes between the last two, from the released tag.
   - CLAUDE.md's Release section: what each later release does in the portal.
-- **Done when:** the directory's checks pass, on this PC and in the portal; every clause of the policy that applies to the kit has its answer; `v0.4.0` is tagged and published; the directory lists the plugin, and it loads in Claude Code from a Claude account (User); and the phase is closed.
+- **Done when:** the directory's checks pass, on this PC and in the portal; every clause of the policy that applies to the kit has its answer; the changed skills are tried in new sessions; `v0.4.0` is tagged and published; the directory lists the plugin, and it loads in Claude Code from a Claude account (User); and the phase is closed.
 
 ### 5.3 Requirement coverage
 
@@ -373,7 +374,7 @@ Every requirement in the specification is assigned to a phase, to release 0.1.0,
 | `CT-10`, `TE-14`, `RL-7`–`RL-13`, `WF-32`, `WF-33` | P10; `WF-32`, `WF-33` and `RL-12` also P11 (`FB-128`, `FB-129`, `FB-133`) |
 | `RL-3` | P11: tried with the acceptance run's project, which plans its second release (PQ-4) |
 | `CT-12`, `DO-17`, `RL-15` | P11 |
-| `DS-5` | P12 |
+| `DS-5`, `DS-6`, `WF-34` | P12 |
 | `EX-3`–`EX-7` | No phase yet: the first stack kit, when the next Android project starts (Q3) |
 
 ### 5.4 Pending wiring
@@ -426,6 +427,7 @@ CLAUDE.md, loaded in every session, holds what every session needs. The kit's sk
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.28 | 2026-12-24 | From the P12 spec review, based on specification v0.28: P12 also covers `DS-6` and `WF-34`, and settles `FB-145` (P12 Q1 and Q2). |
 | 0.27 | 2026-12-24 | For 0.4.0, based on specification v0.27, as Daniel asked: one phase, P12, which publishes the plugin in Anthropic's plugin directory. It covers `DS-5` and settles `FB-144`. |
 | 0.26 | 2026-12-22 | A correction to v0.25, found while writing P11's SPEC: CONTRACT.md §6 has held `NF-5`'s exception for a brief that the user keeps since P10's T1, so P11 changes only §11 there. For `FB-129`, only CLAUDE.md's line in a project that keeps its brief still lacks it. |
 | 0.25 | 2026-12-22 | Based on specification v0.25, from the triage of what P10's tries found, with Daniel's go-ahead for 0.3.0 (PQ-6): P11 first covers `CT-12`, `DO-17`, `RL-15` and what `WF-22`, `WF-32`, `WF-33`, `RL-12` and `NF-5` still lack, with changes to `project-init`, `doc-review`, `release`, `check_docs.py` and CONTRACT.md §6 and §11. It settles `FB-128` to `FB-134`. |
